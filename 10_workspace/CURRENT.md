@@ -1,12 +1,17 @@
 # Current Working Handoff
 
-This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
+This file is the compact bridge between daytime discussion, professor-meeting input, and nightly research. Keep it short and current.
 
 ## Active research question
 TBD during the next daytime session.
 
 ## Current hypothesis / candidate design
 TBD. Include only the minimum context needed to understand the active question. Clearly label proposals vs. confirmed decisions.
+
+## Latest professor meeting
+None linked yet.
+- If a meeting changed the direction, link the dated file in `10_workspace/meetings/` here.
+- The first research pass after a major meeting should reconcile the meeting with the current canonical state before continuing old work.
 
 ## Files the next nightly run should read
 - `RESEARCH_CONTEXT.md`
@@ -18,7 +23,7 @@ TBD. Include only the minimum context needed to understand the active question. 
 ## Latest relevant experiment/result
 None linked yet.
 
-## Latest nightly report to carry forward
+## Latest nightly sequence to carry forward
 None yet.
 
 ## Open decisions for user review
@@ -26,6 +31,10 @@ None yet.
 
 ## Nightly priority
 TBD. Prefer one primary reliability question with a concrete output or experiment.
+
+## Suggested nightly depth
+Default: 1 focused pass.
+Use 2–4 staged passes when the question is important enough to benefit from exploration, adversarial stress-testing, experiment design, and synthesis.
 
 ## Do not spend time on
 - Topics explicitly marked out of scope in `RESEARCH_CONTEXT.md`.

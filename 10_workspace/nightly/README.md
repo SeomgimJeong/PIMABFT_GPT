@@ -1,10 +1,14 @@
 # Nightly Research
 
-Scheduled research reports go here. Use one focused report per run, for example:
+Scheduled research reports go here. Nightly research may use multiple staged passes when useful.
 
-`2026-10-08_lane_fault_mapping.md`
+Suggested names:
+- `2026-10-08_01_explore_lane_fault.md`
+- `2026-10-08_02_stress_lane_fault.md`
+- `2026-10-08_03_experiment_lane_fault.md`
+- `2026-10-08_04_summary_lane_fault.md`
 
-The nightly researcher should read `../CURRENT.md` first and should not scan all historical workspace files by default.
+The nightly researcher should read `../CURRENT.md` first and should not scan all historical workspace files by default. Later passes should read earlier same-night reports and advance the analysis.
 
 Each report should contain:
 1. Primary question

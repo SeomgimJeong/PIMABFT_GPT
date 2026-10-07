@@ -1,28 +1,57 @@
 # Agent Workflow
 
-This repository separates confirmed state, high-churn exploration, and evidence.
+This repository separates confirmed state, high-churn exploration, evidence, and high-priority meeting feedback.
 
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
 2. Put meaningful ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.
-3. Update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, or next-night priority changes.
+3. Update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, latest meeting, or next-night priority changes.
 4. Promote only explicit user decisions or verified results to `RESEARCH_CONTEXT.md` and `00_core/`.
 5. Move reusable, sufficiently mature design material to `20_design/`; reproducible experiments belong in `30_experiments/`.
 6. `40_paper/` is only a paper-direction lens during exploration, not a fixed manuscript structure.
 
+## Professor meeting workflow
+- Store each weekly professor meeting in `10_workspace/meetings/YYYY-MM-DD_professor.md`.
+- Preserve the raw meeting content separately from interpretation.
+- Recommended sections: raw notes, explicit requests/decisions, critiques, new ideas, action items, conflicts with current assumptions, and questions to clarify.
+- Do not automatically treat every professor suggestion as a confirmed project decision. During the next daytime discussion, the user and GPT decide what is accepted, rejected, deferred, or needs evidence.
+- After review, update `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md` as needed.
+- If the meeting overturns a major assumption, the next research cycle should first reconcile old vs. new direction before continuing old experiments.
+
 ## Nightly scheduled research
-1. Read:
-   - `RESEARCH_CONTEXT.md`
-   - all files in `00_core/`
-   - `10_workspace/CURRENT.md`
-   - only the active/design/experiment/reference files named in `CURRENT.md`
-   - the latest nightly report only when it is relevant to continuity
-2. Do **not** rescan the entire repository or all historical workspace files by default.
-3. Select one primary unresolved reliability question. Prefer questions that can change a design decision, expose a counterexample, or define a needed experiment.
-4. Actively try to falsify the current hypothesis before strengthening it.
-5. Produce one dated report in `10_workspace/nightly/`.
-6. The nightly run may create exploratory scripts/configs/results if useful, but it must not promote its own proposal to CONFIRMED.
-7. Do not edit `RESEARCH_CONTEXT.md` or `00_core/` merely because the nightly analysis prefers a design. Promotion happens during daytime review.
+Nightly research may run multiple staged passes when useful. Repeating the same prompt without advancing the work is discouraged.
+
+### Required inputs
+Each pass reads:
+- `RESEARCH_CONTEXT.md`
+- all files in `00_core/`
+- `10_workspace/CURRENT.md`
+- the latest meeting note if `CURRENT.md` lists one
+- only the active/design/experiment/reference files named in `CURRENT.md`
+- earlier reports from the **same night** when continuing a staged sequence
+
+Do **not** rescan the entire repository or all historical workspace files by default.
+
+### Recommended multi-pass sequence
+Use 1–4 passes depending on the problem:
+
+1. **Explore / derive** — investigate the primary open question, literature, math, architecture options, and candidate mechanisms.
+2. **Falsify / stress** — attack the strongest candidate from pass 1; search for counterexamples, aliasing, SDC/miscorrection paths, invalid assumptions, and unfavorable edge cases.
+3. **Experiment / evidence design** — translate unresolved points into concrete experiments with measurable success/failure criteria, configs, metrics, and expected paper relevance.
+4. **Synthesize** — optional final pass that summarizes what survived, what failed, what requires user judgment, and the highest-value next step.
+
+Not every night requires all four passes. A later pass must consume and improve on earlier same-night work rather than repeat it.
+
+### Output
+- Write dated reports to `10_workspace/nightly/`.
+- Suggested naming:
+  - `YYYY-MM-DD_01_explore_<topic>.md`
+  - `YYYY-MM-DD_02_stress_<topic>.md`
+  - `YYYY-MM-DD_03_experiment_<topic>.md`
+  - `YYYY-MM-DD_04_summary_<topic>.md`
+- A nightly pass may create exploratory scripts/configs/results if useful.
+- Nightly runs must not promote their own proposals to CONFIRMED.
+- Nightly runs should not edit `RESEARCH_CONTEXT.md` or `00_core/` merely because they prefer a design.
 
 ## Nightly report requirements
 Each report should contain:
@@ -38,7 +67,7 @@ Each report should contain:
 - Recommended next priority
 
 ## Next-day review
-1. Review the newest nightly report against the current design and evidence.
+1. Review the newest nightly sequence, especially the final summary when present.
 2. Mark each important proposal as accepted, rejected, needs experiment, or deferred.
 3. If accepted/verified, update canonical state or reusable design/evidence files.
 4. Update `CURRENT.md` so the next nightly run starts from a compact, accurate handoff.
