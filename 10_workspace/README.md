@@ -1,11 +1,12 @@
 # Working Research Area
 
-This is the main high-churn workspace for GPT, scheduled research runs, and interactive research.
+This is the high-churn research space shared by daytime GPT/user work and scheduled nightly research.
 
-Keep the structure deliberately simple:
-- `active/`: current interactive tasks, derivations, literature notes, design trials, and temporary analyses.
-- `nightly/`: dated scheduled-research reports.
+## Structure
+- `CURRENT.md`: compact handoff/index for the **current** research state. This prevents nightly runs from rereading the entire workspace.
+- `active/`: substantive daytime working notes, derivations, literature checks, design alternatives, and experiment preparation.
+- `nightly/`: one focused dated report per scheduled research run.
 
-Do not create permanent categories before they are needed. If one topic grows large enough, create a subdirectory under `active/` or `nightly/` at that time.
+Keep this structure simple. Add topic subdirectories only after real file volume makes them useful.
 
 Material here is exploratory and is not automatically a confirmed project decision.

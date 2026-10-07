@@ -2,15 +2,20 @@
 
 Research workspace for the PIEC project.
 
-## Reading order
-1. `RESEARCH_CONTEXT.md` — canonical current state, confirmed decisions, and important assumptions.
-2. `00_core/ROADMAP.md`, `00_core/OPEN_QUESTIONS.md`, and `00_core/CLAIMS_EVIDENCE.md` — what to work on next and what evidence is missing.
-3. `10_workspace/active/` and the latest `10_workspace/nightly/` notes — high-churn ongoing research.
-4. `20_design/` — reusable design notes that are mature enough to guide experiments.
-5. `30_experiments/` — reproducible experiment campaigns.
-6. `40_paper/` — exploratory notes on what the work could become as a paper; not a committed paper draft.
-7. `50_references/` — curated source/index notes.
-8. `90_archive/` — superseded material kept for history.
+## Core loop
+This repository is organized around a day/night research loop:
 
-The repository intentionally starts flat. Add subdirectories only when the number of real files makes the grouping useful.
-See `AGENT_WORKFLOW.md` for GPT/scheduled-research rules.
+1. **Daytime discussion:** GPT and the user work in `10_workspace/active/`. Important confirmed decisions/results are promoted to `RESEARCH_CONTEXT.md` and `00_core/`.
+2. **Nightly research:** the scheduled researcher reads the canonical state plus `10_workspace/CURRENT.md` and only the linked/relevant working files, then writes one focused report to `10_workspace/nightly/`.
+3. **Next-day review:** GPT and the user review the nightly report, accept/reject its proposals, promote validated material, and update `CURRENT.md` for the next cycle.
+4. **Archival:** superseded exploratory material can move to `90_archive/`. Negative experimental results remain with the experiment because they are evidence, not clutter.
+
+## Reading order
+1. `RESEARCH_CONTEXT.md` — canonical confirmed state.
+2. `00_core/ROADMAP.md`, `OPEN_QUESTIONS.md`, `CLAIMS_EVIDENCE.md`.
+3. `10_workspace/CURRENT.md` — compact handoff describing what is active now and what the nightly run should read.
+4. Only the files explicitly linked from `CURRENT.md`, plus the latest relevant nightly report/experiment.
+5. `20_design/`, `30_experiments/`, `40_paper/`, and `50_references/` only as needed.
+
+The repository intentionally starts flat. Add subdirectories only when real file volume makes them useful.
+See `AGENT_WORKFLOW.md` for operating rules.
