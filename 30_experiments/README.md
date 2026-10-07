@@ -1,13 +1,18 @@
 # Experiments
 
-Keep experiment organization campaign-centric rather than pre-creating many category folders.
+This directory separates **experiment proposals** from **executed evidence**.
 
-Use:
-- `runs/`: one directory per meaningful experiment or campaign.
+- `QUEUE.md`: experiments proposed by nightly/daytime research but not necessarily executed yet.
+- `runs/`: one directory per meaningful experiment or campaign that is being or has been executed.
+
+## Execution model
+Heavy Monte Carlo, long simulations, RTL/synthesis, or server-specific jobs are expected to run through the user's VS Code Codex on the Linux server after daytime approval.
+
+A queued experiment is not evidence. Only actual run outputs under `runs/` count as experimental evidence.
 
 Example:
 ```
-runs/2026-10-15_g32_r3_lane_fault/
+runs/EXP-20261008-01_g32_r3_lane_fault/
   README.md
   config.yaml
   run.sh
@@ -16,6 +21,6 @@ runs/2026-10-15_g32_r3_lane_fault/
   figures/
 ```
 
-Each run should record the goal, code/version, architecture, fault model, checksum configuration, precision, seed/trial count, exact command, outputs, and main conclusion.
+Each run should record the goal, originating queue ID, code/version, architecture, fault model, checksum configuration, precision, seed/trial count, exact command, environment, outputs, and main conclusion.
 
 Common `scripts/`, `configs/`, `figures/`, etc. should be created only when real reuse appears across multiple runs.

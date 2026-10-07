@@ -1,6 +1,6 @@
 # Agent Workflow
 
-This repository separates confirmed state, high-churn exploration, evidence, and meeting/feedback material.
+This repository separates confirmed state, high-churn exploration, evidence, meeting/feedback material, and heavy server experiments.
 
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
@@ -12,12 +12,8 @@ This repository separates confirmed state, high-churn exploration, evidence, and
 
 ## Professor meeting / feedback workflow
 - Store useful meeting-related material in `10_workspace/meetings/`, but do not assume a meeting note is complete or authoritative.
-- A meeting may be represented by one dated Markdown file, several dated files, or a dated subdirectory when there are multiple artifacts.
-- Preserve raw notes when available, but it is acceptable for meeting records to be partial.
 - Meeting material is one input stream among others. Important ideas may come from daytime discussion, literature, experiments, or later reflection.
 - Do not automatically treat every professor suggestion as a confirmed project decision.
-- During later daytime discussion, extract only the useful consequences: accepted changes, questions to test, critiques, action items, or directions to ignore/defer.
-- If a meeting appears to overturn a major assumption, first compare it against current evidence before discarding prior work.
 - Nightly research reads meeting material only when `CURRENT.md` links it as relevant.
 
 ## Nightly scheduled research
@@ -50,7 +46,11 @@ Attack the strongest candidate from pass 1. Search for counterexamples, aliasing
 Deliberately step outside the current design. Search for genuinely different checksum/code constructions, group mappings, retry policies, redundancy uses, or problem formulations. Do not invent alternatives for novelty alone; an alternative should change a meaningful trade-off, resolve a stress-pass weakness, or motivate a discriminating experiment.
 
 ### Pass 4 — Synthesis / experiment planner
-Compare what survived all three passes. Rank at most three candidate directions, identify the most decision-relevant uncertainty, and design the highest-information next experiment with explicit fault model, parameters, metrics, success/failure criteria, and the result that would change the design decision. Create experiment scaffolds only when useful; never fabricate results.
+Compare what survived all three passes. Rank at most three candidate directions, identify the most decision-relevant uncertainty, and design the highest-information next experiment with explicit fault model, parameters, metrics, success/failure criteria, and the result that would change the design decision.
+
+If the useful next experiment is heavy, long-running, server-specific, or would consume excessive interactive/nightly resources, **do not attempt to execute it in the scheduled task**. Add or update a PROPOSED item in `30_experiments/QUEUE.md` with enough detail for the user's VS Code Codex on the Linux server to execute it reproducibly.
+
+Small analytical checks, lightweight scripts, or experiment scaffolds may still be created at night when useful. Never fabricate results.
 
 ### Output naming
 - `YYYY-MM-DD_01_explore_<topic>.md`
@@ -58,27 +58,38 @@ Compare what survived all three passes. Rank at most three candidate directions,
 - `YYYY-MM-DD_03_alternatives_<topic>.md`
 - `YYYY-MM-DD_04_summary_<topic>.md`
 
-Nightly runs may create exploratory scripts/configs/results, but they must not promote their own proposals to CONFIRMED or edit canonical state merely because they prefer a design.
+Nightly runs must not promote their own proposals to CONFIRMED or edit canonical state merely because they prefer a design.
 
-## Nightly report requirements
-Each report should contain:
-- Primary question
-- Why it matters
-- Inputs/files read
-- Analysis and counterexamples
-- Evidence found
-- Proposed design implication
-- Proposed experiment, including measurable success/failure criteria
-- What could become a paper claim/figure if validated
-- Items requiring user review
-- Recommended next priority
+## Heavy experiment handoff
+`30_experiments/QUEUE.md` is the contract between nightly research and Linux-server execution.
+
+Nightly GPT:
+- proposes only experiments that answer a concrete decision-relevant question,
+- specifies exact parameters, metrics, success/failure criteria, expected runtime/resource class when estimable, and required output paths,
+- marks them `PROPOSED`,
+- does not claim they ran.
+
+User + daytime GPT:
+- review the proposal,
+- mark it `APPROVED`, `REJECTED`, or revise it,
+- ask VS Code Codex on the Linux server to execute approved jobs.
+
+VS Code Codex / Linux server:
+- pulls the repository,
+- executes the approved experiment,
+- writes code/config/results under `30_experiments/runs/<EXP-ID>_<short-name>/`,
+- updates the queue status to `RUNNING`, `DONE`, or `BLOCKED`,
+- records exact commands, environment, commit/version, seed/trial count, and output locations.
+
+Daytime GPT + user:
+- review the returned evidence before changing canonical project claims or decisions.
 
 ## Next-day review
 1. Review the newest nightly sequence, especially the final summary.
-2. Mark each important proposal as accepted, rejected, needs experiment, or deferred.
-3. If accepted/verified, update canonical state or reusable design/evidence files.
-4. Update `CURRENT.md` so the next nightly run starts from a compact, accurate handoff.
-5. Archive superseded exploratory notes when they no longer help active reasoning. Keep negative experiment results in place.
+2. Review new/changed items in `30_experiments/QUEUE.md` and any completed runs.
+3. Mark each proposal as accepted, rejected, needs experiment, or deferred.
+4. If accepted/verified, update canonical state or reusable design/evidence files.
+5. Update `CURRENT.md` so the next nightly run starts from a compact, accurate handoff.
 
 ## Large files
 Git should contain what is needed to understand and reproduce the work: source, configs, compact logs, CSV/JSON results, summaries, and figures. Very large traces, checkpoints, binaries, or raw datasets should be externalized and referenced from the corresponding experiment run.
