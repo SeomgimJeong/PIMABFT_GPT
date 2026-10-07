@@ -2,12 +2,10 @@
 
 This is the main high-churn workspace for GPT, scheduled research runs, and interactive research.
 
-It may contain many notes and intermediate files. Material here is not automatically a confirmed project decision.
-
-Subdirectories:
-- `active/`: current interactive tasks and analyses.
+Keep the structure deliberately simple:
+- `active/`: current interactive tasks, derivations, literature notes, design trials, and temporary analyses.
 - `nightly/`: dated scheduled-research reports.
-- `inbox/`: unsorted inputs, snippets, and tasks to triage.
-- `scratch/`: temporary derivations, counterexamples, and one-off analyses.
-- `literature/`: paper/standard notes and comparison tables.
-- `design_trials/`: alternative architectures, codes, mappings, and rejected options.
+
+Do not create permanent categories before they are needed. If one topic grows large enough, create a subdirectory under `active/` or `nightly/` at that time.
+
+Material here is exploratory and is not automatically a confirmed project decision.
