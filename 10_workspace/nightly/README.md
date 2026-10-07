@@ -1,25 +1,22 @@
 # Nightly Research
 
-Scheduled research reports go here. Nightly research may use multiple staged passes when useful.
+Scheduled research reports go here. The default schedule is four staged passes per night (Asia/Seoul):
+
+1. **01:00 Explore**
+2. **03:00 Stress / Falsify**
+3. **05:00 Alternative Search**
+4. **07:00 Synthesis / Experiment Planner**
 
 Suggested names:
 - `2026-10-08_01_explore_lane_fault.md`
 - `2026-10-08_02_stress_lane_fault.md`
-- `2026-10-08_03_experiment_lane_fault.md`
+- `2026-10-08_03_alternatives_lane_fault.md`
 - `2026-10-08_04_summary_lane_fault.md`
 
-The nightly researcher should read `../CURRENT.md` first and should not scan all historical workspace files by default. Later passes should read earlier same-night reports and advance the analysis.
+The nightly researcher should read `../CURRENT.md` first and should not scan all historical workspace files by default. Each later pass should read earlier same-night reports and advance the analysis rather than repeat it.
 
-Each report should contain:
-1. Primary question
-2. Why it matters
-3. Inputs/files read
-4. Analysis and counterexamples
-5. Evidence found
-6. Proposed design implication
-7. Proposed experiment and success/failure criteria
-8. Possible paper relevance if validated
-9. Items requiring next-day user review
-10. Recommended next priority
+The Alternative Search pass is intentionally allowed to challenge the current research formulation, but it should propose a new direction only when it changes a meaningful trade-off, addresses a discovered weakness, or enables a useful discriminating experiment.
+
+The final Summary pass should identify what survived, what failed, what still needs user judgment, and the next experiment with the highest information value.
 
 Nightly reports are exploratory. They do not become confirmed project state until reviewed.

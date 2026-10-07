@@ -12,51 +12,53 @@ This repository separates confirmed state, high-churn exploration, evidence, and
 
 ## Professor meeting / feedback workflow
 - Store useful meeting-related material in `10_workspace/meetings/`, but do not assume a meeting note is complete or authoritative.
-- A meeting may be represented by:
-  - one dated Markdown file,
-  - several dated files such as raw notes + follow-up interpretation,
-  - or a dated subdirectory when there are slides, figures, transcripts, or multiple artifacts.
+- A meeting may be represented by one dated Markdown file, several dated files, or a dated subdirectory when there are multiple artifacts.
 - Preserve raw notes when available, but it is acceptable for meeting records to be partial.
-- Meeting material is **one input stream among others**. Important ideas may come from daytime discussion, literature, experiments, or later reflection and do not need to be forced into the meeting note.
+- Meeting material is one input stream among others. Important ideas may come from daytime discussion, literature, experiments, or later reflection.
 - Do not automatically treat every professor suggestion as a confirmed project decision.
 - During later daytime discussion, extract only the useful consequences: accepted changes, questions to test, critiques, action items, or directions to ignore/defer.
-- If a meeting appears to overturn a major assumption, first compare it against current evidence before discarding prior work. Preserve useful old results even if the research direction changes.
+- If a meeting appears to overturn a major assumption, first compare it against current evidence before discarding prior work.
 - Nightly research reads meeting material only when `CURRENT.md` links it as relevant.
 
 ## Nightly scheduled research
-Nightly research may run multiple staged passes when useful. Repeating the same prompt without advancing the work is discouraged.
+Default schedule (Asia/Seoul):
+- **01:00 — Explore**
+- **03:00 — Stress / Falsify**
+- **05:00 — Alternative Search**
+- **07:00 — Synthesis / Experiment Planner**
+
+The four passes form a self-review loop rather than four repetitions of the same task.
 
 ### Required inputs
 Each pass reads:
 - `RESEARCH_CONTEXT.md`
 - all files in `00_core/`
 - `10_workspace/CURRENT.md`
-- only the meeting/feedback files explicitly linked in `CURRENT.md`
-- only the active/design/experiment/reference files named in `CURRENT.md`
-- earlier reports from the **same night** when continuing a staged sequence
+- only meeting/feedback files explicitly linked in `CURRENT.md`
+- only active/design/experiment/reference files named in `CURRENT.md`
+- earlier reports from the same night when continuing the staged sequence
 
-Do **not** rescan the entire repository, all historical workspace files, or all meeting history by default.
+Do not rescan the entire repository, all historical workspace files, or all meeting history by default.
 
-### Recommended multi-pass sequence
-Use 1–4 passes depending on the problem:
+### Pass 1 — Explore / derive
+Investigate the primary open question deeply: literature, math, architecture options, fault propagation, code choices, and candidate mechanisms. Distinguish source-backed facts, inference, and new proposals.
 
-1. **Explore / derive** — investigate the primary open question, literature, math, architecture options, and candidate mechanisms.
-2. **Falsify / stress** — attack the strongest candidate from pass 1; search for counterexamples, aliasing, SDC/miscorrection paths, invalid assumptions, and unfavorable edge cases.
-3. **Experiment / evidence design** — translate unresolved points into concrete experiments with measurable success/failure criteria, configs, metrics, and expected paper relevance.
-4. **Synthesize** — optional final pass that summarizes what survived, what failed, what requires user judgment, and the highest-value next step.
+### Pass 2 — Falsify / stress
+Attack the strongest candidate from pass 1. Search for counterexamples, aliasing, SDC/miscorrection paths, checksum corruption, persistent lane/accumulator faults, shared-path failures, FP/threshold corner cases, invalid assumptions, and cases where retry would not trigger or help.
 
-Not every night requires all four passes. A later pass must consume and improve on earlier same-night work rather than repeat it.
+### Pass 3 — Alternative search
+Deliberately step outside the current design. Search for genuinely different checksum/code constructions, group mappings, retry policies, redundancy uses, or problem formulations. Do not invent alternatives for novelty alone; an alternative should change a meaningful trade-off, resolve a stress-pass weakness, or motivate a discriminating experiment.
 
-### Output
-- Write dated reports to `10_workspace/nightly/`.
-- Suggested naming:
-  - `YYYY-MM-DD_01_explore_<topic>.md`
-  - `YYYY-MM-DD_02_stress_<topic>.md`
-  - `YYYY-MM-DD_03_experiment_<topic>.md`
-  - `YYYY-MM-DD_04_summary_<topic>.md`
-- A nightly pass may create exploratory scripts/configs/results if useful.
-- Nightly runs must not promote their own proposals to CONFIRMED.
-- Nightly runs should not edit `RESEARCH_CONTEXT.md` or `00_core/` merely because they prefer a design.
+### Pass 4 — Synthesis / experiment planner
+Compare what survived all three passes. Rank at most three candidate directions, identify the most decision-relevant uncertainty, and design the highest-information next experiment with explicit fault model, parameters, metrics, success/failure criteria, and the result that would change the design decision. Create experiment scaffolds only when useful; never fabricate results.
+
+### Output naming
+- `YYYY-MM-DD_01_explore_<topic>.md`
+- `YYYY-MM-DD_02_stress_<topic>.md`
+- `YYYY-MM-DD_03_alternatives_<topic>.md`
+- `YYYY-MM-DD_04_summary_<topic>.md`
+
+Nightly runs may create exploratory scripts/configs/results, but they must not promote their own proposals to CONFIRMED or edit canonical state merely because they prefer a design.
 
 ## Nightly report requirements
 Each report should contain:
@@ -67,12 +69,12 @@ Each report should contain:
 - Evidence found
 - Proposed design implication
 - Proposed experiment, including measurable success/failure criteria
-- What could become a paper claim/figure **if validated**
+- What could become a paper claim/figure if validated
 - Items requiring user review
 - Recommended next priority
 
 ## Next-day review
-1. Review the newest nightly sequence, especially the final summary when present.
+1. Review the newest nightly sequence, especially the final summary.
 2. Mark each important proposal as accepted, rejected, needs experiment, or deferred.
 3. If accepted/verified, update canonical state or reusable design/evidence files.
 4. Update `CURRENT.md` so the next nightly run starts from a compact, accurate handoff.
