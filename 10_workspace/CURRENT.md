@@ -1,6 +1,6 @@
 # Current Working Handoff
 
-This file is the compact bridge between daytime discussion, professor-meeting input, and nightly research. Keep it short and current.
+This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
 
 ## Active research question
 TBD during the next daytime session.
@@ -8,10 +8,15 @@ TBD during the next daytime session.
 ## Current hypothesis / candidate design
 TBD. Include only the minimum context needed to understand the active question. Clearly label proposals vs. confirmed decisions.
 
-## Latest professor meeting
+## Relevant meeting / feedback inputs
 None linked yet.
-- If a meeting changed the direction, link the dated file in `10_workspace/meetings/` here.
-- The first research pass after a major meeting should reconcile the meeting with the current canonical state before continuing old work.
+
+Only link meeting material that is actually useful for the current question. A meeting record may be incomplete, and important research context may exist elsewhere.
+
+Examples:
+- `10_workspace/meetings/2026-10-13_notes.md`
+- `10_workspace/meetings/2026-10-13_followup.md`
+- `10_workspace/meetings/2026-10-13/`
 
 ## Files the next nightly run should read
 - `RESEARCH_CONTEXT.md`
@@ -38,4 +43,4 @@ Use 2–4 staged passes when the question is important enough to benefit from ex
 
 ## Do not spend time on
 - Topics explicitly marked out of scope in `RESEARCH_CONTEXT.md`.
-- Historical workspace files not linked above unless new evidence requires revisiting them.
+- Historical workspace or meeting files not linked above unless new evidence requires revisiting them.

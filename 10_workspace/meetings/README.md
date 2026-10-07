@@ -1,32 +1,52 @@
-# Professor Meetings
+# Professor Meetings and Feedback
 
-Store weekly professor-meeting notes here as dated files:
+This directory stores useful material related to weekly professor meetings, but it is **not intended to be a complete record of all valuable research information**.
 
-`YYYY-MM-DD_professor.md`
+A meeting note can be incomplete, informal, or focused only on a few issues. Important ideas may instead emerge later during daytime discussion, literature review, experiment analysis, or independent reflection.
 
-These notes are high-priority research input because a meeting may substantially change or invalidate the current direction.
+## Flexible organization
 
-Recommended template:
+For a simple meeting, use one file:
 
-## Raw notes
-Preserve what was actually said/requested without rewriting it into a cleaner research story.
+`YYYY-MM-DD_notes.md`
 
-## Explicit requests or decisions
-Items that sounded like direct instructions or agreed changes.
+If useful, add separate files:
 
-## Critiques / concerns
-Weaknesses, objections, missing evidence, or assumptions challenged in the meeting.
+`YYYY-MM-DD_followup.md` — later interpretation, decisions, or questions  
+`YYYY-MM-DD_actions.md` — concrete tasks extracted from the meeting
 
-## New ideas
-New mechanisms, experiments, comparisons, or reframings suggested.
+If there are several artifacts, create a dated directory:
 
-## Action items
-Concrete work to do next.
+```
+YYYY-MM-DD/
+  notes.md
+  followup.md
+  slides.pdf
+  figure.png
+  ...
+```
 
-## Conflicts with current state
-Which parts of `RESEARCH_CONTEXT.md`, `00_core/`, `20_design/`, or active experiments may need revision.
+Do not create these files or folders unless they are useful.
 
-## Questions to clarify
-Ambiguous points that should not be promoted to confirmed state yet.
+## What to preserve
+When possible, distinguish:
+- what was actually said or shown,
+- what the user/GPT later inferred from it,
+- what was accepted as a research direction,
+- what still needs evidence or clarification.
 
-After the meeting, the user and GPT review the note during daytime discussion. Accepted changes are then promoted to the canonical state; rejected/deferred items remain in the meeting record.
+There is no required template. Useful headings may include:
+- Raw notes
+- Critiques / concerns
+- New ideas
+- Possible direction changes
+- Action items
+- Questions to clarify
+- Follow-up interpretation
+
+## How meeting material affects the project
+- Meeting feedback is important but not automatically authoritative.
+- Do not promote suggestions directly to `RESEARCH_CONTEXT.md`.
+- During later daytime discussion, decide what should become a confirmed decision, an open question, an experiment, or simply historical context.
+- A major meeting change should trigger a comparison against existing evidence rather than immediate deletion of prior work.
+- Only meeting files linked from `10_workspace/CURRENT.md` need to be read by the next nightly run.

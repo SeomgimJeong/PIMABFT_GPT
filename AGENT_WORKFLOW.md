@@ -1,22 +1,27 @@
 # Agent Workflow
 
-This repository separates confirmed state, high-churn exploration, evidence, and high-priority meeting feedback.
+This repository separates confirmed state, high-churn exploration, evidence, and meeting/feedback material.
 
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
 2. Put meaningful ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.
-3. Update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, latest meeting, or next-night priority changes.
+3. Update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, relevant meeting/feedback, or next-night priority changes.
 4. Promote only explicit user decisions or verified results to `RESEARCH_CONTEXT.md` and `00_core/`.
 5. Move reusable, sufficiently mature design material to `20_design/`; reproducible experiments belong in `30_experiments/`.
 6. `40_paper/` is only a paper-direction lens during exploration, not a fixed manuscript structure.
 
-## Professor meeting workflow
-- Store each weekly professor meeting in `10_workspace/meetings/YYYY-MM-DD_professor.md`.
-- Preserve the raw meeting content separately from interpretation.
-- Recommended sections: raw notes, explicit requests/decisions, critiques, new ideas, action items, conflicts with current assumptions, and questions to clarify.
-- Do not automatically treat every professor suggestion as a confirmed project decision. During the next daytime discussion, the user and GPT decide what is accepted, rejected, deferred, or needs evidence.
-- After review, update `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md` as needed.
-- If the meeting overturns a major assumption, the next research cycle should first reconcile old vs. new direction before continuing old experiments.
+## Professor meeting / feedback workflow
+- Store useful meeting-related material in `10_workspace/meetings/`, but do not assume a meeting note is complete or authoritative.
+- A meeting may be represented by:
+  - one dated Markdown file,
+  - several dated files such as raw notes + follow-up interpretation,
+  - or a dated subdirectory when there are slides, figures, transcripts, or multiple artifacts.
+- Preserve raw notes when available, but it is acceptable for meeting records to be partial.
+- Meeting material is **one input stream among others**. Important ideas may come from daytime discussion, literature, experiments, or later reflection and do not need to be forced into the meeting note.
+- Do not automatically treat every professor suggestion as a confirmed project decision.
+- During later daytime discussion, extract only the useful consequences: accepted changes, questions to test, critiques, action items, or directions to ignore/defer.
+- If a meeting appears to overturn a major assumption, first compare it against current evidence before discarding prior work. Preserve useful old results even if the research direction changes.
+- Nightly research reads meeting material only when `CURRENT.md` links it as relevant.
 
 ## Nightly scheduled research
 Nightly research may run multiple staged passes when useful. Repeating the same prompt without advancing the work is discouraged.
@@ -26,11 +31,11 @@ Each pass reads:
 - `RESEARCH_CONTEXT.md`
 - all files in `00_core/`
 - `10_workspace/CURRENT.md`
-- the latest meeting note if `CURRENT.md` lists one
+- only the meeting/feedback files explicitly linked in `CURRENT.md`
 - only the active/design/experiment/reference files named in `CURRENT.md`
 - earlier reports from the **same night** when continuing a staged sequence
 
-Do **not** rescan the entire repository or all historical workspace files by default.
+Do **not** rescan the entire repository, all historical workspace files, or all meeting history by default.
 
 ### Recommended multi-pass sequence
 Use 1–4 passes depending on the problem:
