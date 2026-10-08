@@ -23,3 +23,9 @@ Keep checksum-based correction and retry for uncertain/uncorrectable cases. Use 
 Tensor/value-range/dtype/layer calibration, quality and correction validation are a later GPU/large-simulator task. Do not make these an immediate prerequisite for continuing high-level architecture work or treat this recording request as approval to execute a simulation.
 
 See [the active discussion](../10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md) and [queue EXP-20261008-03](../30_experiments/QUEUE.md#exp-20261008-03--static-metadata-threshold-calibration-and-end-to-end-validation). Concrete numeric settings, resource estimates and run approval remain pending.
+
+### Recorded follow-up extension — weight composition and host baseline
+
+The later threshold study should evaluate actual weight tensors with representative activation conditions to choose shared versus tensor/operator-specific profiles. Include model/weight/quantization/configuration validity.
+
+The user discussed host-selected static T delivery. Compare fairly with host-generated/cached-weight V-ABFT where input availability permits it; separate host computation, transfer, DRAM verification and recovery. Protocol and measured benefit remain open. This extends deferred EXP-20261008-03 and does not approve a simulator run.

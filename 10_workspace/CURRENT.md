@@ -2,7 +2,7 @@
 
 This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
 
-**Last checked:** 2026-10-08 (Asia/Seoul; daytime threshold clarification and user deferral). Architecture/code details remain open. Static metadata threshold with checksum correction is a confirmed direction; its numerical/quality validation is deferred. Execution status is tracked in the experiment queue.
+**Last checked:** 2026-10-08 (Asia/Seoul; host delivery and weight-dependent threshold follow-up). Architecture/code details remain open. Static metadata threshold with checksum correction is a confirmed direction; its numerical/quality validation is deferred. Execution status is tracked in the experiment queue.
 
 ## User operating rule — GitHub saving
 
@@ -12,6 +12,8 @@ Upload/update ideas, analysis, notes, handoffs or plans only after an explicit u
 Independent exploration: under the currently confirmed PIEC scope, what reliability architecture/code organization best supports safe correction of correctable PIM faults—especially a full MAC-lane fault—while sending uncertain/uncorrectable cases to retry?
 
 Daytime direction confirmed: keep checksum correction and prestore one generous acceptance threshold in metadata, intended to be well above rounding residuals. Do not recalculate weight/activation statistics to generate it at runtime; do not substitute RangeGuard representatives or require separate numerical/task runtime thresholds. Condition-specific values and quality/correction validation are **DEFERRED by the user** to GPU simulation and larger simulators. No effect or safety guarantee is established.
+
+Follow-up recorded: assess actual weight magnitude/scale/outliers/signed composition and representative activations to determine T and profile sharing. Host selection/delivery is the discussed candidate; compare with host-generated/cached-weight V-ABFT when inputs are available and account for transfer when activations reside in PIM. Protocol, profile count and numerical values remain open; empirical work remains deferred.
 
 ## Current hypothesis / candidate design
 No final code/group/checksum organization is confirmed.
@@ -73,6 +75,7 @@ The original 02/03/04 runs could not read all predecessors on `main`; this was n
 - Checksum/code structure and checksum count.
 - Checksum precision and FP verification/correction policy.
 - Condition-specific values and metadata granularity for the confirmed static acceptance threshold; quality/failure budgets, calibration coverage and correction validation remain OPEN and **deferred** to GPU/large-simulator follow-up.
+- Weight/tensor/input-dependent profile sharing, validity after model/quantization changes, host delivery and comparison with host-generated/cached-weight V-ABFT.
 - Mapping of data and checksum work onto physical PUs/MAC lanes.
 - Exact target fault model and what is correction vs. retry.
 - Which heavy experiments should be approved for Linux execution.
@@ -80,7 +83,7 @@ The original 02/03/04 runs could not read all predecessors on `main`; this was n
 ## Nightly priority
 Do independent reliability research, not a recap. Develop the strongest current direction, try to break it, search for a genuinely different alternative, and end with decision-oriented experiment proposals.
 
-Preserve the confirmed threshold direction in the linked review. Numerical values, tensor/value-range calibration, task-quality impact and correction validation are deferred to later GPU/large-simulator work; do not launch that campaign or mark it APPROVED overnight. Architectural reasoning may retain cancellation/recurring-fault questions and the distinction between numerical residual and task tolerance, but do not turn it into two compulsory runtime thresholds, input-statistics computation or representative-value recovery.
+Preserve the confirmed threshold direction and the recorded weight/host follow-up in the linked review. Do not assume V-ABFT requires DRAM-local threshold generation or claim an unmeasured hardware advantage from host placement. Numerical values, tensor/value-range calibration, task-quality impact and correction validation are deferred to later GPU/large-simulator work; do not launch that campaign or mark it APPROVED overnight. Architectural reasoning may retain cancellation/recurring-fault questions and the distinction between numerical residual and task tolerance, but do not turn it into two compulsory runtime thresholds, input-statistics computation or representative-value recovery.
 
 ## Suggested nightly depth
 The intended nightly sequence remains 01/03/05/07 KST, subject to verified scheduler activation:

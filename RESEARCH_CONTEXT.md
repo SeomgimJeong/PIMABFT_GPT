@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-08 (Asia/Seoul; 사전 metadata threshold·checksum correction 방향과 후속 검증 유예 반영)
-- **Version:** 0.4
+- **Last updated:** 2026-10-08 (Asia/Seoul; host 전달·weight 구성별 threshold 후속 연구 기록)
+- **Version:** 0.5
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -84,6 +84,7 @@
 | D11 | 2026-10-08 | rounding error보다 충분히 큰 허용 threshold를 tensor·값 범위·dtype·layer 등의 조건에 맞게 사전 선정해 metadata로 저장한다. 실행 중 데이터의 평균/분산 등을 계산해 threshold를 매번 생성하지 않는다. 실제 여유와 조건별 값은 미측정이다. | C06 |
 | D12 | 2026-10-08 | 정상 rounding용·모델 tolerance용 두 단계 threshold를 필수로 두지 않는다. 단일 허용 기준으로 복구 여부를 판단한다. 여러 checksum 간 scale 처리와 metadata 형식은 미정이다. | C06 |
 | D13 | 2026-10-08 | threshold 수치 선정과 품질·정정 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 유예한다. 지금 실험을 실행하거나 APPROVED로 표시하지 않는다. | C06 |
+| D14 | 2026-10-08 | weight 구성과 입력 조건에 따른 사전 threshold/profile의 차이, host 전달 구성 및 host 생성 V-ABFT를 포함한 비교 조건을 후속 연구로 기록한다. 사용자가 GitHub 갱신을 요청했다. 구체적인 구현·수치·실험 실행은 미확정/유예다. | C07 |
 
 checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
 
@@ -215,6 +216,8 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 - T는 복구 시작 기준이다. 정정량은 checksum으로 추정한 오류량이며 T 자체를 빼거나 range 대표값으로 치환하지 않는다.
 - 정상 rounding 수준과 task tolerance는 사전 평가에서 구분할 수 있지만, 실행 중 별도 두 기준을 요구하지 않는다. 사전 고정 scale로 여러 checksum을 비교하는 것은 두 종류의 tolerance를 채택하는 것과 다르다.
 - tensor/layer/dtype/value-range별 table, 공유 profile ID, 구체적인 bit width·검증 위치는 구현 후보이며 아직 확정하지 않았다.
+- **검토한 구현 후보:** host가 사전 T/profile을 선택해 memory controller를 통해 DRAM에 전달하고 DRAM은 보관·비교한다. 명령/register·설정 단위는 미정이다. V-ABFT도 host 생성/고정 weight 통계 재사용이 가능하므로 DRAM 통계 회로 제거를 모든 V-ABFT 대비 고유 이점으로 주장하지 않는다. [C07]
+- **후속 연구 / 미검증:** weight 크기·scale·outlier·부호/상쇄·행/채널 분포와 입력 조건에 따라 T 및 공유 profile 가능성이 달라지는지 평가한다. 고정 weight는 사전 보정에 반영할 수 있으며 실행 중 통계 계산을 요구하지 않는다. profile 분할과 수치는 아직 선택하지 않았다. [D14, C07]
 - 상세 논의: [사전 threshold 연구 노트](10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md). 후속 검증: [실험 큐 EXP-20261008-03](30_experiments/QUEUE.md#exp-20261008-03--static-metadata-threshold-calibration-and-end-to-end-validation).
 
 
@@ -354,6 +357,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C04 | 2026-10-06 오후 | PinMAT을 참고자료로 제한, PUM 적용 가능성 검토, 오정정·공통 입력 오류·상태 복원·checksum 비용 논의 |
 | C05 | 2026-10-07 | Context 파일 생성 요청, 다른 프로젝트 대화 반영, 수동 파일 교체 방식 |
 | C06 | 2026-10-08 오후 | RangeGuard 관점의 사전 threshold 논의. 대표값 대체 제외·checksum correction 유지·metadata 기반 단일 허용 기준을 명확히 했고, tensor/값 범위 등 조건별 검증은 GPU sim·대형 시뮬레이터 후속 과제로 유예. 사용자가 GitHub 기록을 명시적으로 요청. |
+| C07 | 2026-10-08 16:41–17:11 | Host의 사전 threshold 선택·전달 후보, V-ABFT도 host에서 threshold를 생성할 수 있다는 비교 조건, weight 및 입력에 따른 profile 의존성을 논의. 사용자가 후속 연구 필요성과 GitHub 기록을 요청. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -397,3 +401,10 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - threshold 수치·metadata 형식·안전성·품질·성능은 미정/미검증으로 보존하고, 상세 노트·인계·실험 큐를 연결.
 - ApproxABFT의 유사 선행 아이디어를 참고로 기록하며 신규성이나 PIM 효과를 입증한 것으로 처리하지 않음.
 - 이번 저장은 사용자의 명시적 업로드 요청에 따른다. 예약 작업의 시간·활성 상태·지시문은 수정하지 않음.
+
+### 2026-10-08 — v0.5 host 전달·weight 의존성 후속 연구
+
+- 사용자 요청으로 D14와 C07을 기록하고 기존 노트 및 EXP-20261008-03을 확장.
+- Host의 사전 profile 선택과 V-ABFT 통계 기반 생성의 차이, host 생성/weight 통계 재사용 baseline의 필요성을 명시.
+- 실제 weight 구성·입력 조건별 T/profile 공유 가능성과 모델/정밀도/scale 변경 시 유효성을 후속 연구로 기록.
+- 수치·프로토콜·품질 보장은 미확정이며 GPU/대형 시뮬레이터 검증 유예 유지. 실험이나 예약 설정은 변경하지 않음.

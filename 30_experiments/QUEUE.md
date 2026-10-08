@@ -204,3 +204,16 @@ At the same defined quality/failure constraints, prefer the simplest static prof
 #### Required future outputs
 
 Upon later execution approval: a reproducible run directory, exact environment/commit/config/commands, seeds/trial denominators, compact residual/quality/recovery/cost results and analysis. Large simulator artifacts/checkpoints should be externally referenced as required by repository workflow.
+
+#### Follow-up scope extension — weight composition and host baseline (2026-10-08)
+
+The user requested recording this follow-up research. Existing PROPOSED status and user-deferred scheduling remain; this update is not permission to execute the campaign.
+
+- Characterize actual weight tensors together with representative/held-out activations: magnitude, quantization scale, outliers, signed composition/cancellation and row/channel distribution.
+- Determine whether same-dtype/same-scale tensors share one T or require tensor/operator-specific profiles. Do not assume a rule based only on mean or weight magnitude.
+- Compare host-selected static profiles against host-generated V-ABFT with fixed-weight statistics cached, where activation availability permits it. Also account for PIM-resident intermediate activation/statistics transfer.
+- Measure host compute, configuration/data transfer, DRAM comparison/checksum work and recovery costs separately at comparable quality/harmful-acceptance constraints.
+- Specify profile validity across model/weight version, scale, accumulator/checksum precision, group/reduction shape and verification cut.
+- Future decision: retain shared profiles where sufficient; add finer entries only when measured failures justify them. Exact profiling families, trial counts, numerical budgets and protocol are TBD.
+
+No existing experiment results, final profile allocation, DRAM hardware savings or numerical thresholds are claimed by this extension.

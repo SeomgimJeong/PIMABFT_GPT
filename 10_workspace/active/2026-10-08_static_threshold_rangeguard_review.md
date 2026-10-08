@@ -128,8 +128,51 @@ Queue: [EXP-20261008-03](../../30_experiments/QUEUE.md#exp-20261008-03--static-m
 
 The existing integer/finite-field campaign is separate evidence. It does not calibrate FP thresholds or establish end-to-end tolerance.
 
+## 10. Host delivery and weight-dependent profiles — follow-up at 17:11 KST
+
+### Discussed host/DRAM division
+
+The user proposed host selection of the precomputed T/profile and transmission through the memory controller to DRAM. DRAM stores the configuration and compares residuals with it, retaining checksum correction and retry. T may be reused across compatible tiles until the applicable tensor/operator configuration changes.
+
+This is an implementation candidate. Register/command encoding, transfer/update granularity, application timing, threshold units/scale and state synchronization remain OPEN. No existing LPDDR6-PIM threshold register or command is claimed. Do not silently move V-ABFT runtime mean/variance calculation to host and call that static profile selection.
+
+### Fair comparison with V-ABFT
+
+V-ABFT supplies a statistics-based threshold method, not a requirement for DRAM-local generation. A PIM adaptation may generate T at host, in DRAM or through split execution. These are our implementation inferences, not PIM architectures demonstrated by the V-ABFT paper.
+
+Fixed-weight statistics can be precomputed and cached. Host-generated V-ABFT is a reasonable comparison when activations are already host-accessible. When intermediate activations remain inside PIM memory, data/statistics transfer must be accounted for; local or split generation may instead be preferable.
+
+Thus removing DRAM-local threshold-statistics hardware is not an inherent advantage over every V-ABFT implementation. Future comparisons should separately measure:
+- host runtime statistics/formula versus precomputed table selection;
+- data/statistics/threshold transfer and configuration reuse;
+- local storage/comparison and checksum work;
+- correction/retry frequency and total latency/energy;
+- end-to-end quality and harmful acceptance at comparable constraints.
+
+Host placement, elimination of runtime threshold computation, and application-tolerant recovery are distinct design changes.
+
+### Weight-dependent effects — analytical implications, not results
+
+- Magnitude, quantization scale and outliers change the numerical delta caused by the same bit-position fault.
+- Signed composition/cancellation and row/channel structure can change output/checksum magnitude and normal numerical residual. There is no established monotonic rule that larger weights require a larger T.
+- Actual weights and downstream model structure can change task sensitivity to output deviations.
+- In GEMV, a weight change delta_w_ij gives delta_y_i = x_j * delta_w_ij. Weight characterization must include representative activation conditions.
+- With a fixed absolute single-output delta and a clean checksum path, ideal s=C e depends on error size/location and checksum coefficients, not directly on original W. W matters through fault propagation, numerical residual and task tolerance.
+- Fixed model weights can be included in offline calibration; none of these observations require per-execution mean/variance calculation.
+
+### Recorded follow-up questions
+
+1. Can tensors sharing dtype and quantization/value scale share one T, or do outliers, signs/cancellation and channel structure require tensor-specific entries?
+2. Which actual-weight and representative/held-out activation conditions cover clean residual and harmful-fault behavior, including recurrent faults?
+3. What is the cost of host-generated/cached-weight V-ABFT versus static selection when inputs are host-accessible or PIM-resident?
+4. How should profiles be tied to model/weight version, scale, checksum/accumulator precision, group/reduction shape and verification position? Weight/quantization changes may require revalidation.
+5. Keep shared profiles if they meet later-defined quality/harmful-acceptance constraints; add tensor-specific entries only where evidence requires them.
+
+The user explicitly requested this follow-up research be recorded. No threshold values, profile count, protocol, performance claim or execution configuration is selected by this request. Extend existing EXP-20261008-03; empirical GPU/large-simulator validation remains DEFERRED and not approved to run.
+
 ## Change log
 
 - Earlier 2026-10-08 review: static thresholds were recorded as PROPOSED.
 - Current clarification: user confirmed metadata-based generous single acceptance threshold with existing checksum correction, excluded representative replacement, and deferred numerical/quality/correction validation to GPU and larger simulation.
 - Uploaded only after the user's explicit saving request. No automation settings changed.
+- Follow-up at 17:11 KST: recorded host delivery, fair host-generated V-ABFT comparison, weight/input-dependent profile research and profile validity. Numerical/quality validation remains deferred; no simulation executed.
