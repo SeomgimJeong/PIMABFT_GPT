@@ -217,3 +217,128 @@ The user requested recording this follow-up research. Existing PROPOSED status a
 - Future decision: retain shared profiles where sufficient; add finer entries only when measured failures justify them. Exact profiling families, trial counts, numerical budgets and protocol are TBD.
 
 No existing experiment results, final profile allocation, DRAM hardware savings or numerical thresholds are claimed by this extension.
+
+
+---
+
+### EXP-20261009-01 — Faultable checksum schedules and completed fixed-lane recovery
+
+- **Status:** PROPOSED — not approved, implemented or executed by the nightly pass.
+- **Priority:** HIGH — first next-day review item.
+- **Proposed by:** 2026-10-09 04 Synthesis/Experiment Planner.
+- **Decision question:** Which of dense retained two-pass, partitioned retained two-pass and dense checksum-majority can detect and actually recover one fixed confined lane fault when checks execute on the faultable lane pool, and what routing/width/retention assumptions do they require?
+- **Why now:** Completed EXP-20261008-01 used an ideal independent checksum oracle and recorded retry requests, not implemented recovery. Tonight's exact constructions need operation-level software verification.
+- **Executor:** VS Code Codex @ Linux server, only after explicit daytime approval.
+- **Estimated resource/runtime:** CPU only; implementation effort unknown. Target <2 GiB RAM and <100 MiB compact artifacts. Start the smoke below; campaign runtime is an unmeasured planning estimate of minutes for a compiled reference, potentially longer for an interpreted implementation. Budget at most 10 minutes measured campaign time, at most 8 workers and no more than the existing server concurrency setting; stop and report partial denominators if exceeded, without silently changing trials.
+- **Dependencies:** New explicit dispatcher/checksum/recovery reference and independent exact decoder/golden validator; existing 01/02 campaign is evidence, not proof that this extension exists. No selected LPDDR6-PIM dispatcher is available: software routing is hypothetical, and hardware feasibility must be a separate ledger. Gated Stage B follows Stage A correctness, width bounds and trace audit.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-09_04_summary_trigger_recovery_provenance.md), [Explore](../10_workspace/nightly/2026-10-09_01_explore_shared_lane_checksum_recovery.md), [Stress](../10_workspace/nightly/2026-10-09_02_stress_recovery_trigger_shared_state.md), [Alternatives](../10_workspace/nightly/2026-10-09_03_alternatives_partitioned_checks_provenance.md).
+
+#### Configuration — exact model and schedules
+
+- Architecture: one illustrative four-lane pool L0–L3; one whole data/check dot product belongs to one physical lane. All output buffers, original operands/config and controller/decoder/verifier are trusted for the supported lane campaign. These are test assumptions, not CONFIRMED project-wide exclusions.
+- Workload: W(64×128) x(128), 16 contiguous G=4 groups. Within each group use local y1–y4 and direct z0/z1; R=CW is generated from pristine W before fault injection.
+- Precision: INT8 W/x in [-127,127], checksum R stored as signed INT16; INT8×INT8 data and INT16×INT8 checksum multiply, signed INT32 accumulator/output, independent arbitrary-precision raw golden. Normal |y|≤2064512, dense |z0|≤8258048 and |z1|≤20645120; pair |z|≤4129024. Normal R bounds are dense 508/1270 and pair 254. Assert all ranges. Implement signed32 bit mutations through defined unsigned two's-complement operations; flag any overflow and do not rely on C++ signed overflow. No saturation or quantization. Wider checksum multiply is explicitly a software model, not a native INT8 hardware claim.
+- Groups/checks: G=4, r=2, coordinate order (y1,y2,y3,y4,z0,z1), H=[C|-I2]. Dense C=((1,1,1,1),(1,2,3,4)); pair C=((1,1,0,0),(0,0,1,1)).
+- Dense A: L0={y1,z0}, L1={y2,z1}, L2={y3}, L3={y4}. Dense B: L0={y4}, L1={y1}, L2={y2,z0}, L3={y3,z1}.
+- Pair A: L0={y1}, L1={y2,z1}, L2={y3}, L3={y4,z0}. Pair B: L0={y2,y3}, L1={y4}, L2={z0,z1}, L3={y1}.
+- Dense majority: start dense A. On alarm add z0 evaluations on L1/L2 and z1 evaluations on L2/L3. Include the initial check in each three-copy vote. Require exact majority equality, correct intended R/x and trusted voter; use clean voted dense checks for unique data-singleton correction, else abstain. Recover full canonical checks as well as data.
+- Schedule order: for each group, reset a lane's accumulator for each owned output, execute symbols in ascending canonical coordinate order and k=0..127. Restore original operands and reset every accumulator before B or each extra checksum dot. Same physical faulty lane persists across all groups/phases. First-pass results remain provisional and intact until publication.
+- Gate: exact residual s=Cy-z, rho=max|s_t|, reference metadata T=0; recover iff rho>0. This is an exact-correctness reference only, not selection or calibration of the user's FP T.
+- Joint decoder: retain all six coordinates and lane/pass identities. Enumerate every fixed-lane hypothesis; use observations outside it to construct/check one common u; require Hu=0. Publish only a singleton set of distinct feasible full words. Multiple/empty sets abstain and report. Do not replace this with ratio localization or syndrome-only storage.
+
+#### Stage A — deterministic certificates and decoder controls
+
+- GF257 residue reference: check all 16 lane ranks and 20 A/B intersection ranks for the two schedules. Label recovery as residue-only; do not center-lift it into raw INT32 claims.
+- Exact-integer full-word decoder: use valid y=(0,0,0,0), (10,20,30,40), and (-127,126,-125,124), with z=Cy. For each lane and each pass, independently assign every owned coordinate a delta from {-257,-256,-1,0,1,256,257}; enumerate the Cartesian product across A/B. Maximum four corrupted coordinates per two-pass lane hypothesis, so this is bounded enumeration, not all possible raw errors. Count all-zero/no-effect cases. Rank proofs cover arbitrary amplitudes; this finite enumeration checks implementation.
+- Majority: for the same three dense words enumerate faulty data/check replica amplitudes from {-1,0,1} on coordinates/copies owned by each of the four lanes. Only one lane is defective, with amplitudes allowed to differ by evaluation.
+- Mandatory separate negative controls: dirty-check r2 singleton miscorrection; Explore's r3 ambiguity and syndrome-only ambiguity; changing-lane witness; same-placement replay; pair cross-lane (+1,-1,0,0) cancellation; coherent e_z=C e_y; Stress's shared-input, common dirty R and retained-record witnesses. Unsupported controls may abstain or accept wrong; report exact behavior without including them in the supported guarantee. Never claim universal model-violation detection.
+
+#### Stage B — operation-level faults and trials
+
+- Persistent modes, one fixed lane: multiplier result stuck-at-0; multiplier result sign inversion; accumulator result bit stuck-at-0 or stuck-at-1 for b={0,8,16}. Eight modes total. Apply multiplier faults after each product; accumulator faults after every update and reset. They affect both assigned W and R execution and all recovery evaluations; resets do not heal a persistent hardware defect.
+- Transient mode: multiplier sign inversion at exactly one specified initial-pass dot operation. For each of four lanes and k={0,63,127}, choose one owned initial-pass symbol with the seeded RNG: 12 explicit transient cases per tile/candidate. Fault is gone before recovery. Log physical site, symbol, k and unchanged-product cases.
+- Fault location is inside multiplier/accumulator operations. Log dispatch, intermediate movement, reset and result write. If any operation touches another lane's result/evidence, expand the footprint and recertify or reject the proposed schedule.
+- Input families: (1) each W/x independently uniform integer [-127,127]; (2) W uniform and x one-hot at a uniform k with nonzero uniform value in that range; (3) W/x independent uniform positive integers [64,127].
+- Seeds: {20261009,20261010,20261011,20261012,20261013}; specify RNG algorithm/version and seed derivation in config, store compact input fixtures/hashes so reproduction does not depend on an undocumented library generator.
+- Smoke: seed 20261009, one tile per family (three tiles), all three candidates, all 32 persistent lane/mode cases and 12 transient cases. Full approved target: 20 tiles/seed/family = 300 unique tiles; matched 44 cases/tile/candidate = 39600 candidate-tile cases and 633600 group decisions, plus 4800 no-fault groups per candidate. Groups and candidates share underlying tiles/faults and are correlated.
+- Sweep is only the three candidate code/schedule combinations above, not G/r/FP/profile sweeps. Never use original clean-checksum-oracle outcomes as their actual recovery results.
+
+#### Metrics
+
+- No-fault invariant/false alarms; total injected and effectful cases; q_data/q_check and actual lane footprint per pass/group.
+- Wrong first-pass acceptance and alarm count; safe first-pass correction only if actually performed; requested retry versus executed retry; correct raw data and full augmented word; residue-only outcomes separately.
+- Wrong accepted correction/recovery, safe abstention, candidate count and conditional P(recovery fails | recovery invoked). Preserve denominators by seed/family/lane/mode/persistence/candidate, including checksum-only and no-effect cases.
+- Original-versus-consumed operand identity; supported versus model-violation classification.
+- Measured software wall/CPU/RAM time; multiply/reset/check/vote counts, retained bytes, dispatch bytes, wider-R operand storage packed and aligned, and resource occupancy. Hardware area/energy/latency remain unknown. Record each candidate's alarm fraction, not an assumed independent fault rate.
+
+#### Success / failure criteria and expected decision impact
+
+- All no-fault invariants/rank certificates must pass.
+- For every supported effectful initial exact fixed-lane case, gate must alarm. After recovery, temporal methods must return the original raw full word; majority must return correct data and canonical checks. Zero wrong publication is mandatory; replacing recovery by universal abstention fails the recovery objective.
+- Any accepted wrong word inside the supported contract rejects that implementation; any out-of-footprint trace rejects its advertised certificate until recertified. Sampling cannot prove universal correctness; retain the rank argument.
+- Pair's cross-lane cancellation must be reported as an uncovered loss. Dense versus pair remains open if aligned widths/movement are equal; prefer pair only for a real scoped cost/range advantage. Prefer majority if distinct-lane R routing is feasible and its complete measured recovery/movement cost is favorable. If all need unavailable hardware routing/width, retain them as software bounds and investigate a qualified alternate-resource fallback.
+- Do not infer FP safety, physical PIM feasibility, novelty or task-quality acceptance from an exact pass. EXP-20261008-03 stays deferred.
+
+#### Required outputs
+
+- Run directory: 30_experiments/2026-10-09_lane_recovery_contract/runs/EXP-20261009-01_faultable_checks_recovery/<unique-run-id>/.
+- README.md with main/source commit, environment, exact real commands, elapsed/resource use and incomplete-run status if applicable.
+- Versioned config.json, implementation/source snapshot or immutable source hashes, independent validator and seeds/input hashes.
+- rank_certificates.json; control_fixtures.jsonl with complete observations/candidates; ownership_restore_trace.jsonl for controls/smoke/failures; stratified results.csv with all denominators; metrics.json; cost_and_feasibility.md separating hypothetical dispatch from native requirements; analysis.md and compact comparative figures.
+- Large traces stay external with paths/hashes. Proposed paths are future outputs, not evidence that the job ran.
+
+### EXP-20261009-02 — Intended operand and retained-observation integrity
+
+- **Status:** PROPOSED — not approved, implemented or executed by the nightly pass.
+- **Priority:** HIGH after EXP-20261009-01 Stage A; complementary coverage, not a fourth correction design.
+- **Proposed by:** 2026-10-09 04 Synthesis/Experiment Planner.
+- **Decision question:** Can independent source/identity checks prevent recovering a valid but unintended computation or miscorrecting clean data against dirty R, and what checking/transfer costs and blind intervals remain?
+- **Why now:** Stress produced successful unique lane recovery for corrupted shared input, unanimous dirty-check replicas and a wrong retained-record recovery.
+- **Executor:** VS Code Codex @ Linux server, after explicit approval. This does not approve deferred FP/GPU work.
+- **Estimated resource/runtime:** CPU-only fixtures/protocol model, <1 GiB RAM, <50 MiB compact output target. Implementation/runtime unknown; start deterministic fixtures, planning budget 5 minutes campaign time, at most 4 workers and within existing server concurrency. Report stopped work/actual denominators if the budget is exceeded.
+- **Dependencies:** EXP-20261009-01 exact decoder/recovery APIs and validator; pristine producer/source and independent expected descriptor/reference model. No existing PIM integrity engine or protected metadata capacity is assumed.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-09_04_summary_trigger_recovery_provenance.md), current-night Stress §5–7 and Alternatives §5.
+
+#### Configuration
+
+- Architecture/workload: same dense temporal, pair temporal and dense-majority methods as EXP-20261009-01, G4/r2 and the specified physical schedules. Canonical W=I4, x=(1,2,3,4) fixtures at K4; then W(4×128)/x(128) uniform INT8 matched fixtures. Trusted controller/golden reference and at most one fixed confined lane are unchanged; additional source/record faults are explicitly separate.
+- Precision: exact signed integer operation/recovery model, W/x INT8, R INT16, output/record INT32, arbitrary-precision independent golden. No FP conversion or numeric tolerance sweep; T=0 reference only.
+- Policies: unguarded; independent expected SHA-256 plus independent expected descriptor; self-generated live-data guard as a negative control. Keep an exact-byte/identity comparator as the coverage oracle so digest implementation mistakes are visible.
+- Guard specification: SHA-256, full 32-byte digest, not truncated; use a validated standard library and record version. This is a software baseline, not selection of SHA hardware or a universal collision-free code. [Standard reference](https://csrc.nist.gov/pubs/fips/180-4/upd1/final).
+- Canonical descriptor: ASCII-key JSON with keys sorted, separators comma/colon without spaces, integer IDs and strings only. Explicit keys: schema=1, object_kind, model_version, W_version, R_version, tile_id, input_epoch, C_id, precision_id, profile_id, pass_id, mapping_id, shape, payload_length. Numeric profile is exact T0, not a chosen FP profile.
+- Canonical payload: row-major W/x bytes as signed INT8 two's-complement; R as little-endian signed16; augmented observations as little-endian signed32 in the six-coordinate order. Hash bytes = unsigned32 little-endian descriptor-byte length || UTF-8 descriptor || payload. Store the complete descriptor and digest atomically with the record.
+- Base IDs: model/W/R versions=1, tile_id=fixture index, input_epoch=fixture index+1, precision_id=INT8_INT16_INT32_exact, profile_id=T0, C_id=DENSE2 or PAIR2, pass_id=A/B/vote0/vote1, mapping_id=DENSE_A/DENSE_B/PAIR_A/PAIR_B or the explicit vote lane tuple. Stale version/epoch controls use the preceding value; mutable records receive their own expected source-generated identity and digest before injected record corruption.
+- Expected source descriptors/digests are generated from pristine producer data before exposure and retained outside injected storage. Compare expected identities as well as recomputed digest. Guard generation from damaged live W/x/R does not certify original state.
+- Check points: W/x/R/config immediately before each consumption phase; pass/mapping before dispatch; retained A before joint decode; retained/voted evidence immediately before final publication. Check original expected versions, not just internal bundle agreement. Log the check-to-use interval.
+- On mismatch: publish nothing, invalidate dependent records, reload pristine W/x/R/config/evidence, reset accumulators and retry once with the same persistent lane still faulty. Do not replace the expected guard with a digest of suspect live data. If corruption persists on every load or no intact source can reach consumption, report failure after the single reload/recovery attempt.
+
+#### Fault model, location and persistence
+
+- Deterministic controls exactly from Stress: shared x1=1→11 before A and B with W=I4, both alone and with persistent multiplier-zero L0. For common dirty R, use W first column (10,20,30,40), all other columns zero, x=(1,0,0,0), dense pristine R first column (100,300); increment each R first-column entry by 1 so every checksum replica gives (101,301) against healthy y=(10,20,30,40). Retention is an explicitly constructed exact-word/protocol fixture: true word zero, A=(0,0,0,0,1,0), B=(0,0,0,-1,0,0), then corrupt retained A to (0,2,0,-1,1,0). This fixture tests arbitrary confined output-error plus record corruption and is separate from physical multiplier injection; it does not claim these complete observations arise from the multiplier-zero mode.
+- Additional mutations: W[0,0]+=1 and either preserve pristine R or regenerate both R rows from dirty W (separate classes); payload/descriptor epoch stale by one; wrong R_version; swapped mapping_id/pass_id; scale/config ID changed; live digest forged by regenerating it from consumed corrupted payload.
+- Bit controls: for W, x, R and retained A separately, bytes at indices {0,floor(length/2),length-1} and bits {0,7}; enumerate six single-bit cases/object/fixture, preserving original expected references. Config mutations change identity, without inventing numerical scale semantics.
+- Timing: before source check, after alarm/before record check, and after the last check/before consumption as three separately labeled cuts. Source/record mutations last until reload; run both one-shot corruption and persistent write-on-every-load variants.
+- Explicit uncovered controls: coherently change both live payload and independent expected descriptor/digest to the wrong state; after-check mutation; pristine producer semantic error. Guard agreement cannot guarantee intended computation here. Never classify these as covered successes or assert an arbitrary-fault 2^-256 miss probability.
+- Lane faults remain at physical product sites as in 01; common source/record mutations are protocol-level controls, not claims about physical incidence.
+
+#### Seeds/trials and metrics
+
+- Run all named deterministic witnesses once with each of the three recovery methods/policies; publish complete observations, expected/consumed identities and outcome.
+- Matched random fixtures: seeds {20261009,20261010,20261011,20261012,20261013}, 20 INT8 tiles/seed = 100 fixtures, with the 24 bit cases per fixture above plus named identity/source classes. Apply each at the three timing cuts, both one-shot/persistent variants and all three policies/methods; report the exact executable class matrix/denominators. No random hardware fault rates are inferred.
+- Metrics: correct intended raw word versus correct consumed-corrupted word; initial alarms; gate/guard rejection; wrong accepted correction/recovery/publication; clean false rejection; source reload success and repeated failure; count invalidated records; guard/identity oracle disagreement; bytes hashed/compared/transferred, expected-reference/descriptor bytes and software timing split into guard generation, consumption checking, restore and recovery.
+- Never count failed protocol guards as successful checksum correction or apply iid confidence formulas to shared fixtures/classes.
+
+#### Success / failure criteria and expected decision impact
+
+- For covered pre-check mutations with independent correct references, zero wrong publication and zero clean false rejection; digest and exact-byte/identity oracle must agree on the tested cases. One-shot mutations with deliverable pristine state must recover the intended word; persistent delivery faults must terminate safely.
+- Require reproduction of the unguarded wrong-input-word/dirty-R/retention failures and the negative live-generated/stale-bundle behavior. If a specific method safely abstains for a negative control, report that rather than manufacture SDC.
+- Any covered mutation passing publication rejects the proposed check placement/implementation. Uncovered controls may show wrong acceptance and delimit the contract; they do not validate resilience.
+- If independent checking requires extra full W/R scans or an unprotected source/checker, report the cost or unresolved dependency. Favor checks at existing transfer/consumption boundaries only when trace/bytes justify them. If shared faults are later excluded from an evaluation, keep that exclusion explicit rather than assuming guards are free.
+- Neither numerical FP absorption nor task tolerance is solved; EXP-20261008-03 remains deferred and unapproved.
+
+#### Required outputs
+
+- Run directory: 30_experiments/2026-10-09_lane_recovery_contract/runs/EXP-20261009-02_intended_state_integrity/<unique-run-id>/.
+- README.md with source main commit, real commands/environment/resources; versioned config/schema, seed fixtures, source/hash and independent checker validation.
+- protocol_trace.jsonl (payload hashes/expected versus consumed descriptors, fault timing and publication decisions), witness_cases.json, stratified results.csv/metrics.json, reference_and_check_cost.md, analysis.md and compact intended-word/consumed-word outcome table.
+- Retain every failure/uncovered fixture and partial-run denominator. Future output paths are not completed results.
