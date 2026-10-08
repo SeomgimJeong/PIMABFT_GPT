@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-20261008-02",
+  "workspace": "2026-10-08_02_stress_lane_checksum_common_mode",
+  "kind": "abstract full-codeword decoder safety reference",
+  "groups": [4, 8, 16, 32],
+  "checksum_rows": [2, 3],
+  "fields": ["integer", "GF257", "GF65521", "GF2305843009213693951"],
+  "seed_defaults": [20261008, 20261009, 20261010],
+  "events_default": 1000,
+  "events_unit": "total sampled events per fault class, seed, group, checksum row count, and field; delta families share that total",
+  "exhaustive": "optional G4/GF257, both r2/r3, all one/two nonzero full-codeword symbol faults",
+  "sampled_classes": ["one_data", "two_data", "three_data", "one_checksum", "one_data_one_checksum", "two_checksum", "common_mode", "modulus_alias"],
+  "delta_families": [1, -1, 256, -256, 32768, -32768, 65536, -65536, 2147483648, -2147483648, "random_valid32"],
+  "common_mode_delta_families": [1, -1, 256, -256, 32768, -32768, 65536, -65536, "random_bounded16"],
+  "modulus_alias_fields": [257, 65521],
+  "decoder": "syndrome zero PASS; unique full-codeword one-symbol candidate plus complete equation verification CORRECTED; otherwise RETRY",
+  "raw_reconstruction": "subtract centered field representative of inferred error; integer field uses exact inferred error",
+  "data_and_checksums": "sampled original/observed symbols checked signed32-valid; ideal checksums computed exact in checked INT64",
+  "scope_limit": "operation-independent fault injection; no MAC lane mapping, timing, BF16, area, power, or hardware fault-independence claims"
+}

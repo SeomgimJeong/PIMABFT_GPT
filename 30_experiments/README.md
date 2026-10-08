@@ -1,26 +1,41 @@
 # Experiments
 
-This directory separates **experiment proposals** from **executed evidence**.
+Keep each experiment campaign in a dated directory:
 
-- `QUEUE.md`: experiments proposed by nightly/daytime research but not necessarily executed yet.
-- `runs/`: one directory per meaningful experiment or campaign that is being or has been executed.
-
-## Execution model
-Heavy Monte Carlo, long simulations, RTL/synthesis, or server-specific jobs are expected to run through the user's VS Code Codex on the Linux server after daytime approval.
-
-A queued experiment is not evidence. Only actual run outputs under `runs/` count as experimental evidence.
-
-Example:
-```
-runs/EXP-20261008-01_g32_r3_lane_fault/
-  README.md
-  config.yaml
-  run.sh
-  results.csv
-  analysis.md
-  figures/
+```text
+30_experiments/
+  QUEUE.md
+  YYYY-MM-DD_<campaign_name>/
+    README.md
+    run.sh
+    src/
+    runs/
+    analysis/
 ```
 
-Each run should record the goal, originating queue ID, code/version, architecture, fault model, checksum configuration, precision, seed/trial count, exact command, environment, outputs, and main conclusion.
+`QUEUE.md` remains the global proposal/execution index. A campaign contains its
+code, configuration, every saved run, validation, analysis, figures and command
+entry point. Related EXP IDs can share one campaign and common implementation.
+Create another dated campaign for a substantively different experiment; repeated
+executions within one campaign get their own timestamped run directories.
 
-Common `scripts/`, `configs/`, `figures/`, etc. should be created only when real reuse appears across multiple runs.
+## Current campaign
+
+- [2026-10-08 MAC-lane propagation and ABFT decoder safety](2026-10-08_mac_lane_abft_safety/README.md)
+- [Research analysis](2026-10-08_mac_lane_abft_safety/ANALYSIS.md)
+- [Executed validation report](2026-10-08_mac_lane_abft_safety/VALIDATION_REPORT.md)
+
+Run from that campaign directory with `./run.sh smoke` or `./run.sh validate`.
+Experiment-specific scripts inside `src/` support custom arguments.
+
+## Execution and evidence
+
+Proposals alone are not experimental evidence. Heavy server work follows the
+user's daytime instructions. Completed runs must record actual parameters,
+fault/arithmetic assumptions, seed/trials, exact commands, environment, code
+version/source snapshot, outputs and conclusions. Keep negative and interrupted
+runs; incomplete runs do not enter research-result denominators.
+
+Never overwrite an earlier run. Large binaries/datasets need not be committed;
+record their local/external locations. Promote research decisions only after
+reviewing evidence with the user.
