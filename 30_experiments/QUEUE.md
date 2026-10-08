@@ -67,3 +67,88 @@ Examples:
 
 #### Notes
 Optional implementation details or unresolved questions.
+
+
+---
+
+### EXP-20261008-01 — MAC-lane fault to ABFT-symbol propagation
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — resolve fault-to-symbol mapping before choosing the code
+- **Proposed by:** Nightly 07:00 synthesis, 2026-10-08
+- **Decision question:** Does a persistent faulty MAC lane corrupt at most one output per protection group, or several? Can physical grouping make single-symbol correction realistic?
+- **Why now:** Scalar correction is unsafe if the physical fault creates a multi-symbol or correlated data/checksum event.
+- **Executor:** VS Code Codex @ Linux server; **do not execute until daytime approval**
+- **Estimated resource/runtime:** CPU-only operation-level reference; runtime not yet benchmarked. First 10-tile smoke, then measure before scaling to full targets.
+- **Dependencies:** Reproducible deterministic GEMV and operation-level MAC injection reference. LPDDR6-PIM scheduler not confirmed; mark both S4/S16 mappings illustrative.
+- **Related files:** 10_workspace/nightly/2026-10-08_04_summary_fault_domain_mapping.md
+
+#### Configuration
+- Architecture: S4 = four distinct MAC lanes, output j assigned to lane (j mod 4). S16 = hypothetical four PUs × four lanes, output j to distinct lane (j mod 16); do not claim physical feasibility.
+- Workload/kernel: GEMV W(64×128) × x(128); deterministic k=0..127 scheduling per output row. Three independent input families: uniform signed random, one-hot x, high same-sign magnitude.
+- Precision: signed INT8 W and x in [-127,127]; signed INT32 output accumulator; exact INT64 golden reference.
+- Group/checksum configuration: contiguous G in {4,8,16,32}; r in {2,3}, C_j=(1,j) or (1,j,j²), local j=1..G.
+- Fault model: persistent multiplier output stuck-at-0, multiplier sign inversion, accumulator output bit stuck-at-0 or stuck-at-1 for bits {0,8,16}; transient single-operation multiplier sign inversion.
+- Fault location: **inside** selected physical MAC lane at multiplier-result output or accumulator update, not merely corruption of final GEMV outputs. Log exact lane, output row, k index and whether the injection changed the result.
+- Fault persistence: entire tile for persistent faults; exactly one identified MAC operation for transients. Enumerate faulty lane/site/mode across specified maps. Abstract checksum-only and coupled e_z=C e_y injections are *separate synthetic scenarios*.
+- Checksum implementation: compute z=(CW)x in exact wide arithmetic as an ideal verification oracle only; do not infer INT8 hardware feasibility or independent physical fault domains.
+- Seeds/trials: independent tile master seeds {20261008,20261009,20261010,20261011,20261012}; target 100 tiles per seed and input family; sample 10 explicit transient operations per tile/config. Start 10-tile smoke and document feasibility/resource use before approved scale-up.
+
+#### Metrics
+- q_data wrong-output count per group; histogram q=0,1,2,>=3 and conditional probabilities by G, site, map, fault mode, persistence, input family.
+- Physical-lane-to-symbol footprint; affected checksum results only for clearly labeled oracle/synthetic cases.
+- Syndrome pass, CE (safe correction), DUE/retry, SDC (wrong accepted output), and *wrong accepted correction* separately; exclude injected-but-no-effect cases only with explicit denominator reporting.
+- Independent no-fault invariants; seeds/trials/denominators and resource time. r/G is only a checksum-row count proxy, **not** measured area/performance/energy.
+
+#### Success / failure criteria
+- If persistent S4 lane faults generate q_data>1 for G>=8, reject unconditional *single-scalar-output* correction for those settings.
+- If S16 enforces q_data<=1, this supports only a logical mapping hypothesis pending traffic, physical placement, and checksum execution feasibility.
+- Any undetected correlated data/checksum wrong result falsifies unconditional detection claims. Zero observed SDC is not a proof of zero risk.
+
+#### Expected decision impact
+Choose detection-first/replay, physically aligned grouping, or vector/stripe recovery based on physical error span. Do not select r and G solely from algebraic code distance until this output is reviewed.
+
+#### Required outputs
+- Run directory: 30_experiments/runs/EXP-20261008-01_mac_lane_propagation/
+- README.md (commit, environment, exact invocation and resource use), versioned configuration, scripts, stratified results CSV, analysis.md, and compact plots. Large traces remain outside Git with references.
+
+
+### EXP-20261008-02 — Full-codeword decoder and checksum fault safety
+
+- **Status:** PROPOSED
+- **Priority:** MEDIUM — math safety baseline; conditional physical interpretation after EXP-20261008-01
+- **Proposed by:** Nightly 07:00 synthesis, 2026-10-08
+- **Decision question:** When do 2- versus 3-checksum organizations safely correct or detect data and checksum output errors, and when do miscorrection, correlated cancellation, and modular aliases occur?
+- **Why now:** Algebraic full-codeword guarantees differ from physical MAC fault tolerance and finite-precision correctness.
+- **Executor:** VS Code Codex @ Linux server; **do not execute until daytime approval**
+- **Estimated resource/runtime:** CPU-only Python/C++ exact decoder; minutes-to-hours possible, unknown until a pilot.
+- **Dependencies:** Independent exact-arithmetic decoder; optional physical fault-pattern feeds from EXP-20261008-01.
+- **Related files:** 10_workspace/nightly/2026-10-08_04_summary_fault_domain_mapping.md
+
+#### Configuration
+- Architecture: abstract full codeword H=[C|-I_r], explicitly treating checksum results as possible faulty symbols.
+- Workload/kernel: grouped GEMV output/checksum symbols, representative valid signed INT32 values.
+- Precision: integer-exact reference, GF(257) small exhaustive cases, GF(65521) alias study, GF(2^61-1) wide-field reference. Wide field operations need >64-bit intermediate or arbitrary precision. Do not translate algebraic claims to BF16/FP without separate calibration.
+- Group/checksum configuration: G={4,8,16,32}, r=2 with C_j=(1,j), r=3 with C_j=(1,j,j²), local j=1..G.
+- Fault model: one/two/three erroneous data symbols, one checksum-only, one data + one checksum, two checksum-only, common-mode e_z=C e_y, and modulus-p alias errors.
+- Fault location: inject directly into data and checksum codeword symbols to isolate decoder correctness; **not** a physical MAC-lane experiment. Report that distinction.
+- Fault persistence: per-event independent corruption for decoder tests, plus deterministic constructed counterexamples. Keep checksum-corruption and correlated scenarios separate.
+- Error deltas: +/-1, +/-2^8, +/-2^15, +/-2^16, +/-2^31 only when before/after are signed32 valid; random valid signed32 differences; delta=65521 for p=65521 alias.
+- Decode: syndrome=0 pass; nonzero syndrome correct only a *unique full-codeword one-symbol* candidate and verify the same complete codeword equations; otherwise DUE/retry.
+- Seeds/trials: exhaustive up-to-two-symbol fault patterns for G=4 over GF(257) where computationally feasible; three master seeds {20261008,20261009,20261010} and **target** 1,000,000 sampled events per major fault class for other cases, subject to an approved CPU pilot and documented cost adjustments.
+
+#### Metrics
+- NE/pass correct, CE, DUE/retry, SDC/pass wrong, accepted-wrong correction; exact denominators and injected-no-visible-change counts, stratified by error positions, multiplicity, r/G, arithmetic field and seed.
+- Confidence limits for finite sampling; use the approximate 3/N 95% bound only for appropriate iid zero-event trials. Algebraic assertions must be verified separately.
+
+#### Success / failure criteria
+- Construct r=2 errors +1 at output positions 1 and 3, showing false single +2 correction at position 2 can be accepted.
+- For r=3, verify detection of every tested <=2-symbol nonzero error **within exact-field assumptions and valid full-codeword distance**; never claim correction of arbitrary two errors.
+- Exhibit p=65521 delta 65521 alias and e_z=C e_y cancellation in both codes. If any accepted wrong result occurs, abandon any unconditional safety guarantee for that tested model.
+
+#### Expected decision impact
+Retain r=3 as a candidate for *physical cost and fault independence evaluation* only if qualified full-codeword tests pass; prefer detect-only/retry where the physical/error arithmetic assumptions do not hold.
+
+#### Required outputs
+- Run directory: 30_experiments/runs/EXP-20261008-02_decoder_safety/
+- README.md, exact script/commands, configs, assertion logs, per-class results.csv, analysis.md with counterexample traces and unresolved hardware costs.
