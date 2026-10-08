@@ -2,10 +2,12 @@
 
 This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
 
-**Last checked:** 2026-10-08 (Asia/Seoul). Research proposals remain unapproved.
+**Last checked:** 2026-10-08 (Asia/Seoul). Final design proposals remain unconfirmed; execution status is tracked in the experiment queue.
 
 ## Active research question
 Independent exploration: under the currently confirmed PIEC scope, what reliability architecture/code organization best supports safe correction of correctable PIM faults—especially a full MAC-lane fault—while sending uncertain/uncorrectable cases to retry?
+
+Daytime extension under review: can coarse, offline-calibrated layer/dtype/configuration threshold profiles reduce PIM verification/retry costs while preserving a stated end-to-end quality and failure budget? This is a PROPOSED policy, not an adopted approximate-acceptance guarantee.
 
 ## Current hypothesis / candidate design
 No final code/group/checksum organization is confirmed.
@@ -31,17 +33,19 @@ None currently linked.
 - `30_experiments/QUEUE.md`
 - The four reports listed below, including the Synthesis reconciliation addendum.
 - `10_workspace/active/2026-10-08_repository_audit.md` for save/recovery and automation status.
+- `10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md` for the latest daytime threshold/tolerance proposal.
+- `30_experiments/2026-10-08_mac_lane_abft_safety/README.md` and its linked analyses for subsequently saved server work.
 
 The October 7 handoff is historical context. Carry forward the October 8 findings and unresolved questions instead of restarting the first-night agenda.
 
 ## Experiment queue
 - `30_experiments/QUEUE.md`
 - The 07:00 synthesis pass may add PROPOSED heavy experiments.
-- EXP-20261008-01 (MAC-lane propagation) and EXP-20261008-02 (decoder/checksum safety) are **PROPOSED**, with no executed run directories.
-- Daytime review decides whether to APPROVE them for VS Code Codex/Linux execution.
+- As recorded by the current queue/campaign README: EXP-20261008-01 is **DONE** for the specified operation-level software campaign; EXP-20261008-02 is **APPROVED**, with implementation/validation/pilot completed and the million-event-per-class target unexecuted.
+- These statuses do not confirm physical mapping, checksum feasibility, FP calibration or end-to-end quality. New heavy proposals still require daytime review.
 
 ## Latest relevant experiment/result
-No executed PIEC experiment. `30_experiments/runs/` contains only its README; queued parameters are proposals, not results.
+A server campaign is now saved under `30_experiments/2026-10-08_mac_lane_abft_safety/`. Its README records the operation-level full run for 01 and finite-field exhaustive checks/pilot for 02. The current threshold review has checked the queue and campaign index, not independently reproduced or audited the results. The model is integer/finite-field; FP8 thresholds, actual retry and hardware cost remain outside that campaign.
 
 ## Latest nightly sequence to carry forward
 2026-10-08, all saved on `main`:
@@ -62,12 +66,15 @@ The original 02/03/04 runs could not read all predecessors on `main`; this was n
 - Protection domain / group size.
 - Checksum/code structure and checksum count.
 - Checksum precision and FP verification/correction policy.
+- Whether to adopt application-quality-aware acceptance and static threshold profiles; quality/failure budgets, calibration coverage and profile granularity remain OPEN.
 - Mapping of data and checksum work onto physical PUs/MAC lanes.
 - Exact target fault model and what is correction vs. retry.
 - Which heavy experiments should be approved for Linux execution.
 
 ## Nightly priority
 Do independent reliability research, not a recap. Develop the strongest current direction, try to break it, search for a genuinely different alternative, and end with decision-oriented experiment proposals.
+
+For the latest daytime proposal, stress the distinction between rounding tolerance and task tolerance, harmful multi-output/checksum cancellation, calibration shift/recurring faults, and the measured cost advantage over cached V-ABFT. See the linked static-threshold review; do not adopt its profile policy or add heavy runs as APPROVED overnight.
 
 ## Suggested nightly depth
 The intended nightly sequence remains 01/03/05/07 KST, subject to verified scheduler activation:
