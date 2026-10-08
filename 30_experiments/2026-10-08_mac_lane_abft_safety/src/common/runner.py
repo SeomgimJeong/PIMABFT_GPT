@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from zoneinfo import ZoneInfo
+from parallel import resolve_workers
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -29,6 +30,8 @@ def main():
     parser.add_argument("--experiment", choices=("lane", "decoder"), required=True)
     parser.add_argument("--profile", choices=("validate", "smoke", "pilot", "full"), default="smoke")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--core-config", type=Path,
+                        help="override the shared 30_experiments/core_config.txt path")
     args, overrides = parser.parse_known_args()
     if overrides and overrides[0] == "--":
         overrides = overrides[1:]
@@ -36,9 +39,9 @@ def main():
         parser.error("--out belongs to the wrapper; --self-test is already run automatically")
     if args.experiment == "lane":
         for i, option in enumerate(overrides):
-            if option == "--fixtures":
+            if option == "--fixtures" or option.startswith("--fixtures="):
                 try:
-                    count = int(overrides[i + 1])
+                    count = int(option.split("=", 1)[1] if "=" in option else overrides[i + 1])
                 except (ValueError, IndexError):
                     parser.error("--fixtures requires a positive integer")
                 if count < 1:
@@ -46,6 +49,14 @@ def main():
     source = args.source.resolve()
     common = source.parent / "common"
     experiments = source.parent.parent
+    core_config = args.core_config.resolve() if args.core_config else experiments.parent / "core_config.txt"
+    try:
+        parallel_config = resolve_workers(core_config)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(f"Core config: {core_config}; mode={parallel_config['mode']}; "
+          f"workers={parallel_config['requested_workers']}; "
+          f"available logical CPUs={parallel_config['available_logical_cpus']}", flush=True)
     root_name = capture(["git", "rev-parse", "--show-toplevel"], experiments)
     repo = Path(root_name) if root_name != "unavailable" else experiments
     exp_id = "EXP-20261008-01" if args.experiment == "lane" else "EXP-20261008-02"
@@ -70,10 +81,12 @@ def main():
         "compiler": capture([os.environ.get("CXX", "g++"), "--version"], repo),
         "execution_scope": "CPU exact-integer/prime-field model; no FP, RTL or DRAM timing",
         "commands": [], "source_sha256": {},
+        "parallel_config": parallel_config,
     }
     # Save all source, including uncommitted work: HEAD alone cannot reproduce it.
     snapshot = out / "source_snapshot"
     snapshot.mkdir()
+    (snapshot / "core_config.txt").write_text(parallel_config["config_text"])
     for directory in (common, source):
         shutil.copytree(directory, snapshot / directory.name,
                         ignore=shutil.ignore_patterns("build", "__pycache__", "*.pyc"))
@@ -103,7 +116,11 @@ def main():
         save_manifest()
         print(f"[{log_name}] {entry['shell_command']}", flush=True)
         with (out / log_name).open("w") as log:
-            proc = subprocess.run(command, cwd=repo, stdout=log, stderr=subprocess.STDOUT, check=False)
+            environment = os.environ.copy()
+            for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+                environment[name] = "1"
+            proc = subprocess.run(command, cwd=repo, stdout=log, stderr=subprocess.STDOUT,
+                                  env=environment, check=False)
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         entry.update(returncode=proc.returncode, wall_seconds=time.perf_counter()-started,
                      user_seconds=after.ru_utime-before.ru_utime,
@@ -134,7 +151,11 @@ def main():
                        "--exhaustive"]
         command += overrides
         manifest["engine_arguments"] = command[1:]
-        run(command, "experiment.log")
+        engine_options = command[3:]  # Remove binary and the wrapper's --out path.
+        run([sys.executable, str(execution_common / "parallel.py"), "--binary", str(exe),
+             "--experiment", args.experiment, "--workers", str(parallel_config["requested_workers"]),
+             "--out", str(out), "--", *engine_options], "experiment.log")
+        manifest["parallel_execution"] = json.loads((out / "parallel.json").read_text())
         if args.experiment == "lane":
             run([sys.executable, str(execution_common / "validate.py"), "--probe", str(probe), "--out", str(out),
                  "--mac-fixtures", str(out / "fixtures.jsonl")], "mac_reference_validation.log")
@@ -142,7 +163,7 @@ def main():
             run([sys.executable, str(execution_common / "summarize.py"), "--experiment", args.experiment,
                  "--out", str(out)], "analysis.log")
         manifest["status"] = "DONE"
-    except Exception as error:
+    except BaseException as error:
         manifest["status"] = "FAILED"
         manifest["error"] = str(error)
         raise

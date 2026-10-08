@@ -32,9 +32,11 @@ struct Options {
     std::uint64_t events = 1000;
     std::vector<std::uint64_t> seeds{20261008, 20261009, 20261010};
     std::vector<int> groups{4, 8, 16, 32};
+    std::vector<int> rs{2, 3};
     std::vector<i64> fields{0, 257, 65521, wide_prime};
     bool exhaustive = false;
     bool self_test = false;
+    bool skip_constructed = false, skip_sampled = false;
 };
 
 std::vector<std::string> split(const std::string& s, char sep = ',') {
@@ -78,6 +80,13 @@ Options parse(int argc, char** argv) {
                     throw std::invalid_argument("groups must be 4,8,16,32");
                 o.groups.push_back(static_cast<int>(n));
             }
+        } else if (arg == "--rs") {
+            o.rs.clear();
+            for (const auto& s : split(value())) {
+                const auto n = number(s);
+                if (n != 2 && n != 3) throw std::invalid_argument("rs must be 2,3");
+                o.rs.push_back(static_cast<int>(n));
+            }
         } else if (arg == "--fields") {
             o.fields.clear();
             for (const auto& s : split(value())) {
@@ -88,11 +97,13 @@ Options parse(int argc, char** argv) {
                 else throw std::invalid_argument("unsupported field: " + s);
             }
         } else if (arg == "--exhaustive") o.exhaustive = true;
+        else if (arg == "--skip-constructed") o.skip_constructed = true;
+        else if (arg == "--skip-sampled") o.skip_sampled = true;
         else if (arg == "--self-test") o.self_test = true;
         else if (arg == "--help") {
             std::cout << "decoder_safety --out DIR [--events N] [--seeds N,N] "
-                         "[--groups 4,8,16,32] [--fields integer,257,65521,gf61] "
-                         "[--exhaustive] [--self-test]\n"
+                         "[--groups 4,8,16,32] [--rs 2,3] [--fields integer,257,65521,gf61] "
+                         "[--exhaustive] [--skip-constructed] [--skip-sampled] [--self-test]\n"
                          "events is per sampled fault class, seed, G, r and field. "
                          "Exhaustive always adds G4/GF257, r2 and r3, <=2-symbol cases.\n";
             std::exit(0);
@@ -101,7 +112,7 @@ Options parse(int argc, char** argv) {
     if (o.events == 0 || o.events > 100000000)
         throw std::invalid_argument("events must be in 1..100000000");
     if (!o.self_test && o.out.empty()) throw std::invalid_argument("--out is required");
-    for (const auto& v : {o.groups}) {
+    for (const auto& v : {o.groups, o.rs}) {
         if (std::set<int>(v.begin(), v.end()).size() != v.size())
             throw std::invalid_argument("duplicate group");
     }
@@ -361,7 +372,7 @@ void sampled(const Options& o, Recorder& recorder) {
     const std::vector<std::string> classes{
         "one_data", "two_data", "three_data", "one_checksum", "one_data_one_checksum",
         "two_checksum", "common_mode", "modulus_alias"};
-    for (const auto p : o.fields) for (const auto g : o.groups) for (int r : {2, 3}) {
+    for (const auto p : o.fields) for (const auto g : o.groups) for (int r : o.rs) {
         Code c(g, r, p);
         for (const auto seed : o.seeds) for (std::size_t cls = 0; cls < classes.size(); ++cls) {
             const auto& fault = classes[cls];
@@ -420,7 +431,7 @@ void sampled(const Options& o, Recorder& recorder) {
 }
 
 void constructed(const Options& o, Recorder& recorder) {
-    for (const auto p : o.fields) for (const auto g : o.groups) for (int r : {2, 3}) {
+    for (const auto p : o.fields) for (const auto g : o.groups) for (int r : o.rs) {
         Code c(g, r, p);
         const auto golden = raw_encode(c, std::vector<i64>(g, 0));
         auto inject = [&](const std::string& name, const std::vector<std::pair<int, i64>>& edits,
@@ -592,7 +603,7 @@ void metadata(const Options& o, double seconds) {
         << "  \"events_per_sampled_class_seed_group_r_field\": " << o.events << ",\n"
         << "  \"seeds\": [" << list(o.seeds, ',') << "],\n  \"groups\": [" << list(o.groups, ',')
         << "],\n  \"field_moduli\": [" << list(o.fields, ',') << "],\n"
-        << "  \"checksum_rows\": [2,3],\n  \"exhaustive_g4_gf257_up_to_two\": " << (o.exhaustive ? "true" : "false")
+        << "  \"checksum_rows\": [" << list(o.rs, ',') << "],\n  \"exhaustive_g4_gf257_up_to_two\": " << (o.exhaustive ? "true" : "false")
         << ",\n  \"elapsed_seconds\": " << seconds
         << ",\n  \"raw_reconstruction\": \"centered field delta; small fields cannot uniquely recover signed32 differences\",\n"
         << "  \"golden_data_distribution\": \"uniform [-127,127], sign constrained for +/-2^31; injected replacements may span signed32\",\n"
@@ -608,8 +619,8 @@ int main(int argc, char** argv) {
         if (o.self_test) { self_test(); return 0; }
         const auto start = std::chrono::steady_clock::now();
         Recorder recorder(o.out);
-        constructed(o, recorder);
-        sampled(o, recorder);
+        if (!o.skip_constructed) constructed(o, recorder);
+        if (!o.skip_sampled) sampled(o, recorder);
         if (o.exhaustive) exhaustive(recorder);
         recorder.finish();
         const auto elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();

@@ -267,6 +267,7 @@ struct Options {
     fs::path out;
     int tiles = 10, transients = 10, fixtures = 0, trace_limit = 256;
     std::vector<std::uint64_t> seeds{20261008, 20261009, 20261010, 20261011, 20261012};
+    std::vector<int> families{0, 1, 2};
     bool self_test = false;
 };
 static int nonnegative(const std::string &v, const std::string &name) {
@@ -281,7 +282,7 @@ static Options options(int argc, char **argv) {
         const std::string arg = argv[i];
         if (arg == "--self-test") { o.self_test = true; continue; }
         if (arg == "--help") {
-            std::cout << "mac_lane --out DIR [--tiles 10] [--seeds 20261008,...] [--transients 10] [--fixtures 60] [--trace-limit 256] [--self-test]\n";
+            std::cout << "mac_lane --out DIR [--tiles 10] [--seeds 20261008,...] [--families 0,1,2] [--transients 10] [--fixtures 60] [--trace-limit 256] [--self-test]\n";
             std::exit(0);
         }
         if (i + 1 == argc) throw std::runtime_error("Missing value for " + arg);
@@ -291,6 +292,18 @@ static Options options(int argc, char **argv) {
         else if (arg == "--transients") o.transients = nonnegative(value, arg);
         else if (arg == "--fixtures") o.fixtures = nonnegative(value, arg);
         else if (arg == "--trace-limit") o.trace_limit = nonnegative(value, arg);
+        else if (arg == "--families") {
+            o.families.clear();
+            std::istringstream values(value);
+            std::string s;
+            while (std::getline(values, s, ',')) {
+                const auto family = nonnegative(s, arg);
+                if (family > 2) throw std::runtime_error("--families must be 0,1,2");
+                o.families.push_back(family);
+            }
+            if (o.families.empty() || std::set<int>(o.families.begin(), o.families.end()).size() != o.families.size())
+                throw std::runtime_error("Families must be nonempty and distinct");
+        }
         else if (arg == "--seeds") {
             o.seeds.clear();
             std::istringstream values(value);
@@ -327,7 +340,7 @@ static void run(const Options &o) {
     const std::array<std::string, 3> families{{"uniform_signed", "one_hot_x", "high_same_sign"}};
     const auto started = std::chrono::steady_clock::now();
     std::uint64_t total_physical_cases = 0, total_tiles = 0;
-    for (auto seed : o.seeds) for (int family = 0; family < 3; ++family) for (int tile_id = 0; tile_id < o.tiles; ++tile_id) {
+    for (auto seed : o.seeds) for (int family : o.families) for (int tile_id = 0; tile_id < o.tiles; ++tile_id) {
         const auto a = make_tile(seed, family, tile_id);
         ++total_tiles;
         std::map<std::pair<int, int>, std::vector<std::vector<i64>>> oracles;
@@ -441,7 +454,12 @@ static void run(const Options &o) {
              << ",\n  \"trace_event_limit\": " << o.trace_limit << ",\n  \"elapsed_seconds\": " << elapsed
              << ",\n  \"rng\": \"SplitMix64 with rejection sampling\",\n  \"kernel\": {\"rows\":64,\"columns\":128},\n"
              << "  \"precision\": {\"inputs\":\"INT8 [-127,127]\",\"accumulator\":\"INT32 wrapping\",\"golden\":\"exact INT64\"},\n"
-             << "  \"families\": [\"uniform_signed\",\"one_hot_x\",\"high_same_sign\"],\n"
+             << "  \"families\": [";
+    for (std::size_t i = 0; i < o.families.size(); ++i) {
+        if (i) manifest << ',';
+        manifest << '\"' << families[o.families[i]] << '\"';
+    }
+    manifest << "],\n"
              << "  \"groups\": [4,8,16,32],\n  \"r\": [2,3],\n  \"maps\": [\"S4\",\"S16\"],\n"
              << "  \"persistent_modes\": [\"multiplier_zero\",\"multiplier_sign\",\"acc_stuck0_b0\",\"acc_stuck1_b0\",\"acc_stuck0_b8\",\"acc_stuck1_b8\",\"acc_stuck0_b16\",\"acc_stuck1_b16\"],\n"
              << "  \"transient_mode\":\"transient_sign\",\n  \"checksum\": \"exact INT64 (CW)x independent oracle\",\n"

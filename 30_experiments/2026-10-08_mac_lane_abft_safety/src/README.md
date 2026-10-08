@@ -46,6 +46,32 @@ full-codeword faults, for both r=2 and r=3. Fixed seed lists are in `runner.py`.
 `full` is selectable explicitly; a successful smoke run does not imply that the
 full campaign was executed. Measure pilot costs before a large campaign.
 
+## Simulation workers
+
+All profiles read `30_experiments/core_config.txt`. One positive integer sets the
+maximum concurrent single-threaded C++ simulation processes. An empty,
+comment-only or missing file selects available logical CPUs minus one (minimum
+one), respecting CPU affinity. Zero, negative, malformed or multiple values fail.
+The configuration is read at the start of each experiment; it does not resize
+an already running pool. Set `1` for sequential execution.
+
+MAC jobs partition seed and input family (15 jobs in full mode). Decoder jobs
+partition field, G, r and seed (96 sampled jobs in full mode, plus one exhaustive
+job). Constructed cases execute once per field/G/r, and exhaustive cases once
+per run. Sampling seeds and event counts remain identical to sequential runs.
+The worker count is capped by the number of jobs. Builds, independent reference
+checks and summary generation remain sequential; the two experiments also run
+sequentially, so their pools do not multiply the configured limit.
+
+Merged CSV/JSONL evidence preserves the original engine ordering and bounded
+example selection. `shards/` contains per-job data, actual configs and logs;
+`parallel.json` records commands, status, worker counts and the observed peak
+number of launched jobs. `manifest.json` and `source_snapshot/core_config.txt`
+preserve the chosen setting. Historical runs are unchanged.
+
+For a temporary setting, experiment-specific scripts accept
+`--core-config /path/to/file`. The shared file is the normal entry point.
+
 Pass engine overrides to the experiment-specific script. Example:
 
 ```bash

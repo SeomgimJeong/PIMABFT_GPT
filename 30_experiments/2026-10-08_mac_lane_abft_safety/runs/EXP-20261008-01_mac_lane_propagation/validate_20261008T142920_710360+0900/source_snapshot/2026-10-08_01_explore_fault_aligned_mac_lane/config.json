@@ -1,0 +1,19 @@
+{
+  "experiment": "EXP-20261008-01",
+  "kernel": {"name": "GEMV", "rows": 64, "columns": 128},
+  "precision": {"W": "INT8 [-127,127]", "x": "INT8 [-127,127]", "accumulator": "INT32 wrapping", "golden": "exact INT64"},
+  "families": ["uniform_signed", "one_hot_x", "high_same_sign"],
+  "maps": {"S4": "row j to lane j mod 4", "S16": "row j to lane j mod 16"},
+  "mapping_status": "Illustrative, not LPDDR6 physical feasibility evidence",
+  "groups": [4, 8, 16, 32],
+  "checksums": [2, 3],
+  "coefficients": "local j=1..G, (1,j) or (1,j,j*j)",
+  "oracle": "compute (CW)x independently in exact INT64; ideal independent checksum path",
+  "faults": ["multiplier_zero", "multiplier_sign", "acc_stuck0_b0", "acc_stuck1_b0", "acc_stuck0_b8", "acc_stuck1_b8", "acc_stuck0_b16", "acc_stuck1_b16", "transient_sign"],
+  "persistent_duration": "entire tile, selected lane, all 128 MAC operations on each assigned row",
+  "synthetic_controls": ["checksum[0]+=1 in group0", "data[0]+=1 and checksum+=C*error in group0"],
+  "synthetic_status": "Abstract final-symbol injections, not checksum physical MAC faults",
+  "default_pilot": {"tiles_per_seed_family": 10, "seeds": [20261008, 20261009, 20261010, 20261011, 20261012], "transients_per_tile_map": 10},
+  "proposal_target_tiles_per_seed_family": 100,
+  "checksum_row_ratio_status": "r/G is a checksum-row-count proxy, not measured area, performance, or energy"
+}

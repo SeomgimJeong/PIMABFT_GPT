@@ -1,7 +1,8 @@
 # 2026-10-08 — MAC lane propagation and ABFT decoder safety
 
 이번 campaign은 EXP-20261008-01과 EXP-20261008-02를 함께 보관한다.
-**분석 결론과 다음 실험 제안은 [ANALYSIS.md](ANALYSIS.md)**에 있다.
+**최신 full 결과는 [FULL_RESULTS_2026-10-08.md](FULL_RESULTS_2026-10-08.md)**에 있다.
+앞서 작성한 pilot 기반 연구 분석은 [ANALYSIS.md](ANALYSIS.md)에 보존한다.
 
 ```text
 2026-10-08_mac_lane_abft_safety/
@@ -26,21 +27,34 @@ cd /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-08_mac_lane_abft
 각 실행은 이 campaign의 `runs/` 아래 새로운 폴더를 만든다. 기존 결과는
 덮어쓰지 않는다. 개별 실험·parameter 변경은 [src/README.md](src/README.md)를 따른다.
 
-저장된 주요 결과에서 분석만 다시 생성하려면:
+동시 실행 수는 [../core_config.txt](../core_config.txt)에 양의 정수 하나로
+지정한다. 비어 있거나 파일이 없으면 사용 가능한 논리 CPU 수에서 1을 뺀
+값을 쓴다(최소 1). `./run.sh full`도 자동으로 이 설정을 읽는다.
+실험 내부의 독립 작업을 병렬로 실행하고, 결과는 한 실행 폴더에 합친다.
+작업 수가 설정 수보다 적으면 동시 실행 수는 작업 수로 제한된다.
+빌드·독립 검증·결과 분석과 두 실험의 순서는 기존처럼 순차 실행한다.
+[병렬 실행 검증 기록](PARALLEL_VALIDATION.md)에 실제 설정과 재현 검증을 보관했다.
+
+최신 완료 full 두 개의 요약 CSV/그림을 다시 생성하려면:
 
 ```bash
-python3 analysis/analyze.py
+python3 analysis/analyze.py --latest-full
 ```
 
 ## 우선 읽을 결과
 
-- [01 full 결과](runs/EXP-20261008-01_mac_lane_propagation/full_2026-10-08/analysis.md)
-- [02 v2 pilot 결과](runs/EXP-20261008-02_decoder_safety/pilot_v2_2026-10-08/analysis.md)
+- [최신 종합 full 분석](FULL_RESULTS_2026-10-08.md)
+- [01 parallel full 결과](runs/EXP-20261008-01_mac_lane_propagation/full_20261008T143722_462288+0900/analysis.md)
+- [02 million-per-class full 결과](runs/EXP-20261008-02_decoder_safety/full_20261008T143736_977555+0900/analysis.md)
 - [소프트웨어 검증 보고서](VALIDATION_REPORT.md)
 
 01은 지정된 operation-level 전체 범위를 실행했다. 02는 작은 유한체의
-전수 검사와 3-seed pilot을 실행했고, 클래스별 백만 회 sampling은 미실행이다.
+전수 검사와 클래스/config/seed별 백만 회, 총 7억 2천만 회 sampling을 완료했다.
 모델은 정수·유한체이며 FP8, 실제 retry 및 hardware 비용 모델은 아직 없다.
+
+실행별 `analysis.md`는 `run.sh`가 자동 생성한다. 두 실험의 종합 연구
+해석과 pilot/full 비교는 별도 검토 결과다. 인수 없는 `python3 analysis/analyze.py`는
+기존 MAC 직렬 full/decoder v2 pilot 기반 요약을 재생성한다.
 
 ## 이동과 원본 보존
 

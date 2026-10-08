@@ -37,12 +37,13 @@ def main():
         with tempfile.TemporaryDirectory(prefix="audit_replay_", dir=out) as temporary:
             command = list(recorded)
             # Keep historical provenance intact while resolving relocated binaries.
-            try:
-                relative_binary = Path(command[0]).relative_to(original_out)
-            except ValueError:
-                relative_binary = None
-            if relative_binary is not None:
-                command[0] = str(out / relative_binary)
+            # A parallel invocation also references its snapshotted Python dispatcher.
+            for index, argument in enumerate(command):
+                try:
+                    relative = Path(argument).relative_to(original_out)
+                except ValueError:
+                    continue
+                command[index] = str(out / relative)
             # Override only the output path; all explicit input dimensions stay identical.
             position = command.index("--out") + 1
             command[position] = temporary

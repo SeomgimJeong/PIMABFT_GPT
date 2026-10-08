@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reproduce research tables/plots from the designated completed full/pilot runs."""
+"""Reproduce research tables/plots from completed runs, including latest full runs."""
+import argparse
 import csv
 import hashlib
 import json
@@ -52,7 +53,7 @@ def rates(rows):
 
 def save_csv(name, rows):
     with (OUT / name).open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -62,7 +63,39 @@ def percent(value):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    global MAC, DEC, OUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--latest-full", action="store_true",
+                        help="select the latest completed full run for each experiment")
+    parser.add_argument("--mac-run", type=Path)
+    parser.add_argument("--decoder-run", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    if args.latest_full and (args.mac_run or args.decoder_run):
+        parser.error("choose --latest-full or explicit run paths")
+    if args.latest_full:
+        def latest(experiment):
+            candidates = []
+            for run in (CAMPAIGN / "runs" / experiment).iterdir():
+                manifest = run / "manifest.json"
+                if not manifest.is_file():
+                    continue
+                item = json.loads(manifest.read_text())
+                if item.get("status") == "DONE" and item.get("profile") == "full" and (run / "results.csv").is_file():
+                    candidates.append((item["started_at"], run))
+            if not candidates:
+                parser.error(f"no completed full run: {experiment}")
+            return max(candidates, key=lambda item: item[0])[1]
+        MAC = latest("EXP-20261008-01_mac_lane_propagation")
+        DEC = latest("EXP-20261008-02_decoder_safety")
+    else:
+        MAC = args.mac_run.resolve() if args.mac_run else MAC
+        DEC = args.decoder_run.resolve() if args.decoder_run else DEC
+    if args.out:
+        OUT = args.out.resolve()
+    elif args.latest_full or args.mac_run or args.decoder_run:
+        OUT = CAMPAIGN / "analysis" / DEC.name
+    OUT.mkdir(parents=True, exist_ok=True)
     mac = read(MAC)
     decoder = read(DEC)
     for row in mac:
@@ -166,7 +199,10 @@ def main():
     for index, value in enumerate(values): ax.text(index, value + 1, f"{value:.1f}%", ha="center")
     ax.set(ylabel="Wrong accepted raw integer data (%)", ylim=(0, 100),
            title="r=3, one-data fault class: synthetic delta mixture")
-    ax.text(.5, -.22, "12,000 events per field; field-codeword wrong acceptance = 0 in each field",
+    counts = {row["events"] for row in selected}
+    count_text = f"{next(iter(counts)):,} events per field" if len(counts) == 1 else "Class-specific event denominators"
+    wrong = sum(row["accepted_wrong_codeword_field"] for row in selected)
+    ax.text(.5, -.22, count_text + f"; field-codeword wrong acceptance total = {wrong:,}",
             transform=ax.transAxes, ha="center", fontsize=9)
     fig.tight_layout()
     for extension in ("png", "pdf"): fig.savefig(figures / f"decoder_integer_aliasing.{extension}", dpi=180, bbox_inches="tight")
