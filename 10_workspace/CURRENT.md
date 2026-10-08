@@ -2,7 +2,7 @@
 
 This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
 
-**Last checked:** 2026-10-08 (Asia/Seoul). Final design proposals remain unconfirmed; execution status is tracked in the experiment queue.
+**Last checked:** 2026-10-08 (Asia/Seoul; daytime threshold clarification and user deferral). Architecture/code details remain open. Static metadata threshold with checksum correction is a confirmed direction; its numerical/quality validation is deferred. Execution status is tracked in the experiment queue.
 
 ## User operating rule — GitHub saving
 
@@ -11,7 +11,7 @@ Upload/update ideas, analysis, notes, handoffs or plans only after an explicit u
 ## Active research question
 Independent exploration: under the currently confirmed PIEC scope, what reliability architecture/code organization best supports safe correction of correctable PIM faults—especially a full MAC-lane fault—while sending uncertain/uncorrectable cases to retry?
 
-Daytime extension under review: can coarse, offline-calibrated layer/dtype/configuration threshold profiles reduce PIM verification/retry costs while preserving a stated end-to-end quality and failure budget? This is a PROPOSED policy, not an adopted approximate-acceptance guarantee.
+Daytime direction confirmed: keep checksum correction and prestore one generous acceptance threshold in metadata, intended to be well above rounding residuals. Do not recalculate weight/activation statistics to generate it at runtime; do not substitute RangeGuard representatives or require separate numerical/task runtime thresholds. Condition-specific values and quality/correction validation are **DEFERRED by the user** to GPU simulation and larger simulators. No effect or safety guarantee is established.
 
 ## Current hypothesis / candidate design
 No final code/group/checksum organization is confirmed.
@@ -19,7 +19,8 @@ No final code/group/checksum organization is confirmed.
 Current boundaries to preserve:
 - ABFT/checksum-based PIM reliability.
 - OD-ECC is not intended to remain as the primary protection mechanism; possible redundancy reuse is under study.
-- Correct when sufficiently safe; otherwise retry.
+- Correct through checksums when sufficiently safe; otherwise retry. Representative-value replacement is excluded.
+- Threshold direction: one preselected metadata acceptance criterion; no per-execution mean/variance-based threshold generation. Tensor/value-range/dtype/layer granularity and comparator scale handling remain open.
 - Full MAC-lane failure is an important target.
 - RowHammer and other explicitly out-of-scope faults should not drive tonight's work.
 - LPDDR6-PIM is the current concrete architecture context.
@@ -45,11 +46,12 @@ The October 7 handoff is historical context. Carry forward the October 8 finding
 ## Experiment queue
 - `30_experiments/QUEUE.md`
 - The 07:00 synthesis pass may add PROPOSED heavy experiments.
-- As recorded by the current queue/campaign README: EXP-20261008-01 is **DONE** for the specified operation-level software campaign; EXP-20261008-02 is **APPROVED**, with implementation/validation/pilot completed and the million-event-per-class target unexecuted.
+- As recorded by the freshly read queue: EXP-20261008-01 and EXP-20261008-02 are **DONE** for their specified operation-level / exact decoder software campaigns; the 02 million-event-per-partition full target is recorded as executed. This is reported queue status, not an independent rerun/audit in this daytime discussion.
+- EXP-20261008-03 records future static-threshold calibration/quality/correction validation as **PROPOSED, scheduling DEFERRED by user**. It is not APPROVED or ready for automatic execution.
 - These statuses do not confirm physical mapping, checksum feasibility, FP calibration or end-to-end quality. New heavy proposals still require daytime review.
 
 ## Latest relevant experiment/result
-A server campaign is now saved under `30_experiments/2026-10-08_mac_lane_abft_safety/`. Its README records the operation-level full run for 01 and finite-field exhaustive checks/pilot for 02. The current threshold review has checked the queue and campaign index, not independently reproduced or audited the results. The model is integer/finite-field; FP8 thresholds, actual retry and hardware cost remain outside that campaign.
+A server campaign is saved under `30_experiments/2026-10-08_mac_lane_abft_safety/`. The freshly read queue records full execution for both 01 and 02 and links the full synthesis. This daytime work has not independently reproduced or audited those results. The model is integer/finite-field; FP8 threshold calibration, actual retry, hardware cost and end-to-end quality remain outside that campaign.
 
 ## Latest nightly sequence to carry forward
 2026-10-08, all saved on `main`:
@@ -70,7 +72,7 @@ The original 02/03/04 runs could not read all predecessors on `main`; this was n
 - Protection domain / group size.
 - Checksum/code structure and checksum count.
 - Checksum precision and FP verification/correction policy.
-- Whether to adopt application-quality-aware acceptance and static threshold profiles; quality/failure budgets, calibration coverage and profile granularity remain OPEN.
+- Condition-specific values and metadata granularity for the confirmed static acceptance threshold; quality/failure budgets, calibration coverage and correction validation remain OPEN and **deferred** to GPU/large-simulator follow-up.
 - Mapping of data and checksum work onto physical PUs/MAC lanes.
 - Exact target fault model and what is correction vs. retry.
 - Which heavy experiments should be approved for Linux execution.
@@ -78,7 +80,7 @@ The original 02/03/04 runs could not read all predecessors on `main`; this was n
 ## Nightly priority
 Do independent reliability research, not a recap. Develop the strongest current direction, try to break it, search for a genuinely different alternative, and end with decision-oriented experiment proposals.
 
-For the latest daytime proposal, stress the distinction between rounding tolerance and task tolerance, harmful multi-output/checksum cancellation, calibration shift/recurring faults, and the measured cost advantage over cached V-ABFT. See the linked static-threshold review; do not adopt its profile policy or add heavy runs as APPROVED overnight.
+Preserve the confirmed threshold direction in the linked review. Numerical values, tensor/value-range calibration, task-quality impact and correction validation are deferred to later GPU/large-simulator work; do not launch that campaign or mark it APPROVED overnight. Architectural reasoning may retain cancellation/recurring-fault questions and the distinction between numerical residual and task tolerance, but do not turn it into two compulsory runtime thresholds, input-statistics computation or representative-value recovery.
 
 ## Suggested nightly depth
 The intended nightly sequence remains 01/03/05/07 KST, subject to verified scheduler activation:

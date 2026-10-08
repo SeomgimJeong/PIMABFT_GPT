@@ -156,3 +156,51 @@ Retain r=3 as a candidate for *physical cost and fault independence evaluation* 
 #### Required outputs
 - Run directory: 30_experiments/2026-10-08_mac_lane_abft_safety/runs/EXP-20261008-02_decoder_safety/
 - README.md, exact script/commands, configs, assertion logs, per-class results.csv, analysis.md with counterexample traces and unresolved hardware costs.
+
+
+---
+
+### EXP-20261008-03 — Static metadata threshold calibration and end-to-end validation
+
+- **Status:** PROPOSED — task recorded; **scheduling DEFERRED by the user** on 2026-10-08. This is not APPROVED, RUNNING or an execution-ready job.
+- **Priority / timing:** Later GPU/large-simulator evaluation, after the necessary configuration and quality criteria are specified. Do not launch from this recording request or a nightly handoff.
+- **Recorded by:** Daytime discussion; user explicitly requested GitHub recording.
+- **Decision question:** Which tensor/value-range/dtype/layer/operator-specific preselected acceptance thresholds and profile granularity preserve the required end-to-end quality and checksum-correction behavior at useful PIM cost?
+- **Why later:** The user expects thresholds to differ by tensor/value range and plans to obtain results through GPU simulation and other large simulators. No numerical threshold or ready simulator setup has been selected.
+- **Executor / resources:** To be specified later; GPU and/or large simulator anticipated. Runtime and hardware needs unknown.
+- **Dependencies:** selected arithmetic/checksum/mapping, model/workload, simulator/backend, fault campaign, clean/fault quality metrics and explicit execution approval.
+- **Related files:** [active discussion](../10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md), [context D10–D13](../RESEARCH_CONTEXT.md).
+
+#### Confirmed design boundary
+
+- Keep checksum-based correction; no range representative or zero-reset replacement is selected.
+- Precompute T and store it as metadata; do not generate runtime thresholds by recalculating weight/activation mean/variance.
+- T is intended to be comfortably above rounding residuals; that separation must later be measured.
+- Use one acceptance policy threshold; different fixed checksum scales do not imply mandatory numerical/task dual thresholds.
+- Residual below T is accepted; above T attempts checksum correction, with retry for uncertain/uncorrectable cases. Aggregation, correction authorization and retry mechanics remain open.
+
+#### Preliminary future configuration — not yet specified for execution
+
+- Architecture/backend: GPU simulator and/or larger PIM/end-to-end simulator; exact tools TBD.
+- Workload: model/tensor/operator coverage, input/value ranges and sequence regimes TBD.
+- Precision: input/accumulator/checksum/verifier/output formats and quantization cuts TBD.
+- Group/checksum: hold fixed when isolating threshold policy; actual configuration TBD.
+- Fault model: proposed coverage includes storage errors, transient MAC faults, persistent lane faults, checksum faults and correlated/multiple errors; final scope/trials/rates TBD.
+- Sweep: candidate static dtype/config, operator-class and layer/tensor/range profiles; dynamic/cached-weight V-ABFT are future comparison candidates, not selected implementation changes.
+- Seeds/trials, runtime estimates and exact commands: must be specified before approval.
+
+#### Future metrics
+
+- No-fault residual distribution and false recovery.
+- Numeric wrong-result acceptance, application-quality impact and rare severe failures.
+- Wrong accepted correction separately from intentional tolerance acceptance.
+- Correction/retry frequency, retry re-failure, metadata/checksum/normal/recovery cost and total latency/energy.
+- Held-out profile transfer across inputs, tensor/value-range/sequence and fault persistence/frequency.
+
+#### Decision criteria to finalize before execution
+
+At the same defined quality/failure constraints, prefer the simplest static profile organization with useful total cost. Reject a configuration if harmful accepted errors or wrong accepted corrections exceed the later-specified budget. No numeric acceptance budget, observed safety or performance result exists now.
+
+#### Required future outputs
+
+Upon later execution approval: a reproducible run directory, exact environment/commit/config/commands, seeds/trial denominators, compact residual/quality/recovery/cost results and analysis. Large simulator artifacts/checkpoints should be externally referenced as required by repository workflow.

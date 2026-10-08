@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-08 (Asia/Seoul; GitHub 저장 승인 원칙 반영)
-- **Version:** 0.3
+- **Last updated:** 2026-10-08 (Asia/Seoul; 사전 metadata threshold·checksum correction 방향과 후속 검증 유예 반영)
+- **Version:** 0.4
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -16,9 +16,11 @@
 - **보호 목표:** MAC lane 하나가 크게 손상되는 경우도 다루고 싶다. 이것은 목표이며, 현재 입증된 정정 보장은 아니다.
 - **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
 - **수치 방향:** 초기 FP8 대화에서 기존 FP8 MAC을 유지하며 고정밀 checksum 두 개와 유일 후보 정정을 쓰는 방안을 선택했다. 이후 V-ABFT를 참고한 FP 대응을 논의했다. 실제 checksum 정밀도와 최종 전체 구성은 미정이며, 정수 기반 첫 모델은 assistant 제안이다.
+- **사용자 결정 — FP threshold:** 기존 checksum correction을 유지하고, rounding error보다 충분히 큰 단일 허용 threshold를 사전에 정해 metadata로 저장한다. 실행 중 weight·activation 평균/분산 등을 구해 threshold를 계산하는 방식은 현재 방향이 아니다. RangeGuard의 대표값 대체는 채택하지 않는다. [D10–D12, C06]
+- **사용자 결정 — 후속 검증:** tensor·값 범위·dtype·layer 등 조건별 threshold 수치, 품질 영향 및 정정 안전성 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 남긴다. 이번 요청은 기록 승인이고 실험 실행 승인이 아니다. [D13, C06]
 - **참고자료:** PinMAT은 이 프로젝트의 연구 주제가 아니라 참고자료다. PinMAT의 구성·성능·면적 수치를 PIEC의 결정이나 결과로 가져오지 않는다.
 - **진행 상태:** 아이디어·설계 검토 단계. 기존 toy ABFT 코드와 sample output은 있지만, 현재 PIEC의 전체 구현이나 end-to-end 검증 결과는 확인되지 않았다.
-- **미확정:** checksum 개수, 보호 그룹, 물리 배치, 산술 영역, FP threshold, retry 단위·횟수, simulator와 최종 benchmark.
+- **미확정:** checksum 개수, 보호 그룹, 물리 배치, 산술 영역, FP threshold의 수치·metadata 단위·residual scale 처리, retry 단위·횟수, 구체적인 simulator와 최종 benchmark. 사전 metadata 기반 단일 허용 threshold라는 방향은 확정했으나 효과·안전성은 입증되지 않았다.
 
 ## 1. 이 문서를 읽고 갱신하는 규칙
 
@@ -78,6 +80,10 @@
 | D07 | 2026-10-06 | PinMAT은 참고자료로만 취급한다. | C04 |
 | D08 | 2026-10-06 | ABFT 검출·정정과 retry 아이디어의 PUM 적용 가능성을 검토한다. 최종 아키텍처 전환은 미확인이다. | C04 |
 | D09 | 2026-10-07 | 이 대화와 다른 관련 대화를 종합한 RESEARCH_CONTEXT.md를 만들고 사용자가 수동 갱신한다. | C05 |
+| D10 | 2026-10-08 | RangeGuard의 대표값 대체 없이 기존 checksum 기반 correction을 유지한다. 이번 변경 대상은 threshold 정책이다. | C06 |
+| D11 | 2026-10-08 | rounding error보다 충분히 큰 허용 threshold를 tensor·값 범위·dtype·layer 등의 조건에 맞게 사전 선정해 metadata로 저장한다. 실행 중 데이터의 평균/분산 등을 계산해 threshold를 매번 생성하지 않는다. 실제 여유와 조건별 값은 미측정이다. | C06 |
+| D12 | 2026-10-08 | 정상 rounding용·모델 tolerance용 두 단계 threshold를 필수로 두지 않는다. 단일 허용 기준으로 복구 여부를 판단한다. 여러 checksum 간 scale 처리와 metadata 형식은 미정이다. | C06 |
+| D13 | 2026-10-08 | threshold 수치 선정과 품질·정정 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 유예한다. 지금 실험을 실행하거나 APPROVED로 표시하지 않는다. | C06 |
 
 checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
 
@@ -200,7 +206,17 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 - 입력·checksum·accumulator·검증·출력의 정밀도, 연산 순서, scale·quantization·saturation 위치를 먼저 정한다.
 - 출력 quantization 이전 검증은 참고할 후보다. V-ABFT의 실험 결과를 모든 FP8 연산의 엄밀한 정정 보장으로 확장하지 않는다.
 - FP에서 위치나 크기 추정이 불확실하면 retry로 보내는 정책을 검토한다.
-- **OPEN:** 최종 데이터 타입, threshold 계산·보정, 허용 수치 오차, bit-exact 복구 요구.
+- **CONFIRMED 방향 (2026-10-08):** threshold는 사전에 정해 metadata에서 읽으며 기존 checksum correction을 유지한다. rounding용과 모델 tolerance용 두 threshold를 필수로 구현하지 않는다. [D10–D12]
+- **OPEN / 후속 검증 유예:** 최종 데이터 타입, 조건별 threshold 수치·보정 방법, residual 집계/scale, 품질 허용량, 정정 안전성, bit-exact 복구 요구. GPU sim을 포함한 대형 시뮬레이터 검증으로 남겼다. [D13]
+
+### 사전 metadata threshold — 확정한 방향과 미확정 구현
+
+- 하나의 허용 threshold T를 사용해 residual이 T 이하이면 결과를 사용하고, T를 넘으면 checksum 기반 correction을 시도한다. 정정 불가능하거나 불확실하면 retry한다. residual 집계와 decoder의 승인 조건은 아직 미정이다.
+- T는 복구 시작 기준이다. 정정량은 checksum으로 추정한 오류량이며 T 자체를 빼거나 range 대표값으로 치환하지 않는다.
+- 정상 rounding 수준과 task tolerance는 사전 평가에서 구분할 수 있지만, 실행 중 별도 두 기준을 요구하지 않는다. 사전 고정 scale로 여러 checksum을 비교하는 것은 두 종류의 tolerance를 채택하는 것과 다르다.
+- tensor/layer/dtype/value-range별 table, 공유 profile ID, 구체적인 bit width·검증 위치는 구현 후보이며 아직 확정하지 않았다.
+- 상세 논의: [사전 threshold 연구 노트](10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md). 후속 검증: [실험 큐 EXP-20261008-03](30_experiments/QUEUE.md#exp-20261008-03--static-metadata-threshold-calibration-and-end-to-end-validation).
+
 
 ### 정수·modular 경로
 
@@ -217,7 +233,7 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 **CONFIRMED:** 정정 불가능하면 retry. 아래의 구체적인 상태 관리와 판단 절차는 **PROPOSED**다.
 
 1. 검증 전 출력은 다음 연산에 확정·노출하지 않는다.
-2. ABFT 관계가 정상 범위 안이면 출력 group을 승인한다.
+2. FP 사전 threshold 방향에서는 residual이 저장한 허용 기준 T 이하이면 출력 group을 사용한다. 이것은 모든 통과 결과가 무오류라는 보장이 아니며 품질 검증은 후속 과제다.
 3. 불일치 시 허용한 오류 모델 안에서만 정정을 시도하고, 오정정 방지 조건을 통과한 경우 승인한다.
 4. 그 외에는 검증된 시작 상태를 복원한 뒤 해당 구간을 재실행한다.
 5. 반복 실패 시 원인을 분리해 데이터를 재로딩하거나 실행 영역·방법을 바꾸고, 복구 한도를 넘으면 오류를 보고한다.
@@ -277,6 +293,8 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 성능뿐 아니라 **틀린 결과를 정상으로 승인한 비율**과 **오정정 후 승인된 비율**을 따로 기록한다. PUM 내부 fault를 평가할 때 최종 출력만 뒤집는 실험으로 대체하지 않는다.
 
+**CONFIRMED — 후속 과제로 유예 (2026-10-08):** 사전 threshold의 조건별 선정·품질 영향·정정 안전성 검증은 GPU sim을 포함한 대형 시뮬레이터에서 나중에 수행한다. 작업 범위와 수치는 아직 미정이며 현재 대화나 야간 작업에서 자동 실행하지 않는다. 기록은 실험 큐 EXP-20261008-03에 연결한다.
+
 ## 11. Open Questions and Superseded Directions
 
 ### 우선 결정할 질문
@@ -298,6 +316,9 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 | Checksum 3개/4개, SIMDRAM/MIMDRAM, 구체적인 tile 크기 | **PROPOSED:** 폐기하거나 채택한 것으로 단정하지 않음 |
 | 모든 오류는 같은 명령을 한 번 더 보내면 해결된다는 해석 | 상태 복원·지속적인 데이터/하드웨어 오류 처리를 분리해야 함 |
 | ABFT 검출·retry 자체가 최초라는 주장 | 관련 선행연구 검토 전에는 사용하지 않음 |
+| RangeGuard 대표값 대체를 PIEC correction에 도입 | **사용자 제외:** checksum 기반 correction 유지. RangeGuard는 수치 중요도 중심 보호 원칙의 참고다. |
+| 정상 rounding용·모델 tolerance용 두 실행 threshold가 필수라는 해석 | **SUPERSEDED:** 단일 허용 threshold 방향. 보정·평가에서 두 오차 원인을 구분하는 것은 가능하다. |
+| 이번 threshold 검토에서 바로 calibration/sweep 실행 | **사용자 유예:** GPU sim·대형 시뮬레이터의 후속 과제. |
 
 ## 12. Sources — 자료와 역할
 
@@ -316,6 +337,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | R07 | `Newton_A_DRAM-makers_Accelerator-in-Memory_AiM_Architecture_for_Machine_Learning.pdf` | Bank 근처 디지털 MAC·buffer, 입력 broadcast·reuse, tiling·명령 구조: pp. 3–5 |
 | R08 | `PIMAT_ABFT_fault_sim.cpp` | 기존 참고용 유한체 decoder와 integer lift 한계. 코드 도입부 확인 |
 | R09 | `PIMAT_ABFT_fault_sim_sample_output.txt` | 기존 합성 fault 실험의 설정·CE/DUE/SDC. 전체 sample output 확인 |
+| R10 | [ApproxABFT, arXiv:2302.10469](https://arxiv.org/html/2302.10469v5) | 작은 checksum 불일치의 복구 생략과 layer별 threshold/block 조정 선행연구. 사전 tolerance threshold 자체만으로 신규성을 주장하지 않는다. 상세 비교는 현재 연구 노트에 기록. |
 
 **추가 비교 후보 — 원문 확인이 남은 자료:** SIMDRAM, MIMDRAM, PULSAR, Count2Multiply. 이전 대화에서 PUM 매핑·reduction·retry·ECC 기반 보호 비교 대상으로 논의했으며, 첨부 7개 PDF와 같은 수준으로 원문을 재검토한 상태는 아니다.
 
@@ -331,6 +353,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C03 | 2026-10-06 오전 | OD-ECC redundancy 재사용, lane 전체 오류 목표, retry 허용, RowHammer 제외. Checksum 3개/4개는 assistant 제안 |
 | C04 | 2026-10-06 오후 | PinMAT을 참고자료로 제한, PUM 적용 가능성 검토, 오정정·공통 입력 오류·상태 복원·checksum 비용 논의 |
 | C05 | 2026-10-07 | Context 파일 생성 요청, 다른 프로젝트 대화 반영, 수동 파일 교체 방식 |
+| C06 | 2026-10-08 오후 | RangeGuard 관점의 사전 threshold 논의. 대표값 대체 제외·checksum correction 유지·metadata 기반 단일 허용 기준을 명확히 했고, tensor/값 범위 등 조건별 검증은 GPU sim·대형 시뮬레이터 후속 과제로 유예. 사용자가 GitHub 기록을 명시적으로 요청. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -366,3 +389,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - 사용자 요청에 따라 아이디어·분석·연구 노트의 GitHub 업로드는 명시적 저장 요청 또는 논의 후 구체적인 저장 제안에 대한 승낙이 있어야 한다고 기록.
 - 기록이 유용하면 사용자에게 물어볼 수 있으나 승낙 전에 저장하지 않으며, main 직접 쓰기 지시와 저장 승인 범위를 구분.
 - 기존 연구 결정 D00–D09와 연구 내용은 변경하지 않음.
+
+### 2026-10-08 — v0.4 사전 threshold 방향 및 후속 검증 유예
+
+- 사용자 확인에 따라 D10–D13을 기록: checksum correction 유지, 대표값 대체 제외, 사전 metadata 단일 허용 threshold, GPU sim·대형 시뮬레이터 검증 유예.
+- 정상 rounding과 task tolerance의 분석상 구분을 두 실행 threshold의 필수 요구로 해석하지 않도록 수정.
+- threshold 수치·metadata 형식·안전성·품질·성능은 미정/미검증으로 보존하고, 상세 노트·인계·실험 큐를 연결.
+- ApproxABFT의 유사 선행 아이디어를 참고로 기록하며 신규성이나 PIM 효과를 입증한 것으로 처리하지 않음.
+- 이번 저장은 사용자의 명시적 업로드 요청에 따른다. 예약 작업의 시간·활성 상태·지시문은 수정하지 않음.
