@@ -5,7 +5,7 @@ Research workspace for the PIEC project.
 ## Core loop
 This repository is organized around a day/night research loop with a weekly professor-meeting checkpoint and a separate heavy-experiment execution path.
 
-1. **Daytime discussion:** GPT and the user work in `10_workspace/active/`. Important confirmed decisions/results are promoted to `RESEARCH_CONTEXT.md` and `00_core/`.
+1. **Daytime discussion:** GPT and the user discuss the research. After the user requests or approves saving, authorized material goes to `10_workspace/active/`; important confirmed decisions/results may be promoted to `RESEARCH_CONTEXT.md` and `00_core/` within that saving scope.
 2. **Professor meeting:** useful meeting/feedback material goes to `10_workspace/meetings/`. It is one input stream, not the canonical project state.
 3. **Nightly research:** the scheduled researcher reads the canonical state plus `10_workspace/CURRENT.md` and only linked/relevant files. The intended schedule is **01:00 Explore / 03:00 Stress / 05:00 Alternatives / 07:00 Synthesis (Asia/Seoul)**. A documented schedule does not establish that all four automations are active or that a sequential review completed.
 4. **Experiment queue:** if a high-value experiment is too heavy, long, server-specific, or token-expensive for the nightly run, the 07:00 synthesis pass writes a PROPOSED item to `30_experiments/QUEUE.md` instead of pretending to execute it.
@@ -23,7 +23,7 @@ This repository is organized around a day/night research loop with a weekly prof
 7. `20_design/`, `30_experiments/runs/`, `40_paper/`, and `50_references/` only as needed.
 
 The repository intentionally starts flat. Add subdirectories only when real file volume makes them useful.
-GitHub writes target `main` directly, per the user's 2026-10-08 instruction. Verify each saved report on `main` before a later pass relies on it; see `AGENT_WORKFLOW.md` for write-failure handling.
+GitHub uploads/updates require an explicit user saving request or affirmative acceptance of a concrete saving proposal after the necessary discussion. Ask when recording would prevent a useful idea from being forgotten, and wait for approval. For authorized writes, target `main` directly, per the user's 2026-10-08 instruction. Verify each saved report on `main` before a later pass relies on it; see `AGENT_WORKFLOW.md` for write-failure handling.
 
 The 2026-10-08 reports are present, but their original staged handoff was incomplete. See [the repository audit](10_workspace/active/2026-10-08_repository_audit.md) and `10_workspace/CURRENT.md` for recovery and automation-status limits.
 
