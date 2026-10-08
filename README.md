@@ -8,6 +8,8 @@ The active GitHub repository is [scalable-arch/PIM_ABFT_Working](https://github.
 
 Merged `position_results.csv` files under `30_experiments/**/runs/<experiment>/<run>/` are tracked with Git LFS so full experiment results can exceed GitHub's regular-file size limit. Install Git LFS before cloning or pulling this repository, then run `git lfs install` and `git lfs pull` to obtain the full CSV contents. Existing build-directory and Python-cache exclusions remain in effect.
 
+The [2026-10-08 migration record](90_archive/2026-10-08_repository_migration.json) records the original-to-LFS commit mapping and the local history-backup location.
+
 ## Core loop
 This repository is organized around a day/night research loop with a weekly professor-meeting checkpoint and a separate heavy-experiment execution path.
 
