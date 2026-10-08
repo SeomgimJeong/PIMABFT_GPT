@@ -75,7 +75,7 @@ Optional implementation details or unresolved questions.
 
 - **Status:** PROPOSED
 - **Priority:** HIGH — resolve fault-to-symbol mapping before choosing the code
-- **Proposed by:** Nightly 07:00 synthesis, 2026-10-08
+- **Proposed by:** Partial 07:00 Synthesis, 2026-10-08; recovered to `main` at 11:57 KST. See the related report's recovery/reconciliation addendum.
 - **Decision question:** Does a persistent faulty MAC lane corrupt at most one output per protection group, or several? Can physical grouping make single-symbol correction realistic?
 - **Why now:** Scalar correction is unsafe if the physical fault creates a multi-symbol or correlated data/checksum event.
 - **Executor:** VS Code Codex @ Linux server; **do not execute until daytime approval**
@@ -117,7 +117,7 @@ Choose detection-first/replay, physically aligned grouping, or vector/stripe rec
 
 - **Status:** PROPOSED
 - **Priority:** MEDIUM — math safety baseline; conditional physical interpretation after EXP-20261008-01
-- **Proposed by:** Nightly 07:00 synthesis, 2026-10-08
+- **Proposed by:** Partial 07:00 Synthesis, 2026-10-08; recovered to `main` at 11:57 KST. See the related report's recovery/reconciliation addendum.
 - **Decision question:** When do 2- versus 3-checksum organizations safely correct or detect data and checksum output errors, and when do miscorrection, correlated cancellation, and modular aliases occur?
 - **Why now:** Algebraic full-codeword guarantees differ from physical MAC fault tolerance and finite-precision correctness.
 - **Executor:** VS Code Codex @ Linux server; **do not execute until daytime approval**

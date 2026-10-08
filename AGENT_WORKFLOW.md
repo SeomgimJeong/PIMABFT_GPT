@@ -23,7 +23,16 @@ Default schedule (Asia/Seoul):
 - **05:00 — Alternative Search**
 - **07:00 — Synthesis / Experiment Planner**
 
-The four passes form a self-review loop rather than four repetitions of the same task.
+The four passes form a self-review loop rather than four repetitions of the same task. These times describe the intended schedule; verify activation in the actual scheduler. GitHub Actions is not the scheduler for this repository.
+
+### GitHub saving and failure handling
+
+- Read and write `main` directly. The user explicitly requested this on 2026-10-08; do not create a fallback branch merely because a write fails.
+- Save the dated report, record its resulting commit, and read it back from `main`. A generated file, declared permission, or commit on another branch is not a successful main handoff.
+- Before updating an existing file, read its current blob SHA. For a multi-file commit, preserve the current tree and update `main` without force, using its expected head; re-read and reconcile if the head changed.
+- If saving fails, retain a recoverable copy where available and report the exact failed operation and unverified files. Do not report the report/queue as saved, completed, or reviewed by a later pass.
+- Later passes must list any missing predecessor reports and mark their work PARTIAL. Daytime review reconciles recovered reports and updates `CURRENT.md`.
+- A write failure and an automation pause are separate states. Record any pause and user request to resume; verify the actual scheduler state before claiming reactivation. Follow explicit user instructions for schedule changes.
 
 ### Required inputs
 Each pass reads:

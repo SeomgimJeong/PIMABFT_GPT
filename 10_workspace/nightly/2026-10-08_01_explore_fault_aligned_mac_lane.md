@@ -19,7 +19,7 @@ A single physical lane fault is not automatically one logical output error. If a
 ## Fault-domain model
 For exact arithmetic use an augmented ABFT word v=[y;z] with z=Cy and parity check H=[C,-I]. An error e produces syndrome s=He.
 
-For physical fault domain f, let all errors it can create in one recovery window be e=B_f a. Define its **fault error dimension** d_f=rank(B_f). Deterministic detection of every nonzero error requires HB_f to be injective, so necessarily
+For physical fault domain f, let all errors it can create in one recovery window be e=B_f a. Define its **fault error dimension** d_f=rank(B_f). Deterministic detection of every nonzero error requires H to be injective on im(B_f), equivalently rank(HB_f)=rank(B_f) (ker(HB_f)=ker(B_f)). If B_f uses a full-column-rank basis, HB_f itself is injective. Thus necessarily
 
 r >= d_f,
 

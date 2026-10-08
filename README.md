@@ -7,7 +7,7 @@ This repository is organized around a day/night research loop with a weekly prof
 
 1. **Daytime discussion:** GPT and the user work in `10_workspace/active/`. Important confirmed decisions/results are promoted to `RESEARCH_CONTEXT.md` and `00_core/`.
 2. **Professor meeting:** useful meeting/feedback material goes to `10_workspace/meetings/`. It is one input stream, not the canonical project state.
-3. **Nightly research:** the scheduled researcher reads the canonical state plus `10_workspace/CURRENT.md` and only linked/relevant files. The four passes explore, falsify, search alternatives, and synthesize.
+3. **Nightly research:** the scheduled researcher reads the canonical state plus `10_workspace/CURRENT.md` and only linked/relevant files. The intended schedule is **01:00 Explore / 03:00 Stress / 05:00 Alternatives / 07:00 Synthesis (Asia/Seoul)**. A documented schedule does not establish that all four automations are active or that a sequential review completed.
 4. **Experiment queue:** if a high-value experiment is too heavy, long, server-specific, or token-expensive for the nightly run, the 07:00 synthesis pass writes a PROPOSED item to `30_experiments/QUEUE.md` instead of pretending to execute it.
 5. **Linux execution:** during daytime, the user can ask VS Code Codex on the Linux server to execute approved queue items against this repository and write reproducible results under `30_experiments/runs/`.
 6. **Next-day review:** GPT and the user review nightly outputs and completed server experiments, accept/reject proposals, promote validated material, and update `CURRENT.md`.
@@ -23,4 +23,8 @@ This repository is organized around a day/night research loop with a weekly prof
 7. `20_design/`, `30_experiments/runs/`, `40_paper/`, and `50_references/` only as needed.
 
 The repository intentionally starts flat. Add subdirectories only when real file volume makes them useful.
+GitHub writes target `main` directly, per the user's 2026-10-08 instruction. Verify each saved report on `main` before a later pass relies on it; see `AGENT_WORKFLOW.md` for write-failure handling.
+
+The 2026-10-08 reports are present, but their original staged handoff was incomplete. See [the repository audit](10_workspace/active/2026-10-08_repository_audit.md) and `10_workspace/CURRENT.md` for recovery and automation-status limits.
+
 See `AGENT_WORKFLOW.md` for operating rules.

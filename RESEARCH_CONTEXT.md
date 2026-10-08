@@ -1,10 +1,10 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-07 (Asia/Seoul)
-- **Version:** 0.1
+- **Last updated:** 2026-10-08 (Asia/Seoul; repository provenance clarification only)
+- **Version:** 0.2
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
-- **Workflow:** 사용자가 수정본을 다운로드해 프로젝트 파일을 수동 교체
+- **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
 ## 0. Read First — 현재 상태
@@ -238,7 +238,7 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 ### 기존 참고용 toy ABFT 실험
 
-**REFERENCE:** `PIMAT_ABFT_fault_sim.cpp`, `PIMAT_ABFT_fault_sim_sample_output.txt`가 존재하며 코드 앞부분과 sample output을 확인했다. 기존 산출물을 읽은 것이고 이번 문서 작성에서 재실행하지 않았다. PinMAT 계열의 참고 모델이며 현재 PIEC의 구현 완료로 간주하지 않는다. [R08–R09]
+**REFERENCE — 과거 확인 기록:** 문서 v0.1 작성 당시 `PIMAT_ABFT_fault_sim.cpp`, `PIMAT_ABFT_fault_sim_sample_output.txt`의 코드 앞부분과 sample output을 확인했다. 두 파일은 2026-10-08 기준 이 GitHub 저장소에 없으며, 아래 수치는 이 저장소만으로 재현할 수 없다. 기존 산출물을 읽은 것이고 이번 문서 작성에서 재실행하지 않았다. PinMAT 계열의 참고 모델이며 현재 PIEC의 구현 완료로 간주하지 않는다. [R08–R09]
 
 - Sample 설정: \(p=65521,\alpha=17,m=32,r=2,k=64\), fault mode별 20,000 trials, seed 1.
 - Decoder의 centered lift 범위: \([-32760,32760]\).
@@ -294,6 +294,8 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌의 주장과 PIEC의 결정을 구분한다. 아래 자료의 게시·채택 상태를 별도로 확인한 것은 아니다.
 
+원래 첨부 파일명과 GitHub 경로는 다를 수 있다. R01–R07의 저장소 경로는 [참고자료 색인](50_references/README.md)에 연결했다. R08–R09는 현재 저장소에 없는 과거 외부 산출물이며 PIEC 실행 결과로 승격하지 않는다.
+
 | ID | 자료 | 이 연구에서 참고할 내용 |
 |---|---|---|
 | R01 | `JC426^20241204^1891.99^Micron^LPDDR6_Specification.pdf` | 첨부 2024-12 버전. Packet·metadata: PDF p. 43, Link ECC: pp. 412–413, OD-ECC: p. 419 |
@@ -343,3 +345,9 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - LPDDR6-PIM 기반 논의와 PUM 적용 검토를 구분하고, 최종 아키텍처·checksum 개수·데이터 타입은 미정으로 유지.
 - 두 checksum의 오정정, 공통 입력 오류, modular 복원 범위, 상태 복원 기반 retry 조건을 보존.
 - 기존 toy sample 결과를 현재 PIEC의 검증 결과와 분리해 기록.
+
+### 2026-10-08 — v0.2 저장소 정합성 점검
+
+- GitHub 작업과 ChatGPT 프로젝트 업로드 사본의 갱신 경로를 구분.
+- R01–R07의 실제 저장소 경로를 색인에 연결하고, R08–R09가 현재 저장소에 없다는 재현 한계를 명시.
+- D00–D09, 연구 방향, 미확정 설계와 기존 toy 수치는 변경하지 않음. Nightly 복구 및 자동화 상태는 `10_workspace/CURRENT.md`와 감사 기록에서 관리.

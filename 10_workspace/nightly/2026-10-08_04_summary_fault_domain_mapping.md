@@ -4,7 +4,19 @@
 
 ## Input status
 
-The prior run reviewed RESEARCH_CONTEXT.md, the three 00_core/ files, 10_workspace/CURRENT.md, the October 7 active handoff and 30_experiments/QUEUE.md. At that time the GitHub nightly directory contained only README.md: 01_explore, 02_stress and 03_alternatives had not been committed. This is **not** a synthesis of three finished prior passes; reconcile them if they later appear.
+The prior run reviewed RESEARCH_CONTEXT.md, the three 00_core/ files, 10_workspace/CURRENT.md, the October 7 active handoff and 30_experiments/QUEUE.md. At that time the GitHub nightly directory contained only README.md: 01_explore, 02_stress and 03_alternatives were not visible on `main` (they were saved on separate branches and merged later). This is **not** a synthesis of three finished prior passes; reconcile them if they later appear.
+
+## Daytime recovery and reconciliation — 2026-10-08
+
+The three predecessor reports were merged at 11:54 KST (PRs #1–#3). This partial summary was recovered to `main` at 11:57 KST (`f6cd52d`), followed by queue proposals (`279dc92`). The original missing-input record is preserved above; saving the fallback did not retroactively complete the 07:00 staged run.
+
+Reading all three recovered reports together:
+- Explore's fault-error dimension and Alternatives' q-output lower bound agree: r checks cannot deterministically detect every arbitrary error in a fault subspace of dimension greater than r. This is an exact-field worst-case bound, not a measured PIM fault distribution.
+- Stress corroborates the shared-path cancellation and persistent same-placement retry risks. Extra checks do not fix a coupled error satisfying e_z=C e_y.
+- The surviving comparison remains sparse correction with qualified independent checks versus detection with remap/replay, stripe/known-erasure recovery, and separate stored-weight integrity. Alternatives' storage-integrity candidate is an additional PROPOSAL, not an adopted protection mechanism.
+- EXP-20261008-01 remains the proposed mapping study; EXP-20261008-02 remains the proposed decoder study. Neither runs remapped retry or proves real checksum independence; retry/checkpoint/traffic/storage/FP evaluation remains follow-up work.
+
+All candidates, rankings, parameters and both queue items remain **PROPOSED**. The original nightly sequence remains **PARTIAL**; this addendum closes the document handoff, not the research-validation gaps. See [the audit](../active/2026-10-08_repository_audit.md) for scheduler uncertainty and evidence limits.
 
 ## Most consequential insight
 
