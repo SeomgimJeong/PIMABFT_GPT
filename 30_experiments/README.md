@@ -23,10 +23,24 @@ executions within one campaign get their own timestamped run directories.
 
 - [2026-10-08 MAC-lane propagation and ABFT decoder safety](2026-10-08_mac_lane_abft_safety/README.md)
 - [Research analysis](2026-10-08_mac_lane_abft_safety/ANALYSIS.md)
+- [Completed million-per-class full results](2026-10-08_mac_lane_abft_safety/FULL_RESULTS_2026-10-08.md)
 - [Executed validation report](2026-10-08_mac_lane_abft_safety/VALIDATION_REPORT.md)
 
 Run from that campaign directory with `./run.sh smoke` or `./run.sh validate`.
 Experiment-specific scripts inside `src/` support custom arguments.
+
+## Parallel execution
+
+Edit [core_config.txt](core_config.txt) to set the maximum concurrent simulation
+processes. Put one positive integer in the file, for example `16`. Empty,
+comment-only or missing files select `max(1, available logical CPUs - 1)` using
+the process CPU affinity. Invalid values fail before a run is created.
+
+The October 8 campaign reads this file automatically for all profiles, including
+`./run.sh full`. Experiments run sequentially; independent seed/configuration
+jobs within an experiment run in parallel. The number of jobs can limit actual
+concurrency. Every run records the configuration, actual worker count and job
+commands. Changes to this file apply to the next experiment invocation.
 
 ## Execution and evidence
 
@@ -34,7 +48,8 @@ Proposals alone are not experimental evidence. Heavy server work follows the
 user's daytime instructions. Completed runs must record actual parameters,
 fault/arithmetic assumptions, seed/trials, exact commands, environment, code
 version/source snapshot, outputs and conclusions. Keep negative and interrupted
-runs; incomplete runs do not enter research-result denominators.
+runs unless the user explicitly requests cleanup; record the selection and
+deleted-run provenance. Incomplete runs do not enter research-result denominators.
 
 Never overwrite an earlier run. Large binaries/datasets need not be committed;
 record their local/external locations. Promote research decisions only after

@@ -1,5 +1,11 @@
 # 2026-10-08 실험 분석 — MAC lane 전파와 ABFT 정정 안전성
 
+이 문서는 최초 full/pilot 분석 시점의 기록이다. 최신 million-per-class
+결과는 [FULL_RESULTS_2026-10-08.md](FULL_RESULTS_2026-10-08.md)를 따른다.
+사용자 요청으로 중복 run을 정리했으며, 원래 MAC 직렬 full과 결과가 같은
+parallel full을 보존했다. 삭제한 run의 설정·검증·파일 hash는
+[CLEANUP_2026-10-08.json](CLEANUP_2026-10-08.json)에 기록했다.
+
 **현재 근거는 보호 그룹을 lane의 오류 전파 범위에 맞추고, 제한된 오류만
 정정하며 나머지를 retry로 보내는 방향을 지지한다.** Checksum 2개는 여러
 출력 오류나 checksum 오류에서 잘못된 결과를 승인할 수 있다. Checksum
@@ -11,7 +17,7 @@
 
 ## 1. 분석에 사용한 실행과 분모
 
-- **01:** [full_2026-10-08](runs/EXP-20261008-01_mac_lane_propagation/full_2026-10-08/README.md).
+- **01:** 최초 `full_2026-10-08`과 데이터가 동일한 [보존한 MAC full](runs/EXP-20261008-01_mac_lane_propagation/full_20261008T143722_462288+0900/README.md).
   INT8 GEMV 64×128, INT32 누산, 5 seed × 3 입력 family × 100 tile = 1,500 tile.
   270,000 lane/operation 오류 주입 case를 G=4/8/16/32, r=2/3에서 검사했다.
 - **02:** [pilot_v2_2026-10-08](runs/EXP-20261008-02_decoder_safety/pilot_v2_2026-10-08/README.md).

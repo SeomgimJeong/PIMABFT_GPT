@@ -2,6 +2,11 @@
 
 Current campaign location: `30_experiments/2026-10-08_mac_lane_abft_safety/`.
 See [research analysis](ANALYSIS.md) and [organization/provenance notes](README.md).
+This report records the initial implementation/full/pilot verification. The
+later million-per-class campaign is in [full results](FULL_RESULTS_2026-10-08.md).
+Following the user's cleanup request, links below point to retained equivalent
+data/UBSAN runs. Removed run metadata and hashes are in
+[cleanup records](CLEANUP_2026-10-08.json).
 Historical run manifests/logs retain the original execution paths; they were
 relocated without rewriting their evidence. New runs stay within this campaign.
 
@@ -23,29 +28,30 @@ UndefinedBehaviorSanitizer with failure on the first report. Python 3.10.12
 provides an independent arbitrary-precision model. No dependency installation
 was required; the existing optional Matplotlib installation generated MAC plots.
 
-## Authoritative current runs
+## Initial full/pilot baselines with retained evidence
 
 | Experiment | Executed scope | Evidence |
 |---|---|---|
-| EXP-20261008-01 | Full specified software campaign: 5 seeds × 3 input families × 100 tiles; 270,000 physical fault cases; G=4/8/16/32, r=2/3, S4/S16; 16,200,000 group decisions | [Full run](runs/EXP-20261008-01_mac_lane_propagation/full_2026-10-08/README.md), [analysis](runs/EXP-20261008-01_mac_lane_propagation/full_2026-10-08/analysis.md) |
+| EXP-20261008-01 | Full specified software campaign: 5 seeds × 3 input families × 100 tiles; 270,000 physical fault cases; G=4/8/16/32, r=2/3, S4/S16; 16,200,000 group decisions | [Retained identical-data full run](runs/EXP-20261008-01_mac_lane_propagation/full_20261008T143722_462288+0900/README.md), [analysis](runs/EXP-20261008-01_mac_lane_propagation/full_20261008T143722_462288+0900/analysis.md) |
 | EXP-20261008-02 | Pilot: 1,000 events/class/seed/G/r/field, 3 seeds; 720,000 sampled events + 136 constructed cases; separate 2,362,624 exhaustive GF257/G4 patterns | [Current v2 pilot](runs/EXP-20261008-02_decoder_safety/pilot_v2_2026-10-08/README.md), [analysis](runs/EXP-20261008-02_decoder_safety/pilot_v2_2026-10-08/analysis.md) |
 
-The MAC full engine ran in about **35.23 s** and the decoder current pilot engine
-in **3.60 s**, excluding compilation and independent validation. Exact per-command
-wall/CPU times are in each `manifest.json`. Decoder full sampling at one million
-events/class/config has **not** run. A linear extrapolation of the pilot suggests
-roughly one hour of CPU engine time, with larger position-stratified memory/output
-costs; this is an estimate, not a benchmark or a commitment.
+The original serial MAC full engine ran in **35.23 s** and the retained decoder
+pilot engine in **3.60 s**, excluding compilation and independent validation.
+The retained parallel MAC full ran in **2.70 s**. The original serial manifest
+is preserved in the cleanup record. Million-per-class sampling was unexecuted
+at initial verification; it subsequently completed with 720 million samples and
+99.97 s experiment/merge wall time, as recorded in the full-results report.
 
 Additional saved checks:
 
-- [MAC UBSAN validation](runs/EXP-20261008-01_mac_lane_propagation/validation_2026-10-08/README.md)
-- [MAC 10-tile smoke](runs/EXP-20261008-01_mac_lane_propagation/smoke_2026-10-08/README.md)
-- [Current decoder v2 UBSAN validation](runs/EXP-20261008-02_decoder_safety/validation_v2_2026-10-08/README.md)
+- [Retained MAC UBSAN validation](runs/EXP-20261008-01_mac_lane_propagation/validate_20261008T142920_710360+0900/README.md)
+- [Historical smoke metadata and hashes](CLEANUP_2026-10-08.json)
+- [Retained decoder UBSAN validation](runs/EXP-20261008-02_decoder_safety/validate_20261008T143308_586419+0900/README.md)
 
-Earlier decoder `validation_2026-10-08` and `pilot_2026-10-08` runs remain intact.
-The v2 source adds accepted-wrong **raw checksum/full-codeword** counts; it does
-not change the decoder policy. Use v2 for the fullest metric set.
+Earlier v1 decoder validation/pilot runs were superseded by the fuller v2 metric
+schema and removed during user-requested cleanup. Their shared results.csv
+columns were verified identical to v2 before removal. The v2 source adds
+accepted-wrong **raw checksum/full-codeword** counts without changing decoder policy.
 
 ## Software validation outcomes
 

@@ -12,7 +12,7 @@
   ORGANIZATION.json
   run.sh
   src/                 C++ 모델, Python 검증기, 공통 코드
-  runs/                모든 실행 결과·로그·소스 사본·binary
+  runs/                보존한 실행 결과·로그·소스 사본·binary
   analysis/            분석 재현 script, 요약 CSV, 그림
 ```
 
@@ -52,9 +52,14 @@ python3 analysis/analyze.py --latest-full
 전수 검사와 클래스/config/seed별 백만 회, 총 7억 2천만 회 sampling을 완료했다.
 모델은 정수·유한체이며 FP8, 실제 retry 및 hardware 비용 모델은 아직 없다.
 
+사용자 요청으로 반복 테스트를 정리해 run 19개 중 5개를 남겼다.
+최신 full 2개, UBSAN validation 2개와 pilot/full 비교용 decoder v2 pilot
+1개다. 목록과 삭제 기록은 [runs/README.md](runs/README.md),
+[CLEANUP_2026-10-08.json](CLEANUP_2026-10-08.json)에 있다.
+
 실행별 `analysis.md`는 `run.sh`가 자동 생성한다. 두 실험의 종합 연구
 해석과 pilot/full 비교는 별도 검토 결과다. 인수 없는 `python3 analysis/analyze.py`는
-기존 MAC 직렬 full/decoder v2 pilot 기반 요약을 재생성한다.
+기존 MAC과 동일한 parallel full/decoder v2 pilot 기반 요약을 재생성한다.
 
 ## 이동과 원본 보존
 
@@ -68,9 +73,10 @@ python3 analysis/analyze.py --latest-full
 `src/common/audit_run.py`는 이동된 binary 위치를 해석해 재현할 수 있다.
 
 `smoke_20261008T135813_132240+0900`은 manifest에 RUNNING이 남았지만 이동 시점에
-관련 process가 없었고 완료 결과가 없다. 원본을 보존하고 연구 분석에서 제외한다.
-다른 완료된 smoke 재실행은 동일 실험의 재현 기록으로 보관하며,
-주요 full/pilot에 합산하여 독립 시행 수를 부풀리지 않는다.
+관련 process가 없었고 완료 결과도 없었다. 이동 당시 원본을 보존한 뒤,
+이번 사용자 요청에 따라 다른 중복/구버전 테스트와 함께 삭제했다.
+삭제한 실행의 설정·검증 기록·파일 hash는 cleanup JSON에 남겼다.
+기존 이동 검증 기록은 당시 상태를 기록하며 현재 run 목록은 `runs/README.md`를 따른다.
 
 이동 후 campaign의 `./run.sh validate`로 두 실험의 UBSAN·독립 검증·소규모
 실행을 다시 통과했다. 기존 decoder pilot을 현재 위치에서 재실행한 CSV/JSONL도

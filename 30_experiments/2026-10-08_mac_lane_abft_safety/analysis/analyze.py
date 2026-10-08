@@ -10,7 +10,7 @@ from pathlib import Path
 
 CAMPAIGN = Path(__file__).resolve().parent.parent
 OUT = CAMPAIGN / "analysis"
-MAC = CAMPAIGN / "runs/EXP-20261008-01_mac_lane_propagation/full_2026-10-08"
+MAC = CAMPAIGN / "runs/EXP-20261008-01_mac_lane_propagation/full_20261008T143722_462288+0900"
 DEC = CAMPAIGN / "runs/EXP-20261008-02_decoder_safety/pilot_v2_2026-10-08"
 MAC_COUNTS = ("groups", "q0", "q1", "q2", "q3plus", "CE", "DUE", "SDC",
               "wrong_accepted_correction", "cases", "data_clean_cases", "injection_no_effect_cases")

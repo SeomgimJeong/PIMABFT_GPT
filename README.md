@@ -1,6 +1,12 @@
-# PIMABFT_GPT
+# PIM_ABFT_Working
 
 Research workspace for the PIEC project.
+
+## Repository
+
+The active GitHub repository is [scalable-arch/PIM_ABFT_Working](https://github.com/scalable-arch/PIM_ABFT_Working). Authorized uploads target its `main` branch. The Linux working directory remains `/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT`; its `origin` points to this repository.
+
+Merged `position_results.csv` files under `30_experiments/**/runs/<experiment>/<run>/` are tracked with Git LFS so full experiment results can exceed GitHub's regular-file size limit. Install Git LFS before cloning or pulling this repository, then run `git lfs install` and `git lfs pull` to obtain the full CSV contents. Existing build-directory and Python-cache exclusions remain in effect.
 
 ## Core loop
 This repository is organized around a day/night research loop with a weekly professor-meeting checkpoint and a separate heavy-experiment execution path.

@@ -27,7 +27,7 @@ constructed 검증은 설정마다 한 번, exhaustive 검증은 전체 실행�
 | 실제 실행 | 설정 worker | 작업 수 | 실행 pool 크기 | 관측 최대 실행 작업 |
 |---|---:|---:|---:|---:|
 | [MAC auto validate](runs/EXP-20261008-01_mac_lane_propagation/validate_20261008T142920_710360+0900/README.md) | 63 | 3 | 3 | 3 |
-| [Decoder auto validate](runs/EXP-20261008-02_decoder_safety/validate_20261008T142933_716872+0900/README.md) | 63 | 33 | 33 | 20 |
+| [Decoder auto validate 기록](CLEANUP_2026-10-08.json) | 63 | 33 | 33 | 20 |
 | [Decoder configured validate](runs/EXP-20261008-02_decoder_safety/validate_20261008T143308_586419+0900/README.md) | 4 | 33 | 4 | 4 |
 
 짧은 validation 작업은 pool을 채우기 전에 끝날 수 있으므로 실제 관측 수는
@@ -38,6 +38,9 @@ pool 크기보다 작을 수 있다. Decoder validate의 denominator는 sampled
 기계 판독용 기록과 최종 test source hash는
 [PARALLEL_VALIDATION.json](PARALLEL_VALIDATION.json)에 저장했다.
 각 실행의 source snapshot/hash는 실제 실행 버전을 별도로 기록한다.
+사용자 요청으로 중복 run을 정리했다. Decoder auto validate는 configured
+validate와 결과 CSV/JSONL가 같아 삭제했고, manifest/config/validation/
+parallel/replay 기록과 파일 hash를 cleanup JSON에 보존했다.
 
 ```bash
 python3 tests/test_parallel.py
