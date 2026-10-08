@@ -4,6 +4,10 @@ This file is the compact bridge between daytime discussion and nightly research.
 
 **Last checked:** 2026-10-08 (Asia/Seoul). Final design proposals remain unconfirmed; execution status is tracked in the experiment queue.
 
+## User operating rule — GitHub saving
+
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal following the necessary discussion. When recording would help avoid forgetting, ask and wait for approval. Direct writes to main are the destination for authorized work, not blanket permission. Prior scheduled-task authorization applies only to its stated scope. See `AGENT_WORKFLOW.md` and `RESEARCH_CONTEXT.md` for the project rule.
+
 ## Active research question
 Independent exploration: under the currently confirmed PIEC scope, what reliability architecture/code organization best supports safe correction of correctable PIM faults—especially a full MAC-lane fault—while sending uncertain/uncorrectable cases to retry?
 

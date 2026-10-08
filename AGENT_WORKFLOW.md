@@ -2,10 +2,19 @@
 
 This repository separates confirmed state, high-churn exploration, evidence, meeting/feedback material, and heavy server experiments.
 
+## GitHub write authorization — user instruction, 2026-10-08
+
+- Upload or update ideas, analyses, research notes, proposals, handoffs, or experiment plans on GitHub only when the user explicitly requests that saving operation, or explicitly accepts a concrete saving proposal after the necessary discussion.
+- A request to review, explain, compare, or discuss an idea does not authorize a GitHub upload. Marking a draft PROPOSED does not authorize saving it either.
+- When a useful decision or discussion may otherwise be forgotten, finish the necessary discussion, briefly identify the content/files to save, and ask whether to upload them. Wait for affirmative approval; silence, general interest in the idea, and approval of the research direction are not approval to upload.
+- The rule to write directly to main describes the destination for authorized writes; it is not blanket permission to record every conversation.
+- Existing explicit authorization applies only to its stated task/output scope. Do not extend authorization for scheduled nightly outputs to new daytime ideas or notes.
+- Every storage, promotion, CURRENT update, queue update, or archival instruction below is subject to this authorization rule. A new explicit request that includes those updates already supplies approval within that scope.
+
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
-2. Put meaningful ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.
-3. Update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, relevant meeting/feedback, or next-night priority changes.
+2. After the user requests or approves GitHub saving, put the authorized ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.
+3. Within the authorized saving scope, update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, relevant meeting/feedback, or next-night priority changes.
 4. Promote only explicit user decisions or verified results to `RESEARCH_CONTEXT.md` and `00_core/`.
 5. Move reusable, sufficiently mature design material to `20_design/`; reproducible experiments belong in `30_experiments/`.
 6. `40_paper/` is only a paper-direction lens during exploration, not a fixed manuscript structure.
@@ -27,7 +36,7 @@ The four passes form a self-review loop rather than four repetitions of the same
 
 ### GitHub saving and failure handling
 
-- Read and write `main` directly. The user explicitly requested this on 2026-10-08; do not create a fallback branch merely because a write fails.
+- For writes authorized under the rule above, read and write `main` directly. The user explicitly requested this on 2026-10-08; do not create a fallback branch merely because a write fails.
 - Save the dated report, record its resulting commit, and read it back from `main`. A generated file, declared permission, or commit on another branch is not a successful main handoff.
 - Before updating an existing file, read its current blob SHA. For a multi-file commit, preserve the current tree and update `main` without force, using its expected head; re-read and reconcile if the head changed.
 - If saving fails, retain a recoverable copy where available and report the exact failed operation and unverified files. Do not report the report/queue as saved, completed, or reviewed by a later pass.
