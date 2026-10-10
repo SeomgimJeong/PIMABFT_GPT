@@ -443,3 +443,173 @@ Gate Stage B on clean correctness, reproduced analytical witnesses, truthful tra
 - results.csv and metrics.json stratified by method, h, coefficient draw, fault class/map/persistence and policy; explicit intended-output, byte-restoration and actual-use columns.
 - reference_and_check_cost.md: byte/MAC/metadata/quarantine/staging/fallback ledger and physical feasibility assumptions; analysis.md with retained counterexamples, decision table and reproducible compact figure if useful.
 - Keep all failure/uncovered fixtures and stopped-run denominators. Retain compact trace witnesses; externally reference large per-operation traces if needed. These future output paths are not completed results.
+
+
+---
+
+## 2026-10-11 synthesis — current-scope reconciliation
+
+The [October 10 CURRENT disposition](../10_workspace/CURRENT.md#daytime-disposition-of-earlier-nightly-work--2026-10-10) supersedes historical HIGH priorities: EXP-20261009-01 is retained for realistic MAC revision; EXP-20261009-02 is narrowed/deferred; EXP-20261010-01 is STOP IN CURRENT SCOPE. Preserve their original bodies and formal PROPOSED statuses. No selector/identity campaign is made a dependency of the new W/R-cell/MAC jobs. EXP-20261008-01/02 remain DONE within their original models; 08-03 remains user-DEFERRED. Nothing below authorizes execution or selects an FP profile/architecture.
+
+### EXP-20261011-01 — Single-cell local repair, recurrence and audit cadence
+
+- **Status:** PROPOSED — not approved, implemented or executed by this nightly pass.
+- **Priority:** HIGH — establish actual narrow storage repair and completed retry.
+- **Proposed by:** 2026-10-11 04 Synthesis/Experiment Planner.
+- **Decision question:** Can independent local W/R reconstruction restore one raw bit without corrupting healthy storage on MAC-only alarms, and when do full audit, odd locator or epoch audits justify their traffic and recovery cost?
+- **Why now:** Exact column repair survived tonight's Stress, but output correction, repair entry, storage restoration and recurring-failure progress remain different obligations.
+- **Executor:** VS Code Codex @ Linux server, only after explicit daytime approval.
+- **Estimated resource/runtime:** CPU-only exact scaffold; implementation/runtime unknown. Planning target <2 GiB RAM, <100 MiB compact artifacts, at most 10 minutes measured campaign time and at most 4 workers within existing server concurrency. Start the deterministic gate; stop/report partial denominators on timeout without silently reducing the declared matrix.
+- **Dependencies:** Raw signed-bit storage model; exact independent audit/write/readback model; bounded task/repair/reset/retry engine and independently implemented classifier. No selected physical read/write granularity or existing repair implementation is assumed. Existing campaign evidence may guide invariants; no broad integrity guard, selector job or FP study is a prerequisite.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-11_04_summary_single_cell_mac_footprint.md), tonight's [Explore](../10_workspace/nightly/2026-10-11_01_explore_single_cell_checksum_repair.md) and [Stress](../10_workspace/nightly/2026-10-11_02_stress_single_cell_repair_boundaries.md), [confirmed cell scope](../10_workspace/active/2026-10-10_fault_model_cell_scope.md).
+
+#### Exact configuration
+
+- One protected group, m=G=4, C rows (1,1,1,1),(1,2,3,4), r=2. A=[W;R], H=[C|-I2]; R=CW generated from intended W before any exposure. Store W as full-range signed INT8 [-128,127] and R as signed INT16; do not clamp corrupted values or regenerate R from damaged W.
+- K=64 deterministic gate; K=128 matched follow-up. All task/probe products and accumulators signed INT32; verifier/column syndromes and independent classification INT64/arbitrary precision, with explicit bounds including corrupted R16 sign bits. Raw R absolute value after corruption can reach32768; at K=128,x in[-128,127], even a conservative sum bound is536870912, within INT32. Use widened verification for C*y and subtraction.
+- T=0 is the exact numerical reference, not the user's FP threshold. Ordinary task residual s=C*y-z comes from actual consumed damaged W/R and healthy compute in cell-only cases. No ideal R oracle bypasses checksum execution.
+- Healthy shared x, metadata, normal addressing, writes and authoritative audit arithmetic; these are the initial boundary with physical implementation OPEN. The storage audit must use an independent healthy path, not a suspected MAC lane.
+- Retain pristine intended images only in a separate hidden classifier. Runtime local reconstruction uses code equations and received raw bytes, not classifier equality. No hidden gold may trigger an alarm/scan, select a cell or authorize a write. Any optional original reload would be a separate charged comparator, not silently built into this job.
+
+#### Fault location, polarity and persistence
+
+- Primary: exactly one targeted physical storage bit in W8/R16 after correct encoding. Include every W/R bit, including sign bits; decode the changed raw pattern. This is raw storage before OD-ECC, with no post-ECC fault mixture.
+- Run separate fixed direction d=0 (1->0 when charged) and d=1 (0->1 when charged). An exposure sets that selected bit to d; it does nothing if already d. Never XOR on a read, redraw location on retry or describe the direction split as a measured 50:50 LPDDR6 mixture.
+- Independent trial starts with intended W/R. Within an episode the same cell/direction and corrupted bytes persist across reads/tasks until a real corrective write. One-time initiation has no renewed exposure.
+- Recurrence cases introduce a named renewed exposure at the same cell after a correct rewrite: (RB) before fresh readback; (USE) after verified column/readback before retry operand read; (LATER) after successful recovered task before later reuse. Exposure event is conditional on a write/success actually occurring; log N/A when a method never reaches that stage.
+- Separate epoch timing controls inject before pre-audit, during the first task, immediately before the chosen operand's MAC read, after the final epoch MAC before post-audit, and immediately after that word's post-audit read. No repair/re-encode may erase evidence between epoch MACs and post-audit. No calibrated retention duration/rate is inferred.
+- Recurrence is not permanent stuck-at storage. No address/control, shared-x mutation, burst, RowHammer or cell+MAC overlap is added.
+- A secondary two-cell witness is retained only as a boundary test: intended W=(0,2,2,0),R=(4,10); set W1 bit2 and R0 bit1 to1, giving W=(4,2,2,0),R=(6,10). A one-cell decoder can return wrong W=(4,0,2,0) with valid checks. It is excluded from primary single-bit success denominators and imposes no automatic two-bit guarantee.
+
+#### Matched methods and write authority
+
+- **M0 output-only:** decode the exact runtime augmented singleton direction and correct the corresponding result buffer, recheck H and use/abstain under that stated single-cell compute-healthy model. Never write W/R. If the runtime residual is zero, accept the task without oracle-triggered repair; report latent damaged storage. A correction is not storage restoration.
+- **M1 residual-triggered full audit:** on the first nonzero task residual, hold/discard outputs, scan all K columns through the independent audit. Require exactly one nonzero syndrome with a unique H direction, delta=+/-2^b inside the word width, reconstructed value in range and subtraction equal to raw bit reversal. A completely clean audit authorizes no storage write.
+- **M2 odd locator plus candidate audit:** on the same ordinary alarm, reset diagnostic accumulators and run p=max(1,ceil(log_64 K)) probes x_j^(q)=2*(floor(j/64^q) mod64)+1. Decode odd factors and binary exponent to suggest t,j,b, retaining one consistent cell across probes. Before writing, independently read all six candidate-column symbols and require agreement with the full raw decoder. Invalid/clean/mismatched diagnosis abstains; do not use the probe result alone as authority. Count every probe dot and movement.
+- **M3 pre/post epoch audit:** E={1,4}; retain E original inputs and tentative outputs. Full trusted column-code audit before computation; on a supported fault, validated local repair/readback may precede task execution. After the last epoch MAC, run a complete post-audit before release. If post-audit finds corruption, discard the whole tentative epoch even if repair succeeds; reset and replay. A mutation after a word's post-audit read cannot affect already completed MACs but matters on the next pre-audit/reuse.
+- For M1/M2/M3, repair only the uniquely decoded W8 or R16 logical word; fresh raw word readback plus complete candidate-column verification precedes reset/retry. Preserve all unaffected bytes. Model physical read/write units of 1 logical word and aligned16-byte units as two explicit software granularity comparators; for the latter capture/preserve/check the full16-byte unit. The 16-byte choice is illustrative, not an LPDDR6 command.
+- Serialize payload as row-major W bytes followed by row-major little-endian R16 bytes; logical word offset determines aligned16-byte unit. Word and unit access traffic is counted exactly; column gather addresses are logged. A rewrite crossing no word boundary still requires full physical-unit handling in the16-byte model.
+- At most one corrective word rewrite and one computation retry per failed task/epoch. Reset every affected data/check accumulator and partial, retain original inputs and discard prior tentative outputs. No adding a new GEMV onto old accumulators. Readback failure, second alarm/audit failure or exhausted budget terminates safely as DUE/uncertain. Correct current output with still-damaged storage is a separate M0/latent outcome.
+- An episode ending without an alarm/mandatory audit remains unswept; no hidden repair is added. On later reuse keep the same state and budget accounting; a new independent trial is explicitly reset to original, never quietly treated as healing.
+
+#### Trials and deterministic gates
+
+1. Small clean, sign-bit and recurrence receipts: all H pair determinants; original -128 and received sign flips; R16 bit15 corruption; read/read persistence; rewrite without exposure; recurrence at RB/USE/LATER; accumulator-reset controls. Every clean method must return exact outputs and make no writes.
+2. K=64 fixed W_ij=((71*i+13*j) mod256)-128 for i=0..3,j=0..63, R=CW. Target bit locations=4*64*8+2*64*16=4096. Enumerate all locations with both fixed directions:8192 exposure cases,4096 manifested mutations for this image across the two separate controlled direction runs.
+   - Normal inputs: all1, one-hot column0/value1, all0. Matched M0/M1/M2/M3(E=1) and both write-granularity models. Record the explicit matrix/denominators; different policies/granularities are matched repetitions, not independent physical trials.
+   - Initial exposure precedes the first task (or M3 pre-audit). One-time storage remains across three reads and later reuse with the same input; no repeat exposure.
+3. Recurrence subset: every bit of all six augmented rows at columns {0,31,63} =192 locations, both directions, task inputs all1 and one-hot column0, all four methods (M3 E=1), RB/USE/LATER and both granularity models. Include inactive exposures and unreachable event labels explicitly.
+4. Epoch E=4 controls use the same192 locations/directions and four timing cuts above, task-input sequence [all1,one-hot0,all0,alternating+1/-1], M3 only, both granularities. On post-failure replay the same original sequence within the one-attempt budget.
+5. Separate MAC-only clean-storage controls: K=1 W=(2,0,0,0),x=1, invert the row1 product sign at its sole operation, giving delta=-4; and Stress's balanced L0 multiplier-zero W=(3,-1,0,0),R=(2,1). Independent full/candidate audit must remain zero and make no W/R writes. A transient may complete after one reset/retry; a persistent balanced MAC proxy need not recover and cannot inherit the cell guarantee. No simultaneous cell initiation.
+6. Follow-up only after gates: five master seeds {20261011,20261012,20261013,20261014,20261015}, two K=128 fixtures per seed =10 fixtures. W and normal x uniformly drawn integers[-128,127]. Choose128 distinct targeted bit coordinates uniformly without replacement from8192 total per fixture; for each run both fixed directions, M0/M1/M2/M3(E=1,4), both granularities and the one-time case. Recurrence is restricted to the deterministic subset, not scaled into random timing.
+   - RNG: Python random.Random seeded by SHA256 of interpolated UTF-8 "EXP-20261011-01|fixture|<master_seed>|<fixture_index>", big-endian integer. Generate row-major W then x using randrange(-128,128); separate selection stream uses the same schema with "|locations" suffix and sample(range(8192),128). Record Python version, raw fixtures and hashes; selected coordinate order is W row,j,bit followed by R row,j,bit.
+- This is bounded enumeration/small fixture coverage, not a hardware error-rate or heavy Monte Carlo campaign. Stop after a supported implementation error or explicit time budget; preserve failed fixtures and exact partial counts.
+
+#### Metrics and decision criteria
+
+- Per W/R and bit/direction: exposed cell, manifested mutation, output effect/masking, initial numerical alarm, audit trigger, decoded row/column/bit/delta, correct output versus accepted wrong output, wrong accepted correction, damaged storage remaining, exact rewrite/readback/column restoration.
+- Retry requested/performed/completed; reset completeness, recurrence/exposure ordering, repeated failure, safe terminal DUE and unreachable events; later-input output/storage status. Do not count a failed repair or alarm as CE, restoration or successful retry.
+- Clean false recovery/rejection and MAC-only W/R writes; audit/probe disagreement; bytes read/written by method and physical unit, probe products, audit integer operations, retained E-input/output/checkpoint capacity and measured software time. A full G4 audit is8K payload bytes before physical gather overhead; a candidate column is8 logical bytes; probes still read the group and do6K dot terms each. Charge all R16 execution work.
+- Primary pass: zero misrepair for supported stable snapshots, exact decoded/restored raw word whenever authoritative repair is performed, zero MAC-only storage writes, zero clean false recovery, no wrong output publication in the supported cell-only exact policy. The separate MAC controls may expose unqualified compute recovery; their required invariant here is no healthy-storage write. Inactive/zero-activation no-alarm cases remain visible and may leave damaged storage; do not label them repaired or as output SDC.
+- Recurrence contract: correct write can restore current bytes; renewed exposure may defeat progress. Require correct bounded recovery or explicit safe exhaustion for the named event sequence. A recurrence after readback is new corruption, not failure of the previous snapshot proof.
+- If M2 cannot beat M1 in total constrained-path movement/work at equal supported correctness, drop the locator as the baseline accelerator. If M3 prevents latent/epoch publication at acceptable counted cost, retain cadence for later hardware evaluation; no cadence is selected solely from a zero-error fixture.
+- Any supported raw misrepair, stale accumulator replay or healthy-storage MAC write rejects the implementation. Secondary two-cell escapes delimit the bound. No FP8 correction/quality claim or native area/energy/latency follows.
+
+#### Required outputs
+
+- Run directory: 30_experiments/2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-01_cell_repair_epochs/<unique-run-id>/.
+- README.md with source main commit, actual commands/runtime/environment/resources and gate/partial-run status; config.json with exact matrix and RNG; seed_fixtures.json and independent validator/source hashes.
+- cell_event_trace.jsonl with selected raw bit/state, exposure/write/read/audit/reset/retry/publication events; witness_cases.json including all negative controls.
+- results.csv and metrics.json stratified by object/bit/direction/manifestation/input/method/epoch/granularity/event; separate output-correction, storage-restoration and repeated-failure columns.
+- audit_and_repair_cost.md with logical/physical bytes, probes, buffering and assumptions; analysis.md with retained failures and decision table. Preserve incomplete denominators and externally reference excessive traces. Future output paths are not executed results.
+
+
+### EXP-20261011-02 — Spatial MAC containment including widened checksum planes
+
+- **Status:** PROPOSED — not approved, implemented or executed by this nightly pass.
+- **Priority:** HIGH — principal next-day mapping/precision review.
+- **Proposed by:** 2026-10-11 04 Synthesis/Experiment Planner.
+- **Decision question:** Can G4 remote or G2 local ownership keep one confined faulty MAC lane inside one augmented symbol per codeword when checks execute on faultable lanes, including widened operand decomposition, and what work/traffic does that require?
+- **Why now:** Balanced G4 accepts wrong singleton corrections under one MAC fault; spatial Alternatives supplies a conditional one-pass route, but a shared checksum-plane lane can invalidate it.
+- **Executor:** VS Code Codex @ Linux server after explicit daytime approval.
+- **Estimated resource/runtime:** CPU-only operation model, implementation/runtime unknown; target <2 GiB RAM and <100 MiB compact artifacts, at most10 minutes campaign time, at most4 workers and within existing server concurrency. Deterministic trace/certificate gate before bounded matched fixtures. Stop with explicit partial matrix/counts on timeout or a supported correctness failure.
+- **Dependencies:** Exact operation engine with faultable data AND checksum products/accumulators; independent singleton decoder and arbitrary-precision classifier; explicit lane/plane ownership and transfer ledger. Remote dispatch, raw R16/native mixed-width multiply, trustworthy combine/verifier/result repair and physical LPDDR6 commands are not established capabilities. No selector/source-integrity job is required.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-11_04_summary_single_cell_mac_footprint.md), [Stress](../10_workspace/nightly/2026-10-11_02_stress_single_cell_repair_boundaries.md), [Alternatives](../10_workspace/nightly/2026-10-11_03_alternatives_hybrid_checksums_lane_mapping.md). EXP-20261009-01 remains retained for revision; this focused spatial/width test is an alternative evidence path, not approval of its larger temporal campaign.
+
+#### Arithmetic, groups and precision
+
+- Intended W8(8xK) and x8(K) use full signed INT8 [-128,127]. K=1 deterministic witnesses and K=64 matched campaign. Encode numerical R=CW before injection and retain it signed INT16. No storage bit is injected in this MAC-only job.
+- G4 has two groups with C=(1,1,1,1),(1,2,3,4); G2 has four groups with C=(1,1),(1,2). Use local j=1..G, r=2, H=[C|-I2] for each codeword. All H columns must be pairwise nonproportional; compute their determinants independently.
+- Raw dot outputs/accumulators signed INT32. Fault-free G4 checksum absolute bound at K=64 is10*128*64*128=10485760. Use signed INT64 for projection/syndrome/repair/combine and independent arbitrary-precision classification; stuck high-bit faults may create full-range INT32 outputs and must not overflow the verifier.
+- P8 combined checksum observations and repair buffers are INT64; only plane-dot outputs are INT32. Corrected clean checksum values must return to their stated clean ranges.
+- Define all accumulator wraps explicitly as signed decoding of low32 bits after an update. Forced bits apply to raw32 bits before signed decoding. No undefined signed overflow or saturation is introduced. Corrected results must satisfy exact equations/ranges; whole-word original output, not only field residue, is the target. T=0 is the integer reference, not a selected FP threshold.
+- Healthy x, original encoding/storage, metadata, normal addressing, combine/checker arithmetic and retained result buffers under the current boundary. A complete hardware ownership ledger must state these assumptions rather than claiming they are implemented/protected.
+
+#### Complete matched placement
+
+Use two illustrative PUs with four lanes each. Do not infer native remote routing from software ownership.
+
+- **B4 balanced control:** each PU computes one G4 data group and its own direct checks. Local L0 owns y1,z0; L1 y2,z1; L2 y3; L3 y4. A lane can damage two same-group coordinates. The naive decoder is deliberately evaluated as a rejection control, without granting it a one-symbol certificate.
+- **R4 ring candidate:** PU q's lanes L0..L3 own its group's y1..y4. The same PU L0 owns predecessor group(q-1 mod2)'s z0 and L1 owns that group's z1. No lane owns both data and a check of the same group.
+- **L2 local candidate:** each PU handles two G2 groups sequentially. For every group, L0=y1,L1=y2,L2=z0,L3=z1. One persistent lane may affect multiple groups over time but only one coordinate of each.
+- Execute data dots in increasing global row order, then direct checksum dots in increasing group/check/plane order. Within each dot use k increasing and reset its own accumulator. Serialize dots assigned to the same physical lane. Record every reset, operand/product, update, combine and result-buffer write with group/coordinate ownership.
+- Trace **support** from each physical injection site to every final augmented coordinate, including propagation through a combined widened check. For R4/L2 require worst-case structural support size <=1 per group for every modeled lane, not merely observed wrong-symbol count on a zero-product fixture. B4 is intentionally uncertified. No cosmetic result-label permutation is a valid remap.
+
+#### Widened checksum execution comparators
+
+1. **N16 hypothetical native:** multiply signed R16 by signed x8 directly with widened product and INT32 dot. R dot uses its assigned lane; this is a software mixed-width reference, not a known native FP8-PIM instruction.
+2. **P8 signed-byte planes:** for each clean R value compute h=floor((R+128)/256) and l=R-256*h, so l in[-128,127]; G4 clean R in[-1280,1270] gives h in[-5,5]. Store/derive the exact signed8 pair; compute z_l=sum l*x and z_h=sum h*x in separate INT32 dots, then combine z=z_l+256*z_h in trusted INT64. Validate exact clean decomposition for every coefficient.
+   - In the **contained** P8 schedule both planes of a checksum stay on its original assigned lane, even across reset phases. Their error can change one check coordinate; it cannot spread to its sibling check. Charge two dots/check and the combine.
+   - P8 is only for clean R in this MAC-only job. It does not cover all raw corrupted R16 patterns: e.g.32767 requires h=128, outside signed8. Do not extend this encoding to EXP-20261011-01 cell faults without resolving that boundary.
+3. **P8-leak negative control:** R4 placement labels unchanged, but the successor PU's L0 computes both z0 low and z1 low planes of the predecessor; high planes retain their original lanes. One L0 fault can now damage two checks in one codeword. Certificate must reject it even before sampled outcomes.
+- Direct ordinary z must come from these faultable products, never from a healthy recomputed oracle. Combine/projection/repair are independent healthy controller operations in the proposed boundary; certify/charge their required path separately.
+- For8 data rows, N16 G4 uses12 dots versus L2's16; contained P8 uses16 versus L2's24. The apparent G2 logical-work premium changes from33.3% to50% with this decomposition. These are term/dot counts, not cycles. Storage: G4 R16 is8K checksum bytes beside8K W bytes; G2 R16 is16K beside8K W bytes, before packing/placement. Do not equate these with reusable OD-ECC capacity.
+
+#### MAC fault catalogue, location and persistence
+
+These are explicit operation-level proxies requiring daytime review; no claim that the catalogue is a measured LPDDR6 distribution or covers every full-lane failure.
+
+- Persistent multiplier output stuck0 and product sign inversion: apply to every product performed on the selected physical PU/lane across all its data/check/plane dots, initial execution and same-path retry.
+- Persistent accumulator bit stuck0/stuck1 for bits {0,8,30}: force the chosen raw bit after reset and after every update for each dot on that lane. The same bit/mode persists across resets; a reset is not healing. This is a MAC accumulator defect, not permanent DRAM cell initiation.
+- Transient product sign inversion: exactly one explicitly enumerated physical product operation, then stop injection. Enumerate k={0,floor(K/2),K-1} in each dot owned by the selected lane, deduplicating k for K=1; each chosen event is a separate trial, never a flip in every dot at once.
+- Enumerate all8 lanes,8 persistent modes (2 product plus6 accumulator), both width models and all three placements; additionally P8-leak under the same modes. No overlapping lane faults or simultaneous cell errors.
+- Log zero-effect/inactive faults separately. Retain the same intended W/R/x for all matched cases; begin a new independent case from clean accumulators/results. Retry uses the same persistent lane mode or an ended transient.
+
+#### Decoder, audit and completed recovery
+
+- Exact runtime singleton decoder: if s=0, accept the observed codeword; else enumerate six/four H directions and the exact nonzero amplitude. Require exactly one direction, reconstruct the augmented result by subtracting its error, and verify H on the repaired result. Runtime acceptance cannot consult hidden original outputs.
+- R4/L2 may authorize this correction only with a valid offline structural footprint certificate and the stated arithmetic/resources. B4/P8-leak execute the same naive rule as explicitly unsafe controls; record their wrong acceptance instead of presenting it as supported CE.
+- Runtime checksum correction edits z in the retained result buffer, not stored R. Storage audit is independent and clean in these trials; log any W/R write as an implementation error.
+- If decoder abstains, reset every affected data/check/plane accumulator and partial, then retry the entire affected group once from original x on the same placement. Persistent defects remain; failure after that attempt is explicit DUE. No hidden classifier-triggered retry after s=0/accepted miscorrection.
+- R4/L2 goal is actual correct result publication, including correctly reconstructed checksum results where they are retained. Universal abstention fails the supported recovery objective even if it prevents SDC. Keep original-data correctness, whole augmented-word correctness and retry completion separate.
+
+#### Deterministic gate and matched trials
+
+- Reproduce Stress B4 multiplier-zero W=(3,-1,0,0),x=1,R=(2,1): y=(0,-1,0,0),z=(0,1),s=(-1,-3), wrong accepted y=(0,-1,1,0).
+- Reproduce B4 zero W/x=1 with L0 accumulator bit0 stuck1: y=(1,0,0,0),z=(1,0),s=(0,1); naive checksum correction accepts wrong data. R4/L2 must recover the intended augmented words when properly contained.
+- R4 deterministic two-group fixture: W groups(3,-1,0,0) and(2,5,-2,1),x=1, all8 lanes/modes/N16/P8; include clean all-zero and signed-extreme fixtures. Verify trace support, resets and direct-check execution with an independently written decoder/classifier.
+- **Required P8-leak witness:** predecessor group W=(1,0,0,0), own/successor group zero,x=1; successor L0 multiplier-zero affects both predecessor low checks. Its y=(1,0,0,0),z=(0,0),s=(1,1) leads to wrong accepted all-zero data. A passing structural certificate for this layout is itself a gate failure.
+- Inspect all clean R coefficient decompositions and integer bounds; do not implement a plane width that silently cannot represent its clean values. Validate exact clean equivalence of N16/P8.
+- Follow-up gate: all clean outputs exact; certified R4/L2 have zero wrong original data/augmented-word publication and no unnecessary abstention on supported deterministic faults; B4/P8-leak negative witnesses reproduce. Keep scope labels explicit. Stop on a supported implementation/certificate error.
+- Matched K=64 campaign: master seeds {20261011,20261012,20261013,20261014,20261015}, two tiles/seed per input family =30 fixtures. Families U: uniform W/x[-128,127]; O: uniform W and x one-hot at(master_seed+tile_index) mod64 with nonzero value uniformly drawn[-128,127]; H: uniform W and x all127.
+- RNG Python random.Random seeded from SHA256 big-endian integer of interpolated UTF-8 "EXP-20261011-02|<master_seed>|<family>|<tile_index>". Draw row-major W using randrange(-128,128); U draws x next, O redraws its single value only on0, H consumes no x random draws. Record Python version, raw fixture hashes and all fault events.
+- For each fixture/config run all8 lanes/8 persistent modes and the enumerated distinct transient events. Trials are this explicit finite matrix; placement/width repeats are paired fixtures, not independent hardware samples. Include clean run per fixture/config. No Monte Carlo extension or extra catalogue without further review.
+
+#### Metrics, criteria and decisions
+
+- Structural support certificate, observed bad augmented-symbol counts/group and trace-linked changed products/accumulators; ordinary residual, initial alarm/zero-alarm wrong word, decoder location/delta, exact data and full-result CE, wrong accepted correction/SDC, abstention and DUE.
+- Requested/completed retry and repeated failure, clean false correction, unchanged stored W/R, zero-effect faults and correct-only-checksum repairs separately. No cell-repair credit for a corrected runtime z.
+- Count dots/plane MACs/reset/combines/verifier work, R/x placement/copy/stream bytes, returned z bytes, physical PU/lane phases and retained results. Model remote-R placement and streaming as distinct ledger scenarios; count all bytes instead of inferring bandwidth/overlap. Record software runtime and unresolved native command/width/ownership feasibility.
+- Supported R4/L2 pass: every modeled single confined lane structurally affects <=1 augmented coordinate/group, all effectful supported exact cases publish the original data/whole word, zero clean false correction and zero storage writes. Any certified wrong publication, missed dirty check, verifier overflow or unlogged plane sharing rejects the certificate/implementation.
+- B4/P8-leak expected escapes reject those unconditional correction claims, not narrower cell theorems. Observed zero bad-symbol count cannot replace a structural worst-case certificate.
+- Prefer R4 only if real remote placement/operand width/traffic can support its certificate; prefer L2 only if simpler local support justifies measured work/capacity premium. If neither is realizable, retain MAC recovery as OPEN and revisit the scoped temporal proposal; do not declare the original hardware target solved.
+- Exact software success does not select FP8 precision/group, validate one generous T, quantify task-quality harm, establish complete physical full-lane coverage, or measure native latency/area/energy.
+
+#### Required outputs
+
+- Run directory: 30_experiments/2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-02_spatial_mac_planes/<unique-run-id>/.
+- README.md with actual main source commit, commands/environment/resources/runtime and gate/partial-run status; config.json/seed_fixtures.json and exact injections.
+- ownership_certificate.json and ownership_trace.md for each lane/plane/reset/combine/result path, with the rejected P8-leak support explicitly retained.
+- witness_cases.json; compact fault_trace.jsonl preserving every failure/negative control; results.csv/metrics.json stratified by layout/width/mode/lane/effect and input family.
+- routing_width_cost.md with logical/native-operation/byte ledger, required commands/resources and OPEN physical dependencies; analysis.md with decision table and reproducible lane-support/cost figure if useful.
+- Independent validator and source/hash records, all failure fixtures and actual stopped-run denominators. Large traces may be externally referenced; future output paths are not completed results.
