@@ -1,99 +1,78 @@
 # Current Working Handoff
 
-This file is the compact bridge between daytime discussion and nightly research. Keep it short and current.
+This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-08 (Asia/Seoul; host delivery and weight-dependent threshold follow-up). Architecture/code details remain open. Static metadata threshold with checksum correction is a confirmed direction; its numerical/quality validation is deferred. Execution status is tracked in the experiment queue.
+**Last checked:** 2026-10-10 (Asia/Seoul; user-confirmed initial cell/MAC fault scope). This update records decisions and boundaries; no experiment or scheduler action was performed.
 
-## User operating rule — GitHub saving
+## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal following the necessary discussion. When recording would help avoid forgetting, ask and wait for approval. Direct writes to main are the destination for authorized work, not blanket permission. Prior scheduled-task authorization applies only to its stated scope. See `AGENT_WORKFLOW.md` and `RESEARCH_CONTEXT.md` for the project rule.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized this fault-scope recording.
 
 ## Active research question
-Independent exploration: under the currently confirmed PIEC scope, what reliability architecture/code organization best supports safe correction of correctable PIM faults—especially a full MAC-lane fault—while sending uncertain/uncorrectable cases to retry?
 
-Daytime direction confirmed: keep checksum correction and prestore one generous acceptance threshold in metadata, intended to be well above rounding residuals. Do not recalculate weight/activation statistics to generate it at runtime; do not substitute RangeGuard representatives or require separate numerical/task runtime thresholds. Condition-specific values and quality/correction validation are **DEFERRED by the user** to GPU simulation and larger simulators. No effect or safety guarantee is established.
+For **raw single-cell errors in stored W/R and realistic MAC faults**, which checksum/group/mapping organization supports safe correction and sends unsupported cases to retry?
 
-Follow-up recorded: assess actual weight magnitude/scale/outliers/signed composition and representative activations to determine T and profile sharing. Host selection/delivery is the discussed candidate; compare with host-generated/cached-weight V-ABFT when inputs are available and account for transfer when activations reside in PIM. Protocol, profile count and numerical values remain open; empirical work remains deferred.
+The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not adopt every fault in those papers**. Address-decoder/column-selector and arbitrary shared control faults are not additional initial targets. RowHammer remains excluded.
 
-## Current hypothesis / candidate design
-No final code/group/checksum organization is confirmed.
+## Confirmed boundaries to preserve
 
-Current boundaries to preserve:
-- ABFT/checksum-based PIM reliability.
-- OD-ECC is not intended to remain as the primary protection mechanism; possible redundancy reuse is under study.
-- Correct through checksums when sufficiently safe; otherwise retry. Representative-value replacement is excluded.
-- Threshold direction: one preselected metadata acceptance criterion; no per-execution mean/variance-based threshold generation. Tensor/value-range/dtype/layer granularity and comparator scale handling remain open.
-- Full MAC-lane failure is an important target.
-- RowHammer and other explicitly out-of-scope faults should not drive tonight's work.
-- LPDDR6-PIM is the current concrete architecture context.
-- Checksum count, group size, precision, physical mapping, and retry granularity remain open.
+- Checksum-based PIM reliability; correct sufficiently supported cases, otherwise retry.
+- OD-ECC is not intended to remain the primary protection mechanism; possible redundancy reuse remains under study.
+- Initial cell targets: stored W and checksum coefficients R=CW, with faults injected after correct encoding. Do not regenerate the reference from corrupted W.
+- Cell spatial model: raw single-cell/single-bit, with W/R and bit-position results separated.
+- Cell temporal cases: one-time stored corruption that remains until correct repair; recurring weak/retention-cell failure after rewrite and renewed retention exposure. Re-reading does not redraw or XOR the fault again. Recurrence is not a permanent stuck-at model.
+- For unknown true/anti-cell layout, evaluate logical retention directions separately with fixed per-cell polarity. Do not invent a measured LPDDR6 mixture or borrow DDR5 FIT/BER as PIEC rates.
+- Initial cell protection claim covers W/R. Shared x must be correct or separately protected; its cell corruption can coherently affect y and z and leave the ideal ABFT residual zero. The input-protection implementation remains OPEN.
+- Full MAC-lane failure remains a protection goal, not an established guarantee. The exact MAC injection catalogue and physical data/checksum footprint remain OPEN.
+- Output correction does not repair stored W/R. Storage repair, bounded retry and repeated-failure handling still need design.
+- LPDDR6-PIM remains the concrete digital-PU context; PUM applicability is a conditional extension, not automatic adoption of every PUM fault.
+- Initial FP8 direction remains. Checksum count, precision, group size, mapping and retry granularity are undecided.
 
-## Relevant meeting / feedback inputs
-None currently linked.
+Keep **one generous preselected metadata threshold** and checksum correction. No representative-value replacement, per-execution mean/variance threshold generation or compulsory numerical/task dual runtime thresholds. Tensor/value-range/dtype/layer calibration, task quality and FP correction validation remain **DEFERRED by the user** to GPU/large simulators. Host profile delivery and a fair host-generated/cached-weight V-ABFT comparison remain follow-up questions, without measured hardware benefit.
 
-## Files the next nightly run should read
-- `RESEARCH_CONTEXT.md`
-- `00_core/ROADMAP.md`
-- `00_core/OPEN_QUESTIONS.md`
-- `00_core/CLAIMS_EVIDENCE.md`
-- `10_workspace/active/2026-10-07_nightly_handoff.md`
-- `30_experiments/QUEUE.md`
-- The four reports listed below, including the Synthesis reconciliation addendum.
-- `10_workspace/active/2026-10-08_repository_audit.md` for save/recovery and automation status.
-- `10_workspace/active/2026-10-08_static_threshold_rangeguard_review.md` for the latest daytime threshold/tolerance proposal.
-- `30_experiments/2026-10-08_mac_lane_abft_safety/README.md` and its linked analyses for subsequently saved server work.
+## Files for the next research pass
 
-The October 7 handoff is historical context. Carry forward the October 8 findings and unresolved questions instead of restarting the first-night agenda.
+- `RESEARCH_CONTEXT.md` — v0.6, especially D15–D17 and §6.
+- `00_core/ROADMAP.md`, `00_core/OPEN_QUESTIONS.md`, `00_core/CLAIMS_EVIDENCE.md`.
+- [Confirmed cell scope and literature basis](active/2026-10-10_fault_model_cell_scope.md).
+- [Static threshold, host and weight-profile discussion](active/2026-10-08_static_threshold_rangeguard_review.md).
+- `30_experiments/QUEUE.md`.
+- [Existing operation-level/exact-decoder campaign](../30_experiments/2026-10-08_mac_lane_abft_safety/README.md) and its linked full synthesis.
+- The two synthesis reports below, for prior analytical findings and their evidence limits.
 
-## Experiment queue
-- `30_experiments/QUEUE.md`
-- The 07:00 synthesis pass may add PROPOSED heavy experiments.
-- As recorded by the freshly read queue: EXP-20261008-01 and EXP-20261008-02 are **DONE** for their specified operation-level / exact decoder software campaigns; the 02 million-event-per-partition full target is recorded as executed. This is reported queue status, not an independent rerun/audit in this daytime discussion.
-- EXP-20261008-03 records future static-threshold calibration/quality/correction validation as **PROPOSED, scheduling DEFERRED by user**. It is not APPROVED or ready for automatic execution.
-- These statuses do not confirm physical mapping, checksum feasibility, FP calibration or end-to-end quality. New heavy proposals still require daytime review.
+No relevant professor meeting/feedback input is currently linked.
 
-## Latest relevant experiment/result
-A server campaign is saved under `30_experiments/2026-10-08_mac_lane_abft_safety/`. The freshly read queue records full execution for both 01 and 02 and links the full synthesis. This daytime work has not independently reproduced or audited those results. The model is integer/finite-field; FP8 threshold calibration, actual retry, hardware cost and end-to-end quality remain outside that campaign.
+## Existing evidence and experiment state
 
-## Latest nightly sequence to carry forward
-2026-10-08, all saved on `main`:
+The queue was read at the pre-update main head `211e181fbf9dd0a0db42678a75237eb2b16eee18`:
 
-- [01 Explore](nightly/2026-10-08_01_explore_fault_aligned_mac_lane.md)
-- [02 Stress](nightly/2026-10-08_02_stress_lane_checksum_common_mode.md)
-- [03 Alternatives](nightly/2026-10-08_03_alternatives_lane_fault_reliability.md)
-- [04 Synthesis](nightly/2026-10-08_04_summary_fault_domain_mapping.md)
+- EXP-20261008-01/02 are **DONE** for their specified integer operation-level and exact decoder software campaigns. Their independent exact-wide checksum oracle and retry requests do not demonstrate faultable checksum execution, actual recovery, storage repair, FP threshold safety or physical LPDDR6 mapping.
+- EXP-20261008-03 is **PROPOSED; scheduling DEFERRED by user**. No GPU/large-simulator execution approval.
+- EXP-20261009-01/02 and EXP-20261010-01 remain **PROPOSED**, with no implementation/execution recorded by their proposing passes.
+- This recording adds no experimental result and changes no queue status.
 
-The original 02/03/04 runs could not read all predecessors on `main`; this was not a completed sequential self-review. The 04 addendum reconciles the recovered reports without adopting their candidate designs.
+Existing source/selector proposals must be reconciled with the narrower fault scope before further planning. Their prior HIGH priority is not current user approval or an obligation to cover selectors.
 
-## GitHub / automation status
-- 01/02/03 were merged to `main` at 11:54 KST; 04 and the two queue proposals were recovered at 11:57 KST on 2026-10-08.
-- The Synthesis conversation reported write blocking and an automatic pause at 07:08 KST. At 11:58 KST the user explicitly requested reactivation and direct writes to `main`.
-- Actual scheduler ACTIVE/PAUSED state and its updated prompt are **not verified** by this repository audit. Thread idle status and successful manual GitHub saving do not establish scheduled-run activation or future write success.
+## Recent nightly findings — reference, not adoption
 
-## Open decisions for user review
-- Protection domain / group size.
-- Checksum/code structure and checksum count.
-- Checksum precision and FP verification/correction policy.
-- Condition-specific values and metadata granularity for the confirmed static acceptance threshold; quality/failure budgets, calibration coverage and correction validation remain OPEN and **deferred** to GPU/large-simulator follow-up.
-- Weight/tensor/input-dependent profile sharing, validity after model/quantization changes, host delivery and comparison with host-generated/cached-weight V-ABFT.
-- Mapping of data and checksum work onto physical PUs/MAC lanes.
-- Exact target fault model and what is correction vs. retry.
-- Which heavy experiments should be approved for Linux execution.
+- [2026-10-09 synthesis](nightly/2026-10-09_04_summary_trigger_recovery_provenance.md): faultable checksum execution and actual fixed-lane recovery need explicit schedules, retained observations and trusted-state assumptions. Candidate two-pass/checksum-majority mechanisms remain PROPOSED.
+- [2026-10-10 synthesis](nightly/2026-10-10_04_summary_verified_consumption.md): shared selection can preserve checksum consistency in an abstract model. This is a boundary counterexample, not an established LPDDR6 decoder fault or a selected PIEC protection target.
 
-## Nightly priority
-Do independent reliability research, not a recap. Develop the strongest current direction, try to break it, search for a genuinely different alternative, and end with decision-oriented experiment proposals.
+Keep the in-scope implications—independent reference preparation, shared-input blindness and the distinction between output correction and stored-state repair—without expanding the primary fault model to arbitrary addressing/control mechanisms.
 
-Preserve the confirmed threshold direction and the recorded weight/host follow-up in the linked review. Do not assume V-ABFT requires DRAM-local threshold generation or claim an unmeasured hardware advantage from host placement. Numerical values, tensor/value-range calibration, task-quality impact and correction validation are deferred to later GPU/large-simulator work; do not launch that campaign or mark it APPROVED overnight. Architectural reasoning may retain cancellation/recurring-fault questions and the distinction between numerical residual and task tolerance, but do not turn it into two compulsory runtime thresholds, input-statistics computation or representative-value recovery.
+## Next priorities and open decisions
 
-## Suggested nightly depth
-The intended nightly sequence remains 01/03/05/07 KST, subject to verified scheduler activation:
-1. Explore / derive
-2. Stress / falsify
-3. Alternative search
-4. Synthesis / experiment planning
+1. Trace raw W/R single-cell propagation in the selected storage layout and arithmetic, including checksum storage faults.
+2. Specify realistic multiplier/accumulator/lane fault modes and whether the same fault affects checksum work. Keep one physical fault distinct from the number of erroneous output symbols.
+3. Select group/code/mapping candidates and test supported correction against multi-error miscorrection. Two independent cells in one group are a secondary stress candidate, not an approved campaign.
+4. Define actual storage repair and retry boundaries; distinguish requested retry, completed retry and repeated failure.
 
-## Do not spend time on
-- Topics explicitly marked out of scope in `RESEARCH_CONTEXT.md`.
-- Historical workspace or meeting files not linked above unless new evidence requires revisiting them.
-- Heavy Linux-server experiments that should instead be queued for daytime execution.
-- Repeating prior discussion without producing a new implication, counterexample, alternative, or experiment.
+Cell rates, polarity layout, recurrence timing and density remain OPEN for later appropriate simulation. Shared-input protection, metadata/verifier assumptions and physical recovery mechanisms must be stated; do not assume they already exist.
+
+Do not launch deferred threshold/quality calibration or any unapproved heavy job. Do not turn the input boundary into an automatic requirement for new address-binding hardware.
+
+## Workflow and automation history
+
+The intended research passes remain Explore / Falsify / Alternatives / Synthesis. No scheduler state was inspected or changed in this update. The earlier save/recovery and scheduler uncertainty are recorded in [the October 8 audit](active/2026-10-08_repository_audit.md); successful documentation saving alone does not establish scheduler activation.
+
+Historical reports and completed experiment artifacts remain evidence for their original stated models, even where the current primary scope is narrower.

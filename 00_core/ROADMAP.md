@@ -2,11 +2,19 @@
 
 Use this file for the current ordered research priorities.
 
+## Confirmed initial fault scope — 2026-10-10
+
+Begin with raw single-cell/single-bit errors in stored W and checksum coefficients R, plus MAC computation faults. Distinguish one-time stored corruption from recurring weak/retention-cell failures after correct rewrite. A full MAC lane remains a goal; its precise injection catalogue and guarantee remain open.
+
+Do not import the full RangeGuard/ECC-PIM fault union or make address-decoder/column-selector and arbitrary control faults additional primary targets. Shared x must be correct or separately protected for the initial W/R claim; the mechanism is undecided. Output correction and stored-state repair are separate.
+
+See [the confirmed scope and literature basis](../10_workspace/active/2026-10-10_fault_model_cell_scope.md). Physical rates/density/time, repair policy and simulator execution remain undecided. This is a scope decision, not approval to run experiments.
+
 ## Current high-level sequence — PROPOSED
 
 This is suggested research sequencing, not a user-confirmed datatype or architecture choice. Preserve the initial FP8 direction in `RESEARCH_CONTEXT.md`; BF16/integer models remain comparison or correctness candidates.
 
-1. Map physical PIM/storage faults to affected ABFT symbols.
+1. Map the confirmed raw W/R single-cell and realistically specified MAC/lane faults to affected ABFT symbols; keep data and checksum execution faults visible.
 2. Choose group size and checksum/code structure from the target fault coverage.
 3. Validate correction vs. miscorrection and define retry conditions.
 4. Extend the verification model to BF16/FP/mixed precision. The user confirmed static metadata acceptance thresholds with existing checksum correction; condition-specific calibration and quality/correction validation are deferred to later GPU/large-simulator work.

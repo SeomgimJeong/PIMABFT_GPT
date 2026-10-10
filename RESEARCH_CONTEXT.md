@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-08 (Asia/Seoul; host 전달·weight 구성별 threshold 후속 연구 기록)
-- **Version:** 0.5
+- **Last updated:** 2026-10-10 (Asia/Seoul; cell fault model 및 초기 보호 범위 확정)
+- **Version:** 0.6
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -14,6 +14,7 @@
 - **사용자 결정:** OD-ECC를 사용하지 않고 해당 redundancy를 checksum에 활용하는 방향을 검토한다. OD-ECC 유지가 현재 설계라고 설명하지 않는다.
 - **사용자 결정:** 정정 불가능한 오류에는 retry를 허용한다. RowHammer 등 대상 밖 fault는 현재 범위에서 제외한다.
 - **보호 목표:** MAC lane 하나가 크게 손상되는 경우도 다루고 싶다. 이것은 목표이며, 현재 입증된 정정 보장은 아니다.
+- **사용자 결정 — fault 범위 (2026-10-10):** 선행연구의 모든 fault를 합치지 않고, 초기에는 저장된 W/R의 raw single-cell/single-bit 오류와 MAC 계산 오류에 집중한다. Cell 오류는 한 번 손상되는 경우와 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. 공유 입력 x는 정상 또는 별도 보호라는 경계가 필요하며, 모든 PIM cell을 보호한다고 주장하지 않는다. 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. [D15–D17, C08]
 - **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
 - **수치 방향:** 초기 FP8 대화에서 기존 FP8 MAC을 유지하며 고정밀 checksum 두 개와 유일 후보 정정을 쓰는 방안을 선택했다. 이후 V-ABFT를 참고한 FP 대응을 논의했다. 실제 checksum 정밀도와 최종 전체 구성은 미정이며, 정수 기반 첫 모델은 assistant 제안이다.
 - **사용자 결정 — FP threshold:** 기존 checksum correction을 유지하고, rounding error보다 충분히 큰 단일 허용 threshold를 사전에 정해 metadata로 저장한다. 실행 중 weight·activation 평균/분산 등을 구해 threshold를 계산하는 방식은 현재 방향이 아니다. RangeGuard의 대표값 대체는 채택하지 않는다. [D10–D12, C06]
@@ -85,6 +86,9 @@
 | D12 | 2026-10-08 | 정상 rounding용·모델 tolerance용 두 단계 threshold를 필수로 두지 않는다. 단일 허용 기준으로 복구 여부를 판단한다. 여러 checksum 간 scale 처리와 metadata 형식은 미정이다. | C06 |
 | D13 | 2026-10-08 | threshold 수치 선정과 품질·정정 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 유예한다. 지금 실험을 실행하거나 APPROVED로 표시하지 않는다. | C06 |
 | D14 | 2026-10-08 | weight 구성과 입력 조건에 따른 사전 threshold/profile의 차이, host 전달 구성 및 host 생성 V-ABFT를 포함한 비교 조건을 후속 연구로 기록한다. 사용자가 GitHub 갱신을 요청했다. 구체적인 구현·수치·실험 실행은 미확정/유예다. | C07 |
+| D15 | 2026-10-10 | RangeGuard/ECC-PIM의 모든 fault를 합집합으로 다루지 않고, 초기 주 대상은 저장된 W/R의 single-cell 오류와 MAC 계산 오류로 제한한다. RowHammer 제외를 유지하고 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. | C08 |
+| D16 | 2026-10-10 | OD-ECC 이후 잔류 오류가 아닌 raw single-cell/single-bit 모델을 사용한다. 한 번 발생해 rewrite까지 남는 저장 손상과, 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. W와 R을 모두 대상으로 하며 cell 위치·polarity를 단기 재사용/retry 구간에서 유지한다. | C08 |
+| D17 | 2026-10-10 | 초기 cell 보호 주장은 W/R에 한정한다. 공통 입력 x 오류는 data/checksum에 일관되게 전파되어 검출되지 않을 수 있으므로 x는 정상 또는 별도 보호 경계로 둔다. 그 보호 구현, 저장 복구 및 구체적 MAC 주입 catalogue는 미정이며 이번 저장은 실험 실행 승인이 아니다. | C08 |
 
 checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
 
@@ -171,19 +175,28 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 
 이미 손상된 \(W\)로 checksum \(R\)을 새로 생성하면 원본 행렬의 오류를 숨길 수 있다. \(R\)은 보호하려는 정상 원본 및 버전과 연결해야 한다.
 
-이런 오류를 현재 평가 범위에 넣을지, 입력·제어·verifier가 정상이라는 가정으로 둘지는 명시해야 한다. ABFT가 자동으로 보호한다고 주장하지 않는다.
+2026-10-10에 확정한 초기 W/R cell 보호 주장은 공통 입력 x가 정상 또는 별도로 보호된다는 경계를 둔다. 그 구현은 미정이다. 주소·열 선택·공유 제어 오류는 초기 주입 대상에 추가하지 않으며 verifier 등 정상 동작 가정은 §6에 명시한다. ABFT가 이 경계를 자동으로 보호한다고 주장하지 않는다.
 
-## 6. Fault Model — 현재 범위와 미확정 가정
+## 6. Fault Model — 확정한 초기 범위와 미확정 구현
 
-| 항목 | 현재 상태 | 다음에 명시할 내용 |
+**CONFIRMED — 2026-10-10:** 초기 주 대상은 **저장된 W/R의 raw single-cell/single-bit 오류 + MAC 계산 오류**다. RangeGuard와 ECC-PIM의 전체 오류 집합을 자동으로 채택하지 않는다. 상세 정의·선행연구 근거·주입 규칙은 [cell fault scope 기록](10_workspace/active/2026-10-10_fault_model_cell_scope.md)을 따른다.
+
+| 항목 | 현재 상태 | 경계·남은 결정 |
 |---|---|---|
-| MAC/datapath/accumulator 오류 | 주요 연구 대상 | multiplier·adder·register·lane fault의 지속성과 출력 전파 |
-| Weight 저장 오류 | 보호 대상으로 논의 | 정정한 출력과 손상된 weight 복구의 구분 |
-| Checksum 저장·계산 오류 | decoder 검증에 포함해야 할 항목 | 데이터와 동시 손상, 공통 fault domain |
-| 입력 \(x\), scale, config, verifier | 초기 평가에서 정상으로 두는 방안이 제안됨 | 사용자 확정 가정은 아님. 보호 밖이라면 가정을 명시 |
-| PUM sensing·carry·임시 row·bitline 오류 | PUM 적용 시 검토 후보 | primitive 내부 주입에서 최종 오류 출력 분포까지 추적 |
-| 공유 제어·주소 오류 | 보호 여부 미정 | 여러 출력 또는 두 경로를 동시에 손상시키는지 |
-| RowHammer 등 대상 밖 fault | **CONFIRMED: 제외** | 별도 연구·평가로 범위를 확대하지 않음 |
+| Weight W 및 checksum R=CW의 single-cell 오류 | **CONFIRMED: 초기 저장 대상** | 정상 encode 이후 주입; W와 R을 구분해 측정. 출력 정정은 저장 복구와 다름 |
+| 한 번 발생하는 저장 bit 손상 | **CONFIRMED: 시간 모델 1** | 올바른 rewrite/repair까지 오류가 남음. read/retry 때 다시 XOR하거나 독립 재추첨하지 않음 |
+| 같은 weak/retention cell의 재발 | **CONFIRMED: 시간 모델 2** | cell 위치·polarity를 단기 구간에서 고정. rewrite 이후 retention 노출로 재발; 영구 stuck-at과 구분 |
+| MAC/datapath/accumulator 및 full-lane 오류 | **CONFIRMED: 연구·보호 목표** | 구체적 multiplier/accumulator 주입 방식, 지속성, checksum 실행 footprint와 복구 보장은 OPEN |
+| 공유 입력 x의 저장·전달 | **초기 W/R 보호 주장 밖; 정상 또는 별도 보호 경계** | 실제 별도 보호 구현은 OPEN. 오류 시 \(\Delta z=C\Delta y\)로 residual이 0일 수 있음 |
+| Scale/config/threshold metadata/verifier | 초기 주입 대상 밖의 정상 동작 가정 | 실제 신뢰·보호 경계 구현은 OPEN; 이미 보호된 것으로 단정하지 않음 |
+| 주소 decoder·열 선택·공유 제어 오류 | **초기 주 대상 제외** | 기존 selector 반례는 추상적 경계 분석이며 LPDDR6 물리 fault 경로·채택 대상의 증거가 아님 |
+| Adjacent/region/row/column/pin/chip, 영구 stuck cell, cell+MAC 중첩 | 초기 필수 대상 아님 | 확대는 별도 결정. 독립 두 cell은 후속 decoder 오정정 stress 후보 |
+| PUM sensing·carry·임시 row·bitline 오류 | PUM 적용을 구체화할 때의 조건부 후보 | 이번 범위에 자동 추가하지 않음 |
+| RowHammer | **CONFIRMED: 제외** | 기존 결정 유지 |
+
+초기 cell 위치는 지정한 W/R 저장 bit 중 균일 선택하고 모든 bit 위치를 포함해 층화 보고한다. Retention은 charged→discharged이며 논리 방향은 true/anti-cell에 따라 1→0 또는 0→1이다. 대상 layout을 모르면 방향별 사례를 분리하며 실제 50:50 분포를 가정하지 않는다. 노출 cell과 실제 bit 손상 조건부 표본의 분모도 구분한다.
+
+단일 W bit 오류는 이상적인 GEMV에서 \(\Delta y_i=x_j\Delta w_{ij}\)로 전파된다. 이는 단일 출력 오류의 출발점이며 FP threshold·정정 안전성 보장이 아니다. R bit 오류도 실제 checksum 계산에 전파시킨다. 손상된 W로 R을 재생성해 정상 reference로 삼지 않는다.
 
 핵심 측정 단위는 다음이다.
 
@@ -193,7 +206,7 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 \text{한 보호 그룹에서 손상되는 출력 symbol 수와 분포}.
 \]
 
-비트 오류 개수, 물리적 fault 개수, 오류 출력 개수를 서로 바꾸어 쓰지 않는다. 실제 근거 없이 독립 Poisson·독립 retry 성공 확률을 채택하지 않는다.
+비트 오류 개수, 물리적 fault 개수, 오류 출력 개수를 서로 바꾸어 쓰지 않는다. 실제 근거 없이 독립 Poisson·독립 retry 성공 확률을 채택하지 않는다. Cell 밀도, refresh/온도·재발 시간, LPDDR6 FIT/BER, 저장 repair와 retry 정책은 OPEN이며 기존 논문 수치를 PIEC 측정치로 복사하지 않는다.
 
 ## 7. Arithmetic and Precision — 산술 조건
 
@@ -304,10 +317,10 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 1. LPDDR6-PIM의 디지털 PU를 주 대상으로 유지할지, PUM을 주 대상으로 삼을지, 둘을 공통 모델로 비교할지?
 2. 최종 FP 타입·정밀도와 정수 correctness 모델의 역할은 무엇인가?
-3. 물리적 lane/MAT/bitline fault를 한 codeword의 몇 symbol 오류까지 허용할 것인가?
+3. 확정한 W/R single-cell 및 현실적인 MAC/lane fault가 한 codeword의 몇 symbol 오류로 전파되는가? 구체적 MAC 주입 catalogue와 footprint는 무엇인가?
 4. OD-ECC redundancy의 실제 사용 가능 공간, checksum 비트폭·개수·배치는 무엇인가?
 5. 어떤 오류 집합에서 정정을 승인하고, 어떤 경우 retry·reload해야 하는가?
-6. 입력·scale·제어·verifier의 정상 가정과 보호 범위, replay checkpoint를 어디에 둘 것인가?
+6. 초기 W/R 보호 주장의 정상/별도 보호 입력 x 경계를 어떻게 구현할 것인가? Scale·metadata·verifier의 정상 가정과 replay checkpoint는 어디에 둘 것인가?
 
 ### 바뀌었거나 현재 설계로 사용할 수 없는 내용
 
@@ -322,6 +335,7 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 | RangeGuard 대표값 대체를 PIEC correction에 도입 | **사용자 제외:** checksum 기반 correction 유지. RangeGuard는 수치 중요도 중심 보호 원칙의 참고다. |
 | 정상 rounding용·모델 tolerance용 두 실행 threshold가 필수라는 해석 | **SUPERSEDED:** 단일 허용 threshold 방향. 보정·평가에서 두 오차 원인을 구분하는 것은 가능하다. |
 | 이번 threshold 검토에서 바로 calibration/sweep 실행 | **사용자 유예:** GPU sim·대형 시뮬레이터의 후속 과제. |
+| 선행연구의 모든 fault와 selector/주소·제어 반례를 PIEC 필수 대상으로 확장 | **SUPERSEDED — 2026-10-10:** 초기 W/R single-cell + MAC 범위로 제한. 기존 반례는 보호 경계 참고이며 물리 fault 경로 검증이나 채택 결정이 아님. |
 
 ## 12. Sources — 자료와 역할
 
@@ -334,13 +348,15 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | R01 | `JC426^20241204^1891.99^Micron^LPDDR6_Specification.pdf` | 첨부 2024-12 버전. Packet·metadata: PDF p. 43, Link ECC: pp. 412–413, OD-ECC: p. 419 |
 | R02 | `tg426_9^20260317^1899.99^Micron^LPDDR6_PIM_Standard_DRAFT.pdf` | 2026-03-17 제안 초안. Bank–PU: p. 13, lane 구성: pp. 18–20, OD-ECC 경로: pp. 35–36, RAS: pp. 54–55. 최종 표준으로 취급하지 않음 |
 | R03 | `v-ABFT.pdf` | FP/mixed precision verification difference와 threshold, 출력 quantization 이전 검증. PUM 물리 오류·무제한 정정 보장 자료는 아님 |
-| R04 | `ECC_Enabled_Reliable_and_Performant_Processing-in-Memory.pdf` | Bank-local detection, rank-level correction·write-back 후 retry, 반복 실패 대응: pp. 4–5. 저장 데이터 보호의 비교 대상이며 현재 PIEC에 채택된 OD-ECC 경로는 아님 |
-| R05 | `RangeGuard.pdf` | RID를 이용한 범위 복원·대표값 대체의 bounded approximate correction: pp. 1–3. 수치 영향 중심 보호의 참고이며 ABFT 출력 정정과 같지 않음 |
+| R04 | `ECC_Enabled_Reliable_and_Performant_Processing-in-Memory.pdf` | Bank-local detection, rank-level correction·write-back 후 retry: pp. 4–5. Cell/retention 및 신뢰성 모델: pp. 2, 7–8; bit/burst 평가: p. 10. 초기 cell 모델의 근거이나 전체 long-term DIMM taxonomy·rate·복구 방식은 채택하지 않음 |
+| R05 | `RangeGuard.pdf` | RID 범위 복원·대표값 대체: pp. 1–3; SE/adjacent/region/full-block fault 평가: pp. 9–10. 초기 cell 공간 모델 참고. 대표값 대체와 DDR5 post-OD-ECC fault mixture는 PIEC에 채택하지 않음 |
 | R06 | `_ISCA_27__PinMat.pdf` | ABFT 기본식: pp. 1–2, MAT·checksum 배치 및 modular 구성: pp. 5–7. 참고자료만 사용 |
 | R07 | `Newton_A_DRAM-makers_Accelerator-in-Memory_AiM_Architecture_for_Machine_Learning.pdf` | Bank 근처 디지털 MAC·buffer, 입력 broadcast·reuse, tiling·명령 구조: pp. 3–5 |
 | R08 | `PIMAT_ABFT_fault_sim.cpp` | 기존 참고용 유한체 decoder와 integer lift 한계. 코드 도입부 확인 |
 | R09 | `PIMAT_ABFT_fault_sim_sample_output.txt` | 기존 합성 fault 실험의 설정·CE/DUE/SDC. 전체 sample output 확인 |
 | R10 | [ApproxABFT, arXiv:2302.10469](https://arxiv.org/html/2302.10469v5) | 작은 checksum 불일치의 복구 생략과 layer별 threshold/block 조정 선행연구. 사전 tolerance threshold 자체만으로 신규성을 주장하지 않는다. 상세 비교는 현재 연구 노트에 기록. |
+| R11 | [AVATAR, DSN 2015](https://istc-cc.cmu.edu/publications/papers/2015/avatar-dram-refresh_dsn15.pdf) | VRT의 high/low retention 상태와 시간에 따라 변하는 active weak-cell pool: pp. 1–2. 단기 fixed-cell 모델과 전체 VRT 시간 모델을 구분하며 실측률을 LPDDR6에 복사하지 않음 |
+| R12 | [BEER, arXiv:2009.07985](https://arxiv.org/pdf/2009.07985) | Raw retention charge loss, true/anti-cell 논리 방향 및 칩별 layout 차이: pp. 4, 7. Raw cell fault와 OD-ECC 이후 오류를 구분 |
 
 **추가 비교 후보 — 원문 확인이 남은 자료:** SIMDRAM, MIMDRAM, PULSAR, Count2Multiply. 이전 대화에서 PUM 매핑·reduction·retry·ECC 기반 보호 비교 대상으로 논의했으며, 첨부 7개 PDF와 같은 수준으로 원문을 재검토한 상태는 아니다.
 
@@ -358,6 +374,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C05 | 2026-10-07 | Context 파일 생성 요청, 다른 프로젝트 대화 반영, 수동 파일 교체 방식 |
 | C06 | 2026-10-08 오후 | RangeGuard 관점의 사전 threshold 논의. 대표값 대체 제외·checksum correction 유지·metadata 기반 단일 허용 기준을 명확히 했고, tensor/값 범위 등 조건별 검증은 GPU sim·대형 시뮬레이터 후속 과제로 유예. 사용자가 GitHub 기록을 명시적으로 요청. |
 | C07 | 2026-10-08 16:41–17:11 | Host의 사전 threshold 선택·전달 후보, V-ABFT도 host에서 threshold를 생성할 수 있다는 비교 조건, weight 및 입력에 따른 profile 의존성을 논의. 사용자가 후속 연구 필요성과 GitHub 기록을 요청. |
+| C08 | 2026-10-10 오후 | 사용자가 과도한 fault 범위를 우려하여 선행연구 기반 범위를 먼저 정하도록 요청. W/R raw single-cell의 한 번 손상·같은 weak cell 재발, 공통 입력 경계 및 MAC 추가 범위를 설명한 뒤 사용자가 “좋아 그럼 그렇게 github에 적어줘”로 채택·기록을 승인. 실험 실행은 요청하지 않음. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -408,3 +425,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - Host의 사전 profile 선택과 V-ABFT 통계 기반 생성의 차이, host 생성/weight 통계 재사용 baseline의 필요성을 명시.
 - 실제 weight 구성·입력 조건별 T/profile 공유 가능성과 모델/정밀도/scale 변경 시 유효성을 후속 연구로 기록.
 - 수치·프로토콜·품질 보장은 미확정이며 GPU/대형 시뮬레이터 검증 유예 유지. 실험이나 예약 설정은 변경하지 않음.
+
+### 2026-10-10 — v0.6 초기 fault scope 및 cell 모델
+
+- D15–D17/C08을 기록: 모든 prior-work fault의 합집합 대신 W/R raw single-cell + MAC을 초기 주 대상으로 제한.
+- 한 번 발생해 rewrite까지 남는 저장 손상과 같은 weak/retention cell의 재발을 구분하고, polarity·주입 위치·정상 reference·분모 규칙을 연결.
+- 공통 입력 x 오류의 ABFT blind case와 초기 보호 주장 밖 경계를 명시. 주소/열 선택·임의 제어 경로를 필수 대상으로 확장하지 않음.
+- 출력 correction과 저장 repair/retry를 구분. 구체적 MAC catalogue, 물리 layout, rates, 복구 구현과 보장은 OPEN.
+- 사용자 명시적 GitHub 저장 승인에 따라 active note·CURRENT·core 질문/우선순위를 갱신. 기존 실험의 결과·상태, 실험 큐와 예약 설정은 변경하지 않음. Threshold 검증 유예 유지.
