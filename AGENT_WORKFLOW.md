@@ -54,6 +54,15 @@ Each pass reads:
 
 Do not rescan the entire repository, all historical workspace files, or all meeting history by default.
 
+### Fault-scope gate — user-confirmed, 2026-10-10
+
+- The latest user-confirmed fault scope in RESEARCH_CONTEXT and CURRENT governs all four passes. An older report or queue item's priority does not override the current daytime disposition.
+- Before using a counterexample, classify its initiating fault, location and persistence as inside the confirmed model or outside it. Keep a single physical fault distinct from several corrupted symbols or a compound fault.
+- An in-scope counterexample challenges a candidate's stated guarantee. An out-of-scope counterexample is a boundary note: it does not automatically expand the protection target, refute a narrower conditional guarantee or require a new guard mechanism.
+- Alternative search may change the architecture/code/recovery mechanism within the confirmed target scope. “Step outside the current design” is not permission to add arbitrary address, selector or control faults.
+- Preserve original reports and completed evidence. Carry forward relevant results and mark obsolete priorities as superseded or out of current scope, without treating every historical proposal as selected or falsified.
+- Rank and propose experiments for the current in-scope uncertainty. Broader coverage remains a separate user decision; nightly work must not promote that expansion or restart a deferred direction on its own.
+
 ### Pass 1 — Explore / derive
 Investigate the primary open question deeply: literature, math, architecture options, fault propagation, code choices, and candidate mechanisms. Distinguish source-backed facts, inference, and new proposals.
 

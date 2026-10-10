@@ -44,7 +44,7 @@ No relevant professor meeting/feedback input is currently linked.
 
 ## Existing evidence and experiment state
 
-The queue was read at the pre-update main head `211e181fbf9dd0a0db42678a75237eb2b16eee18`:
+The queue was read for this handoff at main head `0783f8e1ba967ed4d8b676fd00f44b250d7b5677`:
 
 - EXP-20261008-01/02 are **DONE** for their specified integer operation-level and exact decoder software campaigns. Their independent exact-wide checksum oracle and retry requests do not demonstrate faultable checksum execution, actual recovery, storage repair, FP threshold safety or physical LPDDR6 mapping.
 - EXP-20261008-03 is **PROPOSED; scheduling DEFERRED by user**. No GPU/large-simulator execution approval.
@@ -52,6 +52,20 @@ The queue was read at the pre-update main head `211e181fbf9dd0a0db42678a75237eb2
 - This recording adds no experimental result and changes no queue status.
 
 Existing source/selector proposals must be reconciled with the narrower fault scope before further planning. Their prior HIGH priority is not current user approval or an obligation to cover selectors.
+
+## Daytime disposition of earlier nightly work — 2026-10-10
+
+The user accepted this carry-forward policy and requested that nightly research be able to read it. Preserve original reports and completed experiment artifacts; classify their relevance instead of deleting them.
+
+| Earlier work / proposal | Current disposition | Instruction for nightly research |
+|---|---|---|
+| MAC-lane/checksum fault and miscorrection analysis; EXP-20261009-01 | RETAIN FOR REVISION; still PROPOSED | Review realistic MAC modes, the physical data/checksum footprint and feasible recovery schedules. No final schedule or execution is approved. |
+| Source/input/retained-record integrity; EXP-20261009-02 | NARROW AND DEFER | Retain the correct-input boundary and independent pristine-reference requirement. Defer the full hash/version/identity-guard mechanism as a primary research direction. |
+| Address/column-selector and actual-consumption verification; EXP-20261010-01 | STOP IN CURRENT SCOPE | Preserve as historical out-of-scope analysis. Do not rank it as the next primary experiment or require its proposed hardware/protocol for W/R cell/MAC work. |
+| Output correction versus W/R storage repair; recurring faults and retry | RETAIN | Use these implications in the current single-cell/MAC recovery questions, without importing arbitrary row damage or additional control faults. |
+| Completed EXP-20261008-01/02 | PRESERVE AS MODEL-SPECIFIC EVIDENCE | Keep results and limitations; do not relabel them as invalid, unexecuted or end-to-end validation. |
+
+These daytime dispositions supersede the old proposals' historical HIGH priorities. Formal queue statuses remain unchanged; none of this approves execution. The current W/R single-cell + MAC scope governs all four nightly passes.
 
 ## Recent nightly findings — reference, not adoption
 
