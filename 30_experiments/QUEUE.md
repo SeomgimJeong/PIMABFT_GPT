@@ -613,3 +613,90 @@ These are explicit operation-level proxies requiring daytime review; no claim th
 - witness_cases.json; compact fault_trace.jsonl preserving every failure/negative control; results.csv/metrics.json stratified by layout/width/mode/lane/effect and input family.
 - routing_width_cost.md with logical/native-operation/byte ledger, required commands/resources and OPEN physical dependencies; analysis.md with decision table and reproducible lane-support/cost figure if useful.
 - Independent validator and source/hash records, all failure fixtures and actual stopped-run denominators. Large traces may be externally referenced; future output paths are not completed results.
+
+
+#### 2026-10-12 refinement — complete reconstruction ownership and native-contract comparators
+
+- **Status:** PROPOSED; this refinement grants no execution approval. The original entry and other EXP statuses remain unchanged.
+- **Priority:** HIGH.
+- **Decision question:** Can a complete certified checksum execution path return the original augmented word, and are row-factored checks or two actual remaps competitive when wide operands, final reconstruction and every recovery operation are charged?
+- **Related evidence:** [October12 synthesis](../10_workspace/nightly/2026-10-12_04_summary_native_checksum_recovery.md), [Explore](../10_workspace/nightly/2026-10-12_01_explore_wide_checksum_lane_containment.md), [Stress](../10_workspace/nightly/2026-10-12_02_stress_wide_checksum_reconstruction.md), [Alternatives](../10_workspace/nightly/2026-10-12_03_alternatives_native_redundancy_exact_recovery.md).
+- **Executor / dependencies:** VS Code Codex on the Linux server after daytime approval; extend the entry's exact operation engine, independent support/rank checker, decoder and outcome classifier. Require independent pristine operand copies, deterministic row order, complete operation-to-lane trace, healthy controller/result buffers and actual dispatch documentation. Hardware/native capability remains OPEN where documentation is absent.
+- **Estimated resources:** bounded CPU-only gate plus pilot; target <=10 minutes campaign runtime, <2 GiB RAM, <100 MiB retained compact artifacts and <=4 workers within server concurrency. Implementation time is unknown; record actual wall time separately. Stop at the bound with explicit partial denominators. No GPU, long simulation, Monte Carlo expansion, RTL/synthesis or platform-specific deployment is authorized by this proposal.
+- **Approval slice:** Stage0 below and the K32 pilot are the next reviewable slice. The older K64/30-tile expansion remains a later PROPOSED step, not an automatic follow-on. No native FP8 codec/decoder, empirical FP threshold/quality/correction study, T sweep or statistical tolerance selection is included. EXP-20261008-03 stays user-DEFERRED. No storage fault, joint cell+MAC fault or selector/control-fault campaign is added.
+
+##### Exact operation and arithmetic contract
+
+Retain two illustrative four-lane PUs, W8(8 x K), x8(K), signed INT8 [-128,127], two G4 groups with r=2 and C rows (1,1,1,1),(1,2,3,4). Retain the earlier G2/r2 local comparator. Canonical clean R=CW is signed INT16; stored W/R and all extra copies are healthy in this MAC-only pilot. Raw row/plane accumulators and returned row words are signed INT32, with each update explicitly wrapping its low32 bits and then signed-decoding them. Product faults act before accumulation. Controller combine, syndrome, direct reconstruction and comparisons use healthy exact INT64; an independently written arbitrary-precision oracle classifies and checks bounds. T=0 is this integer reference only. Clean output bound is K*16384; clean weighted G4 check bound is 10*K*16384. All forced raw bit operations are defined without C/C++ signed-overflow undefined behavior.
+
+The next slice compares six candidate executions on the same intended tile:
+1. R4 N16, R4 contained P8, L2 N16 and L2 contained P8, exactly as specified above.
+2. **F4 factored checksum rows:** primary group q's y_i uses PU q lane i-1. Keep the primary W8 and canonical R16; add two independently generated pristine W8 copies. For each group/check t, compute four independent copy-row dots in the same k order/reset semantics as primary rows. All four dots for z0 use successor PU L0; all four for z1 use successor PU L1. The copies supply raw W8, not R16 or a previously computed primary y. Form z_t=sum_i C_ti*P_ti in healthy exact INT64, retaining each partial before combine. Check dots, including every reset/product/update, are faultable. No primary-y reuse, cross-check partial reuse or shared faultable data/check combine is allowed in the certified candidate.
+3. **D2 cycle-remap comparator:** within each PU, A row i uses lane i-1 and B row i uses lane (i mod4), i=1..4. Every product, partial, reset, accumulator update and result of a row must use its specified owner. Complete A then B with identical healthy operands/order and separate retained raw INT32 words. No label-only permutation is allowed. D2 is a different MAC publication policy proposed for comparison, not an adopted replacement for the user's checksum/T policy; its separate approval must explicitly cover that comparison.
+
+Certificates trace the union of all final coordinates affected by each physical lane over the full execution interval, including digit/byte partials, reconstruction, conversion and final-buffer writes. H=[C|-I2] must have independent pairs of columns; under the unrestricted support envelope require rank(H restricted to F_l union F_h)=size of the union for every lane pair, including l=h. R4/L2/F4 require singleton support in each group. The D2 proof uses actual A/B/recovery owners and retained observations, rather than treating temporal observations as six spatial checksum coordinates. Full-lane coverage is still not established beyond the declared catalogue and graph.
+
+##### Exact injection and persistence
+
+For every candidate, enumerate all eight physical PU/lane owners and the original eight persistent modes: multiplier output zero, multiplier product sign inversion, and accumulator raw bit {0,8,30} stuck0/stuck1. Product sign inversion is signed integer negation before the defined INT32 update; legal INT8/R16 product bounds avoid product-negation overflow. Force accumulator bits after every reset and every update. Keep the same faulty physical lane/mode through all primary dots, check/copy dots, A/B passes, retries and selective recovery. Reset never heals a persistent MAC defect.
+
+Separately enumerate transient sign inversion of exactly one product, at k={0,floor(K/2),K-1} in each actual owned dot, deduplicated for K=1. Enumerate event identities from the real candidate instruction trace; an event does not repeat in every dot or pass. Recovery-only transient events must be retained when a preceding online disagreement can reach that operation; do not inject a second initiating fault to force a branch. List unreachable recovery event sites separately from executed trials. Never replace operation injection with a final-output bit mutation. No simultaneous faulty lanes, W/R bit corruption, x corruption or addressing/selector fault is injected.
+
+##### Online recovery, publication and gates
+
+For R4/L2/F4, retain the earlier exact singleton-direction qualification. s=0 accepts only under a valid candidate certificate and declared clean arithmetic. For s!=0 require one exact direction/amplitude explanation:
+- In the **subtractive comparator**, use the existing damaged-coordinate minus inferred error.
+- In the **direct survivor comparator**, if the unique bad coordinate is data j, replace it with z0 minus the sum of the other intact data coordinates, then independently verify the weighted check and whole H equation. If it is z0 or z1, rebuild that check from the intact data. Check clean ranges and exact revalidation before publication.
+- The oracle never chooses the coordinate, creates an alarm or supplies a repair value. INT64 exact success compares implementations here; it does not validate the native FP cancellation claims.
+- On online abstention, perform the original single complete-group reset/retry with the same persistent fault and then explicit DUE if necessary. Record original-data and retained augmented-word outcomes separately. All W/R writes must be zero in this MAC-only job.
+
+For D2, determine disagreement rows per PU by raw32 equality; all healthy row arithmetic is deterministic:
+- Zero disagreements: publish either matching observation.
+- Two disagreement rows: intersect their two-element suspect owner sets S_i={i-1,(i mod4)}. Require exactly one owner. For each row choose its retained observation whose physical owner is outside that owner; matching rows remain valid.
+- One disagreement row: its S_i contains two suspects. Select the lowest-numbered lane in that PU outside S_i, reset it and execute only that row once with the original W/x/order. Require a valid clean-range result equal to at least one of the two retained observations. Publish that result. The fault remains at its original owner.
+- More than two disagreement rows, invalid intersection, recovery mismatch/range failure or failed dispatch/retention certificate: abstain and explicit DUE. No gold-based choice or repeated search through owners. With one fixed faulty lane among the eight, at most one PU needs the extra row.
+- If hardware cannot dispatch a single row, describe the independently certified full third-pass alternative and its 24K product count in the capability ledger; do not silently simulate selective dispatch as native support. D2 retains canonical W/R storage-audit dependencies; repeated arithmetic equality cannot detect coherent stored-cell corruption.
+
+**Stage0 mandatory deterministic gates:**
+- Retain all earlier B4 and P8-leak witnesses and R4 two-group fixture W=(3,-1,0,0),(2,5,-2,1), x=1, plus zero and signed-extreme cases.
+- Add the coherent shared-recombiner witness W=(1,0,0,0), R=(1,1), x=1: a faulty L0 accumulator reused for y1 and both final checksum combines, LSB stuck0 through resets, returns all-zero observed augmented word with syndrome zero. Complete support {y1,z0,z1} must fail the pair-union certificate. Execute this reuse as a separate deliberately uncertified MAC-arithmetic control, not a new controller fault. Do not report a syndrome-triggered alarm that does not exist.
+- Validate F4 healthy z=Cy, check-copy independence, and all lanes/modes. Deliberate primary-y reuse and cross-check partial reuse must be rejected where their complete supports exceed the certificate.
+- For D2, enumerate each bad owner with zero/one/two disagreement fixtures, verify the two-set intersection and chosen outside-owner recovery, and retain a same-owner recovery control as uncertified. At least one fixture must expose that accumulator reset does not heal stuck bits.
+- Independently verify every pair of H columns and compute complete support/rank failures before running matched cases. Stop the supported candidate on a gate failure; expected uncertified-control escapes remain recorded evidence.
+
+##### Fixed pilot fixtures, trials and stop rules
+
+After the gates, use K=32, seeds {20261012,20261013,20261014,20261015,20261016}, one tile per seed for each of U/O/H: 15 base tiles, identical across all six candidates and recovery comparators. Generate and retain canonical fixture arrays once, with hashes:
+- Use a separately initialized SplitMix64 stream for each seed/family: initial state = seed XOR family tag, with U=1,O=2,H=3; each next call adds 0x9E3779B97F4A7C15 modulo2^64, then the standard xor-shift/multiply steps (shift30/multiply0xBF58476D1CE4E5B9, shift27/multiply0x94D049BB133111EB, xor shift31). Draw signed INT8 as (next() AND255)-128. Fill W row-major before x.
+- U: full-range random W and x. O: random W, zero x except position seed mod32, whose drawn INT8 value is redrawn if zero. H: W and x all127 (repeated seeds are retained provenance, not five independent random H samples).
+- Derive clean R and both F4 copies from the same pristine W before injection; random generator state is never used by fault recovery.
+- Run a clean baseline for every tile/candidate, then all eight lane owners x eight persistent modes (64 physical fault trials per candidate/tile, 960 per candidate for the pilot); subtractive/direct decoders share the same observed execution and are paired outcomes, not independent trials. D2 is one policy.
+- Transient denominators equal the actual deduplicated reachable product-event list for each candidate/tile. Log primary/check/pass/recovery stage, owner, stream and k. Report candidate-specific counts; do not pretend unequal instruction graphs have identical fault-event denominators.
+- Re-run negative controls on Stage0 fixtures rather than expanding their unsafe graphs into a large random campaign. Stop immediately on a supported wrong publication/overflow/certificate violation, preserving the first reproducer and completed counts. Zero observed escapes alone never replaces the structural certificate.
+
+##### Metrics, cost and design-changing criteria
+
+Report clean false alarms/abstentions, exact original-data publication, exact augmented-word publication for checksum policies, correctly repaired checksum-only cases, CE, completed retry/selective recovery, DUE, wrong acceptance/SDC, miscorrection, ineffective/inactive injection, any stored W/R edits, and all actual denominators. Stratify by candidate, recovery method, seed/family, lane, fault mode/site/persistence and affected final support. Record syndrome visibility separately from an alarm/recovery decision.
+
+Charge actual row products, resets, partial/result returns, INT64 combine/verifier/reconstruction operations, copied/consumed W/x/R bytes, owner transfers/dispatches, retained raw buffers and completed recovery. Eight-row G4 counts before recovery are N16=12K, P8=16K, F4=24K, D2=16K; D2 selective worst-case adds K (17K total). Full third pass would be24K. These are software term counts, not native cycles/energy.
+
+For this integer model, base G4 payload W8+R16 is16K bytes; F4 adds16K bytes of W copies (32K total). Retained F4 check objects are two INT64 values per group,16 bytes/group, plus its explicitly charged row partials; D2's two eight-row INT32 buffers are64 bytes plus W/x checkpoint/replay data. Keep the separate analytical FP storage ledger (canonical W8/R32 12bytes/column/group versus factored20, five-word exact check objects) distinct from these integer quantities. Audit/re-encode/copy refresh and bandwidth costs cannot be inferred from MAC counts; leave implementation-specific amortization OPEN.
+
+Success for a certified exact candidate requires zero clean wrong acceptance/false DUE and zero wrong publication under the specified fault matrix, with original-word recovery rather than universal abstention. Supported singleton checksum errors must be repaired including retained z; D2 must publish the correct original rows under its valid deterministic owner contract. Any certified wrong publication, unlogged shared support, arithmetic overflow, golden-assisted trigger/choice or W/R edit rejects the implementation. Expected coherent negative controls reject their graph, not independently healthy reconstruction.
+
+A structurally valid F4 result favors it only if documented native matching arithmetic/copies/traffic can support it at competitive cost; unacceptable copy/return/audit overhead favors the contained wide path or D2. D2 exact success warrants separately reviewing the changed MAC policy and real selective dispatch, not adopting it automatically. Absent wide-R, native replay/remap or healthy-combiner evidence, retain physical feasibility as OPEN. None of these integer outcomes selects FP8 format/group/T, proves real FP healthy-code matching, establishes physical full-lane coverage or measures hardware latency/area/energy.
+
+##### Required refinement outputs
+
+Retain the original job output root and put this slice under:
+`30_experiments/2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-02_spatial_mac_planes/<unique-run-id>/2026-10-12_native_contract_pilot/`
+
+Require:
+- README.md: actual main source commit, commands/compiler/environment, runtime/resources, approval-slice gate and partial status.
+- config.json and seed_fixtures.json: exact PRNG/arrays/hashes, modes/sites, mapping/order/precision and recovery budgets.
+- ownership_certificate.json and ownership_trace.md: complete candidate supports, pair-union ranks and rejected shared-recombiner/partial-reuse graphs.
+- witness_cases.json and compact fault_trace.jsonl: every failure/control, actual accumulator resets/updates, returns/combine paths and online decisions; preserve relevant raw bits.
+- selection_trace.jsonl: D2 disagreement sets, intersected/excluded owners, selective owner/result and any abstention, without gold-assisted logic.
+- results.csv, metrics.json and cost_ledger.md: paired comparator outcomes, correct check repairs, exact denominators/partial matrix, counts/bytes/retention/recovery, no invented native timings.
+- native_capability_ledger.md: documented operand/product/accumulator formats, command/minimum kernel/row dispatch, wide/digit support, matching native rounding/order, every final reconstruction owner, copy/audit/retention and recovery dependencies. An undocumented item is OPEN, not a successful trial.
+- analysis.md and independent-validator records: which contract failed/survived, decision table and reproducible support/cost figure if useful. FP finite-return/threshold obligations remain analytical/deferred; output paths are required future artifacts, not completed results.
