@@ -700,3 +700,90 @@ Require:
 - results.csv, metrics.json and cost_ledger.md: paired comparator outcomes, correct check repairs, exact denominators/partial matrix, counts/bytes/retention/recovery, no invented native timings.
 - native_capability_ledger.md: documented operand/product/accumulator formats, command/minimum kernel/row dispatch, wide/digit support, matching native rounding/order, every final reconstruction owner, copy/audit/retention and recovery dependencies. An undocumented item is OPEN, not a successful trial.
 - analysis.md and independent-validator records: which contract failed/survived, decision table and reproducible support/cost figure if useful. FP finite-return/threshold obligations remain analytical/deferred; output paths are required future artifacts, not completed results.
+
+
+---
+
+### EXP-20261013-01 — Native-word P/Q representation and eligibility gate
+
+- **Status:** PROPOSED — no execution approval, implementation or campaign result from this nightly pass.
+- **Priority:** HIGH — establish the native target/capture contract before selecting a smaller outer checksum.
+- **Proposed by:** 2026-10-13 04 Synthesis / Experiment Planner.
+- **Decision question:** Can bytewise P/Q encode the same independently computed row outputs as numerical F4, reconstruct supported single raw32 errors, and retain a practical size advantage without disguising unmatched native kernels, uncontained work or unobserved R storage?
+- **Why now:** Tonight's finite numerical theorem survived stress, but native function mismatch can produce a zero-recheck wrong correction. The P/Q alternative saves outer representation while inheriting that eligibility condition.
+- **Executor:** VS Code Codex on the Linux server only after daytime approval.
+- **Estimated resource/runtime:** CPU-only documentary/pure-byte gate and bounded trace adapter; planning target <=5 minutes execution, <1 GiB RAM, <50 MiB compact outputs, <=2 workers within existing concurrency. Implementation time unknown. Stop on a supported failure or time bound with exact partial denominators. No device, GPU, native FP campaign, long simulation, RTL/synthesis, hardware benchmark or Monte Carlo expansion.
+- **Dependencies:** independent GF256 encoder/decoder/validator, documented raw capture and complete ownership, fixed fixture hashes. Part C additionally needs separately approved and completed EXP-20261011-02 October12 Stage0/K32 F4 row traces with each raw copy-row return; a results table or already combined z is insufficient. Do not mark or run that dependency APPROVED automatically. Part A/B can be reviewed/executed independently; absent traces leave C not executed with explicit evidence gap.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-13_04_summary_native_word_checks.md), [Explore](../10_workspace/nightly/2026-10-13_01_explore_native_output_exact_checks.md), [Stress](../10_workspace/nightly/2026-10-13_02_stress_native_output_repair_boundaries.md), [Alternatives](../10_workspace/nightly/2026-10-13_03_alternatives_native_word_parity.md), existing EXP-20261011-01/02.
+- **Scope / policy:** preserve FP8, checksum correction and one generous preselected metadata T. This job tests byte coding and an integer operation-trace adapter, not a native FP codec/MAC simulator or empirical FP correction/T/quality validation. EXP-20261008-03 remains user-DEFERRED. Numerical-T translation, raw signed-zero publication and supported nonfinite correction remain proposals for review, not implemented policy changes in this slice.
+
+#### Part A — documentary native eligibility and storage observability
+
+Create a profile for the intended primary and both independent check-row executions. Record evidence pointers for actual commands/kernel/call shape, padding/tile geometry, product/accumulator formats, partial reduction/merge tree, resets, FMA semantics, rounding (and any stochastic state), scales, conversion, epilogue and output capture. Numerical F4 needs the same healthy numerical function; P/Q needs identical healthy raw32 words, including signed zero and capture before FP coercion/NaN canonicalization. A dtype/vendor label or a lucky zero code check is not matching evidence.
+
+Trace each multiplier, reset/update, partial, conversion, return, combine, retained buffer and publication operation to its physical owner. Use the illustrative two-PU/four-lane F4 mapping only as a hypothetical graph until actual dispatch is documented: primary group q row i (i=1..4) on PU q lane i-1; all four copy-0 dots on successor PU L0; all four copy-1 dots on successor L1; healthy controller assembly/verification/reconstruction. Require <=1 affected final coordinate per group for every modeled lane. Copies and x are pristine/healthy in the MAC slice; controller and ordinary metadata/addressing are healthy boundaries, with implementation OPEN.
+
+Do not execute native commands to fill unknowns. A missing match/capture/owner guarantee stays OPEN and blocks a native eligibility claim, independently of Part B success. Preserve Stress's reduction-order mismatch as a documented analytical rejection control, without building an FP simulator.
+
+List separately which runtime/audit path observes primary W, canonical R and each extra W image, and when a real write/readback/reuse would occur. F4/PQ output checks never consume canonical R. Keep the separate EXP-20261011-01 repair/recurrence dependency; no broad hash/selector guard or new repair protocol is required by this gate.
+
+#### Part B — exact raw-word code configuration and trials
+
+- Group G=4; r=2 opaque32 checks P,Q. Each word uses four byte slices b=0..3 with b=0 the least significant byte; serialize UINT32 little-endian. Endian conversion is explicit.
+- GF256 uses primitive polynomial0x11d, alpha=(1,2,4,8). P_b=XOR_i A0_i,b and Q_b=XOR_i alpha_i*A1_i,b. Independent copy-row arrays A0/A1 supply the two parities. Never form both from the observed primary data in a MAC-coverage test.
+- H over GF256 has columns (1,1),(1,2),(1,4),(1,8),(1,0),(0,1). Addition/subtraction is XOR, not a numerical FP residual. Implement multiply-by2 by left shift, conditional polynomial reduction and low8 mask; repeat for4/8. Independently validate with a general polynomial GF multiplication implementation.
+- For each byte, u=XOR data XOR P, v=weighted-XOR data XOR Q. Informative bytes select data j if u!=0 and v=alpha_j*u; P if u!=0,v=0; Q if u=0,v!=0. All informative bytes must select the same word coordinate; zero bytes carry no location. Unsupported/inconsistent locations abstain. Do not independently repair multiple words byte by byte.
+- Reconstruct data j as P XOR the other three retained data words, then full four-byte P/Q recheck. Rebuild a bad P/Q from intact primary words. The oracle only labels correctness; it never localizes, supplies a runtime repair or triggers recovery.
+- Raw data and parity words are integer/opaque bit strings. A NaN-looking parity is valid; it must never be checked or converted as a floating value. Nonfinite-looking primary fixtures here are raw codec inputs, not a healthy native profile or an approved nonfinite publication extension.
+- Fixed clean code-data vectors:
+  1. (0x00000000,0x00000000,0x00000000,0x00000000).
+  2. (0x3f800000,0x80000000,0x00000001,0x7f7fffff).
+  3. (0x7fc00000,0x7f800000,0xff800000,0x7fa12345).
+  4. (0x3f800000,0x40400000,0x00000000,0x00000000); P=0x7fc00000 is the mandatory opaque-parity control.
+- Generate clean P/Q for each fixture; for each of6 final coordinates,4 byte slices and255 nonzero byte XOR masks inject exactly one final-word codec error:4*6*4*255=24,480 deterministic cases. Persistence is one changed retained codec word through decoding; there is no physical MAC interpretation for this direct mutation.
+- Add full-word XOR masks {0xffffffff,0x7fc00000,0x80000000,0x12345678,0x00010001} at each of6 coordinates for each of4 fixtures:120 mixed-word cases. These paired deterministic fixtures are not independent hardware fault samples. No RNG/seeds are needed for this exhaustive finite gate.
+- Verify all15 column-pair determinants nonzero, every clean codeword, and full original-word reconstruction in all24,600 supported mutation cases.
+- Mandatory controls: observed raw words (2,3,0,0,0,0) with intended zero must expose wrong row3 repair (2,3,1,0,0,0); label two-word out-of-envelope, not supported CE. (1,256,0,0,0,0) must abstain for inconsistent informative-byte locations. Raw primary0x7fc00000 replacing intended0xbf000000 must reconstruct0xbf000000 in the codec, without numerical NaN evaluation or a publication claim.
+- Native mismatch control uses externally specified raw target0, copy-row2 target0x3b000000 and primary observation0x40000000: P/Q may repair to the wrong copy target with zero recheck, but the eligibility validator must reject the mismatched profile. Do not use gold at runtime to make the code abstain.
+- Shared copy partial across P/Q and shared primary/check recombiner are deliberately uncertified graphs. Their complete support must be rejected before granting one-word coverage, even if sampled syndromes vanish. No arbitrary control fault is introduced.
+
+#### Part C — matched integer operation-trace adapter, conditional on approved dependency
+
+Reuse only EXP-20261011-02's October12 F4 Stage0/K32 pilot observations. Kernel W8(8xK),x8(K) full signed INT8 [-128,127]; raw signed INT32 row accumulators with explicit low32 wrap, signed INT16 canonical R=CW; healthy INT64 numerical assembler and independent arbitrary-precision classifier. K=1 deterministic gates and K=32 pilot, two G4 groups, numerical C=(sum;1,2,3,4). Raw P/Q uses the same returned INT32 bit patterns as opaque UINT32 without any INT32-to-FP32 numerical conversion.
+
+Five existing seeds {20261012,20261013,20261014,20261015,20261016}; one tile/seed/family U/O/H =15 tile records, preserving the dependency's exact SplitMix64 fixtures/hashes. Repeated all127 H tiles are not independent random samples. No new fixtures, distributions or larger K campaign.
+
+For every recorded candidate event, retain primary and both sets of copy-row observations before combine. Feed the very same observations to:
+- Numerical F4 INT64 sums/weighted sums and direct survivor decoder with integer T=0.
+- Independent P/Q encoder/decoder at byte level with unconditional supported codec reconstruction, kept separate from numerical publication.
+
+The physical catalogue is exactly the dependency's eight owners x eight persistent modes: multiplier output zero/sign inversion, accumulator raw bit{0,8,30} stuck0/stuck1 applied after every reset/update. The same physical faulty owner/mode persists through primary/check dots, retries and selective work; resetting is not healing. Thus the pilot has960 persistent event records for F4 (15 tiles*8owners*8modes), with per-group outcomes; do not multiply these physical counts by the number of outer-code comparators.
+
+Transient product sign inversion is one actual owned product at k={0,floor(K/2),K-1} per actual stream, deduplicated; preserve recorded stage/site/k and ended transient status. Actual reachable trace events define denominators. No final-word proxy substitutes for these physical injections, no new initiating event forces an unreachable recovery branch, and no simultaneous cell/MAC fault is added. If the dependency trace omits copy-row partials, request a later separately reviewed instrumentation amendment rather than fabricate them or rerun an unapproved campaign.
+
+Supported complete singleton graphs must reconstruct original data and augmented checks/parities. Runtime decoding never consults pristine gold. Do not count a tentative word repair as published correction, W/R repair, successful retry or native FP validation. Compare initial alarms/discrepancy visibility, reconstruction and outcome, independently of the unimplemented numerical-T translation.
+
+#### Separate integer R-observability control
+
+This is a small storage-only logical control, not a repair/recurrence campaign or FP cell simulation. For one G4/K1 group use W=(1,0,0,0), pristine copies, R16=(1,1), x=1. After correct encoding set R0 raw bit15 from0 to1:0x0001→0x8001, signed1→−32767. One stored bit persists unchanged through three reads/F4 calculations; there is no MAC fault and no XOR-on-read.
+
+F4 numerical and P/Q outputs/checks must remain unchanged, with latent damaged R explicitly recorded and zero claimed storage writes/repair. A healthy direct column audit H[W;R] must be nonzero. The audit calculation in this control is an observation receipt, not an implemented repair protocol. No recurring exposure is executed here; EXP-20261011-01 remains the proposed exact recurrence/readback/epoch experiment. Logical direction/cell layout is illustrative, not a measured LPDDR6 mixture.
+
+#### Metrics, success/failure and decision impact
+
+- Part A: profile/capture evidence present versus OPEN; matching value/raw target; complete final-coordinate support; shared-work/mismatch rejection; which W/R/copy objects remain unobserved.
+- Part B: true coordinate versus decoder coordinate, inconsistent-byte abstention, exact full-word reconstruction/recheck, clean false correction, parity-as-FP misuse, unsupported accepted wrong codeword controls and exact completed/partial counts.
+- Part C: actual physical event/site/persistence, per-group support, inactive/zero-effect faults, data/check-only correctness, wrong accepted correction, syndrome/discrepancy, requested versus completed retry and preserved storage. Keep numerical/word codec decisions paired and code reconstruction separate from any later T publication.
+- Costs: actual GF shifts/XORs, numerical INT64 combines/verifier/repair work, retained bytes, raw copy returns, owner transfers, W/x/R traffic, copy capacity and software gate runtime. PerG4 retained numerical INT64 checks16B versus P/Q8B; universal numerical80B is an analytical FP comparator, not an implemented codec in this job.
+- Eight-row host assembly returns remain96B for all representations (32B primary+64B copy rows). Pre-interface assembled P/Q would be48B versus numerical compact64B/universal192B only if a healthy assembler is documented. Native MAC/copy work stays24K for F4; no measured latency/energy saving is inferred.
+- Supported pass requires zero singleton raw-word misrepair, zero clean false correction, rejection of the conflicting-byte control and invalid support/profile certificates. Any valid single-word escape, wrap/endianness error, gold-assisted localization, primary-output-derived check or unlogged sharing rejects implementation.
+- Two-word expected escape must remain visible; demanding its universal rejection while retaining all singleton correction would exceed distance3. R-only output success must retain dirty-storage classification.
+- Favor P/Q for further review if valid byte coding and matching trace reconstruction provide the retained-object saving without unsupported capture/framing/comparison dependencies. Retain numerical F4 if raw capture or the proposed single-T bridge is infeasible. Reject native eligibility for both if matching row functions/owners cannot be established, independently of CPU test success.
+- Passing does not choose FP8 format/group/T, approve nonfinite or signed-zero publication, validate deferred FP correction/quality, repair canonical storage or establish physical full-lane/hardware performance. No canonical promotion follows automatically.
+
+#### Required output path and artifacts
+
+Run root:
+`30_experiments/2026-10-13_native_word_checks/runs/EXP-20261013-01_pq_eligibility/<unique-run-id>/`
+
+Require README.md with actual main source commit, commands/environment/runtime/resources/approval slice and partial status; config.json with field/byte layout/fixtures/modes/seeds; independent validator source/hashes; native_profile_capture.md and ownership_certificate.json/trace.md; codec_results.csv/metrics.json and retained witness_cases.json; paired_integer_trace_results.csv plus immutable dependency trace hashes and actual event counts; storage_observability.json; cost_ledger.md separating payload/retention/interfaces from timings; analysis.md stating eligibility and decision limits. Keep all failures and exact partial denominators; externally reference bulky traces. Future output paths are not completed results.
