@@ -34,6 +34,10 @@ Default schedule (Asia/Seoul):
 
 The four passes form a self-review loop rather than four repetitions of the same task. These times describe the intended schedule; verify activation in the actual scheduler. GitHub Actions is not the scheduler for this repository.
 
+### Research-priority handoff — user instruction, 2026-10-13
+
+The user requested group-size correction/detection exploration through a GitHub handoff and explicitly rejected the assistant-created extra one-time automation. Record this authorized priority in an active note and CURRENT so the existing nightly workflow can read it. Do not create a substitute automation because the existing scheduler is not visible. A research-priority recording is not a request to change schedule times or cadence; schedule creation/changes need an explicit scheduling request. GitHub saving and actual scheduler activation remain separate facts.
+
 ### GitHub saving and failure handling
 
 - For writes authorized under the rule above, read and write `main` directly. The user explicitly requested this on 2026-10-08; do not create a fallback branch merely because a write fails.

@@ -2,15 +2,17 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-10 (Asia/Seoul; user-confirmed initial cell/MAC fault scope). This update records decisions and boundaries; no experiment or scheduler action was performed.
+**Last checked:** 2026-10-13 (Asia/Seoul; user-requested group-size guarantee/cost priority and GitHub handoff). No new experiment was run. Existing nightly schedules were not modified by this handoff; saving does not establish scheduler activation.
 
 ## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized this fault-scope recording.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault-scope recording and this October13 group-size research handoff.
 
 ## Active research question
 
-For **raw single-cell errors in stored W/R and realistic MAC faults**, which checksum/group/mapping organization supports safe correction and sends unsupported cases to retry?
+For **raw single-cell errors in stored W/R and realistic MAC faults**, what correction, detection and safe-rejection guarantees are possible at each group size, under which checksum precision/count and physical mapping, and at what storage/compute/transfer/recovery cost?
+
+**Next-night priority — user instruction, 2026-10-13:** read [the group-size guarantee and cost handoff](active/2026-10-13_group_size_guarantees_and_cost.md) first. Compare analytical G={4,8,16,32,64,128,256}, with larger low-cost candidates prioritized. Do not treat G4/r2 as an adopted low-cost design: it is a conditional exact-model reference with 100% W8/R16 or 200% W8/R32 extra coefficient payload. The assistant's practical G4 recommendation was withdrawn. Preserve completed evidence; do not choose a candidate from zero observed SDC or checksum-count ratio alone.
 
 The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not adopt every fault in those papers**. Address-decoder/column-selector and arbitrary shared control faults are not additional initial targets. RowHammer remains excluded.
 
@@ -24,7 +26,7 @@ The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not a
 - For unknown true/anti-cell layout, evaluate logical retention directions separately with fixed per-cell polarity. Do not invent a measured LPDDR6 mixture or borrow DDR5 FIT/BER as PIEC rates.
 - Initial cell protection claim covers W/R. Shared x must be correct or separately protected; its cell corruption can coherently affect y and z and leave the ideal ABFT residual zero. The input-protection implementation remains OPEN.
 - Full MAC-lane failure remains a protection goal, not an established guarantee. The exact MAC injection catalogue and physical data/checksum footprint remain OPEN.
-- Output correction does not repair stored W/R. Storage repair, bounded retry and repeated-failure handling still need design.
+- Output correction does not repair stored W/R. The completed exact-integer campaign supplies a software repair/readback/recurrence reference; actual PIM storage repair, bounded retry and repeated-failure implementation remain OPEN.
 - LPDDR6-PIM remains the concrete digital-PU context; PUM applicability is a conditional extension, not automatic adoption of every PUM fault.
 - Initial FP8 direction remains. Checksum count, precision, group size, mapping and retry granularity are undecided.
 
@@ -37,6 +39,9 @@ Keep **one generous preselected metadata threshold** and checksum correction. No
 - [Confirmed cell scope and literature basis](active/2026-10-10_fault_model_cell_scope.md).
 - [Static threshold, host and weight-profile discussion](active/2026-10-08_static_threshold_rangeguard_review.md).
 - `30_experiments/QUEUE.md`.
+- [Group-size guarantees and cost — next-night priority](active/2026-10-13_group_size_guarantees_and_cost.md).
+- [Completed single-cell and MAC/checksum campaign](../30_experiments/2026-10-11_single_cell_mac_recovery/README.md), including its linked analyses and provenance.
+- [October11 synthesis](nightly/2026-10-11_04_summary_single_cell_mac_footprint.md), [October12 synthesis](nightly/2026-10-12_04_summary_native_checksum_recovery.md), [October13 synthesis](nightly/2026-10-13_04_summary_native_word_checks.md), for conditional guarantees, arithmetic/ownership obligations and costs.
 - [Existing operation-level/exact-decoder campaign](../30_experiments/2026-10-08_mac_lane_abft_safety/README.md) and its linked full synthesis.
 - The two synthesis reports below, for prior analytical findings and their evidence limits.
 
@@ -44,14 +49,17 @@ No relevant professor meeting/feedback input is currently linked.
 
 ## Existing evidence and experiment state
 
-The queue was read for this handoff at main head `0783f8e1ba967ed4d8b676fd00f44b250d7b5677`:
+The queue and campaign README were read at main head `80925bf04a8e5ebbcc788cf76ad8a523e9d4cdb1` (results published October13):
 
-- EXP-20261008-01/02 are **DONE** for their specified integer operation-level and exact decoder software campaigns. Their independent exact-wide checksum oracle and retry requests do not demonstrate faultable checksum execution, actual recovery, storage repair, FP threshold safety or physical LPDDR6 mapping.
+- EXP-20261008-01/02 are **DONE** for their specified integer operation-level and exact-decoder campaigns. Their ideal independent checksum oracle/requested-retry limits remain.
+- EXP-20261011-01 is **DONE** for the declared exact-integer gate, K64 deterministic and K128 follow-up. Main primary records: 244,480; zero wrong publication/misrepair; 5,376 recurring-fault records exhausted bounded recovery and ended DUE. These are policy records, not independent physical-rate samples.
+- EXP-20261011-02 is **DONE for Stage0/K32 only**; the older K64 expansion was not executed. Fifteen fixtures produced 10,710 physical execution trials and 19,725 paired outcomes. Six supported candidates had zero wrong publication/DUE/storage writes. Negative controls remain separately labeled. Native FP8, physical feasibility and hardware costs remain unvalidated.
 - EXP-20261008-03 is **PROPOSED; scheduling DEFERRED by user**. No GPU/large-simulator execution approval.
-- EXP-20261009-01/02 and EXP-20261010-01 remain **PROPOSED**, with no implementation/execution recorded by their proposing passes.
-- This recording adds no experimental result and changes no queue status.
+- Earlier EXP-20261009-01/02 and EXP-20261010-01 dispositions below remain in force.
+- EXP-20261013-01 remains **PROPOSED**, not selected. P/Q and other alternatives must be compared against the new group-size guarantee/cost priority before inheriting a highest priority from historical nightly rankings.
+- This recording adds a research priority, not experimental results or approval. Queue statuses and completed artifacts are unchanged. Earlier nightly PROPOSED snapshots must not override later completed run evidence.
 
-Existing source/selector proposals must be reconciled with the narrower fault scope before further planning. Their prior HIGH priority is not current user approval or an obligation to cover selectors.
+Existing source/selector proposals must remain reconciled with the narrower scope. A historical HIGH priority is not current execution approval or an obligation to cover selectors.
 
 ## Daytime disposition of earlier nightly work — 2026-10-10
 
@@ -76,10 +84,10 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
-1. Trace raw W/R single-cell propagation in the selected storage layout and arithmetic, including checksum storage faults.
-2. Specify realistic multiplier/accumulator/lane fault modes and whether the same fault affects checksum work. Keep one physical fault distinct from the number of erroneous output symbols.
-3. Select group/code/mapping candidates and test supported correction against multi-error miscorrection. Two independent cells in one group are a secondary stress candidate, not an approved campaign.
-4. Define actual storage repair and retry boundaries; distinguish requested retry, completed retry and repeated failure.
+1. Follow the [October13 handoff](active/2026-10-13_group_size_guarantees_and_cost.md): compare G/r/precision/mapping guarantees and costs, prioritizing affordable larger groups instead of adopting G4.
+2. Separate code-symbol capacity from each actual lane's full data/checksum footprint; distinguish detection-only, correction-enabled safe rejection and known-location recovery. Include complete checks/partials/reconstruction and minimal in-scope counterexamples.
+3. Establish accessible redundancy and coefficient-width conditions. Charge copies, widened MAC work, transfer, retained objects and audits separately; do not infer hardware benefit from payload ratios.
+4. Preserve W/R storage restoration and bounded recurrence/retry as separate outcomes. Existing exact results are evidence for their stated models; empirical FP/T/quality and heavy new campaigns remain deferred or require later approval.
 
 Cell rates, polarity layout, recurrence timing and density remain OPEN for later appropriate simulation. Shared-input protection, metadata/verifier assumptions and physical recovery mechanisms must be stated; do not assume they already exist.
 
@@ -87,6 +95,6 @@ Do not launch deferred threshold/quality calibration or any unapproved heavy job
 
 ## Workflow and automation history
 
-The intended research passes remain Explore / Falsify / Alternatives / Synthesis. No scheduler state was inspected or changed in this update. The earlier save/recovery and scheduler uncertainty are recorded in [the October 8 audit](active/2026-10-08_repository_audit.md); successful documentation saving alone does not establish scheduler activation.
+The intended research passes remain Explore / Falsify / Alternatives / Synthesis. The user asked for this priority to be recorded in GitHub instead of creating a separate automation. Existing nightly schedules were not changed or verified as active; do not create a replacement schedule from this handoff. The earlier save/recovery and scheduler uncertainty are recorded in [the October 8 audit](active/2026-10-08_repository_audit.md); successful documentation saving alone does not establish scheduler activation.
 
 Historical reports and completed experiment artifacts remain evidence for their original stated models, even where the current primary scope is narrower.
