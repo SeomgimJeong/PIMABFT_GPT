@@ -793,3 +793,118 @@ Run root:
 `30_experiments/2026-10-13_native_word_checks/runs/EXP-20261013-01_pq_eligibility/<unique-run-id>/`
 
 Require README.md with actual main source commit, commands/environment/runtime/resources/approval slice and partial status; config.json with field/byte layout/fixtures/modes/seeds; independent validator source/hashes; native_profile_capture.md and ownership_certificate.json/trace.md; codec_results.csv/metrics.json and retained witness_cases.json; paired_integer_trace_results.csv plus immutable dependency trace hashes and actual event counts; storage_observability.json; cost_ledger.md separating payload/retention/interfaces from timings; analysis.md stating eligibility and decision limits. Keep all failures and exact partial denominators; externally reference bulky traces. Future output paths are not completed results.
+
+
+---
+
+### EXP-20261014-01 — Large-group owner/precision/guarantee-cost gate
+
+- **Status:** PROPOSED — not approved, implemented or executed by this nightly pass.
+- **Priority:** HIGH — follows the October13 user-requested larger-group guarantee/cost handoff, rather than the historical G4/PQ ranking.
+- **Proposed by:** 2026-10-14 04 Synthesis / Experiment Planner.
+- **Decision question:** Which larger-G low-r or sparse-code contracts can correct or safely reject a confined physical owner at an honest total cost, and which fail because domain availability, encoded precision, corrupted-word return width or recovery is insufficient?
+- **Why now:** The exact rank frontier survived; nominal rounded R32 large-group protection has actual single-bit/codeword collisions. Existing DONE integer campaigns do not validate larger-G execution or select a cheap G4 design.
+- **Executor:** VS Code Codex on the Linux server after explicit daytime approval.
+- **Estimated resource/runtime:** CPU-only symbolic/deterministic gate plus bounded exact-integer pilot. Implementation/runtime unknown; execution target <=10 minutes, <2 GiB RAM, <100 MiB compact artifacts, <=4 workers within current server concurrency. Start gates, stop/report exact partial denominators on failure/timeout, and do not silently shrink a matrix. No GPU, native FP campaign, Monte Carlo expansion, long simulations, RTL/synthesis or platform deployment.
+- **Dependencies:** complete operation/support trace; independently implemented exact rank/decoder/classifier; full signed-byte storage decoding; checked wide hypothetical MAC and BigInt verifier; actual native domain/command/width/return/access documentation where available. Reuse the completed campaign's invariants/provenance practices without rerunning or modifying its immutable runs.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-14_04_summary_large_group_frontier.md), [priority handoff](../10_workspace/active/2026-10-13_group_size_guarantees_and_cost.md), [Explore](../10_workspace/nightly/2026-10-14_01_explore_large_group_guarantee_cost_frontier.md), [Stress](../10_workspace/nightly/2026-10-14_02_stress_large_group_code_collisions.md), [Alternatives](../10_workspace/nightly/2026-10-14_03_alternatives_large_group_code_tradeoffs.md), completed EXP-20261011-01/02.
+- **Scope:** raw sole W/R storage bits and MAC proxies in separate slices; no selector/control, shared-x mutation, RowHammer, burst, permanent stuck storage or simultaneous cell+MAC target. FP8 and one generous preselected metadata T remain; integer T=0 is a reference. Empirical FP/T/quality/correction work remains user-DEFERRED. This job does not select a new datatype, group, probabilistic reliability policy, native decoder or raw-storage sidecar.
+
+#### Stage A — seven-G proof, width and budget gate
+
+Analyze G={4,8,16,32,64,128,256}, r={2,3,4} references plus the derived q/q+1/2q and all-local minima. Keep reject-only, SEC-safe, known-location recovery and unknown-owner correction distinct.
+
+Use exact H=[C|-I] and complete supports through products, reset/update, all coefficient planes, partial/reconstruction/conversion/return and final publication:
+- detection/known support: rank(H_F)=|F|;
+- unknown owner: rank(H_(F union F'))=|F union F'| for every owner pair;
+- SEC-safe: rank(H_(F union {j}))=|F union {j}| for every owner and singleton hypothesis.
+
+No ideal-check oracle or symbol-count-only certificate. For disjoint blocks, record four-primary/helper minima q,q+1,2q; all-local minima ceil(G/3),ceil((G+4)/3),G; r2 singleton domains G+2. Treat them as envelope requirements, not a measured fault distribution. Repeated lane labels across several groups are acceptable only if each individual group's complete support still qualifies.
+
+Verify every r2 mixed/data/check column pair. For sparse candidates use the explicit identity-block/tag proof for all q and independently check small q={1,2,4,8} support-plus-singleton ranks. Check the actual large-G trace supports against the proven structure; do not extrapolate a sampled matrix to a different graph. Do not exhaustively enumerate enormous high-r arbitrary minors or launch an unbounded symbolic search. Include targeted GF257/GF263 mixed-minor failures, projective GF256 G256 limit, and missing residue-lift control. Fields remain analytical comparisons, not selected native numerical encodings.
+
+Recompute INT8 moment widths b_t=8+ceil(log2(sum_i i^t)) for t=0..3. Separately record byte-packed, ordinary INT16/INT32/INT64, conditional finite unit-scale E4M3 fixed-point and sufficient FP standard-format examples. Include clean coefficient width, all actual storage/sign/padding bits, full corrupted-word product/accumulator/return bound and native stream lowering. Native exact R alone does not prove rounded Rx=Cf; retain matching/reduction/epilogue/validity/T obligations as OPEN.
+
+Screen symbolic resource cases D={4,6,16,32,64,128,256,258} and illustrative available-extra-coefficient fractions a={1/32,1/16,1/8}. These are sensitivity points, not confirmed hardware availability/budget. Charge copies, guard banks/preparation, checks/partials, dispatch, retained buffers, full audits/writeback and recovery beyond coefficient payload. Reject a claimed feasible combination if any required domain/width/cost contract is absent; an unknown native parameter stays OPEN, not an invented number. No packet metadata/Link ECC is assumed reusable array redundancy.
+
+#### Stage B — exact integer operation candidates
+
+One group W( G x K ) and shared x(K), signed INT8 full range[-128,127]. R is correctly encoded from pristine W before any storage exposure. Store each signed coefficient row in little-endian whole bytes, using ceil(clean_signed_bits/8) bytes; the full physical word width is8*bytes. Sign-extend from that full width on every read. Do not truncate mutated words to the clean range or regenerate R from damaged W.
+
+Primary data products/accumulators/returns use signed INT32. Check products/accumulators/returns use a hypothetical signed INT64 path with explicit low64 wrap; legal clean and corrupted stored products must first be bounded. These software mixed-width paths are not documented native PIM capabilities. The healthy assembler/verifier/repair and independent classifier use exact arbitrary-precision integers; no wrap, clipping, centered lift, float ratio or unchecked narrowing. All reset and update wraps use raw low bits then signed decoding; avoid C/C++ signed-overflow undefined behavior.
+
+**Candidate D — low-r distinct domains**
+- r=2, C=(1;i), i=1..G. Primary row i owns physical domain i-1; check0 owns G, check1 owns G+1. Map illustrative domain d to PU floor(d/4), lane d mod4; do not assume these PUs exist or support joint dispatch.
+- All products, check coefficient planes if explicitly lowered, resets, partials, conversions and result writes must remain in their single final-coordinate support. Trusted final assembly is outside the exposed MAC owners.
+- R2 clean signed bits are (10,12),(11,14),(12,16),(13,18),(14,20),(15,22),(16,24); byte totals4,4,4,5,5,5,5 per column across the seven G values.
+- Exact SEC locates one H direction, requires one integral nonzero amplitude, then reconstructs data j from z0 minus other intact data. Check-only errors rebuild that check from data. Recheck weighted relation/full H, clean corrected ranges and result serialization before publication. Runtime never accesses hidden gold.
+
+**Candidate S — sparse SEC-safe six-domain code**
+- q=G/4 stripes; row i=4*j+l+1, j=0..q-1,l=0..3, owns primary domain l.
+- Store local P_j coefficients from the sum of that stripe's four W rows, and Q coefficients from sum_(j,l) a_l*W_(j,l), a=(-2,-1,1,2). r=q+1.
+- All P_j dots belong to foreign domain4; Q belongs to a different foreign domain5. Primary and each helper use the same faulty physical mode across every dot/reset/recovery. Healthy assembler/result handling is outside all six.
+- Local R clean signed width10 bits, byte storage16; Q width11+log2(q), rounded to whole-byte storage. Check payload/column is4,6,10,18,34,66,131 bytes across G. Ideal products are(G+q+1)K; count actual lowering separately.
+- Enumerate singleton H directions exactly; a data singleton has one stripe component and its tag, local-check singleton has that stripe/tag0, Q has only final component. Require unique integral amplitude.
+- Direct data reconstruction uses its intact P_j minus other three stripe data; local check repair sums that stripe; Q repair uses all intact data/tags. Full H and clean-range recheck. A multi-coordinate one-owner error without a singleton explanation rejects; never solve a falsely unique owner from the oracle. v=(1,-1) gives nonunique owner explanations and must not inherit universal lane correction.
+
+For each observation evaluate paired **reject-only** and **SEC-direct** policies. A nonzero reject-only syndrome is a detection, not CE. A SEC-supported repaired result must equal the original full augmented word; original-data and retained-check correctness are separate. A rejected/unqualified policy gets at most one complete-group reset/retry on the same assigned owners with original x and clean stored operands. An ended transient can recover; a persistent mode remains active and may exhaust as DUE. No gold-triggered retry after s=0 or accepted miscorrection. Candidate S promises detection/SEC-safe rejection, not successful recovery from every persistent multi-output fault. Universal abstention fails Candidate D's supported correction objective.
+
+Record every dot in primary-row order then check-row order, k increasing, with independent reset per dot and actual product/update/result support. No primary-result or faultable shared partial used to generate a reference.
+
+#### Physical MAC injection, seeds and trial matrix
+
+Eight persistent modes: multiplier output0, multiplier sign inversion, and raw accumulator bit{0,8,30} stuck0/stuck1. Apply product modes at every performed product on the selected physical owner; apply forced bits after reset and every update. Data bit positions refer to raw32; check positions to raw64. One owner/mode persists across all its primary/check dots and retry; resetting is not healing. This catalogue is an exact operation-level proxy, not complete physical full-lane coverage.
+
+Transient mode: exactly one sign-inverted product in one actual owned stream, k={0,floor(K/2),K-1}, deduplicated for K=1, then stop. Each event is a separate trial; do not inject once per dot. Recovery-only sites must be identified as reachable under the same single initiating event, not activated by a second fault. Count unreachable sites separately. No final-output mutation substitutes for MAC injection.
+
+After deterministic gates, pilot G={16,64,128,256}, K=32. Seeds={20261014,20261015,20261016}, one fixture/seed for U and O, plus one H per G:7 tiles/G,28 base tiles. Same W/x across candidates and policies.
+- SplitMix64 initial state=(seed XOR (G<<32) XOR family_tag) modulo2^64, U tag1/O tag2. Each draw adds0x9E3779B97F4A7C15; xor-shift30/multiply0xBF58476D1CE4E5B9; xor-shift27/multiply0x94D049BB133111EB; xor-shift31, all modulo2^64. INT8 draw=(word AND255)-128.
+- Draw W row-major before x. U draws full x; O sets x allzero except position(seed+G) mod32 and draws a nonzero signed INT8, redrawing zero. H uses all W=-128,x=-128; it is one deterministic maximum-clean-magnitude fixture/G with no seed, not repeated independent samples.
+- Freeze exact raw fixture arrays/hash, correct R and PRNG state before any injection. New independent trial resets original stored/results state; persistence within its execution/retry is retained.
+- Candidate D enumerates G+2 owners; S enumerates6. All8 persistent modes produce26,432 D and1,344 S pilot physical trials=27,776. Clean baselines56. Initial transient events are three k sites per actual dot:9,912 D and12,264 S=22,176. Initial total50,008 physical executions before gated controls/retry; the two policy outcomes are paired, not doubled physical samples. Runtime branches/retries add actual operations, not independent initiating faults. Preserve exact candidate-specific counts and partial denominators.
+- Stop the supported candidate on wrong publication, misrepair, overflow/range/certificate failure; preserve first reproducer plus completed records. Zero observed SDC never replaces the analytical code/support proof.
+
+#### Mandatory gates and rejected controls
+
+1. All-G clean range/roundtrip/full physical word decoding; r2 pair determinants; sparse proof/ranks and trace support; healthy allnegative maximum coefficients/products/returns. A hypothetical INT32 wrapping check path must fail eligibility where healthy weighted checks overflow, rather than pretending the BigInt verifier restores them.
+2. K1 reused-lane multiplier-zero controls on rows1,5,9,...: r2 W=(1,1) miscorrects row3; r2(1,-2,1) is invisible; r3(-3,-6,1) aliases row3 and(1,-3,3,-1) is invisible; r4(-5,-15,5,-1) aliases row3 and(1,-4,6,-4,1) is invisible. Moment controls use exactly bounded arithmetic and classify visible rejection versus wrong SEC acceptance.
+3. Sparse code must expose the(1,-2,1) stripe errors and reject their non-singleton explanation. Retain q>=2 owner-ambiguity v=(1,-1), supported data/check singletons, and two-owner(-2,3) same-stripe alias as a secondary out-of-model boundary, not an added primary fault campaign.
+4. Concentrated helper computing all moment checks or sparse P and Q is uncertified: W1=1,x1, helper multiplier-zero gives a wrong row1 repair with zero recheck. Shared plane/partial/recombiner supports must be rejected structurally before sampled outcomes.
+5. Retain Stress's rounded E4M3 A/B words and raw distances across seven G as analytical fixture evidence only; do not implement an FP8/native FP decoder or calibration campaign. Require capacity ledger to distinguish the nominal rounded encoding from the exact candidate.
+6. Separate R32 sign-bit control at G256,K1,allzero,x=-128: mutated R=-2^31, true product2^38 versus wrapped0. Require full-word audit visibility and reject the wrapped return as an eligible exact implementation.
+7. Field controls GF263 mixed moment minor, GF257 integer257→residue0, and G256/GF256 projective limit are proof gates, not a field/native simulator or unsupported integer-lift repair.
+
+#### Separate stable-storage column gate and recurrence receipts
+
+Compute-healthy, K=1, all seven G. Use W_i=((71*(i-1)) mod256)-128, R for Candidate D and separately Candidate S, encoded before exposure in the exact whole-byte formats above. Runtime mandatory trusted column audit observes all W/R independently of x; test x=0 and x=1 as masking controls. Classifier's pristine bytes never trigger or choose a repair.
+
+Enumerate every physical bit of W and R, both fixed target states d=0 and1. Exposure sets that bit to d, is inactive if already d, and stays at that location/polarity. Read the damaged image three times without another exposure/XOR. Each independent case starts with pristine image; W/R widths and object/direction/exposed/manifested denominators are separate.
+
+Audit must locate one exact H coordinate/amplitude, reconstruct a legal clean word, and require agreement with exactly one raw bit reversal before authorizing one write. If a sparse equation admits a competing sole-bit explanation, abstain and record it; never use the SEC-safe MAC theorem as an all-bit storage theorem without the actual column-code/raw-decoder gate. Recheck full raw codeword and fresh readback; preserve all other bytes. No output-only correction is storage repair.
+
+Bound one authorized word rewrite and one recheck/recovery attempt. For both exact column codes, every manifested stable sole bit must qualify and restore the original full bytes; unexplained abstention is a gate failure. Inactive exposure makes no write. Small recurrence subset: W sign bit and first/last physical bit of every R row, both fixed directions, deduplicated; renewed exposure at the same bit after a correct write (a) before fresh readback, (b) after readback before mandatory post-audit. Unreachable exposures are N/A. A second failure exhausts safely as DUE without a second write; the previous correct snapshot is distinct from renewed corruption. This is not permanent stuck storage or a measured retention timing/rate. Do not rerun the completed K64/K128 campaign or imply native physical access/epoch safety.
+
+#### Small guard and storage-sidecar analytical comparisons
+
+No guarded publication policy is adopted/run in the pilot. Enumerate the8 independent sign vectors on fixed error(1,-2,1) and16 on(1,-1,-1,1), T=0 exact reference; report exact single-guard misses and derived independent h={1,4,8} powers, not random fault rates. Preserve cached signs(+,+,-,-) zero escape and independence/adaptive-error qualifications. Charge fresh hGK encoding/transfer and L={1,4,16} bank capacity. Any positive-T/native probability statement remains conditional analysis, not a sweep or empirical study.
+
+Record per-column versus whole-tile raw SECDED parity capacity and audit scope for the actual coefficient byte ledger as an orthogonal storage comparison. It does not cover MAC errors or authorize rounded R. No full sidecar/ECC implementation, new parity fault campaign or OD-ECC adoption is included; a future raw-code experiment needs separate review.
+
+#### Metrics, criteria, expected design impact
+
+Report G/r/code, clean versus full physical coefficient/return/verifier widths, complete supports/domains, proven objective and actual code/trace eligibility. Separate reject-only visibility, SEC-direct CE, wrong acceptance/miscorrection, completed retry, persistent exhaustion/DUE, inactive injection, latent storage, qualified write/readback restoration and renewed recurrence. No gold-assisted alarm, location, remap or write. Unsupported controls retain their escapes without poisoning supported denominators.
+
+Count coefficient bytes/padding/metadata, copies/banks/host preparation, native-stream hypothetical versus documented work, products/resets/partials/returns/combines, group collection/retention/publication delay, traffic by assembly interface, full/candidate audits/write/readback, failed/replayed work and actual CPU runtime. Pre/post scan formula2K(G+B_R)/E for illustrative E={1,4,16} is an amortization ledger, not a safe physical cadence.
+
+Candidate D: zero supported wrong full-word publication, clean false correction or MAC-only storage write; effectful singleton errors must recover, not universally abstain. Candidate S: zero wrong SEC publication for one supported owner; non-singleton ambiguous errors reject and complete transient retry or explicitly exhaust persistent faults as DUE. Reject a claimed native guarantee if the actual owner/precision/matching path is absent, even if CPU cases pass.
+
+Choose further review of low-r large G only when required G+2 complete owners and actual precision/return/cost can meet the documented budget. Favor sparse over dense same-objective checks only if its roughly50% packed integer coefficient payload/sparse work and bounded-recovery contract fit; it is not a low-single-digit-budget solution. If neither fits, report the obstruction and separately review additional observations/probabilistic contract rather than inventing an affordable deterministic guarantee. Guard/sidecar counts supply no unconditional compute claim.
+
+No successful integer gate selects FP8/T/quality, real redundancy, native dispatch, physical lane coverage, safe retention cadence or hardware latency/area/energy. Keep all proposals PROPOSED until daytime approval; existing DONE evidence/statuses remain intact.
+
+#### Required output path and artifacts
+
+Root:
+`30_experiments/2026-10-14_large_group_frontier/runs/EXP-20261014-01_owner_precision_cost/<unique-run-id>/`
+
+Require README.md with actual main source commit, dirty state/source/binary hashes, commands/compiler/resources/runtime/approval slice/partial matrix; config.json/seed_fixtures.json and immutable hashes; guarantee_cost_frontier.csv for all seven G; ownership_certificate.json/operation_trace.md including rejected helpers/combines; precision_raw_word_ledger.md; witness_cases.json and compact failed/control event traces; results.csv/metrics.json with physical versus paired counts; storage_event_trace.jsonl with exposure/write/readback/recurrence chronology; guard_sidecar_analysis.md; native_capability_budget.md with evidence pointers/OPEN entries; cost_ledger.md and analysis.md with decision table/figure code. Independent validator receipts and every failure fixture must be retained. Large traces may be external references; required future paths are not completed results.
