@@ -453,7 +453,10 @@ The [October 10 CURRENT disposition](../10_workspace/CURRENT.md#daytime-disposit
 
 ### EXP-20261011-01 — Single-cell local repair, recurrence and audit cadence
 
-- **Status:** PROPOSED — not approved, implemented or executed by this nightly pass.
+- **Status:** DONE — declared exact-integer gate, K64 deterministic and K128 follow-up campaign completed on 2026-10-12.
+- **Original nightly status:** PROPOSED — not approved, implemented or executed by the proposing nightly pass.
+- **Daytime setup (2026-10-12):** User requested a runnable local implementation and will launch it manually. Source/configuration/launchers are under [the new campaign](2026-10-11_single_cell_mac_recovery/README.md); use `./run.sh pilot --experiment cell`. Setup validation uses gate/smoke only; no deterministic/follow-up campaign has been launched by this setup task. The original nightly status describes the proposing pass and is preserved.
+- **Executed results (2026-10-12; published 2026-10-13):** 12/12 jobs including gate completed; all independent validations PASS. Main campaign: 218,880 K64 + 25,600 K128 = 244,480 primary records, zero accepted-wrong outputs and zero misrepair. Recurrence exhausted the bounded recovery in 5,376 primary records, all reported as DUE. Runtime 17.349 seconds excluding build; retained artifacts 51.65 MiB. [Results](2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-01_cell_repair_epochs/pilot_20261012T152445_681492+0900/analysis.md); [provenance](2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-01_cell_repair_epochs/pilot_20261012T152445_681492+0900/manifest.json). Exact T=0 software evidence only; controls and matched repetitions are not primary physical error-rate samples.
 - **Priority:** HIGH — establish actual narrow storage repair and completed retry.
 - **Proposed by:** 2026-10-11 04 Synthesis/Experiment Planner.
 - **Decision question:** Can independent local W/R reconstruction restore one raw bit without corrupting healthy storage on MAC-only alarms, and when do full audit, odd locator or epoch audits justify their traffic and recovery cost?
@@ -526,7 +529,10 @@ The [October 10 CURRENT disposition](../10_workspace/CURRENT.md#daytime-disposit
 
 ### EXP-20261011-02 — Spatial MAC containment including widened checksum planes
 
-- **Status:** PROPOSED — not approved, implemented or executed by this nightly pass.
+- **Status:** DONE — October 12 Stage0/K32 refinement completed on 2026-10-12; the older K64 expansion was not executed.
+- **Original nightly status:** PROPOSED — not approved, implemented or executed by the proposing nightly pass.
+- **Daytime setup (2026-10-12):** User requested a runnable local implementation and will launch it manually. [The new campaign](2026-10-11_single_cell_mac_recovery/README.md) implements the dated Stage0/K32 refinement below; use `./run.sh pilot --experiment mac`. F4 and D2 are comparison candidates, not adopted designs. Setup validation uses gate/smoke only; no K32 pilot or older K64 expansion has been launched by this setup task.
+- **Executed results (2026-10-12; published 2026-10-13):** 16/16 jobs including Stage0 completed; all independent validations PASS. Fifteen K32 fixtures produced 10,710 physical execution trials (90 clean, 5,760 persistent and 4,860 transient) and 19,725 paired outcome records. All six supported candidates had zero wrong publication, zero DUE and zero storage writes; expected escapes remain in separately labeled unsafe controls. Runtime 5.166 seconds excluding build; retained artifacts 31.83 MiB. [Results](2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-02_spatial_mac_planes/pilot_20261012T152440_313746+0900/2026-10-12_native_contract_pilot/analysis.md); [provenance](2026-10-11_single_cell_mac_recovery/runs/EXP-20261011-02_spatial_mac_planes/pilot_20261012T152440_313746+0900/manifest.json). F4/D2 remain comparisons; exact integer success does not establish native FP8/physical feasibility.
 - **Priority:** HIGH — principal next-day mapping/precision review.
 - **Proposed by:** 2026-10-11 04 Synthesis/Experiment Planner.
 - **Decision question:** Can G4 remote or G2 local ownership keep one confined faulty MAC lane inside one augmented symbol per codeword when checks execute on faultable lanes, including widened operand decomposition, and what work/traffic does that require?

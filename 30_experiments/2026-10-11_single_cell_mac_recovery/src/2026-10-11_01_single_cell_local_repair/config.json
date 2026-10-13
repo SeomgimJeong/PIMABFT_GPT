@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP-20261011-01",
+  "engine": "main.cpp",
+  "language": "C++17",
+  "arithmetic": {"W": "signed raw INT8", "R": "signed raw little-endian INT16", "task_accumulator": "checked INT32 bounds", "audit_and_classifier": "INT64"},
+  "group_size": 4,
+  "checksum_rows": [[1,1,1,1],[1,2,3,4]],
+  "T": 0,
+  "fault": "one fixed cell, exposure sets raw bit to direction0/1; reads do not mutate",
+  "write_granularities": ["word", "aligned16bytes_per_access_without_coalescing"],
+  "methods": ["M0_output_only", "M1_alarm_full_audit", "M2_odd_probe_candidate_audit", "M3_pre_post_epoch_E1", "M3_pre_post_epoch_E4"],
+  "episode_limits": {"corrective_rewrites": 1, "computation_retries": 1, "later_reuse_preserves_budget": true},
+  "profiles": {
+    "gate": {"primary_cases":348,"control_cases":34,"description":"raw-bit assertions plus3location recurrence and5cut epoch receipts; no allbit campaign"},
+    "smoke": {"primary_cases":924,"control_cases":34,"description":"12location stable coverage plus gate-sized recurrence/epoch matrix"},
+    "deterministic": {"K":64,"locations":4096,"directions":2,"stable_inputs":["all1","onehot0","all0"],"stable_cases":196608,"recurrence_locations":192,"recurrence_events":["RB","USE","LATER"],"recurrence_inputs":["all1","onehot0"],"recurrence_cases":18432,"epoch_cases":3840,"primary_cases":218880,"control_cases":34},
+    "followup": {"K":128,"selected_locations":128,"directions":2,"methods":5,"granularities":2,"primary_cases_per_fixture":2560,"control_cases_per_fixture":34,"fixtures":10,"master_seeds":[20261011,20261012,20261013,20261014,20261015]}
+  },
+  "epoch_timing_cuts": ["before_pre","during_first","before_operand","after_last_mac","after_post_word_read"],
+  "timing_cut_resolution": "Queue item says four cuts but names five. Implement all five; during_first exposure precedes augmented row3 column0 read; before_operand precedes exactly selected row/column operand read.",
+  "followup_rng": "Python random.Random(big-endian SHA256('EXP-20261011-01|fixture|<seed>|<index>')); row-major W then x, randrange(-128,128). Separate suffix '|locations', sample(range(8192),128). Common runner records full provenance.",
+  "physical_implementation": "OPEN; software granularity comparisons only",
+  "source_policy": "source files remain in src; run output contains results/provenance, no duplicate source snapshot required"
+}

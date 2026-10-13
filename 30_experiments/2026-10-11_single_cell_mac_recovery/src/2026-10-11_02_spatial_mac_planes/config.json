@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "experiment_id": "EXP-20261011-02",
+  "proposal_revision": "2026-10-12_native_contract_pilot",
+  "engine": "main.cpp",
+  "profiles": {
+    "gate": "Four deterministic K1 fixtures, all six candidates, clean and all 64 persistent cases each; trace-derived K1 transients on the two-group fixture; required seven unsafe witnesses; every D2 owner with zero/one/two disagreements.",
+    "smoke": "One supplied INT8 fixture; six candidates; clean plus owners0/4 with product_zero, acc_bit0_stuck1, acc_bit30_stuck1; first three actual transient events per candidate. Bounded integration verification only.",
+    "pilot": "One canonical K32 fixture per engine invocation; all six candidates, clean, 64 persistent cases and every deduplicated reachable product transient. Launcher provides exactly15 matched fixtures. No K64 expansion."
+  },
+  "candidates": ["R4_N16", "R4_P8", "L2_N16", "L2_P8", "F4", "D2"],
+  "negative_controls_gate_only": ["B4_N16", "R4_P8_LEAK", "SHARED_RECOMBINER", "F4_PRIMARY_REUSE", "F4_PARTIAL_REUSE", "D2 same-owner recovery"],
+  "certificate_only_additional_control": "B4_P8",
+  "groups": {"R4": 4, "L2": 2, "F4": 4, "D2": 4},
+  "persistent_modes": ["product_zero", "product_sign", "acc_bit0_stuck0", "acc_bit0_stuck1", "acc_bit8_stuck0", "acc_bit8_stuck1", "acc_bit30_stuck0", "acc_bit30_stuck1"],
+  "owners": "two illustrative PUs x four lanes: global owner=4*PU+lane",
+  "transient": "One product sign inversion at actual dot and deduplicated k={0,K/2,K-1}; never repeated across dots, passes or retry. Clean initial execution cannot reach a recovery-only event without a second initiating fault; sites listed separately.",
+  "arithmetic": "W/x signed8; canonical R signed16; dot raw signed32 after explicit unsigned low32 wrap/forced-bit reset and updates; healthy combine/verifier/reconstruction exact INT64; threshold T=0 only.",
+  "recovery": "Subtractive and direct-survivor outcomes share one initial observed physical execution; unique exact H direction, range and equation verification; one complete-group retry on online abstention only. D2 retainedA/B policy and at most one selective original-row rerun on an owner outside the suspect pair. Golden only classifies after online publication.",
+  "persistent_fault_survives_reset_and_recovery": true,
+  "fault_trace_max_bytes": 3145728,
+  "storage_writes": 0,
+  "no_native_or_FP_claim": true,
+  "target_campaign_seconds": 600,
+  "target_campaign_artifact_bytes": 104857600,
+  "max_workers": 4
+}

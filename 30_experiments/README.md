@@ -21,6 +21,7 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- [2026-10-11 single-cell repair and MAC/checksum execution](2026-10-11_single_cell_mac_recovery/README.md) — both declared integer campaigns completed on 2026-10-12: MAC Stage0/K32 pilot and cell K64 deterministic/K128 follow-up. All 28 independent validations passed. Run `./run.sh` from that campaign to repeat the bounded pilot, or `./run.sh validate` for build/gate/smoke checks only. Source, fixtures, per-case results and validation receipts are retained.
 - [2026-10-08 MAC-lane propagation and ABFT decoder safety](2026-10-08_mac_lane_abft_safety/README.md)
 - [Research analysis](2026-10-08_mac_lane_abft_safety/ANALYSIS.md)
 - [Completed million-per-class full results](2026-10-08_mac_lane_abft_safety/FULL_RESULTS_2026-10-08.md)
@@ -41,6 +42,10 @@ The October 8 campaign reads this file automatically for all profiles, including
 jobs within an experiment run in parallel. The number of jobs can limit actual
 concurrency. Every run records the configuration, actual worker count and job
 commands. Changes to this file apply to the next experiment invocation.
+
+The October 11/12 campaign also reads this file, with the proposal's additional
+cap of four concurrent processes and 600 seconds per experiment. Its shared
+build cache avoids source/executable copies for repeated runs.
 
 ## Execution and evidence
 
