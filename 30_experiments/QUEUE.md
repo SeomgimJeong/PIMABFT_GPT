@@ -908,3 +908,78 @@ Root:
 `30_experiments/2026-10-14_large_group_frontier/runs/EXP-20261014-01_owner_precision_cost/<unique-run-id>/`
 
 Require README.md with actual main source commit, dirty state/source/binary hashes, commands/compiler/resources/runtime/approval slice/partial matrix; config.json/seed_fixtures.json and immutable hashes; guarantee_cost_frontier.csv for all seven G; ownership_certificate.json/operation_trace.md including rejected helpers/combines; precision_raw_word_ledger.md; witness_cases.json and compact failed/control event traces; results.csv/metrics.json with physical versus paired counts; storage_event_trace.jsonl with exposure/write/readback/recurrence chronology; guard_sidecar_analysis.md; native_capability_budget.md with evidence pointers/OPEN entries; cost_ledger.md and analysis.md with decision table/figure code. Independent validator receipts and every failure fixture must be retained. Large traces may be external references; required future paths are not completed results.
+
+
+#### 2026-10-16 PARTIAL handoff — separately reviewable adaptive S gate
+
+- **Status:** PROPOSED. This extends the existing unique EXP-20261014-01 contract for review; it is not APPROVED, implemented or executed. Preserve all original sections/statuses and all DONE results.
+- **Priority:** HIGH within this job's sparse recovery question; it does not override the daytime larger-group total-cost priority or select S over low-r Candidate D.
+- **Input limitation:** Initial inspection found no October16 predecessors; a concurrent [PARTIAL Stress](../10_workspace/nightly/2026-10-16_02_stress_partial_sparse_checksum_boundaries.md) was subsequently read completely. October16 Explore/Alternatives remain missing; October15 has only [Explore](../10_workspace/nightly/2026-10-15_01_explore_sparse_checks_adaptive_lane_recovery.md). Current Stress audits baseline queued S, not that adaptive proposal. This is a targeted carry-forward amendment, not a completed three-pass verdict. See [PARTIAL synthesis](../10_workspace/nightly/2026-10-16_04_summary_partial_adaptive_recovery.md). Before selecting the protocol, reconcile the missing Explore/Alternatives and obtain targeted adaptive-protocol adversarial review; the baseline PARTIAL Stress is not that review and absence is not approval.
+- **Decision question:** Does retained exact sparse syndrome certify a healthy independent replay owner, allowing correct fixed-owner numerical recovery with at most one four-row stripe query, instead of same-owner retry/DUE?
+- **Executor / approval:** VS Code Codex on Linux after separate daytime approval of this slice. The original50,008-initial-execution matrix remains PROPOSED; do not silently expand an approval or rerun completed EXP-20261011-01/02.
+- **Resources / dependencies:** inherited bounded CPU-only engine/independent BigInt validator, full support trace, legal primary/check/replay formats, pristine captured W/x and healthy retained/controller state. Target <=10 minutes, <2GiB RAM/<100MiB compact output, <=2 workers within existing server concurrency. Implementation/runtime unknown. Stop with failure fixture or exact partial matrix at the bound. No native FP codec/simulator, empirical FP/T/quality work, GPU, RTL or hardware/server benchmark. Native dispatch/matching/physical eligibility remains OPEN.
+
+##### Frozen configuration and fixed-owner inference
+
+Use existing Candidate S exactly: G=4q, a=(-2,-1,1,2), q local P coefficients plus global Q, primary row4*j+l+1 on owner l (0..3), all P dots on owner4 and Q on distinct owner5. Store the same correctly generated whole-byte signed coefficients: each P16, Q rounded to8*ceil((11+log2(q))/8) bits. All physical sign/padding bits are decoded. Primary/replay dot arithmetic uses the same INT8 operands, INT32 reset/update/order/return; initial check dots use the hypothetical exact-bounded INT64 path. Healthy projection/reconstruction uses arbitrary precision with no wrap. These remain software reference paths, not native capability evidence.
+
+Keep one physical faulty owner fixed throughout initial dots, resets, diagnosis and publication. Replay owner5 must support the primary row function, not simply its different initial wide-Q function. Trace products, reset/update, every plane/partial/conversion/return and final assembly for both phases. Owner5 has only initial Q support; it must not secretly supply P, primary data, shared combination or publication. Controller and ordinary metadata/addressing remain healthy assumptions, with implementation unproved.
+
+Define exact retained v_j=sum_l yhat_jl-Phat_j, w=sum_jl a_l*yhat_jl-Qhat, E=sum_j v_j. In the eligible one-owner model: primary l gives(v,equivalent w=a_l E); P helper gives(v,0); Q helper gives(0,w). Require exact clean v=w=0 on every no-fault input before using this inference. A generic positive clean residual invalidates helper exclusion even if the project's generous T would normally accept it.
+
+Integer T=0 is the main reference. No T calibration or extra tolerance is introduced. After a nonzero initial exact alarm:
+1. v=0,w!=0: diagnose Q helper, rebuild Q from intact data/P. Never query owner5.
+2. v!=0,E!=0: a unique exact relation w=a_l*E diagnoses primary l; w=0 diagnoses P helper. Distinct nonzero tags make these disjoint. Otherwise abstain.
+3. v!=0,E=0,w=0: choose lowest-index J with v_J!=0. Exact v excludes Q as the sole initiating owner. Replay ALL FOUR original rows of stripe J, in l increasing order, on owner5 with the original captured W/x and the identical healthy primary function, independent reset per dot.
+4. Compare every numerical observed/replayed row exactly. One mismatch qualifies primary l only if yhat_Jl-b_l=v_J and the fresh exact tag difference d_J=sum_l a_l*(yhat_Jl-b_l) equals a_l*v_J. Zero mismatches qualifies P. Multiple/invalid/inconsistent mismatches abstain. Do not choose the owner or stripe from hidden gold.
+5. Primary diagnosis: for all stripes replace the entire suspect lane's q data values by Phat_j minus other three data; P diagnosis: rebuild all P; Q diagnosis: rebuild Q. Independently recheck every P and retained Q, clean repaired ranges and serialization. No MAC diagnosis authorizes any W/R write.
+6. v!=0,E=0,w!=0 or any unmatched relation is uncertain/DUE under the bounded handler. At most one diagnostic stripe/four row dots per episode; no repeated owner search, hidden extra trial or inference that reset heals persistence.
+
+G4 has q1 and no valid nonzero-v/E0 cancellation branch: require zero queries in supported cases. Above-T native extrapolation additionally needs a separately proved exact/delimited numerical representation and matching target; do not threshold individual v components or replay mismatches into zero after entering diagnosis.
+
+##### Stage0 adversarial and branch gates — before the pilot
+
+- G8,K1,x1,W4=1,W8=-1,other W0: persistent primary lane3 multiplier-zero yields v=(-1,1),E=w=0. First stripe four-row replay on healthy5 must diagnose3 and recover original data/P/Q with exactly4K extra products and no stored write.
+- Same fixture, sole P-helper multiplier-zero: observed v=(1,-1),w0; four-row replay has no mismatch and must rebuild P only. Include Q-helper cases with nonzero clean Q so an effectful Q defect is tested; Q-only faults must never execute replay. Inactive Q faults have no effect, not detected-fault credit.
+- For each primary l and each earliest differing stripe, use two nonzero row values+1,-1 on that lane, K1,x1; cover all four last-unqueried-row possibilities. A deliberately three-row diagnosis must exhibit a wrong recheck when the fourth row is omitted; classify as an unsafe decoder control. Correct implementation must not use this shortcut.
+- Noncancelling primary fixtures with E!=0 must use exact w=a_l E and zero queries; P-helper E!=0 uses w0; Q-only uses v0. Cover all initial branches and clean/pass cases.
+- Shared P/replay physical owner control: P-helper multiplier-zero also corrupts query, creating a false primary mismatch and wrong full recheck. Reject its complete owner certificate before granting adaptive coverage. If executed as a negative control, retain the wrong acceptance rather than invent an alarm.
+- Keep fixed-owner migration/two-owner examples outside primary denominators. They delimit the theorem; they do not expand the selected fault catalogue.
+- Native eligibility control is analytical only: a healthy nonzero P rounding residual plus an actual Q defect cannot certify Q healthy. Record the exact-clean-relation failure; do not build a native FP engine or use gold to force safe diagnosis.
+- Storage-only boundary: after correct encoding use W4=1,other0,x1 and clear its stored bit0 to0, retaining stored P/Q. All MACs/replay healthy. A reserved-P-only replay can agree with wrong primary data and blame P; a trusted complete column audit using stored Q is nonzero. This is a sole-cell in-scope counterexample to using MAC-only eligibility as storage protection, not a cell+MAC trial. Keep state unchanged across three reads, with no XOR/rewrite/gold-triggered repair. Existing stable-bit/readback/recurrence gates remain separate; no new whole storage campaign here.
+- Preserve the new Stress rounded-tag control analytically: at G64/128/256 first stripe W=(0,0,2^-9,448), others=(-448,-448,448,448), rounded Q drops the tag, while P0 differs by raw bit6. The received rounded codeword has competing sole-bit W/P histories; exact queued coefficients must not be replaced by this R32 layout. No native FP codec/campaign is added.
+- Validate unknown/multiple mismatch abstention, invalid arithmetic/serialization handling and independent checker rejection of tampered branch/owner/query/cost records. A zero recheck alone is not authority for an ineligible profile or graph.
+
+##### Bounded matched pilot and exact injection
+
+Use the original Candidate S fixtures/configuration without expanding seeds/K:
+G={16,64,128,256},K32; seeds{20261014,20261015,20261016}, U/O per seed plus one H(all W=-128,x=-128) per G;28 intended tiles. Freeze the existing SplitMix64 arrays/coefficients/hashes. The same initial physical observations feed paired original SEC-direct/same-owner retry and adaptive-S policies. Do not turn paired policy records into independent fault samples.
+
+Inherit eight persistent modes: product zero/sign inversion; accumulator raw bit{0,8,30} stuck0/stuck1 after every reset/update. A mode is attached to its physical owner, all its dots and both phases. Use raw32 on primary/replay and raw64 on check accumulation. Exactly6 owners per S fixture:28*6*8=1,344 persistent initial trials;28 clean initial trials.
+
+Transient sign inversion affects exactly one owned product at k={0,16,31} of one initial dot, then ends. S has G+q+1 dots; this gives12,264 initial event trials across28 fixtures, for13,636 initial S executions before gates/recovery. These are the original S submatrix, not an extra additive independent campaign when the baseline job is approved jointly. When run as a separate approved slice, regenerate only this declared submatrix and identify it explicitly.
+
+The query occurs only from online syndrome. Under a sole owner5 initiation, valid initial v is zero so replay-only fault sites are unreachable; list them as such, not as successful covered trials. Never add a second initiating fault or force an alarm merely to reach query. Faults on primary/P owners persist there while the conditionally excluded owner5 replays; no random healing or location change.
+
+Log initial site/persistence and all actually executed query products/resets/returns separately from new initiating trials. Unsupported faults/profile violations may terminate as DUE; supported finite exact fixed-owner cases must complete augmented-word restoration rather than universally abstain. Retain the original bounded uncertain handler when qualification fails; no unbounded retries. Partial/stopped counts and first supported failure are required.
+
+##### Reserved-helper comparison — documentary/scalar only in this slice
+
+Do not replace the S pilot. Describe runtime P-only with owner5 initially unused and ALL stored Q information retained/charged for independent W/R audits. Its runtime q-check code is detection-only; an above-T alarm needs four row replays before diagnosis. A helper with empty initial support cannot initiate that alarm in the stated model, but actual partial/combine paths must prove the empty support.
+
+Record the logical (G+q)K baseline+4K per alarm, versus S(G+q+1)K plus4K only on cancellation. Native row-factored ledgers are2GK+4K versus3GK+4K, conditional on matching exact checks. Include four row reads/x delivery/16B raw returns, retention, reconstruction, and separate storage-Q audit. No permanent-copy or native timing saving is assumed.
+
+Analyze only the proposed fixed-profile norm max(max_j |v_j|/d_Pj,2|sum_j v_j|/d_Q), with raw common-unit sum before normalization, as a bound on S's primary-error norm. It is not independent evidence, a second T, a selected policy or task-quality validation. Preserve the tag2/two errors3T/4 symbolic discriminator; do not implement a positive-T/native policy sweep.
+
+##### Metrics, decision criteria and output
+
+Require exact branch/stripe/owner selected, v/E/w and replay/tag evidence, four row results, retained target profile, number of actual query dots/resets/bytes/returns, corrected primary and check words, full recheck, qualified/invalid outcome, clean false recovery, stored W/R edits, requested/completed retry, bounded DUE and actual runtime. Separate pure numerical restoration from raw signed-zero/nonfinite semantics and from storage restoration.
+
+Pass for supported exact fixed-owner adaptive cases: zero wrong data/augmented-word publication; zero clean false correction; zero MAC-only storage writes; exactly zero Q-owner-triggered query; <=4 row queries/episode; original word recovered for every effectful supported numerical fault. At q1, no valid cancellation query. Any supported wrong publication, gold-assisted branch/repair, unlogged replay sharing, mismatched clean function, query count/cost omission or universal abstention rejects the implementation/claimed eligibility.
+
+Compare completed restoration against baseline SEC-safe rejection/persistent DUE on identical initiating observations. Favor adaptive S only if the helper certificate survives adversarial review and its actual replay/retention/routing cost is worthwhile. Its approximately50% packed integer coefficient overhead remains charged; a4K diagnostic does not make it a low-single-digit-budget winner. Keep low-r many-domain D competitive; no physical FPGA/RTL/PIM/FP8 benefit follows from software success.
+
+Subdirectory under the existing required run root:
+`30_experiments/2026-10-14_large_group_frontier/runs/EXP-20261014-01_owner_precision_cost/<unique-run-id>/2026-10-16_adaptive_s_gate/`
+
+Require README.md with source main commit/dirty state/hashes, commands/environment/resources/runtime/approval slice and missing-review status; config.json and inherited fixture hashes; conditional_owner_certificate.json/trace.md; branch_witnesses.json; initial_vs_query_events.jsonl; paired_recovery_results.csv/metrics.json with exact initial/paired/operation counts; storage_boundary_control.json; reserved_helper_analysis.md; cost_ledger.md; analysis.md and independent validator records. Keep all failures/partial denominators and native/FP/physical assumptions OPEN. Future paths are required outputs, not completed results.
