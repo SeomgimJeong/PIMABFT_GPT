@@ -983,3 +983,113 @@ Subdirectory under the existing required run root:
 `30_experiments/2026-10-14_large_group_frontier/runs/EXP-20261014-01_owner_precision_cost/<unique-run-id>/2026-10-16_adaptive_s_gate/`
 
 Require README.md with source main commit/dirty state/hashes, commands/environment/resources/runtime/approval slice and missing-review status; config.json and inherited fixture hashes; conditional_owner_certificate.json/trace.md; branch_witnesses.json; initial_vs_query_events.jsonl; paired_recovery_results.csv/metrics.json with exact initial/paired/operation counts; storage_boundary_control.json; reserved_helper_analysis.md; cost_ledger.md; analysis.md and independent validator records. Keep all failures/partial denominators and native/FP/physical assumptions OPEN. Future paths are required outputs, not completed results.
+
+
+---
+
+### EXP-20261017-01 — Large-group remap and selective epoch-repair gate
+
+- **Status:** PROPOSED — no implementation, execution approval or result from this nightly pass.
+- **Priority:** HIGH — test the composition boundary exposed by the complete October17 night; larger-G total cost remains the governing priority.
+- **Proposed by:** 2026-10-17 04 Synthesis / Experiment Planner.
+- **Decision question:** Can generalized large-group D2 complete fixed-owner recovery, and can an authoritative sole-cell location safely reduce epoch replay to its actual row dependency at an honest audit/dispatch/retention cost?
+- **Executor:** VS Code Codex on Linux after explicit daytime approval. This does not adopt D2 or modify the user's checksum/single-T runtime direction.
+- **Estimated resources/runtime:** bounded CPU-only exact-integer gates/pilot; implementation/runtime unknown, target <=10 minutes execution, <2GiB RAM, <100MiB compact artifacts, <=4 workers within current server concurrency. Stop on supported failure or resource/time bound with exact partial denominators. No heavy Monte Carlo, native FP codec/simulation, GPU/quality/T calibration, RTL/synthesis, device deployment or hardware/server benchmark.
+- **Dependencies:** independent exact owner/decoder/classifier, operation-level multiplier/reset/update engine, trustworthy raw-column audit/write/readback model, retained raw row values and original inputs, explicit dependency/capture/owner certificates. Native remapping, selective matching kernels, cancellation/drain, protected retained state and real access granularity remain OPEN. Reuse completed-campaign invariants/provenance, not its DONE label or immutable run files.
+- **Related files:** [synthesis](../10_workspace/nightly/2026-10-17_04_summary_remap_epoch_repair.md), [Explore](../10_workspace/nightly/2026-10-17_01_explore_large_group_remap_one_query.md), [Stress](../10_workspace/nightly/2026-10-17_02_stress_one_query_recovery_boundaries.md), [Alternatives](../10_workspace/nightly/2026-10-17_03_alternatives_selective_epoch_repair.md), [priority handoff](../10_workspace/active/2026-10-13_group_size_guarantees_and_cost.md), completed EXP-20261011-01/02 and PROPOSED EXP-20261014-01.
+- **Scope:** MAC-only and cell-only slices evaluated separately. No simultaneous cell+MAC, selector/control, shared-x corruption, burst, RowHammer or permanent stuck-cell target. Fault family may label outcomes but must not choose runtime alarms, diagnoses, repairs or writes. FP8 remains the intended direction; integer T=0 is a reference, with empirical FP/T/quality/correction validation still user-DEFERRED. EXP-20261013-01/14-01 remain separate unapproved proposals; no automatic combined launch.
+
+#### Common storage, arithmetic and eligibility
+
+Analytical frontier G={4,8,16,32,64,128,256}; deterministic gates across all seven; bounded primary pilot G={16,64,128,256},K32.
+
+W( G x K ) and x(K) full signed INT8[-128,127]. Retain canonical r2 C rows(1,...,1),(1,2,...,G), R=CW generated correctly before exposure. R is separately byte-packed signed little-endian: two INT16 rows through G16; sum INT16 plus weighted signed24 from G32. Total R bytes/column4 through G16,5 thereafter. Decode the full16/24 physical bits including unused clean-range/sign bits before widening; never regenerate R from damaged W. This is an exact integer storage comparison, not selected native FP8 encoding.
+
+Primary/replay dot reset0, k increasing, signed INT32 returned words; each update explicitly low32-wrap then signed decode. Clean K32 row bound32*16384=524288 fits. All numerical comparisons/projection/audit/reconstruction use independent checked INT64 or BigInt; classifier BigInt. Full corrupted stored coefficient products at declared K/input widths are bounded before use. No undefined signed overflow, saturation, modular lift, lossy float ratio or hidden pristine runtime oracle.
+
+Capture/reset/product/update/partial/conversion/return/retention/publication must conform to actual owners. Shared products or faultable partials across A/B/query invalidate the graph. The same healthy native row function is required at every placement/repair kernel, including call shape, padding/reduction/order/FMA/scale/rounding/conversion/epilogue and raw serialization. Integer independent rows instantiate only the reference. Native smaller kernels, buffers, bank routing and raw return capabilities need documentation; a dtype label or more accurate computation is not proof of matching.
+
+Shared x, scales/metadata, ordinary addressing/control and declared audit/controller/retained buffers are healthy/protected boundaries with physical implementation OPEN. The cell branch requires a supported uniquely located storage witness and row-local raw-result dependency; clean audit or MAC diagnosis authorizes no storage write.
+
+#### Stage0 — discriminating proof/chronology gates
+
+1. Verify rowwise distinct complete A/B owners; all four possible bad owners and nonempty incident-edge combinations; singleton/two-endpoint intersection logic including repeated identical edges. Agreement proves a returned word only, never permanent owner health.
+2. G16/G256,K1,x1,all W1, owner0 multiplier-zero:8/128 disagreements of two incident edge types, no query. Only i mod4=0 rows nonzero:4/64 identical edges, one outside-owner query for the whole group. Old G4 count-limit implementation must be labeled an ineligible larger-G shortcut.
+3. Masked-zero and ended-transient cases; initial empty disagreement; invalid empty intersection/query matching neither word; missing-return/timeout handling. Do not supply nonexistent words to equality or invent successful completion after timeout.
+4. Shared faultable partial across A/B gives wrong agreement: reject support before granting coverage. Moving/two owners are explicitly outside primary denominators, not newly covered faults.
+5. Preserve Stress's FP32 A128,B=-2^-18,T128 subtraction witness analytically. No FP8 codec or calibration campaign. The exact pair metric's units differ from checksum C residual units; preserve64 unit errors with rho_pair1 versus residual(-64,-8128) as a no-profile-reuse control.
+6. Retain every raw unequal alternative. The G256 integer T1 delayed-dispute control with64 early A0/B1 pairs and last A2/B0 must show why discarding alternatives needs extra repair, even if one query diagnoses. This fixed integer policy-mechanics witness is not a T sweep, native adapter or quality selection.
+7. Cell-only +1->-1 sign-bit chronology between A/B: a healthy query can select dirty-operand -1 and blame healthy owner0. Repairing W then publishing the old -1 must fail. Qualified patch replaces the dependency and clears cell-induced owner diagnoses; no owner is permanently disabled.
+8. Dependency certificate rejects retained cross-row algebraic corrections, shared downstream normalization/unknown dependencies, incomplete outputs or unmatched patch kernels. A three-product/row arithmetic identity is not a native dependency certificate.
+9. Pure schedule controls compare complete batch, raw-first paired streaming and bulk-A/partial-B. Record all actually executed/in-flight B rows and drain useful returns. G8 W1,x1, bad owner1: immediate unit schedule12 row dots; discarded useful late returns can cost19; illustrative four-row tiles can cost20. These are expected ledger controls, not violations of a bound whose unit/immediate-stop assumptions do not hold.
+
+#### Slice M — MAC-only complete batch D2 pilot
+
+Use four active physical numerical owners0..3 across one group, fixed throughout the episode. A row i (zero based) owns a_i=i mod4; B owns b_i=(i+1) mod4. Execute complete A then fresh complete B, row increasing, separate reset per row and retained raw32 words. All stored W/R/x are healthy/stable in this slice. D2 does not consume R numerically; independent mandatory pre/post raw audits remain clean, and any MAC-only W/R write is a failure.
+
+Online D={i:A_i raw!=B_i raw}; if empty select A. Otherwise intersect all pairs{a_i,b_i}. Singleton C={f}: select an off-f retained word for every row. Two endpoints: choose lowest-index disputed row J and lowest-numbered owner outside C; execute exactly one matching row there, require its raw word equal exactly one endpoint, infer the bad endpoint and select off-f retained words throughout G. No disagreement-count cap and no assumption of constant error amplitude. Invalid/missing/inconsistent evidence -> bounded uncertain/DUE, never guessed selection. Query budget one row; no repeated probing or reset-as-healing.
+
+Eight persistent modes: multiplier product0, product sign inversion; accumulator raw bit{0,8,30} stuck0/stuck1 after every reset and every update. Apply to every performed dot on the chosen fixed owner across A/B/query; resets do not heal. Transient mode inverts the sign of exactly one actual product in A or B at k={0,16,31}, then ends. Each event is a separate trial; no final-word mutation substitutes for the physical operation. Query-only sites are unreachable for a solitary initiating fault with no earlier disagreement; log N/A, do not inject a second fault to force recovery.
+
+Fixture requirements: seeds{20261017,20261018,20261019}, U/O one each per seed plus deterministic H all W=-128,x=-128 per G;7 tiles/G,28 base tiles. Generate exact arrays once:
+- SplitMix64 initial state=(seed XOR (G<<32) XOR family_tag) modulo2^64, U1/O2. Per draw add0x9E3779B97F4A7C15, xor-shift30/multiply0xBF58476D1CE4E5B9, xor-shift27/multiply0x94D049BB133111EB, xor-shift31, all modulo2^64. INT8 draw=(word AND255)-128.
+- Draw W row-major before x. U full-range x; O zero x except(seed+G) mod32, draw nonzero INT8 with zero redraw. H has no RNG seed and is not repeated independent evidence. Record arrays/hashes/PRNG contract.
+- Clean28; persistent28*4*8=896; transient28 fixtures with6G distinct initial product sites each=19,488. Initial batch pilot total20,412 before Stage0 and conditional query work. Queries are extra operations of the original initiating trial, not independent fault samples.
+- No fault amplitude/rate distribution or Monte Carlo expansion. Stop on a supported wrong publication or certificate/overflow failure with exact completed/partial counts.
+
+Streaming and bulk schedules are Stage0/reference ledgers only in this approval slice; a full operation pilot for another schedule changes reachable sites and needs its own separately reviewed denominators. Compare h={1,4,G} replay-granularity payload/work analytically; no native h is assumed. Full-batch primary run uses unit query and records that hypothetical capability explicitly.
+
+#### Slice C — cell-only selective epoch repair
+
+All numerical owners healthy; exactly one raw W/R cell per episode, after correct encoding. Same cell/polarity stays fixed. A one-time exposure sets that physical bit to d=0 or1, inactive if already d; state persists through all reads until a qualified corrective write. No XOR-on-read, redraw or MAC fault. Recurrence is renewed exposure after correct rewrite, not permanent stuck storage.
+
+Use the canonical exact column code above and a mandatory independent raw pre-audit plus post-audit. The audit observes full W/R words and supports uniquely decoded coordinate/amplitude, legal clean reconstructed word and exactly one raw bit reversal. Only that audit authorizes repair; hidden gold labels the outcome afterward. Fresh readback/full column verification and unchanged-other-byte checks are required. Inactive or clean audit grants no write.
+
+Retain E original x and all E tentative raw row values until final release, E={1,4}. They may be per-row selections of raw A/B values, not cross-row corrected values. Freeze numerical dependency trace: W[i,k] affects only row i for each retained input. A positive sole-cell witness in this exclusive slice supplies the healthy-arithmetic premise; there is no simultaneous-MAC guarantee. Runtime branches use the audit witness, not the injected fault label.
+
+Compare five paired policies with the same initial observations:
+- F2: full-discard/duplicated-D2 epoch replay after qualified repair,2EG row dots before queries.
+- F1: full-discard/single healthy group replay after the SAME positive exclusive cell diagnosis,EG rows. This is the fair simpler compute baseline.
+- S1: invalidate row i for ALL E invocations; replace with one complete matching row recomputation per invocation.
+- S4: invalidate/recompute the aligned four-row tile covering i; charge all its rows.
+- SG: full G-row dependency cover, providing equality with F1's recomputation term.
+For sole R faults, D2 never consumed R; zero numerical dependency is qualified only for this declared dataflow. Use R cases for correctness/observation, not a selective-speedup claim: a dependency-aware full baseline can also skip unaffected outputs.
+
+After a dirty post-audit, discard all owner diagnoses obtained from potentially changing operands. Never deconfigure healthy hardware from a cell-induced dispute. Repair one qualified word, preserve physical write-unit neighbors, fresh readback and column verify. Reset the repair kernel and replace every invalidated output; never accumulate onto old output or trust old values because storage is now restored. Perform a further independent read-only FULL raw post-repair-computation audit after all patched/replayed MACs, before release. No intervening rewrite may erase recurrence evidence. Apply original numerical validity/publication rules as well.
+
+At most one corrective write and one bounded replay/patch round per epoch. A pre-audit repair consumes that write allowance; renewed post-audit failure may not obtain a fresh budget. Readback/second audit/model/dependency/validity failure or exhausted budget -> DUE with all tentative outputs withheld. If selective eligibility fails before a patch, F1/F2 is a separately specified fallback only within the same remaining budget. No unbounded fallback loop. Primary comparison uses logical-word writes; an additional G256 Stage0 aligned16-byte-unit receipt must preserve/recheck every neighbor. This is an illustrative software access unit, not a native LPDDR6 command.
+
+Deterministic cell image for each pilot G,K32:
+W[i,k]=((71*i+13*k) mod256)-128; encode R before exposure. E1 input all1. E4 sequence[all1,one-hot column0/value1,all0,alternating(+1,-1)]. Execute invocations e=0..E-1 in order, complete A then B/query for each. The between-A/B exposure cut is specifically after e0's complete A and before e0's B; all other one-time post-audit cuts refer to the first full post-epoch audit.
+- W target rows{0,G/2,G-1},columns{0,15,31},bits{0,7}:18 locations.
+- R target rows{sum,weighted},columns{0,15,31},bits{0,last physical word bit}:12 locations. Total30 locations/G, both fixed directions60 exposure cases/G.
+- One-time cuts: before pre-audit; after clean pre-audit before A; after complete A before B; after all numerical epoch work before post-audit; immediately after the targeted word's post-audit read. All numerical epoch work must be complete before post-audit. This gives4G sizes*60*5cuts*2E=2,400 source-exposure episodes,12,000 paired policy records before gate/recurrence. Inactive cases and timing masking are separate, not removed.
+- A mutation after its post-audit read cannot alter already completed numerical work. Record current-output correctness and latent storage for later reuse separately; do not invent current SDC or blanket current clean-storage status. No hidden end-state check triggers an extra runtime repair.
+- Recurrence subset: W[0,0] bit7 and each R row/column0 highest physical bit, both directions. Initial exposure between A/B. Only after a genuine corrective write, reexpose the SAME cell before readback (RB), after verified readback before recovery work/final audit if no numerical replay (USE), after the first recovery-row MAC before final audit (PATCH), or after its final-audit read (POST). PATCH is N/A for zero-dependency R; unreachable/uncharged events remain explicit. Maximum4G*6locations/directions*4cuts*2E*5policies=960 planned paired event records before N/A classification.
+- Add pre-audit-repair then renewed exposure before initial A as a budget-consumption gate. No second write is allowed simply because the dirty event is later.
+All counts are matched policy/event records, not independent physical-rate samples or calibrated retention timing.
+
+#### Metrics and quantitative criteria
+
+Capture both output and storage truths: exact original row/full vector; wrong accepted output/miscorrection; stale-row publication after repair; off-row modification; raw audit/locator/amplitude/bit-reversal authority; exact write/readback/column restoration; latent dirty storage; requested/completed query/replay/patch; recurring failure, DUE, no effect/inactive/unreachable events.
+
+For M report every raw-disagreement row/edge, intersection size, selected query owner/row, raw query result, final observation selection and actual0/1-query count. Supported fixed-owner M pass: zero wrong publication, zero clean false correction, zero MAC-only storage writes, and at most one legal unit query for the entire group. Masked faults need not be diagnosed as hardware faults. Missing/invalid returns get the declared uncertain outcome, not fabricated success.
+
+For C require zero supported raw misrepair, zero wrong output publication after release, zero unauthorized/MAC-only writes, unaffected bytes/rows preserved, every stable qualified bit correctly restored and every invalidated dependency recomputed before release. R-only no-output-effect does not imply storage repair. Recurrence before/during recovery must either complete within budget or end DUE; no second write or output release after a failed final audit. Never classify repaired storage plus stale selected output as CE.
+
+Count initial vs recovery products, all completed/in-flight/canceled dots, resets, actual query/repair tile work, W/x/R reads and transfers, physical write/readback/neighbor bytes, audit reads/arithmetic, result/alternative/x buffers, metadata/indexes, dropped epoch work and actual CPU time. Count stages/candidates separately rather than charging one row for a four-row call. No latency/energy claim from row counts.
+
+A full audit reads at least L=(G+B_R)K logical bytes; two original scans and the extra recovery post-audit, column verification and physical gather overhead remain charged. Do not hide a scan inside a4-versus2048-row example. Compare S1/S4/SG against BOTH F1 and F2 at identical authority, validity, audit and budget conditions.
+
+Decision changes:
+- Favor selective repair only when the actual native dependency/repair shape and retained raw output certificate are valid and saved replay exceeds added scan/dispatch cost; otherwise keep full discard.
+- Favor large-G D2 further only if fresh matching remaps/raw capture and selective dispatch are supported without an uncharged W copy; otherwise retain checksum D/S frontier comparisons.
+- Bulk/paired scheduling advantage requires actual cancel/drain or matching row calls. Count in-flight/tile costs; if absent, retain batch behavior.
+- Snapshot staging remains a feasibility ledger, not another mandatory feature: GK protected W bytes and capture-audit-use access/copy costs must be justified.
+None of these outcomes selects FP8 format, T/profile, numerical quality, native exceptional publication, usable OD-ECC redundancy, physical full-lane coverage, safe recurrence cadence or hardware area/latency/energy. No proposal is promoted automatically.
+
+#### Required run path and artifacts
+
+`30_experiments/2026-10-17_remap_epoch_repair/runs/EXP-20261017-01_remap_selective_patch/<unique-run-id>/`
+
+Require README.md with actual main source commit, dirty state/source/binary hashes, exact commands/compiler/environment/resources/runtime/approval slice and partial matrix; config.json/seed_fixtures.json/raw hashes; complete_owner_and_dependency_certificate.json/trace.md; raw_epoch_event_trace.jsonl with cell/audit/write/readback/compute/patch/re-audit/publication order; macro_operation_trace.jsonl for failed/control MAC episodes; paired_results.csv/metrics.json with initiating/paired/operation denominators; witness_cases.json; cost_ledger.md including F1/F2 and native-granularity/traffic/buffer scenarios; native_capabilities.md with evidence/OPEN items; analysis.md with decision table/figure code and independent validator receipts. Preserve every failure and actual partial counts; externally reference excessive traces. Future artifact paths are not completed results.
