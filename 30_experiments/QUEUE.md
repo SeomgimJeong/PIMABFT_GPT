@@ -1101,6 +1101,8 @@ Require README.md with actual main source commit, dirty state/source/binary hash
 
 ### EXP-20261018-01 — Repair authority, freshness and known-cell recheck
 
+> **2026-10-19 proposed representation qualification:** This item's exact packed-integer locator remains the reference. Independent odd parity does not establish a unique rounded FP repair; preserve the same-observation and raw-versus-widened-byte controls from EXP-20261019-01 Stage0 before any port. All actual raw bits and nominal decoder uniqueness remain required. Indexed reference/source comparisons are separately PROPOSED, not automatic additions to this execution matrix. Status and FULL final-scan default remain unchanged.
+
 - **Status:** PROPOSED — no implementation, execution approval or results. Stages below are proposed review slices, not autonomous launch permission.
 - **Priority:** HIGH — establish repair authority and fresh operands before broader selective-epoch experimentation. The larger affordable-G guarantee/cost question remains governing.
 - **Proposed by:** 2026-10-18 04 Synthesis / Experiment Planner.
@@ -1240,3 +1242,130 @@ Decision changes:
 `30_experiments/2026-10-18_repair_authority/runs/EXP-20261018-01_authority_freshness_watch/<unique-run-id>/`
 
 Required: README.md with actual main execution source commit, dirty/untracked state/source/binary hashes, exact commands/compiler/environment/resources/approval stage and partial matrix; config.json; seed_fixtures.json/serialized hashes; complete_authority_owner_graph.json and native_capabilities.md with evidence/OPEN entries; raw_capture_and_operand_versions.jsonl; persistent_update_witness.json; canonical_authority_records.jsonl; paired_results.csv/metrics.json with initiating/policy/operation/N/A denominators; write_and_recurrence_trace.jsonl; dependency_and_freshness_certificate.md; cost_ledger.md separating eager/lazy/dual/full/word/unit16/F1/S1/S4; independent_validator_receipts.json and analysis.md with failures and decision table. Link excessive traces externally. Future output paths are not completed results; preserve previous campaign artifacts.
+
+
+---
+
+### EXP-20261019-01 — Original-information and raw-bit repair gate
+
+- **Status:** PROPOSED — no implementation, execution approval or results. Each named stage needs daytime approval; no automatic combined run with EXP-20261017-01/18-01.
+- **Priority:** HIGH — discriminate actual original-bit information and total protected-path cost before claiming rounded numerical storage correction.
+- **Proposed by:** 2026-10-19 04 Synthesis / Experiment Planner.
+- **Decision question:** Is a protected indexed raw-bit locator a feasible, correctly composed storage-repair comparator to parity plus qualified exact P/Q, and when would an original raw source be needed instead of a guessed numerical repair?
+- **Why now:** October19 Stress gives two legal same-observation/same-parity one-bit histories for a hypothetical rounded FP code and a raw-versus-numeric-view miss. More healthy computation of the same ambiguous state cannot supply original identity.
+- **Executor:** user's VS Code Codex on Linux after approval of explicit stage(s).
+- **Resources/runtime:** bounded CPU-only byte/exact-integer reference, implementation/build/runtime unknown. Target <=600s execution including independent validators, <2GiB aggregate RAM, <100MiB compact artifacts, <=4 workers subject to existing server limits. Stop at safety failure or bound and preserve exact partial counts. No heavy Monte Carlo, native FP8 codec/simulator, threshold or quality study, GPU, RTL/synthesis, device/server benchmark or automatic scale-up.
+- **Dependencies:** independent byte-stream checker, protected reference model, checked integer P/Q baseline, explicit raw layout/index/write/readback and dependency/capture traces, independent BigInt outcome validator. Real PIM-equivalent raw access, binary path/reference protection, physical write unit and fresh matching repair kernel remain OPEN.
+- **Related:** [synthesis](../10_workspace/nightly/2026-10-19_04_summary_raw_repair_information.md), [Explore](../10_workspace/nightly/2026-10-19_01_explore_independent_parity_write_authority.md), [Stress](../10_workspace/nightly/2026-10-19_02_stress_parity_locator_ambiguity.md), [Alternatives](../10_workspace/nightly/2026-10-19_03_alternatives_raw_bit_location_and_reference_recovery.md), [group-priority handoff](../10_workspace/active/2026-10-13_group_size_guarantees_and_cost.md), PROPOSED EXP-20261018-01 and completed EXP-20261011-01/02 at their stated scopes.
+- **Scope:** sole raw W/R cell after correct encoding; fixed direction, persists until genuine repair; recurrence at the SAME cell/polarity after correct rewrite. Separate MAC-only authority controls. No simultaneous cell+MAC, metadata+MAC, burst/multiple-cell, selector/control, shared-x, RowHammer or permanent stuck-storage target. Protected metadata/control/retained buffers are assumptions to cost, not established native facilities. FP8/checksum correction/retry and one preselected numerical metadata T remain unchanged; empirical FP/T/quality/correction stays user-DEFERRED.
+
+#### Configuration — two explicit layouts, no implicit format adoption
+
+**I: valid exact integer reference.** Analytical G={4,8,16,32,64,128,256}. StageA K1; optional StageB K32, G16/64/256. W and x signed INT8[-128,127]. Correctly encode per-column r2 P=sum_i W[i,k], Q=sum_i(i+1)W[i,k] before exposure. P16/Q16 through G16, P16/Q24 from G32. Decode full physical16/24-bit little-endian words before widening; high/sign bits outside clean ranges remain targets. Never regenerate R from damaged W. All audit/locator arithmetic checked signed64 and independent BigInt with explicit prechecked bounds; no small-field lifting, rounded ratio or tolerant raw equality. Numerical dots use reset0, k increasing and explicit signed32 wrap after each update; healthy K32 bound524288 fits.
+
+Raw logical image is column-major [G W bytes, P bytes, Q bytes] for each k. L_i=(G+B_R)K, B_R4 through G16 and5 thereafter. No internal padding. StageB illustrative aligned16B access-unit gate pads only the end with healthy zero bytes to ceil(L_i/16)*16; padding is outside W/R/reference coverage and fault targets but actual access bytes are charged. This layout is a software audit/gather model, not a native LPDDR6 command.
+
+**F: opaque static byte witnesses ONLY.** K1, G16/32/64, with W bytes and two little-endian32-bit R words. The report-specified legal original bytes are frozen literals; the runner must NOT implement a general FP8 decoder/encoder, numerical locator, model inference or threshold sweep. These gates test stored-bit identity and supplied original information. They do not validate a native FP code or FP correction/quality policy. K32 two-R32 layout is a capacity ledger only.
+
+Bit label j=8*byte_offset+bit_offset+1, little-endian bit_offset0..7, covering EVERY W/R bit. n=8L; m=ceil(log2(n+1)). The protected original reference is (p0,sigma0), p0=parity(original raw image), sigma0=XOR of labels j whose original bit is1. Pack sigma0 in low m bits, p0 in bit m, zero remaining byte padding; allocate ceil((m+1)/8) bytes. References/padding are outside the main W/R target and explicitly protected. At K32 the reference allocation is2B through G64 and3B at G128/256 for both illustrated layouts. Include its actual physical protection/alignment/access/transport cost. Freeze references from correct original encoding; never update them to make a suspect/repaired image agree.
+
+#### Compared methods and authority
+
+Use identical logical original images, targets/directions, budgets and composition policy:
+- **N:** independent original-byte parity plus the qualified exact I P/Q locator, eager same-column capture, as in PE. Only supported for layout I here. Complete globally unique bit/range/code checks before a write. No healthy numerical locator is implemented for F.
+- **BE:** eager independent binary parity+indexed scan. Compute d=parity(capture) XOR p0, s=index_XOR(capture) XOR sigma0. d0/s0 clean; d1 with1<=s<=n locates the sole changed bit; everything else DUE/no write. Finish the full scan and freshness/budget qualification before write.
+- **BL:** parity-only initial scan. After fresh odd evidence, begin a new full independent indexed scan recomputing BOTH d and s, with no restoring write in between. Persistence gives the same dirty cell. Require its eligible d1/s record before writing. No free column index; charge the entire reread. Clean parity supplies storage-only historical validation, never MAC correctness.
+
+Binary checker, index counter/label mapping, reference, captured verdict, exact compare and unavoidable effective write-inhibit must be outside the exposed MAC footprint. A summation on the same faultable accumulator is not an independent XOR implementation. BE/BL storage localization does not infer a numerical MAC is healthy; separate output protection and current exclusive fault slices remain mandatory. No joint-fault output claim is inferred.
+
+A streaming BE/BL scan may discover its coordinate only at scan end. Use an explicitly charged fresh raw target-word read after location, or retain/prove the actual required captured word/buffer. No free full-W copy. In the supported positive branch the same manifested bit persists until the qualified write. Construct the expected full raw word by reversing ONLY label s, preserve actual physical write-unit neighbors, perform the one qualified write and fresh readback. Charge target reread, full word/write unit and local column/neighbor verification. A subsequent runtime raw audit remains separate from independent outcome classification.
+
+N requires one protected captured column for all equations/candidate checks, global candidate count and invalid flags; no split P/Q rereads or first-candidate early write. BE/BL require the complete current binary record, valid range and fresh one-use authorization; abort/repair consumes it. Never infer the last location by elimination or grant a write from injected labels. No method may bypass its gate.
+
+Two-bit W/R sector parity and ones-count modulo4 are Stage0 filters/controls, not general locators or a fourth main candidate. Their references/check work must be counted if included in a comparison. Neither can claim universal uniqueness after passing only the named cross-sector example.
+
+#### Stage0 — information, representation and authority gates first
+
+1. **Identical-state rounded-code histories, literal bytes.** For G16/32/64, original A has W1=0x01, all other W=0x7e, P={0x45d20004,0x46590002,0x46dc8001}, Q={0x476c4000,0x48669000,0x49636400}. Original B has W1=0x00, same other W/Q, P={0x45d20000,0x46590000,0x46dc8000}. Each received Z has B's W with A's P/Q. Freeze each original's actual p0/sigma0. Assert equal p0 and identical Z, but different sigma0. Relative to Z, BE must locate W label1 for A; P labels131/258/513 for B. Reversal must restore the exact supplied original bytes. This is six allowed history fixtures, not six independent native faults.
+2. **Parity-only information limit.** The same input(Z,p0) cannot always yield both correct originals. Show the two compatible one-bit repairs; do not invent a universally UNIQUE F locator or silently choose the numerical P-axis repair. The report's naive repair is a REJECTED control, not supported N. Every one-bit flip restores parity even when the chosen bit is wrong; even-parity recheck/readback alone cannot establish correctness.
+3. **Same-sector/direction filter limit.** G16 originals all0x7e except A W3=0x01/W4=0 and B W3=0/W4=0x01; common P0x45c40004/Q0x4761c002. Received both zero. Assert equal pW/pR and mod4 counts; BE references distinguish labels17/25. Sector/direction filters must not claim a unique general repair from those identical inputs.
+4. **Original representation.** Literal raw FP8 0x00->0x02 is one stored bit; exact FP32 words0x00000000->0x3b800000 differ by6 bits. Folding numerical words is ineligible even with a healthy XOR. Also retain nonzero raw0x01->0x03 / widened0x3b000000->0x3bc00000 and mod4 raw0->0x04 / widened0->0x3c000000 as view-loss controls. No general codec or numerical task is run.
+5. **Integer full physical width.** G32 Q24 bit18 must be visible; illegal18-bit masking fails. Scan every physical sign/high bit, not just the clean numeric range.
+6. **Authority / MAC-only control.** Pristine W1=P=Q=1, P-audit accumulator bit0 stuck0 after reset/every update produces a false P1->0 warrant. N's independent parity must deny it; BE/BL's independent raw record stays clean/no write. Same-owner bit-count parity/indexing is a rejected shared-path mapping. If using an operation engine, inject the actual stuck update; a supplied false record is only a controller-unit control and must be labeled so. Do not claim unreachable BL exposed-locator operations were faulted.
+7. **Code limits.** Abstract8-bit payload: all28 distinct double-bit pairs give d0/s!=0 and reject; triple labels1/2/4 gives d1/s7 and a wrong flip7 zero syndrome. Triple/multiple bits are OUTSIDE primary supported counts. References are protected; isolated p0-only d1/s0 and sigma-only d0/s!=0 are rejection controls, not general unprotected-metadata coverage.
+8. **Freshness / release.** Restore physical W1 from0 to1 but retain a healthy old operand0; reset-only patch must not publish0 after a clean DRAM scan. Require real postwrite reload/equivalent valid capture for ALL E affected values. No stale grant from an aborted/prior transaction, numerical-validity bypass, or hidden gold-assisted repair.
+9. **Source comparator honesty.** A synthetic original-word answer may test the information requirement only when explicitly labeled a modeled source. On the six literal histories, W query either proves the W difference or gives equality; P query then proves the other branch. Payload1B/at most5B and actual requested units/framing/local reads are separate. No real authoritative source is established; if source/version/raw equivalence is unavailable, mark integration UNAVAILABLE/OPEN. No full reload or source-backed performance result is authorized here.
+10. **Native eligibility ledger.** Document source of raw bytes, all binary/reference/gate operations, protected state and actual write/read units. Mark undocumented facilities OPEN; no numerical dtype/API/owner label establishes them.
+
+Require independent validators, semantic comparison of alternate byte-order/label implementation and fault-free reference tests before pilot. No fixture table may be hardcoded into a repair decision; BE/BL must use only current bytes and supplied protected references. Outcome gold remains outside runtime except the explicitly modeled/charged source control.
+
+#### StageA — bounded exact static singleton comparison
+
+Separate review slice; no numerical GEMV output campaign. Use all seven G at K1 and five valid I originals/G:
+- Z all W0.
+- H all W=-128.
+- D W[i,0]=((71*i) mod256)-128.
+- U seed20261019 and U seed20261020, full signed8 generated below.
+Encode correct canonical P/Q, then freeze p0/sigma0. Total35 original images.
+
+For EACH physical W/P/Q bit, run two independent exposure episodes, fixed d=0 and d=1:
+set the target bit once to d after correct encoding and before the first audit; inactive if already d. All reads preserve that value until a genuine qualified repair. Each episode starts from its own correct original—never chain all faults into one image. Both exposure directions are reported without implying a measured mixture. Exactly one direction per original bit manifests; do not use repeated XOR-on-read or count inactive exposures as missed corrections.
+
+Raw bits per one-column image:8G+32 through G16,8G+40 thereafter. Sum over G4320; five originals and both directions ->43200 source exposures,21600 active/21600 inactive. Pair N/BE/BL on copies of the same source exposure ->129600 method records BEFORE Stage0. These are matched deterministic code checks, not independent retention/failure-rate samples or Monte Carlo.
+
+After positive qualification, perform one actual raw-word repair, neighbor preservation, fresh readback/local target-column verification, then a fresh complete runtime audit by the declared method. No numerical patch is needed in this static slice. Stable active cases must restore exact original bytes; inactive cases must write nothing. Independent final byte comparison labels restoration and unauthorized changes; it cannot cause runtime action. Record every initial/locator/final scan and target reread. BL may use parity-only final validation after the qualified exact binary repair; its authority/location trace still needs a complete indexed scan before the write.
+
+PRNG: SplitMix64 initial state=(seed XOR (G<<32) XOR1) modulo2^64. Each draw adds0x9E3779B97F4A7C15, xor-shift30/multiplies0xBF58476D1CE4E5B9, xor-shift27/multiplies0x94D049BB133111EB, xor-shift31, modulo2^64 throughout. Signed8=(word AND255)-128. Draw W row-major before correct R encoding; no random x is required for StageA. Retain actual serialized arrays/hashes and generator contract. Seeded fixtures add byte variety, not workload or cell-rate representativeness.
+
+#### StageB — optional small chronology/recurrence integration
+
+Run only after Stage0/A pass and daytime approval. I layout G={16,64,256},K32, D image W[i,k]=((71i+13k) mod256)-128 with correct R/references. E={1,4}; E1 x all1; E4 inputs in order[all1,one-hot column0/value1,all0,alternating(+1,-1)]. All numerical MACs healthy; no simultaneous audit/numerical fault is injected in this cell slice.
+
+Use the same complete batch D2 numerical comparator as EXP-20261018-01, A owner i mod4, B(i+1) mod4, row increasing and e increasing, raw comparisons/edge intersection and at most one legal outside-owner query. Retain E inputs and all required raw alternatives. Do not impose a G4 disagreement-count cap or fabricate a return. Final numerical validity remains necessary; negative storage evidence does not prove arithmetic health.
+
+Targets (3 locations/G): W[0,0]bit7; P[column0]bit0; Q[column31]highest physical bit. Each fixed direction d0/1 is a separate exposure; inactive paths remain explicit.
+Four initial cuts:
+1. after clean pre-audit before e0 A;
+2. after complete e0 A before its B;
+3. after ALL original numerical work before post-audit;
+4. immediately AFTER the target word's initial post-audit capture.
+In BL, cut4 is relative to the parity post-scan; a late uncaptured change may not trigger an invented locator. Actual method capture order is logged. Current-output correctness versus latent dirty storage must be separate.
+
+3G*3targets*2directions*4cuts*2E=144 source-exposure episodes.
+Compare N/BE/BL with SAME positive-evidence/validity/budget and two recovery covers: S1 row-local replacement, F1 full SINGLE healthy group replay. Total864 paired method/cover records before recurrence/N/A. No duplicated F2 baseline is needed to inflate selective savings. For R-only D2 no data row consumes R, so BOTH dependency-aware covers can skip numerical replay.
+
+Original work and relevant operand fetches must complete/drain before post-audit. On a qualified positive W witness, clear cell-induced owner diagnoses and invalidate every E affected row and old resident operand. Correct one word, preserve neighbors, fresh readback/full target-column check, then recompute matching fresh postwrite row/full group with original x and REPLACE old results. Do not accumulate a correction onto a dirty result. Unknown cross-row dependencies, stale inputs, unmatched native kernels or missing state make S1 ineligible; F1 still requires fresh operands.
+
+One corrective write/one bounded patch round per epoch. Pre-audit repair consumes the same allowance. DEFAULT final validation is a FULL read-only raw scan after all patch operand captures/drain; no optional WATCH substitution in this item. BE final binary audit and N/BL declared checks must be fresh. Hold all epoch outputs tentative through final gates. Any failure or spent-budget recurrence ->DUE/no second write. A hidden gold end-state may classify latent damage but not repair it at runtime.
+
+**Recurrence submatrix:** initial exposure specifically between e0 A/B, same3 targets/two directions/E. Renew exposure only after a genuine correct repair, at RB before fresh readback; USE after successful readback/local verification before recovery operand capture (or final scan if no replay); PATCH after the first actual recovery-row dot; POST immediately after the target's final-audit capture. The same physical bit and direction recur; no new selected site or permanent stuck forcing. PATCH is N/A for zero R dependency; inactive/no-write episodes are N/A rather than forced to reach recovery.
+Maximum3G*3targets*2directions*2E*4cuts*3authorities*2covers=864 planned recurrence method records BEFORE N/A. These are conditional paired schedules of initial episodes, not864 new independent physical faults. Policy-relative POST cuts may occur at different absolute times; do not compare their apparent failure frequencies as a common wall-clock model.
+
+Add one gate each for pre-audit repair then recurrence before original work (budget already spent), a healthy stale resident operand after repair, and aligned16B write/readback unit with neighbor preservation at G256. Preserve an explicitly different-site-after-repair boundary control as OUT OF MODEL; it is not an expanded recurrence target or a reason to reject qualified same-site behavior.
+
+#### Metrics, criteria and design consequences
+
+Stratify stage/method/G/layout/fixture/seed/bit/word/sign-high/direction/cut/active-inactive/reachability. Separate source exposures, matched policies, initiating episodes, actual operations and conditional recovery records. Never pool controls or inactive/unreachable work as physical fault coverage.
+
+Require:
+- actual d/s/reference/label mapping and complete/fresh record; global qualification, write-enable, bit/word chosen, target reread and exact expected raw bytes;
+- wrong/unauthorized writes, misrepair, untouched neighbor bytes, code/fingerprint/readback results, storage restoration and latent final dirt;
+- raw numerical original/replaced/full-epoch output correctness, all-E invalidation and old operand versions, stale publication, numerical-query/recovery/DUE/uncertain outcomes, owner-diagnosis reset;
+- actual initial/locator/final scans, all logical/physical raw and metadata bytes, gathers, local column/neighbor/write/readback traffic, binary bit tests/label XORs/parity folds/index state, wide P/Q contributions/validation and protected buffers;
+- dots/products/resets/queries/patch work, source capacity/calls/actual units if modeled, runtime/RAM/output size and exact completed/partial counts.
+
+For valid supported singleton episodes: zero wrong restoration, unauthorized write, wrong publication or MAC-only W/R write; inactive writes0; all stable active repairs restore original bytes. Ambiguous F parity/filter-only records cannot be labeled uniquely repaired. BE/BL must restore both literal histories using their distinct original references. Out-of-model triple/metadata/source/shared-path controls must be labeled explicitly, not inherit primary safety results. Missing invalid evidence, recurrence/budget/freshness failures end bounded DUE, never guessed completion. Any supported safety failure stops further execution with full trace.
+
+Decision changes:
+- Favor further indexed comparison only if a real independent original-bit path/reference protection is feasible and its total checker/metadata/traffic/availability cost beats or complements a qualified numerical locator. Equal I correctness does not alone favor it; the new value is representation-independent raw location.
+- Keep N where its actual numerical code is unique and cheaper; odd parity does not authorize an ambiguous FP port. TW/DA cannot repair a code-information collision merely by healthier arithmetic.
+- Prefer source comparison only after proving original raw/version equivalence and actual capacity/access cost; otherwise mark unavailable. No hidden source/oracle or unbounded candidate search.
+- Larger groups reduce reference fraction but increase scans/index range/retention/complete-lane footprints. Choose no G from metadata ratios or deterministic zero failures.
+- Eager indexed uses original2L clean/3L late FULL scans plus target reread/local phases; lazy indexed uses parity clean scans and extra full indexed locator,4L late FULL. Charge actual operations, not an assumed instruction equivalence to numerical terms.
+- FP8 numerical/T/quality claims, hardware area/speed/energy, usable OD-ECC budget, full-lane universality or safe recurrence cadence remain OPEN/deferred. No automatic canonical promotion.
+
+#### Required run path and outputs
+
+`30_experiments/2026-10-19_raw_repair_information/runs/EXP-20261019-01_indexed_raw_repair/<unique-run-id>/`
+
+Require README.md(actual main execution commit, dirty/untracked source/binary hashes, exact commands/compiler/environment/resources, approval stages, runtime and partial matrix); config.json; fixed_raw_witnesses.json with literal originals/received bytes/reference fingerprints; seed_fixtures.json and serialized hashes; checker_reference_owner_graph.json/native_capabilities.md with evidence or OPEN/UNAVAILABLE; raw_capture_label_and_write_trace.jsonl; original_vs_received_decoder_records.jsonl; source_model_ledger.md explicitly distinguishing synthetic source from real availability; paired_results.csv/metrics.json with exposure/policy/operation/N/A denominators; dependency_freshness_recurrence_trace.jsonl; cost_ledger.md separating N/BE/BL/raw formats/reference and source costs; analysis.md with failure/decision tables and independent validator receipts. Keep failures and exact partials; externalize excessive traces with references. Future paths are not completed results.
