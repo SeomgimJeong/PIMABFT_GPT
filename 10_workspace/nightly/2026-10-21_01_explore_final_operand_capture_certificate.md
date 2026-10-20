@@ -36,28 +36,42 @@ Hamming's position-based parity checks ground the binary location signature and 
 
 Retain the queue's stable raw layout. For layout I, each column contains G signed-W8 bytes followed by P16 and Q16 through G16, or P16 and Q24 from G32. Let C=G+B_R, L=CK, n=8L, with B_R=4/5. W[i,k] has logical byte offset
 
-$
+$$
+
 b(i,k)=kC+i,\qquad i=0,\ldots,G-1,
-$
+
+$$
 
 and bit t has one-based label j=8b+t+1. This logical label must map bijectively to the actual protected byte. Row-wise numerical read order is generally not column-major label order. A read ordinal is not a valid replacement label.
 
 The protected original fingerprint is
-$
+
+$$
+
 F_0=(p_0,\sigma_0),\qquad
 p_0=\bigoplus M_j^0,\quad
 \sigma_0=\bigoplus_{j:M_j^0=1}j .
-$
+
+$$
+
 All original references stay fixed. For a selected captured image $\widehat M$, compare
-$
+
+$$
+
 (d,s)=F(\widehat M)\oplus F_0.
-$
+
+$$
+
 A pristine captured image gives (0,0); one changed raw bit c gives (1,j_c). Complete binary reduction, indexing, reference, retention and write gating are independent of the exposed MAC path.
 
 **Deduction T1 — general capture certificate.** For each protected bit c, select a captured value at A_c. For every protected-value capture U_{o,c} that can affect a retained current output/certificate o, require
-$
+
+$$
+
 U_{o,c}\le A_c.
-$
+
+$$
+
 Equality means the *same captured raw bytes* feed the computation and checker. The normal operand buffer subsequently preserves that value; numerical arithmetic may finish later.
 
 With one persistent bit and no restoring write during the relevant interval, the assembled selected image is pristine or differs at that bit. If it is clean, the bit had not manifested by A_c, hence could not have affected any earlier U_{o,c}. A positive syndrome identifies the actual stored bit. Persistence permits a charged fresh target-word reread before the first qualified repair.
@@ -76,9 +90,13 @@ Under the sole-bit model, only a complete clean result (d,s)=(0,0), or a complet
 **In-scope cell witness against a naive tap.** Begin with a valid all-zero W/P/Q image and x=1. After the clean pre-audit, W[0,0] bit0 sets to1 and persists. Healthy A and B both read1 and return1 for that row, while the intended output is0. D2 sees agreement.
 
 If the checker XORs both raw reads using the same label, their parity and indexed contributions cancel:
-$
+
+$$
+
 (1,1)\oplus(1,1)=(0,0).
-$
+
+$$
+
 R remains correctly stored as zero and supplies no contribution. The naive checker therefore matches the all-zero original reference and can falsely release the wrong result. One physical cell event suffices; no query or second fault is needed.
 
 The correct final-B image contains that bit **once** and yields (1,1). Repeated B fetches or incidental overreads can create the same cancellation if blindly folded. The certificate is a selected image, not an unqualified multiset of memory accesses.
@@ -147,15 +165,23 @@ The native readiness outcome for each condition is presently **OPEN**, or **UNAV
 T2 avoids retaining old row fingerprints solely to accommodate the strict D2 query. A broader implementation may instead maintain the latest selected image explicitly.
 
 For an actually reread subset J, linearity gives
-$
+
+$$
+
 F_W^{new}=F_W^{old}\oplus \phi_J^{old}\oplus \phi_J^{new},
-$
+
+$$
+
 where both $\phi_J$ contributions use the **same physical positions and labels**, and the old contribution is the actual value previously included in the aggregate. Replace the stored old record with the new one after every update. Repeated queries remove the latest included value, not the initial B value.
 
 A fresh reread cannot reconstruct a missing old contribution. For example, a clean B bit contributes (0,0); it changes before a permitted unconditional query, which contributes (1,j). If a second fresh dirty read is falsely treated as the old contribution, updating gives
-$
+
+$$
+
 (0,0)\oplus(1,j)\oplus(1,j)=(0,0),
-$
+
+$$
+
 concealing the dirty query. Persistence makes both fresh reads identical; it does not make either the historical B value.
 
 This counterexample uses the in-scope single persistent cell but a **broader dataflow than strict D2**. Correct fallback choices are retained actual old raw bytes/fingerprints, a proved replacement interface, or a complete fresh postquery audit. They are not free reads or a new fault class.
@@ -172,14 +198,18 @@ The proposed main comparison uses T2 and charges no such row directory. If its c
 Let $W_b=GK$, $R_b=B_RK$, $L=W_b+R_b$. Consider a clean PRE and either no repair or one qualified late repair followed by the default full final scan. The figures below count **dedicated raw audit-array read bytes only**. They exclude numerical operand traffic, independent fanout transport, target reread, local column verification, neighbor/write/readback units, patch traffic and retained-state access.
 
 For eager BE:
-$
+
+$$
+
 \begin{array}{rll}
 \text{clean baseline}&=2L,&
 \text{capture}=L+R_b,\\
 \text{late-repair baseline}&=3L,&
 \text{capture}=2L+R_b.
 \end{array}
-$
+
+$$
+
 The only logical read-volume reduction in either branch is $W_b$. The final recovery audit is still full.
 
 | G | L bytes | R bytes | Original reference bytes | Clean: full → capture | Late repair: full → capture |
@@ -201,12 +231,16 @@ There are still 2EGK numerical W operand-byte deliveries for ordinary A/B, plus 
 ### 7.2 An aligned-unit example changes the small-G conclusion
 
 **New illustrative calculation, not a native LPDDR6 command model.** Assume a 16-byte-aligned group base, contiguous packed layout I, a 16-byte minimum raw read unit, no padding, and ideal coalescing so every distinct required unit is fetched once. To obtain all R bytes, read the union
-$
+
+$$
+
 \mathcal U_R=\bigcup_{k=0}^{K-1}
  \left\{\left\lfloor {b\over16}\right\rfloor:
  kC+G\le b<kC+C\right\},\quad
 R_{16}=16|\mathcal U_R|.
-$
+
+$$
+
 All L values here are multiples of 16, so an aligned full scan reads L bytes. Replace R_b by R16 in the preceding dedicated-read equations.
 
 | G | R-cover bytes at 16 B | Saved per post-use scan | Clean total | Late-repair total |
@@ -226,23 +260,31 @@ Union the per-unit R-byte masks and fold each logical R byte once. Ignore incide
 Actual native granularity, base alignment, padding, gather support, reuse, repeated P/Q requests and command scheduling remain OPEN. Uncoalesced requests can cost more than this ideal union. The table is read-volume arithmetic, with no latency, energy, area or usable-redundancy claim.
 
 For any chosen cost measure, the capture proposal helps only when the eliminated dedicated read cost exceeds its new costs:
-$
+
+$$
+
 C_{\rm full\ postread}-C_{\rm R\ supplement}
 >
 C_{\rm independent\ tap}
 +C_{\rm selection/coverage}
 +C_{\rm synchronization}
 +\Delta C_{\rm checker/state}.
-$
+
+$$
+
 The common PRE, default FINAL and unchanged numerical work cancel only if actually identical. A slower critical path or larger protected buffers can defeat a byte saving.
 
 ### 7.3 Compare against a numerical checker with the same interface
 
 Do not compare an optimized binary tap only against an artificially unoptimized N. If the same original-format W stream and independent exact arithmetic are available, N can in principle accumulate per column
-$
+
+$$
+
 \widehat P_k=\sum_i W^{capt}_{ik},\qquad
 \widehat Q_k=\sum_i(i+1)W^{capt}_{ik}
-$
+
+$$
+
 and compare to the separately read physical P/Q words, while also maintaining the required parity/qualified witness. For the reference layout this can require 2K running wide sums, e.g. 512 bytes for two signed 64-bit arrays at K32, before parity, candidates, target reread and other metadata. This is an example state organization, not a native allocation requirement or proof that its arithmetic is cheap.
 
 One changed W8 raw bit corresponds to its exact signed-word delta; high physical P/Q bits and full word widths remain part of N's validation. The queued N validity, uniqueness and original-bit conditions are retained. Availability of W captures alone does not resolve an ambiguous FP raw repair or prove the independence/width of a native Q reduction.
