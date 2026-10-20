@@ -1397,3 +1397,139 @@ Decision changes:
 `30_experiments/2026-10-19_raw_repair_information/runs/EXP-20261019-01_indexed_raw_repair/<unique-run-id>/`
 
 Require README.md(actual main execution commit, dirty/untracked source/binary hashes, exact commands/compiler/environment/resources, approval stages, runtime and partial matrix); config.json; fixed_raw_witnesses.json with literal originals/received bytes/reference fingerprints; seed_fixtures.json and serialized hashes; checker_reference_owner_graph.json/native_capabilities.md with evidence or OPEN/UNAVAILABLE; raw_capture_label_and_write_trace.jsonl; original_vs_received_decoder_records.jsonl; source_model_ledger.md explicitly distinguishing synthetic source from real availability; paired_results.csv/metrics.json with exposure/policy/operation/N/A denominators; dependency_freshness_recurrence_trace.jsonl; cost_ledger.md separating N/BE/BL/raw formats/reference and source costs; analysis.md with failure/decision tables and independent validator receipts. Keep failures and exact partials; externalize excessive traces with references. Future paths are not completed results.
+
+
+---
+
+### EXP-20261021-01 — Post-B query coverage and access-geometry gate
+
+- **Status:** PROPOSED — no implementation, approval or campaign result. Each stage is a separately reviewable future slice; no automatic launch with EXP-20261017-01/18-01/19-01.
+- **Priority:** HIGH — test the first uncovered later consumer and actual once-per-location coverage before removing a post-use W scan.
+- **Proposed by:** 2026-10-21 04 Synthesis / Experiment Planner.
+- **Decision question:** Can selected final-B raw captures plus a small sticky query veto safely replace a full postquery W observation, and does split R preserve the promised read saving at realistic declared access units?
+- **Why now:** October21 preserves the strict capture theorem but supplies a reached FP dirty-query boundary, an exact R-overread cancellation and a PRE-prefetch/recurrence escape. R0 has no numerical outputs and cannot validate any of these temporal/schedule changes.
+- **Executor:** user's VS Code Codex on Linux after explicit daytime approval of named stage(s).
+- **Resources:** implementation/build/runtime unknown. Stage0/readiness/geometry target<=120s execution including validators, <=512MiB aggregate RAM, <=10MiB compact output, one worker. Separately approved bounded pilot target<=600s, <2GiB RAM, <100MiB compact artifacts, <=4 workers within existing server limits. Stop on supported failure/bound with exact partials; no automatic scaling. No heavy Monte Carlo, native FP8 codec, GPU/T/quality calibration, RTL/synthesis, device/server-specific benchmark or deployment.
+- **Dependencies:** EXP19 Stage0/R0 or equivalently reviewed raw-label/authority/write-readback certificate; versioned raw operand captures; independent binary checker/reference/retention/inhibit; exact numerical operation/owner engine; independent BigInt outcome validator. R0 execution is not assumed. Native original-format tap, exact matching kernels, query/operand-buffer semantics, physical units and protected state remain OPEN.
+- **Related:** [synthesis](../10_workspace/nightly/2026-10-21_04_summary_query_capture_closure.md), [Explore](../10_workspace/nightly/2026-10-21_01_explore_final_operand_capture_certificate.md), [Stress](../10_workspace/nightly/2026-10-21_02_stress_final_capture_query_closure.md), [Alternatives](../10_workspace/nightly/2026-10-21_03_alternatives_query_veto_frozen_operands_and_split_r.md), [group-priority handoff](../10_workspace/active/2026-10-13_group_size_guarantees_and_cost.md), PROPOSED EXP19/R0 and completed EXP11 evidence at its stated scope.
+- **Scope:** one raw W/R cell bit after correct encoding, fixed direction until genuine repair; same-cell/polarity recurrence after restoring rewrite and renewed exposure. MAC-only faults are separate. No simultaneous cell+MAC, arbitrary selector/control, shared-x, multiple-cell/burst, permanent stuck storage or RowHammer target. Shared x, scale/reference/metadata, ordinary control, checker/gate and retained buffers are explicit protected/healthy assumptions to cost. Numerical FP8/checksum correction/retry and one preselected metadata T remain the direction; empirical FP/T/quality stays user-DEFERRED.
+
+#### Exact data, layouts, arithmetic and eligibility
+
+Analytical G={4,8,16,32,64,128,256},K32; bounded main G={16,256},K32,E={1,4}. W/x signed INT8 including-128. Correct canonical r2 C=(1;i+1), P=sum W, Q=sum(i+1)W BEFORE exposure. P16/Q16 through G16; P16/Q24 from G32. Decode all physical little-endian16/24 bits before widening, including high/sign bits outside the clean range. Never regenerate R or fingerprint references from dirty W.
+
+Packed layout P: W byte offset k*(G+B_R)+i, followed by P/Q for each column. Split layout S: W offset k*G+i; R offset G*K+k*B_R+d, d0..B_R-1. B_R=4/5 as above, L=(G+B_R)K. There is no runtime migration: prepare each layout's correct original image and its own fingerprint once. References/labels are not copied unchanged across different bijections. Bit j=8*logical_byte_offset+bit_offset+1. All physical W/R bits are covered; excluded declared padding must never be interpreted as an unprotected W/R bit.
+
+Freeze original (p0,sigma0): parity of all original raw bits and XOR of one-based labels of set original bits, m=ceil(log2(8L+1)), m+1 logical bits, ceil((m+1)/8) allocated bytes plus real protection/access. Independent d/s checker: CLEAN only d0/s0; one-bit authority only d1 with1<=s<=8L; other combinations ->DUE/no write. Complete/fresh coverage and remaining budget are mandatory. Positive evidence supplies the actual original-bit locator only under these assumptions, never from an injected site label.
+
+Numerical dot reset0, k increasing, signed32 wrap explicit after every update; clean K32 bound524288 fits. Checked64/BigInt audit, reconstruction and independent gold, with corrupted-operand worst bounds established before use. No undefined overflow, lossy ratio, modular lift, rounded raw equality or hidden runtime pristine oracle.
+
+Complete batch D2 for each invocation e in order: A row i owner i mod4, then B owner(i+1) mod4; same healthy row function/raw serialization, independent resets and complete operation footprints. Raw disagreement-edge intersection selects an off-fault observation; if two endpoints remain, query lowest disputed row on lowest owner outside them, at most one legal strict-D2 query. Invalid/missing/inconsistent evidence ->bounded DUE. Previous invocations including their actual queries finish before the final invocation. Retain original x and required tentative raw outputs/alternatives; no early publication.
+
+Use the SAME original-format captured values for numerical consumption and checker fanout, before widening/canonicalization. Location/coverage selection is once per logical byte, not XOR of all visits. Final B* is the final invocation's actual selected B capture per byte. Earliest relevant PRE-prefetch/cache fills count as operand captures. Every restored-word write invalidates affected old resident operands/results/diagnoses; an arithmetic RUN timestamp is no substitute for freshness.
+
+This experiment holds the binary code fixed to compare temporal certificates. It cannot establish binary superiority over a numerical N using the same raw interface. Include N's possible tapped-column sums/independence and 2K checked64 working sums (512B at K32 before extras) in the fair cost ledger; require a separately specified implementation before comparing native cycle claims.
+
+#### Four primary storage-certificate policies
+
+Common PRE is a full independent raw audit. The existing physical repair/readback/one-write budget and FULL postpatch FINAL are identical. Raw numerical evidence stays tentative until storage and numerical gates qualify.
+
+- **F (full postquery scan):** after all original work and declared queries drain, perform a fresh complete indexed W/R audit. This is the conservative shared-code baseline.
+- **LI (latest indexed row history):** selected B* W aggregate plus fresh full R supplement. Retain each actually included B* row's global-label parity/index contribution. On each later full-row query, remove the ACTUAL currently included old contribution and add the query's selected raw row contribution; replace its retained record. Never reconstruct old history from a fresh array read. Main reference uses tightly packed m+1 fields (28B at G16,576B at G256), with actual access/protection/association costs. Also report the byte-aligned32/768B alternative; do not claim a directory is a universal state lower bound.
+- **QV-D (sticky veto, DUE on new query alarm):** keep B* indexed W aggregate unchanged; supplement fresh raw R. Retain bit-packed B* row parities b_i from the SAME selected values. Every later complete full-row query computes q_t on the exact raw bytes supplying it. V |= (q_t XOR b_row). Do not update b_i; do not XOR mismatch flags together. A complete CLEAN base plus V0 may release only with the numerical gate; CLEAN plus V1 ->DUE/no write. A positive qualified BASE follows the common one-write repair route; DUE-only refers to the newly dirty-query alarm, not refusal of already located base damage.
+- **QV-L (sticky veto, locate on new query alarm):** same base/parity/sticky gate. On complete base CLEAN plus V1 and remaining budget, perform an extra fresh FULL indexed locator scan after all relevant queries, before any write. Persistence must yield the eligible bit or end DUE. V alone never supplies a coordinate. After qualification, common physical repair/fresh all-E replacement and FULL FINAL apply. Charge the extra L plus actual access units/local phases. Positive base needs no extra alarm-locator scan.
+
+A query is eligible only with complete correctly associated once-per-location row coverage, immutable actual captured values and no hidden later operand reread. Skips/partial rows require explicit missing-byte captures or fallback/DUE. Maintain separate full R coverage; D2 data rows never consume R numerically. Packed R overreads MUST mask incidental W when building the old B* aggregate. Incidental bytes may not become later numerical operands without an applicable capture certificate.
+
+**Strict T2 comparator:** in Stage0/MAC slice only, permit zero added query-directory state when exact healthy A/B/query matching, complete batch ordering, exclusive faults/no history-erasing write and ONLY D-triggered query closure are proved. Later raw probe schedules below are explicitly broader controls; mark T2 ineligible or use F. An unguarded T2 applied there is an isolated rejected control, never a supported safety sample.
+
+#### Stage0 — indispensable causal controls and native readiness
+
+Produce a readiness card with evidence/assumption/OPEN/UNAVAILABLE for the original-format tap, numerical profile equality, actual query triggers, selected-byte coverage/labels, checker/reference/inhibit separation, PRE/patch operand freshness, physical units/neighbor preservation and protected state. A result-only interface is UNAVAILABLE for source-read saving; do not invent a tap or access a device to fill gaps.
+
+Required gates (count separately from primary matrices):
+1. All-zero code, bit sets before A, healthy A/B agree wrong: folding both visits cancels; correct selected B counts once and signals it.
+2. G256/K32 packed W[0,1]bit0, offset261,label2089; one-hot x column1. The R-only16B cover includes that W byte. Whole-unit folding with B wrongly gives d0/s0; masked R gives d1/s2089. These rejected/qualified folds must be distinguished.
+3. G4/K2 W[0,1]bit0 true column-major label65 versus row-major read-ordinal label9. A mixed reference/inverse map must fail before a healthy word is written. Consistently choosing a new bijection is allowed only with correctly regenerated ORIGINAL references.
+4. Keep the actual old row contribution for LI. With Bclean then persistentdirty query, old0 XORnew1 is positive; subtracting a second freshdirty read cancels wrongly. Repeated dirty query mismatches require OR(1,1)=1, not XOR(1,1)=0.
+5. Fixed scalar FP/controller witness ONLY: W=(64,2^-9,-64,0),x=(1,2^-9,1,2^-9); A/query order0,1,2,3 returns0 before damage, B order0,2,1,3 returns2^-18. After B, fourth W byte0x00->0x01 lets the reached query return2^-18 and match the wrong endpoint. Query parity veto must block the dirty use; the unmatched numerical profile must remain independently ineligible. No general FP8 codec, calibration/T selection or quality claim.
+6. PRE captures dirty0 before a qualified write repairs W1; old A buffer0 remains, fresh B1 then same-cell clear before a reached query. Reset-only behavior fails; fresh postwrite operands and spent-budget handling must block unsafe release. Preserve all E dependencies.
+7. Already dirty B plus equal dirty query parity cannot release: base positive has priority. Missing coverage, wrong row IDs, skipped zero-x operands, invalid labels, unsupported records or shared exposed checker partials grant no write/release.
+8. Pre-audit repair spends the one-write budget; recurrence cannot reset it. A bit after the final relevant capture can be latent storage damage with correct current output; no hidden gold-assisted repair.
+9. Frozen-anchor proof control only: G8,K1 matching integer row functions, row/tile working buffer h={1,4}, four possible sole bad numerical owners in separate product-zero episodes. Use all-W1 and only rows i mod4=0 nonzero to cover singleton and repeated-edge cases. Keep first-dispute immutable row/tile; at most one outside-owner query per invocation, no live W query reload. In separate cell-only controls a common dirty staged input must be caught by global original reference, while a bit after staging cannot change completed buffered computation. Charge hK working plus hK anchor, all fills/copies/buffer deliveries. This is a changed schedule/proof ledger, not the primary pilot or a native feasibility claim.
+
+Stage0 failures stop pilot progression. Native OPEN does not make a correctly declared model test fail, but no model success changes OPEN into documented hardware support.
+
+#### StageA — primary cell-only later-query comparison
+
+Data fixtures per pilot G: Z(all W0) and D(W[i,k]=((71i+13k) mod256)-128). Encode correct P/Q/references separately for each layout; primary temporal pilot uses packed P to hold layout fixed. No random sample: all fixtures deterministic and seeds N/A. No Monte Carlo expansion.
+
+Inputs: E1 all1; E4 sequence[all1,one-hot column0/value1,all0,alternating(+1,-1)]. All arithmetic owners healthy in this slice. Execute complete A/B and legal strict queries for e<e*, then final e* A/B. Retain raw final-B* contributions/parities/history.
+
+After final B, first complete any ordinary D-triggered D2 query that is actually required. Declare ADDITIONAL broader-query schedules Q1(one full live row0 query on healthy numerical owner2) and Q2(two such queries), executing after that ordinary query, if any, regardless of D. Their last returned row replaces final invocation row0 tentatively and must be certified before release. LI/QV cover EVERY post-B query, including the ordinary D2 query; Q1/Q2 name only the extra probes. Count all actually reached query operations. They are test dataflows with actual later consumers, NOT reachable-event claims about strict D2 and NOT an adopted production policy. Earlier invocations retain their declared D2 results. Numerical function/order and inputs match exactly. Zero/masked inputs still require full raw row coverage for this structural certificate.
+
+Targets8/G: W row0,columns{0,31},bits{0,7} (4); P/Q column0,each bits{0,last physical bit} (4). Expose each fixed direction d0/1 separately after correct encoding. Setting an already equal bit is inactive; a manifested change persists across reads until actual qualified repair. Never XOR on read or redraw site/direction.
+
+Five onset cuts, relative to FINAL invocation:
+T0 after clean PRE before A_e*;
+T1 after complete A_e* before B_e*;
+T2 after complete B_e* before ANY post-B query (ordinary D2 query if required, otherwise additional query1);
+T3 between query1/query2 (N/A for Q1);
+T4 after all queries before the storage seal/audit.
+Record actual physical captures, not just issue/return times. In QV/LI, W at T4 may be unobserved latent dirt with correct current historical outputs; F can conservatively detect it. Different repair/DUE outcomes here do not imply a faulty method. Compare safe current publication and separately observed/final storage truths, not forced equal scrub behavior.
+
+Planned source matrix=2G*2fixtures*2E*2query schedules*8targets*2directions*5cuts=1280 episode slots before N/A. T3/Q1 has128 N/A slots ->1152 executable source episodes if no earlier stop. Four paired certificate policies give5120 planned method slots,512 N/A ->4608 executable method records. Clean controls:2G*2fixtures*2E*2schedules=16 source episodes,64 paired method records, separate from fault slots. Report active/inactive, masked numerical changes and reachable operations explicitly; these are matched policy cases, not independent physical failure-rate samples.
+
+Base-positive/located-query repair: same one qualified word write/readback/column/neighbor verification; clear cell-induced owner diagnoses, invalidate ALL E dependent W-row results and old captured operands, recompute that full matching row per retained x and REPLACE values. Do not add a correction or keep an old clean-looking result. Sole R damage has no D2 numerical dependency, for all fair policies. Rebuild relevant numerical validity decisions. Default FINAL after all fresh patch captures/drain is a fresh FULL read-only W/R audit for every repair policy, irrespective of whether it optimized the original postquery seal. At most one write/one patch round; failed authority/freshness/budget/numerical/final gate ->whole epoch DUE.
+
+#### StageB — bounded same-site recurrence submatrix
+
+Separately approved after StageA. D only; pilot G16/256,E1/4,Q2. Initial exposure T1. Targets W[0,0]bit7, P0highest physical bit, Q0highest physical bit, both fixed directions. Renew exposure ONLY after a genuine qualified correct write, SAME cell/direction, at:
+RB before fresh readback;
+USE after successful readback/column validation before repair operand capture (or final audit if no numerical patch);
+PATCH after first actual repair-row dot before FINAL;
+POST immediately after the target word's FINAL capture.
+PATCH is N/A for zero R dependency; inactive/no-write/aborted paths stay N/A. Do not force an unreachable recovery operation with another fault.
+
+Maximum2G*2E*3targets*2directions*4cuts*4policies=384 planned conditional method records before N/A. These are schedules attached to their initiating episodes, not384 independent new physical faults. Recurrence observed before/during recovery must end within the one-write budget or DUE; no extra write can erase its evidence. After-target-read POST may preserve correct current output and latent dirt. Capture-relative cut times differ between methods and are not common wall-clock rate samples.
+
+#### StageC — separate MAC-only authority control
+
+Separately approved small operation-engine control; not new full-lane/native coverage. G16/256,K32,E1,all W1,x1,correct canonical R/references. Strict complete batch D2 with only its actual D-triggered query. One chosen numerical owner0..3 fixed throughout A/B/query:
+persistent product0 or product sign inversion; accumulator raw bits{0,8,30} stuck0/stuck1 after reset and EVERY update (8 modes total). Storage is pristine; actual multiplier/reset/update injection, not final syndrome/result substitution. Resets do not heal.
+
+2G*4owners*8modes=64 initiating operation episodes, shared observation traces paired with F, LI, QV-D, QV-L and eligible zero-directory T2 ->320 certificate-policy records before gates. Each query is additional work of its original episode; impossible conditional sites are N/A, never another fault. Require correct supported numerical result or declared bounded DUE and ZERO W/R writes. Masked modes need no hardware diagnosis. All storage gates remain clean; they cannot waive the numerical owner/return contract.
+
+#### StageG — analytic geometry and optional frozen-anchor ledger
+
+No simulator/device transaction benchmark. Enumerate G7,K32 for both P/S layouts, units u={16,32} bytes and physical base offsets a={0,8}:56 geometry configurations. Group logical references use logical offsets, while access unit=floor((a+offset)/u). Union actual required R-byte masks; count every fetched prefix/tail/neighbor unit, padding and repeats. Compare full-scan and R-only-cover units, native-N column validation/gather footprints, target-word physical write/readback neighbor cover and source row/tile gathers. All byte/bit maps must be bijective, high bits included and folds once per covered logical location.
+
+At aligned16B, packed R-cover bytes expected256/384/512/640/640/640/640 across G4..256; split128/128/128/160/160/160/160. G256 target packed label2089 becomes split2049. These are deterministic geometry controls, NOT LPDDR6 capabilities or latency/energy.
+
+Frozen h1/h4 first-dispute-anchor schedule remains Stage0 proof/cost ledger only in this EXP. Record hK working plus hK anchor, EGK fills/staging writes, 2EGK numerical buffer deliveries, actual gather units/association, query bound and changed row/tile kernel requirement. A full operation pilot for that changed schedule needs its own reviewed matrix; it is not automatically launched here. Exact matching/native call shape remains OPEN. Row snapshot dirty-common-input detection, source changes after staging, PRE freshness and no early epoch publication remain mandatory.
+
+#### Metrics and quantitative criteria
+
+Retain every stage/config/fixture/layout/G/E/query schedule/site/bit/direction/cut/mode/owner identifier. Separate source slots/executable initiating episodes, paired methods, actual operations, inactive/partial/masked/N/A and supported versus rejected controls. No iid confidence interval or sampled-zero guarantee from matched deterministic records.
+
+Mandatory metrics:
+- actual raw operand versions/captures, selected B values, labels/coverage masks, included LI old/new records, B row parity/query parity/sticky V, base/locator/final d/s and numerical profile eligibility;
+- dirty captured consumer accepted/rejected, exact intended numerical full epoch, stale/wrong publication, ambiguity/uncertain/DUE, failed or irreversible owner diagnosis;
+- attempted/qualified/unauthorized W/R writes, raw restoration/readback/neighbor preservation, budget, actual postwrite operands/all-E invalidation and late latent storage;
+- source-array and buffer deliveries, checker fanout, R-only physical cover and incidental masks, all full/locator/target/local/write/readback scans, executed/in-flight dots/products/resets/queries/patches, actual directory/buffer/reference bits and protected allocation/access;
+- binary fold/index/parity updates versus checked wide numerical work, CPU/runtime/RAM/artifact size, provenance and exact partial counts.
+
+Require ZERO supported dirty-consumer release without qualified replacement, wrong output publication, raw misrepair/unauthorized/MAC-only writes, and no acceptance with missing coverage/freshness/budget. Stable qualified located cells must restore bytes; QV-D may intentionally DUE on a clean-base query alarm. QV-L repairs only after its real fresh locator; LI must use actual old history; T2 broad-query use remains ineligible. F and tap policies may differ in conservative detection/repair of late latent cells—classify both output and storage, do not fabricate a current SDC from end-state dirt. An invalid numerical FP profile remains ineligible even when its dirty query is vetoed.
+
+Decision changes:
+- Use zero-state T2 only with actual strict matching/query closure and capture evidence. Otherwise retain F or a correctly qualified later-consumer method.
+- Favor QV only if lower actual protected history/parity work compensates for per-query gates and DUE or extra alarm-time L locator versus LI. At G256 tight LI576B versus row parity32B are payloads; one alarm adds8352 logical locator bytes before units/local phases.
+- Favor split R only when R-only transfer/masking savings survive actual placement/commands/column/write-readback gathers; share the opportunity with qualified N. Do not sum every best-case saving for free.
+- Consider frozen operands only if changed matching schedule/owners and gather/buffer cost are feasible; identical inputs do not fix different arithmetic profiles.
+- No model outcome selects physical G/code/T, proves native raw tap/protection, measures rates/cadence/area/energy/speed, validates native FP8 correction/quality or promotes proposals.
+
+#### Required output path and artifacts
+
+`30_experiments/2026-10-21_query_capture/runs/EXP-20261021-01_query_veto_geometry/<unique-run-id>/`
+
+Require README.md with actual MAIN execution commit, dirty/untracked source/binary hashes, exact commands/compiler/environment/resources, approved stages, runtime and partial matrix; config.json/deterministic_fixtures.json/serialized hashes; input_blob_and_report_ledger.json; native_readiness.md explicitly MODEL/OPEN/UNAVAILABLE/evidence; complete_owner_capture_graph.json; raw_operand_query_and_coverage_trace.jsonl; LI_history_and_sticky_veto_records.jsonl; paired_results.csv/metrics.json with initiating/policy/operation/N/A counts; repair_freshness_recurrence_trace.jsonl; geometry_units_and_masks.json; frozen_anchor_ledger.md; full_vs_query_vs_layout_cost.md including fair N interface and critical-path unknowns; rejected_control_witnesses.json; independent_validator_receipts.json and analysis.md with decision/figure scripts. Preserve failures and actual partials; compact normal traces and externalize oversized data with references. Future paths are requirements, not completed results.
