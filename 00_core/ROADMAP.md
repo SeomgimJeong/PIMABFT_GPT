@@ -10,6 +10,14 @@ Do not import the full RangeGuard/ECC-PIM fault union or make address-decoder/co
 
 See [the confirmed scope and literature basis](../10_workspace/active/2026-10-10_fault_model_cell_scope.md). Physical rates/density/time, repair policy and simulator execution remain undecided. This is a scope decision, not approval to run experiments.
 
+## User-requested operation-level PuM analysis — 2026-10-21
+
+Analyze each operation in a concrete PuM tile: storage, copy/staging, constants/carry initialization, MAJ/NOT, bit-serial arithmetic, partial reduction, result movement and check/repair. For every site, connect source-backed mechanism and persistence to the complete data/checksum footprint, observation/diagnosis evidence, supported action and total cost.
+
+This adds an explicit analysis objective, not automatic adoption of all primitive/control faults or a final architecture. Initial FP8, one static host-prepared metadata tolerance, checksum correction and deferred FP/T/quality validation remain. Diagnose-and-remember erasures, low-r independent-column mapping and extra observations are candidates, not established native capabilities.
+
+See [daytime PuM/erasure handoff](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md) and [October21 nightly review](../10_workspace/active/2026-10-21_nightly_progress_review.md). Carry forward the larger-G guarantee/cost priority; retain audit/authority/capture deductions as components rather than substituting them for the operation map. No job or schedule is approved by this recording.
+
 ## Current high-level sequence — PROPOSED
 
 This is suggested research sequencing, not a user-confirmed datatype or architecture choice. Preserve the initial FP8 direction in `RESEARCH_CONTEXT.md`; BF16/integer models remain comparison or correctness candidates.

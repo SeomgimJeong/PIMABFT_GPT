@@ -2,17 +2,19 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-13 (Asia/Seoul; user-requested group-size guarantee/cost priority and GitHub handoff). No new experiment was run. Existing nightly schedules were not modified by this handoff; saving does not establish scheduler activation.
+**Last checked:** 2026-10-21 (Asia/Seoul; user-authorized discussion update and nightly-status review at main ada0149ac346caa61d0fe33d098f9755e9c74827). No new experiment was run. No schedule was inspected or modified; saving does not establish scheduler activation.
 
 ## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault-scope recording and this October13 group-size research handoff.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff and October21 update of recent discussion plus nightly status.
 
 ## Active research question
 
-For **raw single-cell errors in stored W/R and realistic MAC faults**, what correction, detection and safe-rejection guarantees are possible at each group size, under which checksum precision/count and physical mapping, and at what storage/compute/transfer/recovery cost?
+For **each operation in a concrete PuM tile**, what fault can occur, which final data/checksum coordinates can it affect, what evidence permits detection/correction/remembered erasure/replay, and what is the complete cost? Preserve the confirmed raw W/R sole-cell plus separate-MAC model while explicitly classifying proposed PuM extensions and healthy/excluded boundaries.
 
-**Next-night priority — user instruction, 2026-10-13:** read [the group-size guarantee and cost handoff](active/2026-10-13_group_size_guarantees_and_cost.md) first. Compare analytical G={4,8,16,32,64,128,256}, with larger low-cost candidates prioritized. Do not treat G4/r2 as an adopted low-cost design: it is a conditional exact-model reference with 100% W8/R16 or 200% W8/R32 extra coefficient payload. The assistant's practical G4 recommendation was withdrawn. Preserve completed evidence; do not choose a candidate from zero observed SDC or checksum-count ratio alone.
+**Current user-requested analysis — October21:** start with [the PuM operations / erasure handoff](active/2026-10-21_pum_operations_erasure_abft_handoff.md) and [the nightly review through October21](active/2026-10-21_nightly_progress_review.md). A requested operation-by-operation risk analysis is not adoption of every PuM fault or a switch to a selected architecture. Carry forward the larger-G guarantee/cost task below; storage-authority/capture optimization is a component, not the whole research question.
+
+**Continuing group-size priority — user instruction, 2026-10-13:** also read [the group-size guarantee and cost handoff](active/2026-10-13_group_size_guarantees_and_cost.md). Compare analytical G={4,8,16,32,64,128,256}, with larger low-cost candidates prioritized. Do not treat G4/r2 as an adopted low-cost design: it is a conditional exact-model reference with 100% W8/R16 or 200% W8/R32 extra coefficient payload. The assistant's practical G4 recommendation was withdrawn. Preserve completed evidence; do not choose a candidate from zero observed SDC or checksum-count ratio alone.
 
 The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not adopt every fault in those papers**. Address-decoder/column-selector and arbitrary shared control faults are not additional initial targets. RowHammer remains excluded.
 
@@ -27,14 +29,18 @@ The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not a
 - Initial cell protection claim covers W/R. Shared x must be correct or separately protected; its cell corruption can coherently affect y and z and leave the ideal ABFT residual zero. The input-protection implementation remains OPEN.
 - Full MAC-lane failure remains a protection goal, not an established guarantee. The exact MAC injection catalogue and physical data/checksum footprint remain OPEN.
 - Output correction does not repair stored W/R. The completed exact-integer campaign supplies a software repair/readback/recurrence reference; actual PIM storage repair, bounded retry and repeated-failure implementation remain OPEN.
-- LPDDR6-PIM remains the concrete digital-PU context; PUM applicability is a conditional extension, not automatic adoption of every PUM fault.
+- LPDDR6-PIM remains the prior concrete digital-PU context. The user now explicitly requests PuM operation-level risk/ABFT analysis. A PuM architecture, complete primitive catalogue and expanded guaranteed fault set remain OPEN; distinguish column bit-serial lanes from the draft's four dedicated MAC outputs.
+- Trusted first diagnosis plus a remembered physical owner and CURRENT mapping can enable erasure recovery; location memory alone supplies no missing values and no storage saving. Additional initial observations, persistent diagnosis validity and native cost remain OPEN. Coefficient choice does not lift general checksum-count/distance bounds.
 - Initial FP8 direction remains. Checksum count, precision, group size, mapping and retry granularity are undecided.
 
 Keep **one generous preselected metadata threshold** and checksum correction. No representative-value replacement, per-execution mean/variance threshold generation or compulsory numerical/task dual runtime thresholds. Tensor/value-range/dtype/layer calibration, task quality and FP correction validation remain **DEFERRED by the user** to GPU/large simulators. Host profile delivery and a fair host-generated/cached-weight V-ABFT comparison remain follow-up questions, without measured hardware benefit.
 
 ## Files for the next research pass
 
-- `RESEARCH_CONTEXT.md` — v0.6, especially D15–D17 and §6.
+- `RESEARCH_CONTEXT.md` — v0.7, especially D15–D19 and §§4–6.
+- [Current PuM operations / erasure discussion](active/2026-10-21_pum_operations_erasure_abft_handoff.md).
+- [Nightly progress review through October21](active/2026-10-21_nightly_progress_review.md).
+- [October21 synthesis](nightly/2026-10-21_04_summary_query_capture_closure.md); its linked same-night predecessors have COMPLETE source coverage according to their ledgers. The latest review links October17–20 findings and incomplete chronology.
 - `00_core/ROADMAP.md`, `00_core/OPEN_QUESTIONS.md`, `00_core/CLAIMS_EVIDENCE.md`.
 - [Confirmed cell scope and literature basis](active/2026-10-10_fault_model_cell_scope.md).
 - [Static threshold, host and weight-profile discussion](active/2026-10-08_static_threshold_rangeguard_review.md).
@@ -49,7 +55,7 @@ No relevant professor meeting/feedback input is currently linked.
 
 ## Existing evidence and experiment state
 
-The queue and campaign README were read at main head `80925bf04a8e5ebbcc788cf76ad8a523e9d4cdb1` (results published October13):
+The queue and campaign README were rechecked at main head `ada0149ac346caa61d0fe33d098f9755e9c74827` on October21 (the completed results were published October13):
 
 - EXP-20261008-01/02 are **DONE** for their specified integer operation-level and exact-decoder campaigns. Their ideal independent checksum oracle/requested-retry limits remain.
 - EXP-20261011-01 is **DONE** for the declared exact-integer gate, K64 deterministic and K128 follow-up. Main primary records: 244,480; zero wrong publication/misrepair; 5,376 recurring-fault records exhausted bounded recovery and ended DUE. These are policy records, not independent physical-rate samples.
@@ -57,7 +63,9 @@ The queue and campaign README were read at main head `80925bf04a8e5ebbcc788cf76a
 - EXP-20261008-03 is **PROPOSED; scheduling DEFERRED by user**. No GPU/large-simulator execution approval.
 - Earlier EXP-20261009-01/02 and EXP-20261010-01 dispositions below remain in force.
 - EXP-20261013-01 remains **PROPOSED**, not selected. P/Q and other alternatives must be compared against the new group-size guarantee/cost priority before inheriting a highest priority from historical nightly rankings.
-- This recording adds a research priority, not experimental results or approval. Queue statuses and completed artifacts are unchanged. Earlier nightly PROPOSED snapshots must not override later completed run evidence.
+- EXP-20261014-01/17-01/18-01/19-01/21-01 remain **PROPOSED**. October20 amended the existing19-01 readiness/R0 contract; it did not create a separate20-01 experiment. No new campaign implementation/result was added after the previously reviewed October16 head.
+- There are **53 dated nightly reports** through October21;20 were added October17–21. October20 has four files now but its original Stress/Alternatives/Synthesis review remains PARTIAL. October21 has complete same-night predecessor coverage according to the report ledgers.
+- This recording updates discussion and research priority, not experiment results or approval. Queue statuses and completed artifacts are unchanged. Earlier nightly PROPOSED snapshots must not override later completed run evidence.
 
 Existing source/selector proposals must remain reconciled with the narrower scope. A historical HIGH priority is not current execution approval or an obligation to cover selectors.
 
@@ -77,6 +85,18 @@ These daytime dispositions supersede the old proposals' historical HIGH prioriti
 
 ## Recent nightly findings — reference, not adoption
 
+**October17–21 review:** see [the dated review](active/2026-10-21_nightly_progress_review.md) for source coverage, cost ledgers, exact completed evidence and queue state.
+
+- October17: larger-group D2 with two matching complete remapped executions plus at most one qualified outside-owner query has a conditional fixed-owner proof. It pays2GK clean work and retained alternatives; it does not contradict checksum-only bounds or replace the user's checksum policy.
+- October18: a MAC-exposed audit can fabricate a storage-repair warrant; independent raw authority/write inhibition and fresh postwrite operands are necessary conditions for the proposed selective repair.
+- October19: parity detects but does not locate; named rounded FP histories have identical resident bytes/parity and different correct repairs. Indexed original-bit information or a real authoritative source is a proposed storage-layer comparison, not a MAC-protection replacement.
+- October20: streaming/local raw-code and post-use-audit ideas were added, but the original staged review is PARTIAL because inputs were unavailable at its read snapshots. Do not retroactively relabel COMPLETE because files later arrived.
+- October21: selected final operand captures may save a post-use W scan only with complete later-query coverage, matching numerical semantics and exact once-only byte association. Query vetoes, retained indexed history, frozen operands and split R remain PROPOSED; native raw taps/protection are OPEN.
+- These are analytical reports and proposed contracts, not new native/PuM/FP8 campaigns. Large-group, storage-authority and capture mechanisms have not been adopted.
+
+### Earlier retained boundary findings
+
+
 - [2026-10-09 synthesis](nightly/2026-10-09_04_summary_trigger_recovery_provenance.md): faultable checksum execution and actual fixed-lane recovery need explicit schedules, retained observations and trusted-state assumptions. Candidate two-pass/checksum-majority mechanisms remain PROPOSED.
 - [2026-10-10 synthesis](nightly/2026-10-10_04_summary_verified_consumption.md): shared selection can preserve checksum consistency in an abstract model. This is a boundary counterexample, not an established LPDDR6 decoder fault or a selected PIEC protection target.
 
@@ -84,10 +104,10 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
-1. Follow the [October13 handoff](active/2026-10-13_group_size_guarantees_and_cost.md): compare G/r/precision/mapping guarantees and costs, prioritizing affordable larger groups instead of adopting G4.
-2. Separate code-symbol capacity from each actual lane's full data/checksum footprint; distinguish detection-only, correction-enabled safe rejection and known-location recovery. Include complete checks/partials/reconstruction and minimal in-scope counterexamples.
-3. Establish accessible redundancy and coefficient-width conditions. Charge copies, widened MAC work, transfer, retained objects and audits separately; do not infer hardware benefit from payload ratios.
-4. Preserve W/R storage restoration and bounded recurrence/retry as separate outcomes. Existing exact results are evidence for their stated models; empirical FP/T/quality and heavy new campaigns remain deferred or require later approval.
+1. Follow the [October21 operation-level handoff](active/2026-10-21_pum_operations_erasure_abft_handoff.md): choose a small analytical PuM tile and map copies, constants, MAJ/NOT, carry, reduction, data/check execution, transfer, verification and actual recovery. This is an analysis task, not architecture or execution approval.
+2. At each operation, classify a source-backed fault site, persistence, complete final-coordinate footprint, detection/miscorrection/erasure conditions and a supported action. Column independence, shared x, scratch/retained state, verifier and first-diagnosis authority are explicit boundaries.
+3. Continue the [October13 G/r/precision/cost comparison](active/2026-10-13_group_size_guarantees_and_cost.md), now tied to the actual operation/mapping. Count first diagnosis, metadata/protection, widened checks/bit planes, copies, commands, movement, audits, additional observations and recovery; do not treat r/G as total storage.
+4. Retain the latest storage-authority/query-capture findings as components and conservative comparators. No scan removal or selective publication without actual capture coverage, independence and freshness. Preserve W/R repair versus output repair, bounded recurrence and exact completed evidence. FP/T/quality and heavy new campaigns remain deferred/unapproved.
 
 Cell rates, polarity layout, recurrence timing and density remain OPEN for later appropriate simulation. Shared-input protection, metadata/verifier assumptions and physical recovery mechanisms must be stated; do not assume they already exist.
 

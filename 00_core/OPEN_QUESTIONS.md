@@ -50,3 +50,22 @@ Each entry should include:
 - **Status:** **OPEN** implementation and guarantee; existing queue proposals stay **PROPOSED**.
 - **Scope constraint:** Do not add arbitrary address/selector/control modes to make a MAC recovery mechanism universal.
 - **Related files:** [current handoff](../10_workspace/CURRENT.md), [initial fault scope](../10_workspace/active/2026-10-10_fault_model_cell_scope.md), [experiment queue](../30_experiments/QUEUE.md).
+
+## PuM operations, propagation and protection — user-requested analysis
+
+- **Question:** At which storage/copy/initialization/MAJ-NOT/carry/arithmetic/reduction/write-read/check step can an error arise, how many final data/checksum coordinates can it affect, and which action can be justified?
+- **Why it matters:** Many wrong internal bits can remain one final value, while one shared resource can corrupt several data and check values. A nonzero syndrome alone does not authorize correction or identify the initiating primitive.
+- **Candidates:** kernel-level GEMV checksum with selected internal checks/checkpoints; distinct complete column paths; operation-specific ECC/parity wrappers and independent recovery. Column separation alone is not a proof of independence.
+- **Evidence needed:** concrete tile/bit-plane/command mapping, full owner/capture/reduction graph, source-backed fault mechanisms, input/reference/verifier boundaries, minimal detection/miscorrection examples and charged copies/restore/transport/precision costs.
+- **Status:** research objective requested October21; architecture, primitive catalogue, fault-set adoption and guarantees **OPEN/PROPOSED**. No campaign or deferred FP/T/quality run is approved.
+- **Related:** [discussion and literature roles](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md), [current status](../10_workspace/active/2026-10-21_nightly_progress_review.md).
+
+## First diagnosis versus remembered erasure recovery
+
+- **Question:** Which additional reliable observation initially identifies a persistent physical owner, how is it remembered/protected and associated with the current mapping, and when is that diagnosis eligible for reuse?
+- **Why it matters:** Erasure recovery saves location uncertainty, not the missing values. Keeping a larger code unchanged does not save its stored payload. An incorrect first single-error guess can cause repeated miscorrection.
+- **Conditional reference:** with healthy separate checks and four reused data owners, unrestricted exact checksum-only unknown-owner correction needs r≥G/2, known-owner recovery r≥G/4. Data/checks sharing four balanced owners gives r≥G versus r≥ceil(G/3), with the required ranks. These are not native-PuM or restricted-mode minima.
+- **Candidates:** keep one H and change the decoder's known support; or use a smaller steady code plus a separately costed hardware test/additional check/re-execution for initial diagnosis. No specific path is selected.
+- **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
+- **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
+- **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
