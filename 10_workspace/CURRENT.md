@@ -2,15 +2,17 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-21 (Asia/Seoul; user-authorized discussion update and nightly-status review at main ada0149ac346caa61d0fe33d098f9755e9c74827). No new experiment was run. No schedule was inspected or modified; saving does not establish scheduler activation.
+**Last checked:** 2026-10-22 (Asia/Seoul; user-authorized intermediate-stage ABFT idea and nightly handoff, based on main ea166f49212418bfc1f55f9e253379926cdb6f1c). This edit records no experiment execution and changes no scheduler. The dated experiment/status review below remains the October21 snapshot.
 
 ## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff and October21 update of recent discussion plus nightly status.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update and October22 recording of intermediate-stage checksum reuse for continuation by nightly research.
 
 ## Active research question
 
 For **each operation in a concrete PuM tile**, what fault can occur, which final data/checksum coordinates can it affect, what evidence permits detection/correction/remembered erasure/replay, and what is the complete cost? Preserve the confirmed raw W/R sole-cell plus separate-MAC model while explicitly classifying proposed PuM extensions and healthy/excluded boundaries.
+
+**Additional user-requested handoff — October22:** read [intermediate-stage ABFT and checksum reuse](active/2026-10-22_multistage_abft_checksum_reuse.md) with the operation map. Investigate whether the SAME pre-encoded R=CW can supply matching expected values at completed product, local-add/partial-sum and reduction boundaries. Define each actual intermediate invariant, progress/capture alignment, complete data/check owners, FP/scale boundary, early-failure recovery and total cost. R reuse is not reuse of an unchanged final z, automatic primitive checking, or increased correction capacity. Preserve PROPOSED status, the single static metadata T and deferred FP/T/quality calibration; do not create a new automation or execute an unapproved job.
 
 **Current user-requested analysis — October21:** start with [the PuM operations / erasure handoff](active/2026-10-21_pum_operations_erasure_abft_handoff.md) and [the nightly review through October21](active/2026-10-21_nightly_progress_review.md). A requested operation-by-operation risk analysis is not adoption of every PuM fault or a switch to a selected architecture. Carry forward the larger-G guarantee/cost task below; storage-authority/capture optimization is a component, not the whole research question.
 
@@ -38,6 +40,7 @@ Keep **one generous preselected metadata threshold** and checksum correction. No
 ## Files for the next research pass
 
 - `RESEARCH_CONTEXT.md` — v0.7, especially D15–D19 and §§4–6.
+- [Intermediate-stage ABFT / checksum reuse — October22](active/2026-10-22_multistage_abft_checksum_reuse.md), the current additional nightly question.
 - [Current PuM operations / erasure discussion](active/2026-10-21_pum_operations_erasure_abft_handoff.md).
 - [Nightly progress review through October21](active/2026-10-21_nightly_progress_review.md).
 - [October21 synthesis](nightly/2026-10-21_04_summary_query_capture_closure.md); its linked same-night predecessors have COMPLETE source coverage according to their ledgers. The latest review links October17–20 findings and incomplete chronology.
@@ -104,7 +107,7 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
-1. Follow the [October21 operation-level handoff](active/2026-10-21_pum_operations_erasure_abft_handoff.md): choose a small analytical PuM tile and map copies, constants, MAJ/NOT, carry, reduction, data/check execution, transfer, verification and actual recovery. This is an analysis task, not architecture or execution approval.
+1. Follow the [October21 operation map](active/2026-10-21_pum_operations_erasure_abft_handoff.md) together with the [October22 intermediate-stage idea](active/2026-10-22_multistage_abft_checksum_reuse.md). For a small analytical PuM tile, map copies, constants, MAJ/NOT, carry, partial/reduction, data/check execution, transfer and recovery; identify which completed numerical boundaries preserve a same-R checksum relation and compare final-only versus multiple intermediate checks. This is an analysis task, not architecture or execution approval.
 2. At each operation, classify a source-backed fault site, persistence, complete final-coordinate footprint, detection/miscorrection/erasure conditions and a supported action. Column independence, shared x, scratch/retained state, verifier and first-diagnosis authority are explicit boundaries.
 3. Continue the [October13 G/r/precision/cost comparison](active/2026-10-13_group_size_guarantees_and_cost.md), now tied to the actual operation/mapping. Count first diagnosis, metadata/protection, widened checks/bit planes, copies, commands, movement, audits, additional observations and recovery; do not treat r/G as total storage.
 4. Retain the latest storage-authority/query-capture findings as components and conservative comparators. No scan removal or selective publication without actual capture coverage, independence and freshness. Preserve W/R repair versus output repair, bounded recurrence and exact completed evidence. FP/T/quality and heavy new campaigns remain deferred/unapproved.
