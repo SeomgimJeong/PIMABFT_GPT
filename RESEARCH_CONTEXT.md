@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-21 (Asia/Seoul; 동작별 PuM 위험 분석 요청·erasure 조건·최신 연구 인계 반영)
-- **Version:** 0.7
+- **Last updated:** 2026-10-22 (Asia/Seoul; 전체 PU 중 단일 영구 MAC lane·전체 GEMV 재사용·W/x 차원 분석 요청 반영)
+- **Version:** 0.8
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -13,7 +13,7 @@
 
 - **사용자 결정:** OD-ECC를 사용하지 않고 해당 redundancy를 checksum에 활용하는 방향을 검토한다. OD-ECC 유지가 현재 설계라고 설명하지 않는다.
 - **사용자 결정:** 정정 불가능한 오류에는 retry를 허용한다. RowHammer 등 대상 밖 fault는 현재 범위에서 제외한다.
-- **보호 목표:** MAC lane 하나가 크게 손상되는 경우도 다루고 싶다. 이것은 목표이며, 현재 입증된 정정 보장은 아니다.
+- **보호 목표 / 최신 분석 범위 — 2026-10-22:** 전체 P=N/2개 PU 중 물리 MAC lane 딱 하나가 영구 고장 나는 경우를 먼저 분석한다. 전체 y=Wx 동안 서로 다른 출력과 K 방향 누산, checksum 실행에 재사용되는 모든 방문을 포함한다. PU 전체 고장은 이번 primary 목표에 추가하지 않는다. 이는 사용자 지정 분석 범위이며 native 정정 보장·gate fault catalogue의 확정은 아니다. [D20, C12]
 - **사용자 결정 — fault 범위 (2026-10-10):** 선행연구의 모든 fault를 합치지 않고, 초기에는 저장된 W/R의 raw single-cell/single-bit 오류와 MAC 계산 오류에 집중한다. Cell 오류는 한 번 손상되는 경우와 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. 공유 입력 x는 정상 또는 별도 보호라는 경계가 필요하며, 모든 PIM cell을 보호한다고 주장하지 않는다. 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. [D15–D17, C08]
 - **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
 - **수치 방향:** 초기 FP8 대화에서 기존 FP8 MAC을 유지하며 고정밀 checksum 두 개와 유일 후보 정정을 쓰는 방안을 선택했다. 이후 V-ABFT를 참고한 FP 대응을 논의했다. 실제 checksum 정밀도와 최종 전체 구성은 미정이며, 정수 기반 첫 모델은 assistant 제안이다.
@@ -91,6 +91,7 @@
 | D17 | 2026-10-10 | 초기 cell 보호 주장은 W/R에 한정한다. 공통 입력 x 오류는 data/checksum에 일관되게 전파되어 검출되지 않을 수 있으므로 x는 정상 또는 별도 보호 경계로 둔다. 그 보호 구현, 저장 복구 및 구체적 MAC 주입 catalogue는 미정이며 이번 저장은 실험 실행 승인이 아니다. | C08 |
 | D18 | 2026-10-13 | 그룹 크기별 checksum 개수·정밀도·물리 배치에 따른 정정/검출 보장과 전체 비용을 비교한다. 추가 예약 대신 GitHub 인계로 기록한다. G4의 100%/200% 저장 비용 구성을 저비용 채택 설계로 설명하지 않는다. | C09 |
 | D19 | 2026-10-21 | PuM의 동작별 위험과 오류 전파를 분석하고 각각의 보호 가능성을 검토한다. 사용자가 최근 논의와 밤연구 현황의 GitHub 갱신을 요청했다. 최종 PuM 전환, 모든 fault의 채택, 특정 code/진단 경로나 실행을 승인한 것은 아니다. | C11 |
+| D20 | 2026-10-22 | 전체 bank N개·PU N/2개 중 물리 MAC lane 딱 하나의 영구 고장을 우선 분석한다. 큰 W의 전체 GEMV 동안 data/checksum과 내적·출력 재사용을 모두 반영하고 W의 M×K, x 길이 K에 따른 정정/검출·저장·실행 비용을 기록한다. PU 전체 고장은 이번 primary 분석에서 제외한다. GitHub 기록은 명시 승인했으며 최종 code/매핑·수치 보장이나 대형 실행을 채택한 것은 아니다. | C12 |
 
 checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
 
@@ -107,6 +108,8 @@ checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체
 - **D03의 연구 방향은 OD-ECC를 대체하는 변경안이다.** 초안의 기본 동작과 동일하다고 설명하지 않는다.
 
 **OPEN:** PU당 출력 수와 checksum 계산을 어떻게 배치·스케줄링할지, 기존 lane을 재사용할지, 다른 PU에 checksum을 둘지, 보호 그룹이 PU·bank 경계를 어떻게 넘을지.
+
+**용어·최신 분석:** MAC unit=PU, MAC lane=PU 내부 내적·누산 경로로 구분한다. 초안 §7.4의256/b 입력 lane과 §7.5의4 MAC lane은 단위가 다르다. Table8의4×B 곱셈 항 수를 실제 곱셈기 개수나 cycle 처리량으로 단정하지 않는다. P=N/2, 전체 물리 lane L=4P=2N이다. 전체 GEMV 동안 동일한 물리 결함 위치를 고정한 [차원/재사용 분석](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)을 먼저 따른다. Native cross-PU 매핑은 여전히 OPEN이다.
 
 ### 4.2 PUM 적용
 
@@ -191,6 +194,16 @@ Erasure는 위치 F가 독립적으로 알려진 손상이다. 같은 H에서 s=
 
 낮은 steady-state checksum 수로 최초 진단까지 해결하려면 추가 관측/검사가 필요하다. 고장 물리 lane ID·현재 mapping·진단 유효성과 state 보호·최초 진단 비용은 OPEN이며, unqualified 단일 오류 decoder의 위치 추정을 확정 진단으로 저장하지 않는다. [상세 조건과 표](10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md)
 
+### 5.5 전체 PU의 단일 영구 lane과 전체 GEMV 재사용 — 조건부 분석
+
+**사용자 지정 분석 범위 D20:** \(W\in\mathcal D^{M\times K},x\in\mathcal D^K\)에서 전체 PU 중 lane 하나의 결함을 고정한다. 같은 출력의 K 방향 누산 반복과 서로 다른 M개 출력으로의 재사용을 구분한다. 출력별 고정 owner이면 데이터 최대 영향은 ceil(M/L)이며 K를 최종 오류 좌표 수에 곱하지 않는다. Checksum도 해당 lane을 사용하면 그 좌표를 더한다.
+
+**PROPOSED / exact count reference:** 데이터와 checks를 D개의 disjoint 출력 집합에 균등 배치하고 각 필요한 H 부분행렬의 rank가 충분하면, 임의 within-lane 값 오류 envelope에서 검출 전용/known-erasure 총 check 행은 ceil(M/(D-1)), unknown 정정은 2*ceil(M/(D-2))다(D>=3). 독립 그룹마다 데이터D-2개+check2개를 배치해 동일 lane을 여러 그룹에 재사용하는 방식도 같은 총수를 갖는다. 그룹당2개와 전체 tensor에2개를 혼동하지 않는다.
+
+LP6 N16, L32, M4096은 데이터만 lane당128출력이며 정정 그룹137개/check274행의 count 예다. K만 증가하면 count는 같고 R의 coefficient 개수·work·누산 범위는 증가한다. R 정밀도와 모든 limb/merge ownership·first diagnosis·native 명령/전송 비용은 별도로 검증해야 한다.
+
+HBM은 PU당 SIMD16개 [R17–R19]지만, 한 PU의16 lane이 매 출력의 내적에 함께 참여하면 final-output 영향 집합은 PU별로 겹쳐 D=P가 될 수 있다. 출력별 SIMD lane 분리 후보의D=16P와 구분한다. 이는 PU 전체 고장을 범위에 추가한 것이 아니다. [수식·표·반례·계산기와 한계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)를 따른다. 초기 FP8/단일 static T 및 FP/T/품질 후속 검증 유예를 유지한다.
+
 ## 6. Fault Model — 확정한 초기 범위와 미확정 구현
 
 **CONFIRMED — 2026-10-10:** 초기 주 대상은 **저장된 W/R의 raw single-cell/single-bit 오류 + MAC 계산 오류**다. RangeGuard와 ECC-PIM의 전체 오류 집합을 자동으로 채택하지 않는다. 상세 정의·선행연구 근거·주입 규칙은 [cell fault scope 기록](10_workspace/active/2026-10-10_fault_model_cell_scope.md)을 따른다.
@@ -200,7 +213,7 @@ Erasure는 위치 F가 독립적으로 알려진 손상이다. 같은 H에서 s=
 | Weight W 및 checksum R=CW의 single-cell 오류 | **CONFIRMED: 초기 저장 대상** | 정상 encode 이후 주입; W와 R을 구분해 측정. 출력 정정은 저장 복구와 다름 |
 | 한 번 발생하는 저장 bit 손상 | **CONFIRMED: 시간 모델 1** | 올바른 rewrite/repair까지 오류가 남음. read/retry 때 다시 XOR하거나 독립 재추첨하지 않음 |
 | 같은 weak/retention cell의 재발 | **CONFIRMED: 시간 모델 2** | cell 위치·polarity를 단기 구간에서 고정. rewrite 이후 retention 노출로 재발; 영구 stuck-at과 구분 |
-| MAC/datapath/accumulator 및 full-lane 오류 | **CONFIRMED: 연구·보호 목표** | 구체적 multiplier/accumulator 주입 방식, 지속성, checksum 실행 footprint와 복구 보장은 OPEN |
+| MAC/datapath/accumulator 및 full-lane 오류 | **CONFIRMED: 연구·보호 목표; 최신 분석 범위 D20** | 전체 PU 중 물리 lane1개의 영구 결함을 전체 GEMV의 data/checksum 재사용에 고정. PU 전체 고장은 이번 primary 목표에서 제외. 구체적 gate fault catalogue·native footprint와 정정 보장은 OPEN |
 | 공유 입력 x의 저장·전달 | **초기 W/R 보호 주장 밖; 정상 또는 별도 보호 경계** | 실제 별도 보호 구현은 OPEN. 오류 시 \(\Delta z=C\Delta y\)로 residual이 0일 수 있음 |
 | Scale/config/threshold metadata/verifier | 초기 주입 대상 밖의 정상 동작 가정 | 실제 신뢰·보호 경계 구현은 OPEN; 이미 보호된 것으로 단정하지 않음 |
 | 주소 decoder·열 선택·공유 제어 오류 | **초기 주 대상 제외** | 기존 selector 반례는 추상적 경계 분석이며 LPDDR6 물리 fault 경로·채택 대상의 증거가 아님 |
@@ -319,7 +332,9 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 ## 10. Next Actions — 연결된 실험 순서
 
-사용자가 요청한 현재 분석 과제는 PuM의 **각 동작→fault site→최종 data/checksum footprint→보호/복구 행동→전체 비용**의 표를 만드는 것이다. [D19, 최신 인계](10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md)
+**최신 우선 분석 D20:** 전체 PU 중 단일 영구 MAC lane을 고정하고 W의 M×K/x 길이 K 및 data/checksum 전체 재사용으로부터 r_per-group/r_total/비트폭·명령·복구 비용을 도출한다. PU 전체 고장으로 확대하지 않는다. [10월22일 차원·재사용 인계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)
+
+계속 유지하는 PuM 과제는 **각 동작→fault site→최종 data/checksum footprint→보호/복구 행동→전체 비용**의 표다. [D19, 동작별 인계](10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md)와 중간 checksum 검증 아이디어는 최신 footprint/경계 분석에 연결한다.
 
 아래 구현 순서는 **PROPOSED**다. 아직 구현 완료 체크리스트가 아니다.
 
@@ -386,6 +401,10 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | R14 | [Ambit / In-DRAM Bulk Bitwise Execution Engine](https://arxiv.org/html/1905.09822v3) | 파괴적 TRA·scratch·초기화와 기존 ECC의 Boolean 연산 호환 한계 |
 | R15 | [Count2Multiply author paper](https://cfaed.tu-dresden.de/files/Images/people/chair-cc/publications/2602_Lima_HPCA.pdf) | §VII의 XOR-embedded primitive checking·row-wise ECC·checkpoint restart. 해당 fault model의 비교 대상으로 검토 |
 | R16 | [PuDGhost official talk](https://people.inf.ethz.ch/omutlu/pub/PuDGhost-isca26-talk.pdf) | 비활성 행·동시 연산 column 데이터의 간섭. Talk/abstract 확인 범위이며 full paper 원문 전체 확인을 뜻하지 않음 |
+| R17 | [Samsung ISCA2023 PIM tutorial](https://prism.sejong.ac.kr/dossa-5/dossa_paper/invite2_ISCA2023_tutorial_DOSSA-5_Samsung_PIM_release.pdf) | PDF pp.16–17, HBM PU의16-lane FP16 SIMD multiplier/adder 구성 |
+| R18 | [SAITPublic/PIMSimulator, fixed commit3703d1f19c8f027360cc33a3243eb271e3bb6898](https://github.com/SAITPublic/PIMSimulator/tree/3703d1f19c8f027360cc33a3243eb271e3bb6898) | PIMKernel.cpp의preloadGemv/computeGemv와 KernelTestCases.h의fp16ReduceSum 확인. Simulator 전체 fault campaign 실행 증거가 아님 |
+| R19 | [AME-PIM, arXiv:2604.27808v1](https://arxiv.org/html/2604.27808v1) | §§2.1/2.3/3.2.5/5의 HBM 구조·outer-product 및 기존 inner-product reduction 비교. PIEC 매핑/정정 보장의 증거가 아님 |
+| R20 | [Tonchev coding theory notes](https://pages.mtu.edu/~tonchev/Coding-Theory-Tohoku-June-09) | Theorem2.12/2.16, parity-check 열 독립성과 distance 상한. 이번 D/M 수식은 조건을 명시한 자체 도출 |
 
 **추가 비교 후보:** MIMDRAM·PULSAR는 구체적인 원문·매핑 검토가 남아 있다. SIMDRAM extended abstract·Ambit·Count2Multiply의 관련 절과 PuDGhost talk/abstract는 10월21일 논의에서 확인했으며, 자료별 열람 범위와 source-backed 사실/설계 추론은 [상세 인계](10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md)에서 구분한다.
 
@@ -407,6 +426,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C09 | 2026-10-13 | 그룹별 보장·전체 비용 탐색을 GitHub에 인계하고 새 자동화를 만들지 말라고 요청. 실제 low-cost G/r 선택과 실험 실행은 미확정. |
 | C10 | 2026-10-16–17 | OD-ECC 공존/대체 비교, 계수와 distance, detection/correction 오정정, LP6 4-lane 조건부 bound, 최초 진단과 remembered erasure를 설명. 구체적인 진단/code 구성은 선택하지 않음. |
 | C11 | 2026-10-21 | PuM 각 동작의 위험 및 보호 가능성 분석과 ABFT 적용 모양을 요청. 이어 최근 논의·현재 밤연구 현황의 GitHub 갱신을 명시적으로 요청. |
+| C12 | 2026-10-22 | LP6/HBM의 PU·MAC lane 용어 및 전체 PU의 lane1개 고장 범위를 명확화. 이어 PU 전체 고장을 우선 제외하고 큰 W의 전체 GEMV에서 lane 재사용과 W/x dimension을 반영해 분석·GitHub 업로드하도록 명시 요청. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -473,3 +493,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - 최근 문헌 확인 범위를 R13–R16에 색인. 특정 PuM/code/primitive fault 집합이나 OD-ECC 공존 설계를 채택하지 않음.
 - 정수 software DONE 범위와 최신 밤연구의 조건부/PROPOSED/PARTIAL 상태를 정합화. 전체 native/FP8/PuM·품질 검증은 미완료.
 - 사용자의 명시적 GitHub 갱신 요청에 따른 문서 인계. Queue 실행 상태, 과거 보고서, 완료 산출물, schedule은 변경하지 않으며 deferred FP/T/quality 실행도 승인하지 않음.
+
+### 2026-10-22 — v0.8 전역 단일 영구 MAC lane·GEMV 차원/재사용
+
+- D20/C12: 전체 P=N/2 PU 중 물리 lane1개의 영구 고장을 우선 분석하고 PU 전체 고장은 이번 primary 목표에서 제외한다는 사용자 지시를 반영.
+- M 방향 출력 재사용과 K 방향 동일 출력 누산을 분리하고, group-local2checks와 전체 check 행 수를 구분. Data/check가 같은 자원을 재사용하는 조건부 rank/count와 global2checks 상쇄 반례를 active note에 기록.
+- LP6/HBM의 실제 lane 단위·기본 inner-product/출력별-lane 후보를 구분하고 native footprint/비트폭/전체 비용은 OPEN으로 보존.
+- 가벼운 support-size 산술2048개와 반례1개 확인 및45행 CSV를 기록. Native/FP fault campaign·최종 code 채택·품질·성능 결과로 승격하지 않음.
+- 현재 연구 인계를 갱신하며 기존 campaign·queue·schedule과 FP/T/품질 검증 유예는 유지.

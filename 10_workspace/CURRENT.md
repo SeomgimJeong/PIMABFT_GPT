@@ -2,15 +2,19 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-22 (Asia/Seoul; user-authorized intermediate-stage ABFT idea and nightly handoff, based on main ea166f49212418bfc1f55f9e253379926cdb6f1c). This edit records no experiment execution and changes no scheduler. The dated experiment/status review below remains the October21 snapshot.
+**Last checked:** 2026-10-22 (Asia/Seoul; user-authorized global single-persistent-MAC-lane / full-GEMV-reuse analysis, based on main 8e6b04c6310f38bd14c63bc3a570ea9472017c8c). The lightweight count calculator checked 2,048 support-size cases plus one cancellation example; this is not a native/FP fault campaign. No scheduler or queue execution status changed. The dated campaign/nightly-status review below remains the October21 snapshot.
 
 ## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update and October22 recording of intermediate-stage checksum reuse for continuation by nightly research.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update, October22 intermediate-stage checksum reuse and the latest October22 global single-lane/full-GEMV-reuse/dimension analysis.
 
 ## Active research question
 
-For **each operation in a concrete PuM tile**, what fault can occur, which final data/checksum coordinates can it affect, what evidence permits detection/correction/remembered erasure/replay, and what is the complete cost? Preserve the confirmed raw W/R sole-cell plus separate-MAC model while explicitly classifying proposed PuM extensions and healthy/excluded boundaries.
+**Latest user priority — October22:** analyze **ONE persistent physical MAC lane across the complete set of P=N/2 PUs and the entire y=Wx execution**, including repeated use for different outputs, every inner-product tile and faultable checksum operations. Do not make whole-PU failure the current primary target. Read [the single-lane / full-GEMV-reuse analysis](active/2026-10-22_single_lane_gemv_reuse.md) and its linked calculator/CSV. Define W as M output rows by K inner-product columns, x length K, and distinguish group-local r from total check rows. This records the user's analysis scope, not a final physical defect catalogue or native guarantee.
+
+For balanced, output-contained data+check ownership over D disjoint output sets, the conditional exact checksum-only totals are detect-only/known erasure ceil(M/(D-1)) and unknown correction 2*ceil(M/(D-2)). Small independent groups use one/two checks each and reuse the same physical lanes across ALL groups. N16/M4096 gives LP6 D32:133/274; HBM output-per-SIMD-lane candidate D128:33/66. A conventional HBM inner-product final-output reference can have D=P=8, not128; its footprint and native cost must be verified. These are analytical rank/count envelopes, not selected hardware/FP codes or measured results.
+
+**Continuing PuM objective:** for each operation in a concrete tile, connect fault site/persistence to complete final data/checksum footprint, evidence, supported action and total cost. Preserve raw W/R sole-cell plus separate-MAC scope and classify proposed PuM extensions and healthy/excluded boundaries.
 
 **Additional user-requested handoff — October22:** read [intermediate-stage ABFT and checksum reuse](active/2026-10-22_multistage_abft_checksum_reuse.md) with the operation map. Investigate whether the SAME pre-encoded R=CW can supply matching expected values at completed product, local-add/partial-sum and reduction boundaries. Define each actual intermediate invariant, progress/capture alignment, complete data/check owners, FP/scale boundary, early-failure recovery and total cost. R reuse is not reuse of an unchanged final z, automatic primitive checking, or increased correction capacity. Preserve PROPOSED status, the single static metadata T and deferred FP/T/quality calibration; do not create a new automation or execute an unapproved job.
 
@@ -29,7 +33,7 @@ The user narrowed the earlier RangeGuard/ECC-PIM-plus-MAC discussion: **do not a
 - Cell temporal cases: one-time stored corruption that remains until correct repair; recurring weak/retention-cell failure after rewrite and renewed retention exposure. Re-reading does not redraw or XOR the fault again. Recurrence is not a permanent stuck-at model.
 - For unknown true/anti-cell layout, evaluate logical retention directions separately with fixed per-cell polarity. Do not invent a measured LPDDR6 mixture or borrow DDR5 FIT/BER as PIEC rates.
 - Initial cell protection claim covers W/R. Shared x must be correct or separately protected; its cell corruption can coherently affect y and z and leave the ideal ABFT residual zero. The input-protection implementation remains OPEN.
-- Full MAC-lane failure remains a protection goal, not an established guarantee. The exact MAC injection catalogue and physical data/checksum footprint remain OPEN.
+- The latest analysis targets exactly one permanent physical MAC lane among ALL participating PUs, fixed over the full GEMV and its data/checksum reuse. Whole-PU failure is not the current primary target. Exact injection catalogue, complete partial/merge/wide-check ownership and native guarantees remain OPEN; this does not alter the separate W/R cell scope.
 - Output correction does not repair stored W/R. The completed exact-integer campaign supplies a software repair/readback/recurrence reference; actual PIM storage repair, bounded retry and repeated-failure implementation remain OPEN.
 - LPDDR6-PIM remains the prior concrete digital-PU context. The user now explicitly requests PuM operation-level risk/ABFT analysis. A PuM architecture, complete primitive catalogue and expanded guaranteed fault set remain OPEN; distinguish column bit-serial lanes from the draft's four dedicated MAC outputs.
 - Trusted first diagnosis plus a remembered physical owner and CURRENT mapping can enable erasure recovery; location memory alone supplies no missing values and no storage saving. Additional initial observations, persistent diagnosis validity and native cost remain OPEN. Coefficient choice does not lift general checksum-count/distance bounds.
@@ -39,7 +43,8 @@ Keep **one generous preselected metadata threshold** and checksum correction. No
 
 ## Files for the next research pass
 
-- `RESEARCH_CONTEXT.md` — v0.7, especially D15–D19 and §§4–6.
+- `RESEARCH_CONTEXT.md` — v0.8, especially D15–D20 and §§4–6.
+- [Single persistent physical MAC lane / full GEMV reuse / dimensions — October22](active/2026-10-22_single_lane_gemv_reuse.md), the latest first-priority analysis; linked calculator and CSV are arithmetic-only.
 - [Intermediate-stage ABFT / checksum reuse — October22](active/2026-10-22_multistage_abft_checksum_reuse.md), the current additional nightly question.
 - [Current PuM operations / erasure discussion](active/2026-10-21_pum_operations_erasure_abft_handoff.md).
 - [Nightly progress review through October21](active/2026-10-21_nightly_progress_review.md).
@@ -107,11 +112,11 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
-1. Follow the [October21 operation map](active/2026-10-21_pum_operations_erasure_abft_handoff.md) together with the [October22 intermediate-stage idea](active/2026-10-22_multistage_abft_checksum_reuse.md). For a small analytical PuM tile, map copies, constants, MAJ/NOT, carry, partial/reduction, data/check execution, transfer and recovery; identify which completed numerical boundaries preserve a same-R checksum relation and compare final-only versus multiple intermediate checks. This is an analysis task, not architecture or execution approval.
-2. At each operation, classify a source-backed fault site, persistence, complete final-coordinate footprint, detection/miscorrection/erasure conditions and a supported action. Column independence, shared x, scratch/retained state, verifier and first-diagnosis authority are explicit boundaries.
-3. Continue the [October13 G/r/precision/cost comparison](active/2026-10-13_group_size_guarantees_and_cost.md), now tied to the actual operation/mapping. Count first diagnosis, metadata/protection, widened checks/bit planes, copies, commands, movement, audits, additional observations and recovery; do not treat r/G as total storage.
-4. Retain the latest storage-authority/query-capture findings as components and conservative comparators. No scan removal or selective publication without actual capture coverage, independence and freshness. Preserve W/R repair versus output repair, bounded recurrence and exact completed evidence. FP/T/quality and heavy new campaigns remain deferred/unapproved.
-
+1. Start with [the October22 single-lane/full-GEMV analysis](active/2026-10-22_single_lane_gemv_reuse.md): record N/P/A, M/K, actual data/check/partial ownership and every visit of the same faulty physical lane. Compare whole-M checking with repeated independent small groups; do not claim two global checks cover arbitrary output reuse.
+2. Separate repeated accumulation into the SAME output from reuse for DIFFERENT outputs. Track K-dependent work, R coefficient storage and output/accumulator range without multiplying final-error coordinates by K. Recalculate support if K is spatially split or reductions change owners.
+3. Verify the LP6 cross-PU candidate and HBM inner-product versus output-per-SIMD-lane candidate with actual bank/layout/commands/scales. Count widened checks/limbs/reconstruction, first diagnosis, metadata, copies, movement, comparisons and recovery. Scalar checksum count is not total physical storage or performance.
+4. Use [the October21 operation map](active/2026-10-21_pum_operations_erasure_abft_handoff.md) and [the October22 intermediate-stage idea](active/2026-10-22_multistage_abft_checksum_reuse.md) to refine the operation/capture/partial-boundary obligations. Same-R reuse does not increase code capacity or supply mismatched intermediate expectations.
+5. Preserve completed evidence and storage-authority/query-capture deductions as components. No whole-PU/control-fault expansion, scan-removal claim, schedule replacement or unapproved native/server/GPU campaign. FP/T/quality calibration stays deferred.
 Cell rates, polarity layout, recurrence timing and density remain OPEN for later appropriate simulation. Shared-input protection, metadata/verifier assumptions and physical recovery mechanisms must be stated; do not assume they already exist.
 
 Do not launch deferred threshold/quality calibration or any unapproved heavy job. Do not turn the input boundary into an automatic requirement for new address-binding hardware.

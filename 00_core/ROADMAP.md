@@ -10,6 +10,14 @@ Do not import the full RangeGuard/ECC-PIM fault union or make address-decoder/co
 
 See [the confirmed scope and literature basis](../10_workspace/active/2026-10-10_fault_model_cell_scope.md). Physical rates/density/time, repair policy and simulator execution remain undecided. This is a scope decision, not approval to run experiments.
 
+## Latest narrow analysis — one persistent physical MAC lane over the full GEMV, 2026-10-22
+
+The user explicitly requested one permanently faulty MAC lane among ALL P=N/2 participating PUs, including every reuse for different outputs, inner-product accumulation and faultable checksum execution. Do not make whole-PU failure the current primary target. Define W as M×K and x length K; derive the actual complete support from the schedule instead of counting a physical fault as one output error.
+
+Read [the dimension/reuse analysis and linked arithmetic calculator/CSV](../10_workspace/active/2026-10-22_single_lane_gemv_reuse.md) first. Compare whole-M checks with repeated independent groups, r_per-group with r_total, and LP6 cross-PU ownership with HBM inner-product versus output-per-SIMD-lane mapping. The exact rank/count results are conditional envelopes, not selected native/FP codes. Charge check precision/limbs, retained state, metadata/first diagnosis, commands, movement and recovery. K alone does not multiply final error coordinates if the output owner is unchanged, but increases storage/work/range and may alter footprint when spatially partitioned.
+
+This is an authorized analysis/handoff, not approval for a server/GPU/native campaign or scheduler change. Preserve the separate W/R cell scope, one static T and deferred FP/T/quality work. The continuing operation-level PuM and intermediate-stage questions refine the same dataflow/protection obligations.
+
 ## User-requested operation-level PuM analysis — 2026-10-21
 
 Analyze each operation in a concrete PuM tile: storage, copy/staging, constants/carry initialization, MAJ/NOT, bit-serial arithmetic, partial reduction, result movement and check/repair. For every site, connect source-backed mechanism and persistence to the complete data/checksum footprint, observation/diagnosis evidence, supported action and total cost.

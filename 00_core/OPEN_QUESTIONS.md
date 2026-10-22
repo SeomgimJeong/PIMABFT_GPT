@@ -40,11 +40,21 @@ Each entry should include:
 - **Status:** Scope and initial cell-model direction **CONFIRMED**; numerical/physical details and recovery **OPEN**. No experiment approved or run by this recording request.
 - **Related files:** [cell scope and prior-work basis](../10_workspace/active/2026-10-10_fault_model_cell_scope.md), [context D15–D17 and §6](../RESEARCH_CONTEXT.md).
 
+## Single permanent MAC lane — whole GEMV dimensions and reuse, 2026-10-22
+
+- **User-defined immediate scope:** ONE physical lane among all P=N/2 PUs, fixed over complete Wx execution including checks; whole-PU failure is not the current primary target. Earlier W/R cell scope stays separate.
+- **Question:** For W=M×K and x length K, what is the actual final data/check support of that lane, and how many group-local versus total checksum rows/bits are needed for detect-only, unknown correction and trusted known-owner erasure recovery?
+- **Why it matters:** K accumulation into one output differs from temporal reuse across many outputs. Checks and widened limbs can also be corrupted. Total hardware lane count is not automatically the number of disjoint final-output owners.
+- **Conditional reference:** with balanced data+check placement over D disjoint supports and all required exact H ranks, r_detect/known=ceil(M/(D-1)) and r_unknown=2*ceil(M/(D-2)); repeated independent groups give the same total count. The two-check-per-group candidate does not mean two checks for the entire GEMV.
+- **Open/native evidence:** cross-PU LP6 row/scale/command layout; HBM inner-product reduction versus output-per-SIMD-lane candidate; complete check/partial/merge owners; fixed defect catalogue; coefficient/output precision; protected diagnosis validity; full storage/compute/transport/recovery cost. Restricted physical modes may differ from the arbitrary-within-support envelope.
+- **Status:** analysis scope requested and saved by explicit user instruction; mapping/code/count interpretations remain conditional/PROPOSED. The lightweight calculator is not a native/FP fault campaign. Deferred FP/T/quality and queue execution status are unchanged.
+- **Related:** [October22 analysis, tables, cancellation example and reproducible arithmetic](../10_workspace/active/2026-10-22_single_lane_gemv_reuse.md), [context D20](../RESEARCH_CONTEXT.md).
+
 ## MAC fault catalogue and correction boundary
 
 - **Question:** Which realistic multiplier/accumulator/lane faults will be injected, for how long, and on which data/checksum operations?
 - **Why it matters:** A single physical lane fault can produce several output-symbol errors; ideal checksum-oracle tests do not establish protection when checks execute on faultable lanes.
-- **Confirmed goal:** MAC computation faults, including a full lane, remain in scope. This is not an unconditional correction guarantee.
+- **Confirmed goal:** MAC computation faults, including a full lane, remain in scope. The latest immediate analysis targets one persistent physical lane across all PUs and full GEMV reuse; whole-PU failure is not the primary target. This is not an unconditional correction guarantee.
 - **Current options:** Existing operation-level stuck/sign/accumulator-bit proxies and later faultable-checksum schedules, each with an explicit physical footprint. A final catalogue has not been chosen.
 - **Evidence needed:** actual operation-level propagation, supported-correction/miscorrection criteria and completed recovery traces under the selected mapping.
 - **Status:** **OPEN** implementation and guarantee; existing queue proposals stay **PROPOSED**.
