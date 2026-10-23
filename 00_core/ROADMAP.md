@@ -2,6 +2,14 @@
 
 Use this file for the current ordered research priorities.
 
+## User-defined protection objectives — PIM versus PuM, 2026-10-23
+
+Use the already selected **r=3 independent logical checksum rows per protected group** for both study paths; the objectives differ. For **PIM permanent hard MAC-lane failure**, pursue **symbol-level SECDED before independently trustworthy lane diagnosis**, followed by **one known-symbol erasure correction plus detection/rejection of up to two additional unknown-symbol errors (erasure + DED)** after diagnosis. This exact-code envelope requires H=[C|-I_3] full-spark and at most one corrupted symbol from the diagnosed lane per group, including faultable check outputs. Before diagnosis, q_g=2 can only be rejected, q_g=3 may miscorrect under the one-error decoder. The postdiagnosis e=1+t=1 correction policy is a different policy with no guaranteed additional rejection; a simultaneous extra reject would need r>=4.
+
+For **PuM operation and migration error research**, maximize **correctable fault events** by grouping and checkpointing so that each checked group receives at most one unknown corrupted data/check symbol where possible. Multiple separately affected groups can then each use the same three-equation *per-group code*; this does not raise per-group correction beyond one unknown. Define actual operation/migration error sites and persistence before injection, trace copy/move/bit-serial/reduction/reference/checker propagation and rollback, and compare group size against total R rows/bits, PuM bit-plane work, data movement and recovery costs. Migration errors are a newly stated *study objective*, not a blanket adoption of arbitrary address/control faults or a verified PuM guarantee.
+
+Carry forward the 13–17 bit and wider R precision sweep, static metadata threshold and deferred numerical calibration. No simulation or scheduler/queue change is authorized by this recording. [Detailed October23 objectives](../10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#7-사용자-확정-연구-목표-pim-hard-error와-pum-연산migration-오류의-분리).
+
 ## Confirmed study baseline — three checksum rows per group, 2026-10-23
 
 The user selected **r=3 independent logical checksum weight rows per protected group** as the working research baseline for PIM and applicable linear PuM checks. Three physical MAC lanes are not implied. Keep the earlier r=2 30+2/32+2 and the physical32+8 mappings as historical comparisons; derive actual r=3 placement, faultable-check ownership and capacity anew. Under an exact H=[C|-I_3] with every three columns independent, detect-only covers up to three corrupt output/check symbols; a one-unknown-symbol corrector safely rejects two, while three may miscorrect. With one independently diagnosed erasure: correct it plus one unknown, or correct it and reject up to two additional unknown errors, as different decoder policies. Real threshold/FP/quantization behavior remains open.

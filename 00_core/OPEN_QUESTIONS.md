@@ -10,6 +10,15 @@ Each entry should include:
 - Status
 - Related files
 
+## PIM hard-lane SECDED / erasure+DED and PuM correction objective — 2026-10-23
+
+- **Confirmed study goals:** PIM uses group-local symbol SECDED before trustworthy permanent MAC-lane diagnosis, then e=1 erasure correction plus up to two additional unknown-symbol error detections/rejections. PuM targets higher corrected-event coverage for defined operation/migration errors using smaller logical groups and appropriate intermediate checks. Both study paths retain r=3 logical checksum rows per group and the 13–17+ bit precision search.
+- **PIM gate:** Does full GEMV data/checker lane reuse produce q_g≤1 per group even before first diagnosis? Who independently confirms and protects physical lane identity, current mapping and e=1 support? What fallback handles persistent faults outside the supported group pattern? r=3 erasure+DED does not also correct an additional unknown error.
+- **PuM gate:** Specify physical operation/migration fault sites and persistence before injecting; trace group-local data+check support q_g and detect any common-source/reference moves that keep syndrome zero. Which group boundaries and intermediate observation/checkpoints maximize safely corrected *events*, including all affected groups, under a realistic storage/bit-serial/data-movement/recovery budget?
+- **Evidence needed:** exact H column ranks incl. corrupted checks; before/after-diagnosis and PuM stage fault campaigns with group-level and trial-level corrected/rejected/wrong-accepted/miscorrected outcomes; measured or modeled b_R=13–17+ storage/packing, MAC/PuM bit-plane, transport, rollback and retry cost. FP threshold/quality calibration remains deferred.
+- **Status:** user-selected objectives and GitHub recording, **not verified capabilities, a complete PuM fault catalogue, or permission to execute heavy runs**.
+- **Related:** [new objective discussion](../10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#7-사용자-확정-연구-목표-pim-hard-error와-pum-연산migration-오류의-분리), [research context D24](../RESEARCH_CONTEXT.md), [handoff](../10_workspace/CURRENT.md).
+
 ## Three checksum rows per group and 13–17+ bit precision — 2026-10-23
 
 - **Confirmed study baseline:** r=3 independent logical checksum rows per group for PIM and applicable linear PuM ABFT checks; compare R widths 13,14,15,16,17 and above. This selects neither a physical checksum-lane count nor a final bit width.

@@ -91,9 +91,25 @@ checksum 검사는 서로 다른 두 값이 있어야 한다. **기준 경로**�
 - **평가 설계(미실행):** 같은 그룹 크기 G, W/x 분포, fault 위치·재사용 schedule 및 사전 metadata threshold 정책에서 계수 표현 오차·overflow/scale/반올림과 정상 residual, 위치 미상 정정/오정정/거부, 진단 후 erasure, 저장 R bit·패딩/packing·MAC/누산/검증 하드웨어, PIM 명령/대역폭/지연, PuM bit-plane·MAJ/NOT/이동·reduction 비용을 폭별로 비교한다. r=3 코드 rank를 각 실제 포맷과 checksum 자체 fault까지 포함하여 검사한다. **threshold 수치·품질의 GPU/대형 시뮬레이터 검증은 기존 유예 과제**이며 이번 기록은 새 job 승인이나 실행이 아니다. 앞의 W8/R32 저장 비율과 r=2 행수 표는 이 새 기준의 결과가 아니다.
 - **기본 예산식:** data row M개·길이 K, 그룹 크기 G, row별 저장 폭 b_{R,1},b_{R,2},b_{R,3}, W 폭 b_W이면 checksum 계수 bit만의 상대량은 ceil(M/G)×(b_{R,1}+b_{R,2}+b_{R,3})/(M×b_W)이다. PIM/PuM 물리 packing·별도 복제·누산/검증 비용은 더해야 한다.
 
-## 7. 다음 검토를 위한 미확정 항목
+## 7. 사용자 확정 연구 목표: PIM hard error와 PuM 연산·migration 오류의 분리
 
-1. 단일 물리 lane fault를 data/checksum의 각 구간에 고정해 complete symbol support와 오정정 가능성을 계산한다. **시간 분할이나 반복 검사 자체가 코드 distance를 늘리지 않는다.**
+**CONFIRMED — 2026-10-23 방향성 및 GitHub 기록 요청:** 앞 절의 **그룹당 독립 checksum row r=3**을 공통 연구 기준으로 두고, PIM과 PuM의 목표를 아래처럼 구분한다. 이것은 목표 정의이지 실제 FP/PuM/native 보호 보장의 검증 결과가 아니다. SECDED·DED의 '오류 하나'는 비트 한 개가 아니라 **한 그룹의 data 출력 또는 checksum 출력 값 한 개(symbol)**다.
+
+| 대상/시점 | 목표 운용 정책 | r=3의 정확 산술·full-spark H 조건에서의 범위 | 넘어서는 경우 |
+| --- | --- | --- | --- |
+| PIM: 영구 MAC lane 최초 진단 전 | 출력값 단위 **SECDED** | 위치 미상 symbol 1개 정정; 2개가 틀리면 검출·거부 | 3개는 raw syndrome으로 검출할 수 있어도 1-error 정정기가 오정정할 수 있음 |
+| PIM: 고장 lane을 독립적으로 확인한 후 | **erasure 정정 + DED** | 한 그룹에서 알려진 손상 위치 e=1을 정정하고, 그 밖의 위치 미상 오류 1~2개는 검출·거부(e=1,t=0,u=2) | 추가 미상 오류는 정정하지 않음; e=1이 아니면 보장 재계산 |
+| PuM: 연산·migration 경로 | **정정 가능한 사건을 최대화** | 실제 전파를 그룹별로 나눠, 각 그룹에서 unknown symbol 오류 q_g≤1인 사건을 개별 정정 | 동일 그룹 q_g=2는 기본 SECDED 정책에서 거부, q_g=3은 오정정 위험; shared reference 동반 손상은 syndrome 0 가능 |
+
+**PIM의 확인 과제:** 물리적으로 고장 난 lane 한 개가 모든 data/checksum 실행 및 전체 GEMV 재사용 동안 각 그룹에서 정확히 어떤 symbol 집합을 오염시키는지 추적한다. 진단 전에도 각 그룹 q_g≤1이어야 위 SECDED 정정이 성립한다. 진단 후에도 믿을 만한 독립 lane-ID·mapping 진단을 거쳐 **각 그룹의 알려진 손상 위치가 한 개(e=1)**여야 표의 erasure+DED가 성립한다. 첫 syndrome의 단일 후보 추정을 그대로 trusted erasure로 기록하지 않는다. e=1인 상태에서 추가 미상 1개까지 함께 정정하는 별도 정책(e=1,t=1,u=0)은 가능하지만, 그 정책은 또 하나의 추가 오류를 안전하게 거부하지 못한다. 동일 정정과 한 단계 추가 거부를 동시에 보장하려면 r≥4다. 영구 lane의 재시도는 같은 결함에서 반복 실패할 수 있으므로, 진단 후 정정 불가 시 보호된 재매핑·fallback/복구 경로를 별도로 정한다.
+
+**PuM의 확인 과제:** storage→복사/migration→bit-serial 연산→partial reduction→저장 및 중간 체크포인트마다 fault를 주입하기 전에 구체적인 **연산·migration 오류 위치/지속성과 관측·복원 가능 상태**를 먼저 정의한다. 각 fault가 한 그룹의 data/checksum 값 몇 개로 퍼지는지 q_g를 실제 명령/bit-plane/이동/merge 경로에서 기록하고, 그룹 경계·연산 단계별 검사·체크포인트를 바꿔 **같은 r=3 예산에서 정정 성공 사건의 비율**을 높인다. 작게 쪼갤수록 총 R row/bit, bit-serial 계산, 중간 결과 보관·이동·retry 비용이 증가한다. migration으로 잘못된 data와 그와 함께 이동한 checksum 기준이 일치해 syndrome이 0이 되는 공통 모드도 별도 검증한다. PuM 이동·연산 오류는 이번에 **연구 목표로 명시**된 것이며, 기존 W/R raw-cell + MAC 초기 주입 catalogue를 임의 address/control·모든 PuM fault로 확장한다는 뜻은 아니다.
+
+**공통 평가 분모:** fault trial별 최초 진단 전/후, group별 q_g(data 및 checker 포함), corrected / rejected / wrong accepted / miscorrected, 동작 위치·migration 유형, r=3의 G 및 b_R=13~17 bit+ 별 전체 저장·실행·복원 비용을 분리해 비교한다. 수치 threshold·모델 품질 검증은 기존 유예 과제로 유지한다. 이 기록은 실험 실행/큐 승인/예약 변경이 아니다.
+
+## 8. 다음 검토를 위한 미확정 항목
+
+1. **PIM 진단 전 SECDED → 독립 진단 후 erasure 정정+DED**의 각 그룹 q_g/e=1 조건을 실제 data/checksum 방문에서 확인하고 오정정 가능성을 계산한다. PuM은 연산·migration 단계별 q_g와 공통 기준 경로 손상을 추적한다. **시간 분할이나 반복 검사 자체가 코드 distance를 늘리지 않는다.**
 2. 동일 그룹·동일 K 구간에서 native accumulator/OR·scale·R 데이터를 checker가 언제 관측할 수 있는지 정하고, 검사 주기별 전송·추가 누산·buffer·retry 비용을 비교한다.
 3. **r=3**을 동일 목표로 유지하여 새 물리 매핑과 13~17 bit/그 이상 및 row별 혼합 폭을 비교하고, 기존 30+2/32+2/32+8의 r=2/기타 매핑은 별도로 표기한다. 같은 fault model에서 저장·물리 MAC/검증·PuM bit-plane·latency를 각각 집계한다.
 4. FP8/threshold·tensor별 정상 residual과 fault 구분력은 사용자가 유예한 후속 GPU/대형 시뮬레이터 과제로 둔다. 이 문서는 새 queue 승인, 실행 결과 또는 nightly/scheduler 상태 변경이 아니다.
