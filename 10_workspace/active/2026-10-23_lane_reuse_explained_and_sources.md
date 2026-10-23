@@ -4,6 +4,7 @@
 - 사용자 요청: 직전 단계별 설명과 LP6/HBM 기존 문서·코드 확인을 PDF로 만들고 GitHub에 기록.
 - PDF: [PIM_MAC_Lane_Reuse_ABFT_20261023.pdf](2026-10-23_lane_reuse_explained_and_sources/PIM_MAC_Lane_Reuse_ABFT_20261023.pdf)
 - 상태: 기존 scope 유지. 출처 사실 / 조건부 분석 / 제안·미검증을 구분한다.
+- **후속 업데이트:** 문서 끝에 30+2 및 물리 lane 추가 32+2의 조건부 비교를 덧붙였다. 위 PDF는 이전 시점의 10쪽 설명이며 후속 비교는 포함하지 않는다.
 
 ## PIM MAC lane 재사용과 ABFT
 
@@ -325,3 +326,45 @@ K 증가가 항상 footprint를 유지하는 것도 아니다. FACIL §IV-C는 �
 대화 두 건을 통합한 설명·근거 기록이다. 출처 사실과 조건부 계산을 구분했으며, gate 수준 fault catalogue·최종 code 채택·native PIM/PuM 구현·FP8/threshold 품질·성능의 새 검증 결과는 아니다. 이전 support-size 산술 계산은 native fault campaign으로 승격하지 않는다.
 
 GitHub 읽기 기준: main 889dabb6ecf4a1f99635a3b65dad55283dfc93e7. 이번 요청은 PDF/문서 저장 승인이다. Queue 실행 상태·scheduler를 변경하지 않으며, 밤연구 진행 현황 전체를 새로 검토했다는 뜻도 아니다.
+
+## 2026-10-23 후속 비교: 기존 lane 전용 30+2와 물리 lane 추가 32+2
+
+**상태:** 사용자는 두 구성을 모두 비교하고, 물리 MAC lane 2개 추가를 허용 가능한 설계 후보로 취급하라고 요청했다. **두 후보 모두 PROPOSED**이며 채택·native 구현·정정 성공률·성능을 확인한 것은 아니다. 위에 링크한 10쪽 PDF는 이 후속 비교 전의 설명을 보존한 시점별 산출물이므로 아래 내용은 PDF에 포함되지 않는다.
+
+### 같은 단일 결함 범위에서 무엇이 다른가
+
+LP6 mobile-profile 예시 N=16 banks, P=8 PU, PU당4 MAC lane이므로 **기본 물리 MAC lane 수 L0=32**이다. 이번 두 안 모두 정상 실행의 출력 M개, 입력 길이 K, 전체 PU 중 **물리 MAC lane 단 하나의 영구 결함**, 그룹당 data/check를 각각 서로 다른 완전한 fault owner가 맡는다는 *조건부* 분석이다. 그룹의 각 data owner는 final output 하나에만 기여해야 한다. 동일 lane을 다음 그룹에 계속 재사용하는 것은 허용한다.
+
+| 비교 항목 | 30+2: 기존 lane을 체크섬에 전용 | 32+2: MAC lane 2개를 물리적으로 추가 |
+| --- | ---: | ---: |
+| 기본/추가/총 물리 MAC lane | 32 / 0 / 32 | 32 / 2 / 34 |
+| 그룹당 데이터/체크섬 값 | 30 / 2 | 32 / 2 |
+| 데이터 계산에 계속 쓸 수 있는 기존 lane | 30 | 32 |
+| 그룹 수 J | ceil(M/30) | ceil(M/32) |
+| 그룹당 독립 checksum 값 | 2 | 2 |
+| GEMV 전체 checksum coefficient 행 수 r_total | 2ceil(M/30) | 2ceil(M/32) |
+| 같은 비트폭일 때 W 대비 추가 R 계수 수 | 2ceil(M/30)/M | 2ceil(M/32)/M |
+| 물리 계산 경로의 추가 | 없음; 기존 데이터 lane 2개 예약 | 기본32개 대비2개, MAC lane 수 +6.25% |
+| 첫 고장 위치 미상인 단일 값 오류 정정 | 필요한 H rank·정밀도·owner 분리 시 조건부 가능 | 같은 조건에서 조건부 가능 |
+
+일반식은 기존 데이터 lane L0, 추가 lane a=0 또는2, checksum lane c=2에 대해 G=L0+a-c, J=ceil(M/G), r_total=2J이다. *Checksum lane 두 개*는 두 물리 회로를 여러 그룹에 재사용한다는 뜻이고 *전체 checksum 행*은 모든 그룹의 R=CW coefficient 행 합계다. 따라서 32+2는 기존 bank/PU 수와 PU당4 MAC 경로를 그대로 가진 초안의 native 구성이라고 볼 수 없다. 추가 경로를 PU 내부에 넣을지, 다른 PIM/주변 계산 엔진에 둘지, bank·activation·R 저장 및 명령을 어떻게 공급할지는 OPEN이다. 물리 lane +6.25%는 die area +6.25%를 뜻하지 않는다.
+
+### 동일 W/x 크기의 비교 예시
+
+| W의 출력 M | x의 길이 K | 30+2: 그룹 / R행 | 32+2: 그룹 / R행 |
+| ---: | ---: | ---: | ---: |
+| 1,024 | 임의 K | 35 / 70 | 32 / 64 |
+| 4,096 | 임의 K | 137 / 274 | 128 / 256 |
+| 16,384 | 임의 K | 547 / 1,094 | 512 / 1,024 |
+
+M=K=4096, W coefficient를8bit, R coefficient를32bit로 *예시 가정*하면 원래 W=16 MiB이고, 30+2의 R=274×4096×4 B=4.28125 MiB(26.7578125% of W), 32+2의 R=256×4096×4 B=4 MiB(25% of W)다. 32+2가 이 경우 checksum 행18개와 0.28125 MiB를 덜 쓰지만, 물리 MAC lane 2개와 그 공급·출력 경로가 필요하다. 이는 어떤 실제 FP8 checksum 저장 형식도 선택하지 않는다. K가 달라져도 동일 출력 owner를 유지한다면 그룹/R 행 수는 M으로 정해지고 R 계수 총수는 r_total×K다. 큰 K에서 output을 여러 owner에 공간 분할하면 다시 trace해야 한다.
+
+### 보장과 비용을 같은 기준으로 평가
+
+정확한 산술에서 각 그룹의 H=[C|-I] 필요한 열들이 독립이고 데이터/두 checks가 서로 다른 fault owner라면, 두 안 모두 **그룹당 값 하나 오류의 위치 미상 정정**이 가능하다. 단일 영구 lane이 여러 그룹에서 여러 번 오류를 낼 수 있어도 그룹별 영향이 각각 한 값이면 반복 정정한다. 고장이 체크섬 전용 lane에서 발생해도 한 그룹의 checksum 값 하나만 손상되는지 확인해야 한다. 두 checks만으로는 **임의의 그룹당 두 값 오류를 안전 거부하는 SECDED**가 보장되지 않는다. 비영 신드롬의 두 오류를 단일 오류로 오정정할 수 있으며 같은 두 식 재검사는 이를 증명하지 못한다. Checksum 계산 lane과 *비교/판정/verifier* 회로는 다른 자원이다. Verifier를 별도로 둔다고 독립 검사식 하나가 자동으로 생기지는 않는다.
+
+Erasure는 별도의 선택 축이다. 물리 lane의 고장 ID와 현재 mapping을 **신뢰할 수 있게 독립 진단**했다면, 두-check 구성을 유지한 채 known-location 복호를 쓸 수 있다. 이때 R행/저장량은 바뀌지 않는다. 추가로 그룹당 체크섬을 하나로 낮추려면 재인코딩/재배치 또는 초기부터 다른 설계가 필요하다. 같은 총 물리 lane을 유지한 **31 data+1 check**는 J=133, R행133; 추가 lane을1개만 채택한 **32 data+1 check**는 J=128, R행128이라는 별도 조건부 erasure 후보이다. 전자의 기본 대비 lane추가0, 후자의 추가1이며, **32+2를 사용하면서 check 하나만 계산하지 않으면** 물리 lane은 여전히2개 추가된 상태다. 진단 비용·validity·checker lane 결함과 미지의 후속 오류 안전성은 별도로 계산한다. 1-check 구성 자체가 최초의 미지 lane을 진단한다는 주장은 하지 않는다.
+
+비교 시 보고할 비용: (1) lane 위치와 추가 multiplier/accumulator/OR·배선 면적, 전력; (2) R의 실제 dtype/precision·limbs와 저장 bits, 추가 W/R fetch·input 전달; (3) bank/PU 경계를 넘는 30 또는32개 output의 집계 및 checksum 비교·데이터 반환; (4) per-group cycle·command·대역폭·energy와 기본 GEMV 처리량; (5) fault가 data, checksum, verifier, partial/merge에 미치는 *완전한* footprint; (6) 최초 진단·ID 유지·retry/복구 비용과 잔류 오정정. 30+2의 data lane 2개 예약이 언제 병목인지와 32+2의 추가 계산 경로가 메모리/command 병목 때문에 실제 처리량을 유지하는지도 측정할 항목이다.
+
+**인계:** 같은 W,x, native 가능한 schedule와 동일 단일 lane fault/catalogue에서 두 후보를 병렬로 trace·비교한다. LP6 Figure6·§7.5.5의 4-row 부분 내적과 IR/OR 재사용은 기존 참고 스케줄이지 이 보호 배치 자체를 검증한 것은 아니다. FP8의 host 사전 metadata 단일 threshold, 추후 대형 GPU/native 검증 유예, W/R cell 모델, PU 전체 고장 제외, queue/scheduler 현 상태를 유지한다.

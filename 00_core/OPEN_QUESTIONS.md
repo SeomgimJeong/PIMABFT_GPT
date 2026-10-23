@@ -50,6 +50,15 @@ Each entry should include:
 - **Status:** analysis scope requested and saved by explicit user instruction; mapping/code/count interpretations remain conditional/PROPOSED. The lightweight calculator is not a native/FP fault campaign. Deferred FP/T/quality and queue execution status are unchanged.
 - **Related:** [October22 analysis, tables, cancellation example and reproducible arithmetic](../10_workspace/active/2026-10-22_single_lane_gemv_reuse.md), [context D20](../RESEARCH_CONTEXT.md).
 
+## LP6 two-check hardware candidates — 2026-10-23 user-requested comparison
+
+- **Confirmed evaluation scope, not a selected design:** compare 30 data+2 check by reserving two of the existing32 physical MAC lanes against 32 data+2 check by adding **two new physical MAC lanes** to the 32-lane baseline. Hardware addition is permitted as a candidate.
+- **Common conditions:** one permanent physical MAC lane among all N/2 PUs; fixed data/check ownership across all M outputs and K accumulation, <=1 affected complete data/check symbol per independent group; exact H rank and healthy or protected x/verifier as stated in current scope. Two checks support one unknown-symbol correction under these assumptions, but not arbitrary two-error safe rejection.
+- **Count reference:** N16 -> 8 PU x4 baseline =32 physical lanes; M4096: 30+2 has ceil(4096/30)=137 groups and274 stored R rows; added 32+2 has ceil(4096/32)=128 groups and256 R rows. If W8/R32 and K4096, R is 26.7578125% vs25% of W. Check2 extra physical MAC lane count =6.25% of 32 baseline lanes; this is not total chip area, nor native-throughput evidence.
+- **Critical questions:** Where can two extra check MAC lanes and their data/activation/R paths physically attach? Can all32 data output owners and two checker owners be observed without new common-mode faults? What are extra accumulator/reg/register width, commands, bandwidth, cross-PU movement, area/power, precise FP residuals and latency? How does a fixed data/checker lane fault traverse the schedule and multiple groups? Does either option change end-to-end GEMV throughput under contention?
+- **Erasure separate:** If an independently trusted diagnosis identifies a lane, known-location decoding can reuse the two checks without removing stored R. A one-check steady state requires a different initial encoding/mapping or re-encoding and has its own diagnosis/validity/first-failure costs. Do not treat check-only arithmetic as both first diagnosis and guaranteed safe correction.
+- **Status:** both hardware mappings PROPOSED; no user choice of final architecture, no native/FP8 verification, no new scheduler/queue execution. [Comparison appendix](../10_workspace/active/2026-10-23_lane_reuse_explained_and_sources.md).
+
 ## MAC fault catalogue and correction boundary
 
 - **Question:** Which realistic multiplier/accumulator/lane faults will be injected, for how long, and on which data/checksum operations?
