@@ -1715,3 +1715,147 @@ Decision changes:
 30_experiments/2026-10-23_complete_lane_replay/runs/EXP-20261023-01_publication_gate/<unique-run-id>/
 
 Require README.md with approved stages, actual main execution commit, exact commands/compiler/environment/source/binary/dirty/untracked hashes, runtime/resources/completed/missing counts; config.json and fixture/layout hashes; input_blobs.json; native_feasibility_receipt.md; full_operation_capture_owner_graph.json; limb_reconstruction_and_retention.csv; exact_rank_receipts.json; alarm_suspect_route_and_source_warrants.jsonl; selected_discarded_returns.jsonl; corrected_and_published_results.csv/metrics.json; raw_source_repair_trace.jsonl; required_negative_witnesses.json; all_G_M_K_cost.csv plus issued_vs_useful_and_unknowns.md; independent_validator_receipts.json; analysis.md and reproducible figure scripts. Preserve failures/partials; compact normal traces and externalize oversized data with checksummed references. These are future required artifacts, not completed results.
+
+
+---
+
+### EXP-20261024-01 — r3 coefficient-width, checked-verifier and complete-owner gate
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — Stage0 receipt first; Stage1 requires separate daytime approval.
+- **Proposed by:** 2026-10-24 04 Synthesis / Experiment Planner.
+- **Decision question:** Does the conic profile's lower peak exact R width retain SECDED/erasure+DED with faultable checks in an implementable complete-owner path, and does it beat positive/modified-centered profiles after packing, weighted verification, limbs and publication costs?
+- **Why now:** D23/D24 select r3 and 13–17+ bit study, superseding older r2 rankings. Tonight establishes a G29 16/16/17 comparison and reaches wrapping/shared-checker escapes. The next information is a declared representation and whole-codeword owner/format receipt, not another ideal r2 simulation.
+- **Executor:** user's VS Code Codex on Linux after explicit approval of named stages; unexecuted tonight.
+- **Estimated resources/runtime:** build/implementation UNKNOWN. Stage0 static graph/range/decoder validation target <=120s CPU, one worker, <=512MiB aggregate RAM, <=10MiB compact output. Separately approved Stage1 target <=600s including independent validation, one worker, <=1GiB RAM, <=50MiB output. Stop at failure/cap with actual partials/missing cases; no scaling. Limits are not measured runtime estimates.
+- **Dependencies:** context v0.12, current r3 objectives, October24 reports; explicit source-format/operation/limb/owner interpreter and independent arbitrary-precision validator, not assumed available. Protected x/config/reference, ordinary control, retained tuple, verifier and final release are explicit boundaries. Native packing/limbs/OR access, diagnosis and hardware additions OPEN. Prior EXP22/23 are specifications, not executed dependencies or authority to launch them.
+- **Related:** [synthesis](../10_workspace/nightly/2026-10-24_04_summary_r3_conic_and_migration_gate.md), [Explore](../10_workspace/nightly/2026-10-24_01_explore_r3_faultable_checks_precision.md), [Stress](../10_workspace/nightly/2026-10-24_02_stress_r3_wrapping_and_checker_reuse.md), [Alternatives](../10_workspace/nightly/2026-10-24_03_alternatives_conic_width_and_migration_codes.md), [D23/D24 handoff](../10_workspace/active/2026-10-23_checksum_precision_partial_verification.md).
+- **Scope:** one permanent physical MAC lane among all participating PUs, fixed across full GEMV/data/check/limb/reset/recovery visits; whole-PU failure not primary. Operation proxies are MODEL modes, not a native gate catalogue. Raw W/R sole-cell controls and logical multi-symbol policy tests remain separate. No compound cell+MAC, faulty shared x/selector/control, burst/RowHammer expansion. No native simulator/device/server benchmark, Monte Carlo, RTL/synthesis, GPU or deferred FP/T/quality execution. Initial FP8/checksum correction/retry and ONE preselected metadata T remain; exact T0 here is a reference, not a replacement policy.
+
+#### Fixed codes, formats and layouts
+
+r3, H=[C|-I3], s=C*y_hat-z_hat. Encode R=CW from healthy ORIGINAL W for each profile/group before exposure; no re-encoding dirty W or decoder-only reuse across codes.
+- P: h_i=(1,i,i²),i1..G_actual.
+- M: h(t)=(1,t,2t²+t+1); sorted t=-m..-1,1..m for G=2m; for odd G add -(m+1).
+- C: h(u,v)=(u(u-v),v(u-v),uv). G29 uses coprime positive u,v<=7,u!=v, excluding exactly(1,7),(7,1),(2,7),(7,2),(3,7). G32 excludes only(6,7),(7,6). Sort explicit profiles lexicographically(u,v) for the output map. For tails use the FIRST G_actual columns of the parent full-group profile, retaining the parent storage allocation; do not silently reassign tail locators or widths. For other analytical G use the smallest B supplying G coprime pairs, order by sum|h| then(u+v,u,v), take G and serialize exact mapping.
+
+At G29, P/M/C exact signed-W8 minimum widths are13/17/22,13/16/21,16/16/17. At G32 they are13/18/22,13/17/21,17/17/17. Check endpoints per actual profile, not by copying these numbers to arbitrary tensors or formats.
+
+Sweep common b_R={13,14,15,16,17,18,21,22,24,32}, plus each named mixed minimum profile. A full-W8 exact profile that cannot encode all endpoints is INELIGIBLE, not silently truncated/saturated. Quantization/FP evaluation is deferred. Analytical G={4,8,16,29,30,32,64,128,256}, M={64,4096,16384}, K={2,4096}; ranges/ledgers only, no large execution.
+
+Report three storage interfaces separately: tight bit-packed b bits; independent byte widths8ceil(b/8); and16/32-bit coefficient words. Main operational model uses BYTE-sign-extended coefficient words: ALL physical16/24/32 source bits, including clean sign-extension bits, are numeric targets decoded at that physical width before widening. Masked padding would be a different explicitly specified interface with its own audit. Do not use logical17-bit bounds for an exposed24/32-bit numeric word.
+
+Main M65,K4,W8/X8,E1, three mappings:
+R29: G29 on existing32 owners, data slots0..28, check slots29..31; groups29+29+7.
+A32: G32 on35 owners, data0..31, check32..34; groups32+32+1; added hardware only a proposal.
+Pool32: G32 on40 owners, data0..31, check a on32+((3*g+a) mod8),a0..2; unused checkers are masked for that group but remain fault candidates across the full job. Three groups, same tails as A32.
+Tail uses only actual data coordinates plus three checks; charge unused slots/padding. One owner performs all K terms and any limbs of its assigned augmented coordinate. Distinct complete producer sets, not instantaneous issue slots, determine q_g.
+
+Three deterministic fixtures, h=global row0..64,k0..3:
+Z W=0,x=(1,1,1,1);
+D W[h,k]=((71*h+13*k+3*h*k) mod256)-128,x=(1,-2,3,-4);
+X W=-128 for even(h+k),127 otherwise,x=(-128,127,-128,127).
+Seeds N/A; fixture/group/profile/serialized-source hashes required.
+
+#### Stage0 — representation, decoder policy and ownership before pilot
+
+Prove/check all augmented triples for selected profiles (including check axes), every exact coefficient endpoint and healthy partial/check range. Explicitly reject naive centered(1,t,t²) with opposite locators. Conic algebra does not prove modular/FP/ordinary wrapping safety.
+
+Runtime reference uses signed64 two's-complement MAC state, explicit wrap after each MAC update; clean/full-source bounds must be checked. This is a MODEL, not native INT64. Independent BigInt arithmetic evaluates intended outputs and decodes without injected IDs/gold authority. Specify a checked signed128 verifier candidate for weighted sums, projections and generic column-direction products; derive its complete input/prefix/intermediate bounds from signed64 received words and actual C. If any required bound exceeds128, widen explicitly or reject; never wrap. Use nonunit pivot exact divisibility and all-three-equation checks, not lossy locator division. Avoid assuming clean MAC bounds cover faulted syndromes.
+
+Before diagnosis: full s=(0,0,0) means unchanged only within supported family; for nonzero s find unique augmented j/nonzero delta with s=h_j*delta, subtract at j and fully recheck; else DUE. Correct1 and reject2, not universal3-error rejection. After GIVEN independently trustworthy f: fill ONLY if s is exactly in span(h_f), else reject; do not run projected SEC. Check-coordinate erasures are included. For conic use a nonzero pivot p and all constraints h_f[p]*s[k]-h_f[k]*s[p]=0, with exact divisible amplitude. Logical known-f tests do not implement or certify physical first diagnosis.
+
+Conditional policy matrix: G8 for EACH code family, every f among11 augmented coordinates, erased amplitude{-2,0,2}; zero outside errors, every single outside site with±1, every outside pair with each±1. 6,633 logical checks/profile,19,899 total. f is GIVEN mathematical input here, never an executed diagnosis inferred from fault injection. Keep this denominator separate from physical-owner episodes. Primary operation pilot stays prediagnosis until a separately supplied independent catalogue/coverage/current-map certificate exists; absent that, native diagnosis stays OPEN.
+
+Emit actual source/capture/operation/limb/carry/reconstruction/reset/OR/return/retention/check/final-publication graph. For each sole physical lane compute all data+check coordinates it may corrupt per group, across every visit. Require q_g<=1 for primary correction; an e1 certificate must map to exactly one current coordinate, including checksum or no-visit case. Native reference attachment, 29+3/added32+3/pool triads, bank/register access, general Cy constants and bit-serial sign/copy/scratch costs must be SOURCE-BACKED/MODEL/OPEN/UNAVAILABLE. No native word size/command/cycle is invented.
+
+Mandatory negative gates:
+- Stress w16/w32 sign-bit-force1 resource reused for t=-4/-2 in M,G8,K2,zero sources: exact s=(-2^w,3*2^w,-18*2^w), wrapping all0. Safe verifier rejects; unsafe port's lost trigger is recorded.
+- Same conic control h(1,2)+h(1,4)=(-4,-14,6): rational full-spark does not prevent ring alias.
+- One product-zero checker executes all three logical rows, basis data at t=-4: three bad checks alias healthy data; including data on the same owner makes wrong all-zero/s0. Reject this primary map, not claim r3 failed inside q1.
+- Pure-erasure versus projected SEC negative from Stress: M,G8,f=z2,outside+1 at t=-3/-1, s=(2,-4,18); pure fill rejects, projected SEC plus z2 fill creates wrong-valid tuple.
+- Stale f with <=2 actual errors outside f must reject, not be advertised as an automatic silent-corruption witness; unsupported outside-support overflow remains separate.
+- Fixed bit-encoding/predicate test only: FP32 bytes0x3fa00000->0x7fa00000, any(abs(s)>T) may not trigger. Explicit invalid/overflow states must not be published. No FP MAC/calibration/T selection or new runtime threshold is run.
+
+Native OPEN may coexist with a valid labeled arithmetic model but blocks native benefit claims. Healthy-model, required rank/representability or supported-verifier failure stops progression. Do not run the bounded pilot merely because a PDF exposes a register.
+
+#### Stage1 — separately approved actual-operation model
+
+Every fixed owner in each mapping, six persistent modes: product0, product sign inversion, accumulator bit0 forced0/1, accumulator bit63 forced0/1. Force the SAME bit after RESET and EVERY scalar MAC update (including zero products), hold owner/mode over ALL65 outputs, all checks, groups and any recovery. No redraw/healing on reset, no direct final-output/syndrome injection. Runtime correction occurs in independent protected buffer; no source write is authorized by a numerical alarm.
+
+Three codes*three fixtures*six modes*(32+35+40 owners)=5,778 initiating candidate episodes, each whole GEMV. Clean controls3codes*3fixtures*3maps=27. Masked/no-visit episodes are not diagnoses or dropped trials. All source/MAC, paired-profile and logical-policy counts remain separate, with exact partial/N/A/missing list on cap.
+
+Require exact healthy equality; manifested supported q1 error correctly repaired, ZERO supported wrong publication/miscorrection/raw misrepair or numerical-only W/R writes. DUE is allowed for unimplemented/invalid native interfaces, not as a blanket substitute for supported exact correction.
+
+Separate source-only authority controls: per code,G29,K2,basis W0,0=1,x=(1,0), no MAC fault. Change one W bit0 or one of the THREE encoded R coefficients' bit0 after clean PRE/before numerical capture; fixed direction is chosen to toggle the original bit once, then persists until genuine repair. Fifth control W damage with x0 is latent. Fifteen source-control episodes, not full cell-space coverage. Full independent raw PRE/POST and FULL post-repair FINAL; numerical correction does not restore storage. Runtime locator must use declared protected original-bit information, not gold: fixed row-major source words then R rows, k increasing, little-endian bits, original XOR parity/index of1-based set-bit labels under sole-bit/full-coverage assumptions. Qualified valid single-bit evidence allows one neighbor-preserving restoring word write/readback and one fresh replacement patch, INCLUDING PRE budget. R repair invalidates consumed checks; old operands/results/diagnoses are invalidated. Same-cell/polarity recurrence only after a genuine correct rewrite, optional before readback, must terminate within spent budget/DUE, never a second write or XOR-on-read.
+
+#### Metrics, decisions and outputs
+
+Record source formats/physical widths, candidate/G/K/map/fixture/owner/mode, complete q_g and actual manifested coordinates, every product/reset/update/limb/capture/version, received/corrected full tuple/s/projections/divisibility/overflow, given-f versus independently qualified diagnosis, correction/rejection/wrong accept/miscorrection, source repair/readback/neighbor/freshness/budget, group AND whole-event outcome. MAC-only accepted output can be correct while hardware remains defective.
+
+Full cost: useful R bits vs actual packed/allocated words and idle slots; common-path bit planes versus mixed widths; loss of all-ones Cy row, signed constant shift/add or general multiplication work, generic decoder pivot/division; MAC passes/limbs/carry/scratch/copied/retained/checkpoint state, raw audits/protected metadata/x, OR/movement/reconstruction/command/barrier/recovery and final transfer. Native timing/area/energy UNKNOWN unless supported, lane-count ratio is not die area, no free OD-ECC/LinkECC capacity.
+
+At M=K4096,G29 C vs M: peak17 vs21 bits, ideal R3,562,496 vs3,635,200B; independent byte BOTH4,071,424B and16/32-word BOTH4,653,056B. At G32 ideal totals tie51bits but C byte4,718,592B vs M4,194,304B; word6,291,456B vs5,242,880B. Smaller peak is not an unconditional storage winner. Advance C only when actual common-width/limb/bit-plane savings exceed new weighted verification/format costs. Retain M/P as transparent exact controls. A shared-checker qualification protocol is a separate added-observation/policy comparison, not authorized here as primary SECDED/e1+DED2.
+
+Run path: 30_experiments/2026-10-24_r3_format_owner/runs/EXP-20261024-01_checked_profile_gate/<unique-run-id>/
+
+Require README.md (approved stages, actual main execution commit, exact commands/compiler/environment/source/binary/dirty hashes, time/RAM/output/partials); config/fixture/profile/serialized-source hashes; input_blobs.json; rank_and_endpoint_receipts.json; native_format_owner_receipt.md; full_operation_capture_limb_graph.json; given_erasure_policy_results.csv; persistent_lane_results.csv/metrics.json; overflow_nonfinite_and_shared_checker_witnesses.json; source_repair_freshness_trace.jsonl; physical_packing_and_weighted_work.csv; independent_validator_receipts.json; analysis.md/figure scripts. Preserve failed/partial results, compact traces, externalize oversized data with checksummed references. Future artifacts, not produced results.
+
+
+---
+
+### EXP-20261024-02 — Accepted-checkpoint migration, whole-word SECDED and event coverage
+
+- **Status:** PROPOSED
+- **Priority:** MEDIUM, CONDITIONAL — first determine whether native/rounded accepted-byte preservation is required. If an exact numerical checkpoint checked after migration already supplies the same word guarantee, record redundancy and do not automatically run an extra-code pilot.
+- **Proposed by:** 2026-10-24 04 Synthesis / Experiment Planner.
+- **Decision question:** For the SAME frozen accepted checkpoint, does extra raw-word r3 coding improve safe migration-event recovery or permit source release enough to pay for runtime parity, packing, GF work and protected encode/commit/rollback?
+- **Executor:** user's VS Code Codex on Linux after explicit daytime approval; no run tonight.
+- **Resources:** build time UNKNOWN. Gate/static decoder target <=120s CPU, one worker, <=512MiB aggregate RAM, <=10MiB compact output; separately approved transfer-model matrix <=300s including validator, same worker/RAM, <=25MiB. Caps are not measured estimates; stop/preserve exact partials/missing cases. No native simulator/device/server benchmark, long Monte Carlo, FP8/T/quality or RTL work.
+- **Dependencies/related:** [October24 synthesis](../10_workspace/nightly/2026-10-24_04_summary_r3_conic_and_migration_gate.md), [Alternatives §5](../10_workspace/nightly/2026-10-24_03_alternatives_conic_width_and_migration_codes.md), D24 migration objective; a specified freeze/encode/commit/transfer/publish graph, independent source/encoder/association/decoder and authoritative rollback source if used. These native interfaces are OPEN, not assumed implemented.
+- **Scope:** newly proposed migration catalogue, independent of MAC and raw W/R source-cell episodes. It preserves an ALREADY accepted byte object, not correctness of that prior numerical acceptance or native FP linearity. Numerical groups keep user-selected r3; the THREE additional OUTER parity words per migration block are EXTRA redundancy/work, not free R rows or OD-ECC/link bits. No arbitrary selector/control/burst catalogue or compound fault is adopted.
+
+#### Fixed object, code and comparators
+
+Freeze 32 result words (e.g. G29 data+three numerical checks), exact source bytes/identity/version immutable through independently qualified encode/commit. Compare migration payload block sizes B={8,16,32} on this SAME32-word object, rather than comparing unrelated numerical groups. B8 gives4 blocks/12 outer parity words; B16 gives2/6; B32 gives1/3. Each block n=B+3; field-coordinate sets x={0,1,2}, y={3,...,B+2}; GF256 polynomial0x11d; C_raw[a,i]=inverse(x_a XOR y_i), H_raw=[C_raw|I3]. Coordinates are the B payload words followed by three parity words. Verify every augmented triple over the FIELD, not integer arithmetic.
+
+w={4,8} uniform bytes/word, little-endian declared. Main finite fixtures:
+I (exact integer checkpoint): G29 numerical conic profile, K2, W[i,k]=((13*i+7*k) mod17)-8, x=(1,-2); compute/accept with exact numerical r3, serialize signed values ONLY if representable at chosen w, then freeze.
+O (opaque accepted-byte preservation): word i byte b=(17*i+19*b+7) mod256; word0 first4bytes=[0,0,160,63], remaining bytes per formula. O is a protocol fixture GIVEN as accepted, not output of an alleged FP8 acceptance implementation. It allows a raw bit-pattern change to NaN without any FP calibration. Seeds N/A; hash original32-word object and each code layout.
+
+Compare:
+N: original numerical r3 verification at DESTINATION, no outer parity, meaningful as exact-code word protection for I. For O, numerical validity/FP profile is UNAVAILABLE unless independently supplied, not invented.
+R: protected retained-source exact byte comparison and, on mismatch, ONE fresh full-object reload through a declared healthy/independent route; charge retained source/delivery/verification. If source or route unavailable ->DUE.
+W: appended outer code, select ONE COMMON word coordinate across ALL byte planes: for each byte syndrome s_b require s_b=h_j*delta_b for the same j; zero delta allowed in unaffected byte planes. Correct/XOR that vector and recheck the FULL block. No independent per-byte location guesses. Known-f pure fill accepts only when every byte syndrome lies in span(h_f); reject nonzero projection, not projected SEC. f is GIVEN policy-test input, not an executed hardware diagnosis.
+
+W can independently correct one word per block. For an original-object/global SECDED comparator, ALSO retain a global gate allowing at most ONE corrected word across all blocks; all other blocks must be zero-syndrome. Report per-block and global policies separately. Two corrected blocks may return correct bytes but expand the original-object rejection policy; this is not silently counted as the same SECDED guarantee. For given-f global erasure, only its block fills f, every other block must have zero syndrome. Extra parity must be encoded before transfer, never regenerated from suspect destination bytes.
+
+#### Exact finite mutation and transfer models
+
+Logical word-code tests, distinct from physical event catalogue:
+For each B/w/fixture, every coordinate of every block gets four error-vector patterns, padded to w: (1,0,...), (0,2,0,...), (3,4,0,...), (255,0,1,128,0,...). XOR once AFTER that word arrives, before any destination verification; changed word persists until actual correction/reload. For every within-block unordered word pair, use two patterns: disjoint-byte vectors (1 at byte0,2 at byte1) and dense vector pair (3,4,0,...)/(255,0,1,128,0,...). One/two-word rejection tests include numerical checks AND outer parity. The specified full logical matrix has1,872 singleton records,9,256 pair-rejection records and2,808 given-erasure policy records across B/w/fixtures (13,936 total); confirm these from the block ledger before execution, including all parity words. These are deterministic symbol tests, not two independent physical-fault rates.
+
+For mathematical known-f tests, each block f every word coordinate, erased vector zero or(1,0,...); outside cases: no extra, one extra at the smallest coordinate !=f with vector(0,2,...), two extras at the two smallest distinct outside coordinates with vectors(0,2,...)/(3,4,...). No-support/dormant f cases included. Given-f alone must fill; one/two outside words reject. No runtime golden source is used by W.
+
+Proposed single initiating transfer-fault catalogue for event coverage:
+Emit destination stream in block order, payload then parity, word0..n-1, writing bytes0..w-1. For EVERY start word s and duration L={1,2,3} with s+L<=total transmitted words, one transfer-channel bit0-force1 defect is active at the bit0 write of those L consecutive destination words only, then ceases. The SAME channel fault/direction acts throughout the event; no per-word XOR, redraw or second fault. Source bytes/parity/reference stay correct. Include every start, including boundaries between outer blocks; already-one bits are masked. Record actual q_g after each completed stream, not duration as symbol-error count. This is an explicitly proposed transfer-window proxy, not a measured bus fault or universal migration catalogue.
+
+Counts: transmitted words per object B8=44,B16=38,B32=35; sum of windows L1/2/3 is3*T_words-3 =>129/111/102 respectively. Two w *two fixtures gives1,368 encoded-stream initiating event descriptors for W if all complete. N has no parity transfer, so use separately declared data-only32-word stream (93windows/config), and match common payload mutations as well as reporting actual-path windows. Different stream lengths/blocks create different exposures: do NOT call unequal native schedules iid/common probability samples. R normally shares N's32-payload-word stream:372 initiating windows per N or R path across w/fixtures, separate from W's1,368. Match payload-target logical mutations as paired controls; parity targets and different capture times remain explicit exposure strata, not common physical samples.
+
+Positive mutation tests require exact frozen bytes restored for one changed word/block. q_g=2 must be rejected by common-word SECDED; q_g>=3 has NO universal safe-rejection guarantee and may miscorrect, so record all wrong accepts without promoting them into supported coverage. One event spanning several groups counts corrected only if EVERY affected group and final object are correct and publication gates pass. A DUE in any group means event not corrected. Report active/masked exposure, per-group correction, whole-event recovery, DUE, wrong acceptance and policy expansions separately; no distribution-weighted physical reliability or confidence interval.
+
+Mandatory boundary controls, separate strata: mutation BEFORE encode (parity can encode already-wrong object); parity regenerated from destination; coherent data/parity mutation by adding a valid nonzero codeword (zero syndrome); unprotected encoder/shared preparation; corruption AFTER the last check; two words in disjoint byte planes; cross-block two corrections under independent versus global policy; word0 bit30 mutation making [0,0,160,127] for w4 subformat. Raw code preserves source bytes without numeric NaN comparison; it cannot validate earlier acceptance, bad encoding or an uncovered later transfer. If object/source association or protection is missing, terminate OPEN/UNAVAILABLE/DUE rather than claim detection of an unadopted control-fault catalogue.
+
+ONE destination correction or ONE full-object reload round maximum, followed by fresh FULL verification before publish. A persistent transfer defect on a retried route may recur; R may not assume retry independence/healing. W's trusted destination correction path is explicit/costed; if itself exposed, a new owner proof is required. No W/R canonical coefficient rewrite or numerical source repair is authorized by a migration alarm.
+
+#### Metrics, decision and required artifacts
+
+Record full byte layout/version/encode commit, source/transfer/destination/check/correction captures, site/start/duration/polarity, active and manifested word sets per block, all byte syndromes/common coordinate, mathematical f vs physical authority, per-block and global correction/rejection, publication identity, raw misrepair/reload failure, touched transfers/bytes and exact counts/N/A/partials.
+
+Cost: SAME accepted32-word payload; parity=12/6/3 words for B8/16/32, w4/8 distinct; total actual allocation/physical packing/padding, encoder/syndrome/GF multiplications and XORs, coefficient tables, decoder/recheck, freeze/commit and retained source/version/protection, transfers/reload/rollback and final coverage. Compare N/R/W at equivalent object/publication obligations. A retained source already needed for rollback weakens copy-elimination savings; exact destination numerical r3 may make outer code redundant. No chip area/timing/energy benefit or accessible redundancy is presumed.
+
+Advance W only if actual rounded/opaque byte preservation or source release supplies additional useful coverage at justified full cost. Prefer N when existing exact numerical protection suffices; prefer R when source retention/reload already required and cheaper. Native unavailable accepted-object/encode/commit interfaces mean unresolved feasibility, not failed coding algebra or fabricated native success.
+
+Run path: 30_experiments/2026-10-24_migration_checkpoint/runs/EXP-20261024-02_common_word_gate/<unique-run-id>/
+
+Require README/config/approved-stage and actual main commit/commands/environment/source+binary hashes/resources/partial counts; frozen_objects_and_layouts.json; field_rank_and_common_word_receipts.json; freeze_encode_transfer_owner_graph.json; mutation_and_transfer_catalogue.csv; common_word_results.csv; group_vs_event_metrics.json; global_policy_controls.json; source_retention_reload_and_rollback_ledger.csv; native_interface_unknowns.md; independent_byte_validator_receipts.json; analysis/figure scripts. Preserve failed/partial artifacts and checksummed references for oversized traces. Future required paths, not completed results.
