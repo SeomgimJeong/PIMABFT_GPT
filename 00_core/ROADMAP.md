@@ -2,6 +2,12 @@
 
 Use this file for the current ordered research priorities.
 
+## Confirmed study baseline — three checksum rows per group, 2026-10-23
+
+The user selected **r=3 independent logical checksum weight rows per protected group** as the working research baseline for PIM and applicable linear PuM checks. Three physical MAC lanes are not implied. Keep the earlier r=2 30+2/32+2 and the physical32+8 mappings as historical comparisons; derive actual r=3 placement, faultable-check ownership and capacity anew. Under an exact H=[C|-I_3] with every three columns independent, detect-only covers up to three corrupt output/check symbols; a one-unknown-symbol corrector safely rejects two, while three may miscorrect. With one independently diagnosed erasure: correct it plus one unknown, or correct it and reject up to two additional unknown errors, as different decoder policies. Real threshold/FP/quantization behavior remains open.
+
+Compare stored checksum coefficient widths **13,14,15,16,17 and above** in both PIM and PuM, including per-row mixed widths where useful. Distinguish R coefficient, MAC accumulation, syndrome arithmetic, FP format/scale and physical storage; the third coefficient row may need more than 17 bits for exact arithmetic. Evaluate reliability (wrong acceptance/miscorrection/retry) and complete storage/physical and execution costs for each width and grouping. This records a research direction, not a particular precision, native implementation or campaign authorization. [Detailed October23 note](../10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#6-사용자-결정-그룹당-checksum-row-3개와-bit-폭-탐색).
+
 ## Confirmed initial fault scope — 2026-10-10
 
 Begin with raw single-cell/single-bit errors in stored W and checksum coefficients R, plus MAC computation faults. Distinguish one-time stored corruption from recurring weak/retention-cell failures after correct rewrite. A full MAC lane remains a goal; its precise injection catalogue and guarantee remain open.
@@ -31,7 +37,7 @@ See [daytime PuM/erasure handoff](../10_workspace/active/2026-10-21_pum_operatio
 This is suggested research sequencing, not a user-confirmed datatype or architecture choice. Preserve the initial FP8 direction in `RESEARCH_CONTEXT.md`; BF16/integer models remain comparison or correctness candidates.
 
 1. Map the confirmed raw W/R single-cell and realistically specified MAC/lane faults to affected ABFT symbols; keep data and checksum execution faults visible.
-2. Choose group size and checksum/code structure from the target fault coverage.
+2. Use the confirmed r=3 study baseline to compare group sizes, full-rank coefficient constructions and 13–17+ bit stored R widths; keep physical checker mapping and actual supported fault footprint open.
 3. Validate correction vs. miscorrection and define retry conditions.
 4. Extend the verification model to BF16/FP/mixed precision. The user confirmed static metadata acceptance thresholds with existing checksum correction; condition-specific calibration and quality/correction validation are deferred to later GPU/large-simulator work.
 5. Implement fault injection and retry.

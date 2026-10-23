@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-23 (Asia/Seoul; 30+2/32+2에 PU마다 checker lane을 추가하는32+8 비교 요청 반영)
-- **Version:** 0.10
+- **Last updated:** 2026-10-23 (Asia/Seoul; 그룹당 r=3 연구 기준 및 PIM/PuM checksum 폭 13~17 bit+ 탐색)
+- **Version:** 0.11
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -17,12 +17,12 @@
 - **사용자 지정 비교 범위 — 2026-10-23:** 기존32 MAC lane 중2개를 checksum에 전용하는30+2, 데이터 lane32개를 유지하면서 물리 checker lane2개를 추가하는32+2, 8PU마다 checker lane 하나를 추가하는32+8(물리40개)을 모두 비교한다. 추가 하드웨어 허용은 연구 후보이며 특정 code/배치·실측 결과 채택은 아니다. [D21–D22, C13–C14]
 - **사용자 결정 — fault 범위 (2026-10-10):** 선행연구의 모든 fault를 합치지 않고, 초기에는 저장된 W/R의 raw single-cell/single-bit 오류와 MAC 계산 오류에 집중한다. Cell 오류는 한 번 손상되는 경우와 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. 공유 입력 x는 정상 또는 별도 보호라는 경계가 필요하며, 모든 PIM cell을 보호한다고 주장하지 않는다. 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. [D15–D17, C08]
 - **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
-- **수치 방향:** 초기 FP8 대화에서 기존 FP8 MAC을 유지하며 고정밀 checksum 두 개와 유일 후보 정정을 쓰는 방안을 선택했다. 이후 V-ABFT를 참고한 FP 대응을 논의했다. 실제 checksum 정밀도와 최종 전체 구성은 미정이며, 정수 기반 첫 모델은 assistant 제안이다.
+- **수치 방향:** 초기 FP8·2-check 대화는 이전 설계 검토다. 최신 연구 기준은 **PIM과 적용 가능한 PuM의 보호 그룹당 독립 checksum row 3개(r=3)**이고, checksum 계수 저장 폭은 **13~17 bit 및 그 이상**에서 비교한다. FP 포맷, 계수·실제 폭, 누산/신드롬 폭, 물리 MAC 배치는 아직 미정이다. [D23, C15]
 - **사용자 결정 — FP threshold:** 기존 checksum correction을 유지하고, rounding error보다 충분히 큰 단일 허용 threshold를 사전에 정해 metadata로 저장한다. 실행 중 weight·activation 평균/분산 등을 구해 threshold를 계산하는 방식은 현재 방향이 아니다. RangeGuard의 대표값 대체는 채택하지 않는다. [D10–D12, C06]
 - **사용자 결정 — 후속 검증:** tensor·값 범위·dtype·layer 등 조건별 threshold 수치, 품질 영향 및 정정 안전성 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 남긴다. 이번 요청은 기록 승인이고 실험 실행 승인이 아니다. [D13, C06]
 - **참고자료:** PinMAT은 이 프로젝트의 연구 주제가 아니라 참고자료다. PinMAT의 구성·성능·면적 수치를 PIEC의 결정이나 결과로 가져오지 않는다.
 - **진행 상태:** 설계 검토 단계이며 정수 T=0 모델의 저장 복구·재발 및 MAC/checksum software campaign은 완료됐다. Native LPDDR6/FP8/PuM 및 전체 end-to-end 검증은 미완료다. 10월21일 기준 날짜별 밤 보고서 53개가 있으나 새 대형 campaign 결과는 없으며, 상세 증거·PARTIAL 구간은 [최신 현황](10_workspace/active/2026-10-21_nightly_progress_review.md)을 따른다.
-- **미확정:** checksum 개수, 보호 그룹, 물리 배치, 산술 영역, FP threshold의 수치·metadata 단위·residual scale 처리, retry 단위·횟수, 구체적인 simulator와 최종 benchmark. 사전 metadata 기반 단일 허용 threshold라는 방향은 확정했으나 효과·안전성은 입증되지 않았다.
+- **미확정:** 그룹당 논리 checksum row 수는 연구 기준 r=3으로 선정했으나 보호 그룹의 크기·경계, 물리 MAC/checker 배치, 개별 checksum row·누산기·신드롬의 실제 폭/포맷, 산술 영역, FP threshold 수치·metadata 단위·residual scale 처리, retry 단위·횟수, simulator와 benchmark는 미정. 사전 metadata 기반 단일 허용 threshold라는 방향은 확정했으나 효과·안전성은 입증되지 않았다.
 
 ## 1. 이 문서를 읽고 갱신하는 규칙
 
@@ -95,8 +95,9 @@
 | D20 | 2026-10-22 | 전체 bank N개·PU N/2개 중 물리 MAC lane 딱 하나의 영구 고장을 우선 분석한다. 큰 W의 전체 GEMV 동안 data/checksum과 내적·출력 재사용을 모두 반영하고 W의 M×K, x 길이 K에 따른 정정/검출·저장·실행 비용을 기록한다. PU 전체 고장은 이번 primary 분석에서 제외한다. GitHub 기록은 명시 승인했으며 최종 code/매핑·수치 보장이나 대형 실행을 채택한 것은 아니다. | C12 |
 | D21 | 2026-10-23 | 기존 물리 MAC lane 32개 중 2개를 checksum에 전용하는 30+2뿐 아니라 기존 데이터 lane32개를 유지하면서 물리 checksum MAC lane2개를 더하는 32+2도 허용 후보로 함께 비교하고 GitHub에 반영한다. 최종 설계 선택이나 native/FP·성능·면적 보장은 아니다. | C13 |
 | D22 | 2026-10-23 | PU8개 각각에 checker MAC lane1개를 추가하는 물리32 data+8 checksum lane 구성도30+2·32+2와 함께 비교해 GitHub에 기록한다. 여덟 물리 checker가 곧 그룹당 여덟 독립 검사식을 뜻하지 않으며 local/paired/global/pool 매핑·정정 능력과 비용은 검증 전 후보로 둔다. | C14 |
+| D23 | 2026-10-23 | 이후 PIM/PuM ABFT 연구 기준을 **보호 그룹당 독립 checksum row 3개(r=3)**로 정한다. 저장 checksum 계수 bit 폭 13·14·15·16·17 및 그 이상을 비교해 적절한 구성을 찾는다. Row별 다른 폭은 검토 후보이고, 이전 r=2 물리 안들은 비교 자료로 남기되 r=3의 물리 배치, 실제 폭/포맷, 계수/rank, FP threshold 검증 및 보장은 미정이다. 이번 요청은 GitHub 기록이며 실험 실행 승인이나 예약 변경이 아니다. | C15 |
 
-checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
+checksum **r=3 연구 기준은 CONFIRMED**다. r=4 및 r=3의 물리 배치, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적 tile 크기와 최적 폭은 **PROPOSED/OPEN**이다. 두-check 방안은 이전 비교안이다.
 
 ## 4. Current Design — 적용 경로와 기준 아키텍처
 
@@ -156,7 +157,7 @@ s=C\hat y-\hat z=Ce_y-e_z,\qquad
 
 다른 자료에서 반대 부호를 쓰면 decoder의 정정 부호도 함께 바꾼다.
 
-### 5.1 Checksum 두 개의 제한적인 정정
+### 5.1 이전 두 checksum 모델의 제한적인 정정 (비교 참고)
 
 \(C\)의 두 행을 \(1\)과 위치 \(i\)로 두면, **checksum이 정상이고 오직 출력 \(j\) 하나만 \(\delta\)만큼 틀린 경우**:
 
@@ -177,7 +178,9 @@ s_0=\delta,\quad s_1=j\delta,\quad j=s_1/s_0,
 
 따라서 **정정 후 같은 두 checksum을 재검사하는 것만으로 정정이 안전하다고 판단하지 않는다.**
 
-**PROPOSED:** 세 번째 독립 checksum이나 별도 검증을 이용한 제한적 정정. 적절한 산술 영역에서 검증된 \(d_{\min}=4\) 코드는 단일 symbol 정정·이중 symbol 검출을 제공할 수 있다. 실제 checksum 구성, checksum 자체 오류, decoder 규칙과 허용 fault 수를 함께 검증해야 한다. 3개 또는 4개를 최종 채택하지는 않았다.
+**CONFIRMED — 연구 기준 D23:** 그룹당 독립 checksum row 3개를 PIM/PuM 분석에 사용한다. 적절한 산술 영역에서 검증된 \(d_{\min}=4\) 코드는 단일 symbol 정정·이중 symbol 검출/거부 또는 최대 3 symbol 검출 전용을 제공할 수 있으나, 1개 정정 decoder의 3개 오류 안전 거부는 보장되지 않는다. 실제 checksum 계수·저장/누산/검증 폭·checksum 자체 오류·decoder·threshold와 물리 lane 재사용을 검증해야 한다. r=4/추가 checker의 실제 채택은 미정이다.
+
+**새 폭 탐색 D23:** [13~17 bit 및 이상 비교·비용식](10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#6-사용자-결정-그룹당-checksum-row-3개와-bit-폭-탐색)에서 r=3의 R 저장 bit와 별도 accumulator/신드롬 폭을 분리한다. 기존 30+2·32+2·32+8 표의 r=2/물리 checker 수치를 새 r=3 저장·정정 보장으로 재사용하지 않는다.
 
 ### 5.3 공통 오류에 대한 한계
 
@@ -244,7 +247,7 @@ HBM은 PU당 SIMD16개 [R17–R19]지만, 한 PU의16 lane이 매 출력의 내�
 
 **CONFIRMED 방향:** 초기 FP8 GEMV에서 기존 FP8 MAC 유지 + 고정밀 checksum 두 개 + 유일 후보 정정을 선택했고, 이후 V-ABFT를 참고한 FP 대응을 논의했다. [C00, C02; R03]
 
-초기 선택은 checksum/accumulator의 구체적인 비트폭이나 모든 오류의 정확한 복원을 확정하지 않는다. 당시 설명은 충분히 구분되는 단일 출력 오류의 위치 식별과 checksum 수치오차 수준의 복원이었다. 최종 FP8 비트 동일성은 반올림 조건에 달린다. 이후 검토한 추가 checksum·PUM 경로까지 포함한 최종 checksum 개수는 아직 확정되지 않았다.
+초기 두 checksum 선택은 이전 검토를 설명한다. **현재 연구 기준 r=3**은 그룹당 독립 논리 검사식 수이며 물리 checker lane 수가 아니다. 구체적 checksum/accumulator/신드롬 비트폭과 FP8 비트 동일성은 미정이다. FP의 반올림·format·scale에 따라 정확한 코드 보장 적용 범위가 달라진다.
 
 - 정상 rounding에 따른 verification difference와 실제 fault를 구분하는 threshold가 필요하다.
 - 입력·checksum·accumulator·검증·출력의 정밀도, 연산 순서, scale·quantization·saturation 위치를 먼저 정한다.
@@ -252,6 +255,10 @@ HBM은 PU당 SIMD16개 [R17–R19]지만, 한 PU의16 lane이 매 출력의 내�
 - FP에서 위치나 크기 추정이 불확실하면 retry로 보내는 정책을 검토한다.
 - **CONFIRMED 방향 (2026-10-08):** threshold는 사전에 정해 metadata에서 읽으며 기존 checksum correction을 유지한다. rounding용과 모델 tolerance용 두 threshold를 필수로 구현하지 않는다. [D10–D12]
 - **OPEN / 후속 검증 유예:** 최종 데이터 타입, 조건별 threshold 수치·보정 방법, residual 집계/scale, 품질 허용량, 정정 안전성, bit-exact 복구 요구. GPU sim을 포함한 대형 시뮬레이터 검증으로 남겼다. [D13]
+
+### R coefficient bit 폭 sweep — 확정한 연구 방향과 미확정 구현
+
+**CONFIRMED D23:** PIM과 PuM의 논리 checksum 3개 기준으로 저장된 R=CW 계수의 폭 b_R=13,14,15,16,17 bit와 더 넓은 후보(필요시 18/24/32 bit 등), 공통 폭과 row별 혼합 폭을 비교한다. 사용자는 최적 폭이나 특정 FP 포맷·물리 bit packing을 선택하지 않았다. R의 폭, checksum MAC의 누산 폭, Cy-z 신드롬 폭, 출력 폭을 혼동하지 않는다. 예를 들어 G=30, signed INT8, C행=(1,i,i²)에서 **정확한 정수 R**에는 행별 13/17/22 bit가 필요하다. 따라서 13~17 bit가 항상 r=3을 정확히 구현한다는 뜻이 아니다. PUM bit-serial bit-plane/명령·복원 비용과 PIM MAC 확장·전송·패딩을 함께 비교한다. 계수 rank와 faultable checksum 결과 및 threshold 검증은 OPEN이다. [상세 노트](10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#6-사용자-결정-그룹당-checksum-row-3개와-bit-폭-탐색).
 
 ### 사전 metadata threshold — 확정한 방향과 미확정 구현
 
@@ -335,7 +342,7 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 ## 10. Next Actions — 연결된 실험 순서
 
-**최신 우선 분석 D20:** 전체 PU 중 단일 영구 MAC lane을 고정하고 W의 M×K/x 길이 K 및 data/checksum 전체 재사용으로부터 r_per-group/r_total/비트폭·명령·복구 비용을 도출한다. PU 전체 고장으로 확대하지 않는다. [10월22일 차원·재사용 인계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)
+**최신 우선 분석 D20/D23:** 전체 PU 중 단일 영구 MAC lane을 고정하고 W의 M×K/x 길이 K 및 data/checksum 전체 재사용으로부터 **그룹당 r=3** 기준 보호 그룹·총 R 행수·13~17 bit 및 이상 폭별 정정/검출·비용을 비교한다. PU 전체 고장으로 확대하지 않는다. [10월22일 차원·재사용 인계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)
 
 계속 유지하는 PuM 과제는 **각 동작→fault site→최종 data/checksum footprint→보호/복구 행동→전체 비용**의 표다. [D19, 동작별 인계](10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md)와 중간 checksum 검증 아이디어는 최신 footprint/경계 분석에 연결한다.
 
@@ -361,7 +368,7 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 1. LPDDR6-PIM의 디지털 PU를 주 대상으로 유지할지, PUM을 주 대상으로 삼을지, 둘을 공통 모델로 비교할지?
 2. 최종 FP 타입·정밀도와 정수 correctness 모델의 역할은 무엇인가?
 3. 확정한 W/R single-cell 및 현실적인 MAC/lane fault가 한 codeword의 몇 symbol 오류로 전파되는가? 구체적 MAC 주입 catalogue와 footprint는 무엇인가?
-4. OD-ECC redundancy의 실제 사용 가능 공간, checksum 비트폭·개수·배치는 무엇인가?
+4. OD-ECC redundancy의 실제 사용 가능 공간에서 **r=3**을 물리적으로 어떻게 구현하고, 13~17 bit 및 이상 중 R row별 저장·누산·신드롬 폭을 어떻게 선택할 것인가?
 5. 어떤 오류 집합에서 정정을 승인하고, 어떤 경우 retry·reload해야 하는가?
 6. 초기 W/R 보호 주장의 정상/별도 보호 입력 x 경계를 어떻게 구현할 것인가? Scale·metadata·verifier의 정상 가정과 replay checkpoint는 어디에 둘 것인가?
 
@@ -372,7 +379,7 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 | OD-ECC를 유지한 채 ABFT를 추가하는 초기 검토 | **SUPERSEDED:** 2026-10-06의 OD-ECC 미사용·redundancy 재사용 방향 우선 |
 | PinMAT의 MAT 구성·MAC 수·CXL 용량·성능·면적·전력 설정 | **REFERENCE:** PIEC의 configuration·결과로 복사하지 않음 |
 | Checksum 두 개면 임의의 lane fault를 안전하게 복구한다는 해석 | 보장 조건 누락. 출력 수·산술 범위·checksum 오류·오정정을 검증해야 함 |
-| Checksum 3개/4개, SIMDRAM/MIMDRAM, 구체적인 tile 크기 | **PROPOSED:** 폐기하거나 채택한 것으로 단정하지 않음 |
+| Checksum 3개/4개, SIMDRAM/MIMDRAM, 구체적인 tile 크기 | **변경:** 그룹당 r=3 연구 기준은 D23에서 CONFIRMED. r=4, 실제 포맷/폭·물리 checksum lane 배치·PuM 모델·tile 크기는 OPEN/PROPOSED |
 | 모든 오류는 같은 명령을 한 번 더 보내면 해결된다는 해석 | 상태 복원·지속적인 데이터/하드웨어 오류 처리를 분리해야 함 |
 | ABFT 검출·retry 자체가 최초라는 주장 | 관련 선행연구 검토 전에는 사용하지 않음 |
 | RangeGuard 대표값 대체를 PIEC correction에 도입 | **사용자 제외:** checksum 기반 correction 유지. RangeGuard는 수치 중요도 중심 보호 원칙의 참고다. |
@@ -432,6 +439,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C12 | 2026-10-22 | LP6/HBM의 PU·MAC lane 용어 및 전체 PU의 lane1개 고장 범위를 명확화. 이어 PU 전체 고장을 우선 제외하고 큰 W의 전체 GEMV에서 lane 재사용과 W/x dimension을 반영해 분석·GitHub 업로드하도록 명시 요청. |
 | C13 | 2026-10-23 | 그룹별 단일 정정/두 오류 검출과 checksum lane 전용·erasure를 논의한 뒤, 사용자가 물리 MAC lane 추가를 허용하고 30+2/32+2 두 안의 병렬 비교 및 GitHub 반영을 명시 요청. |
 | C14 | 2026-10-23 | 두 체크섬을 유지하며 영구 lane의 신뢰 가능한 진단 후 erasure 복구와 추가 오류 검출의 결합을 질문하고, 이어 MAC unit(PU)마다 checker lane1개를 추가하는 물리32+8도 비교해 GitHub에 기록하도록 명시 요청. |
+| C15 | 2026-10-23 | 신드롬 3개의 검출과 1개 정정 시 오정정 가능성을 재확인한 뒤 그룹당 checksum row 3개를 연구 기준으로 채택. PIM/PuM에서 checksum bitwidth 13~17 또는 그 이상을 조절해 최적치를 찾도록 GitHub 기록을 명시 요청. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -520,3 +528,9 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - Local4+1 검출/known-erasure, pair8+2 unknown 단일 정정, global32+8 및 checker pool2를 같은 M4096 기준으로 조건부 비교. r_total local/paired/global8=1024, pool2=256; W8/R32 예시 계수 저장은100%/25%, 실제 area·성능·precision 근거가 아님.
 - 두 검사식을 유지하고 고장 lane을 **독립적으로 신뢰 가능하게 진단**한 경우 q_f=s1-f s0 잔여 검사로 erasure 정정 후 같은 그룹의 추가 미지 값 하나를 검출·거부할 수 있다는 exact-syndrome 도출을 기록. 동시 정정·첫 진단·FP threshold 보장은 아님.
 - 사용자 명시적 GitHub 저장 요청에 따른 문서와 CURRENT/OPEN 연결. 기존 PDF·완료 실험·queue/scheduler/유예된 대형 검증 상태는 변경하지 않음.
+
+### 2026-10-23 — v0.11 그룹당 r=3 및 PIM/PuM checksum 폭 탐색
+
+- D23/C15: 그룹당 독립 논리 checksum row 3개를 이후 PIM/PuM ABFT 연구 기준으로 확정. 기존 r=2 분석·30+2/32+2/32+8 물리 안은 비교 기록으로 보존하며 r=3 물리 구현은 재설계 대상.
+- 저장된 R 폭 13~17 bit와 필요시 더 넓은 폭, row별 혼합 폭을 평가 목표로 기록. FP 포맷·누산·검증·물리 packing/bit-serial 비용은 서로 구분. G30 signed INT8 (1,i,i²)의 exact 13/17/22 bit 사례를 조건부 예시로 추가.
+- r=3의 이론적 검출·정정/erasure 분기와 3-symbol 오정정 위험을 문서화. Native/FP/PuM 결과, 실제 정밀도·threshold 수치·최종 hardware와 실험 실행은 미확정; 기존 유예 과제·queue·scheduler 변경 없음.

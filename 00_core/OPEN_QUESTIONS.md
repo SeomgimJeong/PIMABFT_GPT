@@ -10,6 +10,15 @@ Each entry should include:
 - Status
 - Related files
 
+## Three checksum rows per group and 13–17+ bit precision — 2026-10-23
+
+- **Confirmed study baseline:** r=3 independent logical checksum rows per group for PIM and applicable linear PuM ABFT checks; compare R widths 13,14,15,16,17 and above. This selects neither a physical checksum-lane count nor a final bit width.
+- **Questions:** Which C and group mapping yield the required full-rank H=[C|-I_3] including faultable checksum results under a reused physical lane? For each chosen group and numerical format, which common or per-row widths store R=CW with acceptable range/error, and what accumulator/syndrome widths and scale are needed? What is the real stored and executed cost in PIM versus PuM?
+- **Conditional bounds:** exact full-spark r=3 can detect up to3 symbols in detect-only mode, or correct1 and safely reject2. Diagnosed e=1 allows either e1+t1 correction (no guaranteed extra rejection) or e1 correction plus two additional unknown-error rejections. A lane affecting multiple symbols/group must be counted at its full support.
+- **Evidence needed:** coefficient rank/representability checks; width sweep 13–17 and >=18 where needed (including mixed per-row widths); normal/fault residual, false alarms, accepted wrong results/miscorrection, retry; storage packing, PIM MAC/data movement and PuM bit-serial/bit-plane cost. For C=(1,i,i²), G30, signed INT8 W, the three exact coefficient widths are 13/17/22 bits, so 13–17 alone cannot represent all three rows exactly.
+- **Status:** study direction CONFIRMED by user; coefficient design, map, numerical threshold calibration, native/FP/PuM validation and server/GPU runs OPEN. Existing FP threshold/quality calibration remains DEFERRED, with no new experiment approved.
+- **Related:** [decision D23](../RESEARCH_CONTEXT.md), [dated discussion and width formula](../10_workspace/active/2026-10-23_checksum_precision_partial_verification.md#6-사용자-결정-그룹당-checksum-row-3개와-bit-폭-탐색), [current handoff](../10_workspace/CURRENT.md).
+
 ## Static metadata threshold — deferred numerical and end-to-end validation
 
 - **Question:** What preselected acceptance threshold and metadata granularity work across tensor, value-range, dtype, layer/operator and execution conditions while preserving the required quality and checksum-correction behavior?

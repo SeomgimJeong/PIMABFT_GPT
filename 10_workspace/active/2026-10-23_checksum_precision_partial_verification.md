@@ -1,6 +1,6 @@
 # Checksum 수·정밀도·부분합 검사: 2026-10-23 대화 기록
 
-- **상태:** 사용자 요청에 따른 대화·조건부 수식 기록. 새 code, MAC 배치, bit 폭 또는 검사 주기를 채택하거나 native/FP8 보장을 실증한 결과가 아니다.
+- **상태:** 조건부 수식·부분합 설명은 분석 기록이다. 2026-10-23 사용자 후속 결정으로 **그룹당 독립 checksum row 3개를 PIM/PuM 연구 기준**으로 택했고, **checksum 계수의 13~17 bit 및 그 이상 정밀도 비교**를 연구 목표로 추가했다. 구체적 bit 폭·계수·물리 MAC 배치나 native/FP8 보장은 아직 채택·실증되지 않았다.
 - **범위:** 기존의 W/R single-cell 모델과 전체 GEMV에서 물리 MAC lane 하나가 영구 손상되는 우선 분석 범위를 유지한다. 별도 MAC 추가(32+2/32+8) 및 기존 MAC 시간 분할은 비교 후보이다.
 - **연결:** [기존 lane 재사용 및 30+2/32+2/32+8 비교](2026-10-23_lane_reuse_explained_and_sources.md), [중간 상태 검사 인계](2026-10-22_multistage_abft_checksum_reuse.md), [현재 연구 상태](../../RESEARCH_CONTEXT.md).
 
@@ -81,9 +81,19 @@ checksum 검사는 서로 다른 두 값이 있어야 한다. **기준 경로**�
 
 중간 checkpoint를 자주 두면 검증·buffer·데이터 이동·재시도 비용도 늘어난다. 곱셈 직후, local reduction 직후 등 **다른 단계**에서까지 검사하려면 그 단계별로 data/checksum 양쪽의 비교 가능한 상태와 독립 관측 경로가 필요하다. 입력 구간의 부분합 검사만으로 multiplier, adder, reduction 중 원인 부품까지 단정할 수 없다. 관련 선행연구의 중간 checksum 유지 가능성은 실행 dataflow에 따라 달라진다. [Chen & Dongarra, *Algorithm-Based Fault Tolerance for Fail-Stop Failures*, IEEE TPDS 2008, §§2–3; 해당 문헌은 GEMM fail-stop 분석이며 PIEC의 LP6 native 검증이 아님]
 
-## 6. 다음 검토를 위한 미확정 항목
+## 6. 사용자 결정: 그룹당 checksum row 3개와 bit 폭 탐색
+
+**CONFIRMED — 2026-10-23:** 이후 PIM 및 PuM의 ABFT 연구 기준은 **보호 그룹당 독립적인 논리 checksum weight row 3개(r=3)**다. 각 row는 R=CW의 한 독립식과 실행 중 checksum 결과 하나를 만든다. 물리 checker MAC lane이 정확히 세 개 필요하다는 결정이 아니며, 기존 30+2/32+2/32+8은 **r=2 또는 물리 배치의 이전 비교안**으로 보존한다. r=3의 새 배치(기존32개 중 3개 전용하는29+3, 별도3개를 더하는32+3, 기존 MAC 시간 분할 또는32+8 자원 활용)는 검토 후보일 뿐 선정하지 않았다. PuM에서는 선형 관계를 구성·관측할 수 있는 연산/단계에서의 논리적인 r=3을 목표로 하며 bit-serial row/bit-plane/명령 수와 동일시하지 않는다.
+
+- **조건부 이론 범위:** 정확한 산술에서 H=[C|-I_3]의 임의 3열 독립성을 검증하면, 검출 전용은 최대 3 symbol을 검출할 수 있다. 1-symbol 정정을 시도하는 decoder는 1개 정정 및 2개 오류 검출·거부를 보장하지만, 3개 오류는 1개로 오정정할 수 있다. 독립 진단으로 한 그룹의 정확한 손상 위치 e=1이 알려지면 같은 3식에서 e=1,t=1,u=0(알려진 1개+미상 1개 정정) 또는 e=1,t=0,u=2(알려진 1개 정정+추가 최대2개 거부)를 선택한다. 알려진 1개+미상 1개 정정+또 한 개 거부는 e+2t+u=4이므로 r=3에서 보장되지 않는다. lane 재사용으로 그룹의 손상 출력/체크값이 2개 이상이면 해당 e 또는 unknown support로 다시 계산해야 한다.
+- **CONFIRMED — 정밀도 연구 목표:** 저장 checksum 계수 폭 b_R을 **13,14,15,16,17 bit**에서 각각 비교하고, 정확도·범위 또는 비용상 필요하면 **18 bit 이상**(예: 18/24/32 bit)을 확장 비교한다. 어떤 하나의 폭을 최종 설계로 고정한 결정은 아니다. 세 row가 반드시 동일 폭일 필요도 없으므로 **row별 혼합 폭**과 공통 폭을 모두 비교 후보로 둔다. 저장 R 폭, R×x 누산기 폭, C y−z 신드롬/검증 폭, 출력 폭, FP의 exponent/mantissa와 scale은 별도 축으로 기록한다.
+- **폭 하한의 예시일 뿐:** signed INT8 W의 G=30 그룹에 C의 세 행을 (1,i,i²), i=1,…,30으로 가정하고 R을 **정확한 signed 정수**로 저장하면 행별 최소 폭은 각각 13/17/22 bit다. 세 번째 행의 최대 절댓값은 128×sum(i²)=1,210,240이고 signed 21 bit로는 부족하다. 따라서 13~17 bit에서 세 row를 전부 정확히 담는다고 가정하지 않는다. FP8·재양자화·다른 유한체/계수·그룹 크기는 별도 분석한다.
+- **평가 설계(미실행):** 같은 그룹 크기 G, W/x 분포, fault 위치·재사용 schedule 및 사전 metadata threshold 정책에서 계수 표현 오차·overflow/scale/반올림과 정상 residual, 위치 미상 정정/오정정/거부, 진단 후 erasure, 저장 R bit·패딩/packing·MAC/누산/검증 하드웨어, PIM 명령/대역폭/지연, PuM bit-plane·MAJ/NOT/이동·reduction 비용을 폭별로 비교한다. r=3 코드 rank를 각 실제 포맷과 checksum 자체 fault까지 포함하여 검사한다. **threshold 수치·품질의 GPU/대형 시뮬레이터 검증은 기존 유예 과제**이며 이번 기록은 새 job 승인이나 실행이 아니다. 앞의 W8/R32 저장 비율과 r=2 행수 표는 이 새 기준의 결과가 아니다.
+- **기본 예산식:** data row M개·길이 K, 그룹 크기 G, row별 저장 폭 b_{R,1},b_{R,2},b_{R,3}, W 폭 b_W이면 checksum 계수 bit만의 상대량은 ceil(M/G)×(b_{R,1}+b_{R,2}+b_{R,3})/(M×b_W)이다. PIM/PuM 물리 packing·별도 복제·누산/검증 비용은 더해야 한다.
+
+## 7. 다음 검토를 위한 미확정 항목
 
 1. 단일 물리 lane fault를 data/checksum의 각 구간에 고정해 complete symbol support와 오정정 가능성을 계산한다. **시간 분할이나 반복 검사 자체가 코드 distance를 늘리지 않는다.**
 2. 동일 그룹·동일 K 구간에서 native accumulator/OR·scale·R 데이터를 checker가 언제 관측할 수 있는지 정하고, 검사 주기별 전송·추가 누산·buffer·retry 비용을 비교한다.
-3. 30+2, 32+2, 32+8, 기존32 lane 시간 분할의 **같은 fault model/같은 복구 목표** 아래에서 storage bit 폭·물리 MAC/검증 경로·latency를 별도 항목으로 집계한다.
+3. **r=3**을 동일 목표로 유지하여 새 물리 매핑과 13~17 bit/그 이상 및 row별 혼합 폭을 비교하고, 기존 30+2/32+2/32+8의 r=2/기타 매핑은 별도로 표기한다. 같은 fault model에서 저장·물리 MAC/검증·PuM bit-plane·latency를 각각 집계한다.
 4. FP8/threshold·tensor별 정상 residual과 fault 구분력은 사용자가 유예한 후속 GPU/대형 시뮬레이터 과제로 둔다. 이 문서는 새 queue 승인, 실행 결과 또는 nightly/scheduler 상태 변경이 아니다.
