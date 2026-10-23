@@ -2,13 +2,15 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-22 (Asia/Seoul; user-authorized global single-persistent-MAC-lane / full-GEMV-reuse analysis, based on main 8e6b04c6310f38bd14c63bc3a570ea9472017c8c). The lightweight count calculator checked 2,048 support-size cases plus one cancellation example; this is not a native/FP fault campaign. No scheduler or queue execution status changed. The dated campaign/nightly-status review below remains the October21 snapshot.
+**Last checked:** 2026-10-23 (Asia/Seoul; user-authorized PDF and source-backed lane-reuse explanation, based on main 889dabb6ecf4a1f99635a3b65dad55283dfc93e7). This edit records the prior two explanations and verified LP6 draft / HBM code / FACIL source roles; it is not a fresh nightly-status review or native/FP fault campaign. The earlier 2,048 support-size checks remain arithmetic-only. Scheduler and queue execution statuses are unchanged; dated campaign/nightly-status review below remains the October21 snapshot.
 
 ## GitHub write authorization
 
-Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update, October22 intermediate-stage checksum reuse and the latest October22 global single-lane/full-GEMV-reuse/dimension analysis.
+Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update, October22 intermediate-stage checksum reuse and the latest October22 global single-lane/full-GEMV-reuse/dimension analysis and October23 recording of the prior two explanations as PDF and GitHub text.
 
 ## Active research question
+
+**Source-backed clarification and PDF — October23:** read [the step-by-step explanation and existing reuse evidence](active/2026-10-23_lane_reuse_explained_and_sources.md) and its linked PDF with the October22 analysis. LP6 draft §7.5.4/Figure6 (PDF p.21) explicitly illustrates four distinct matrix rows; §7.5.5/Figures7–9 (pp.23–25) provides IR/OR reuse schedules and auto-increment rules. Figure8 and its prose have an OR-setting discrepancy, so preserve the example/status boundary. Samsung fixed-code GEMV and FACIL document the 8-output ×128-input chunk with16 partial sums per output; one physical lane can visit all8 output contexts. Use these existing schedules as the baseline and trace actual data/check/partial/OR visits. The 30+2 arrangement is our proposed protection mapping, not a standard-mandated ABFT schedule. K-spatial partitioning and actual precision/command costs remain OPEN.
 
 **Latest user priority — October22:** analyze **ONE persistent physical MAC lane across the complete set of P=N/2 PUs and the entire y=Wx execution**, including repeated use for different outputs, every inner-product tile and faultable checksum operations. Do not make whole-PU failure the current primary target. Read [the single-lane / full-GEMV-reuse analysis](active/2026-10-22_single_lane_gemv_reuse.md) and its linked calculator/CSV. Define W as M output rows by K inner-product columns, x length K, and distinguish group-local r from total check rows. This records the user's analysis scope, not a final physical defect catalogue or native guarantee.
 
@@ -44,6 +46,7 @@ Keep **one generous preselected metadata threshold** and checksum correction. No
 ## Files for the next research pass
 
 - `RESEARCH_CONTEXT.md` — v0.8, especially D15–D20 and §§4–6.
+- [Step-by-step lane reuse / LP6 and HBM existing-source evidence — October23](active/2026-10-23_lane_reuse_explained_and_sources.md), with a downloadable PDF.
 - [Single persistent physical MAC lane / full GEMV reuse / dimensions — October22](active/2026-10-22_single_lane_gemv_reuse.md), the latest first-priority analysis; linked calculator and CSV are arithmetic-only.
 - [Intermediate-stage ABFT / checksum reuse — October22](active/2026-10-22_multistage_abft_checksum_reuse.md), the current additional nightly question.
 - [Current PuM operations / erasure discussion](active/2026-10-21_pum_operations_erasure_abft_handoff.md).
@@ -112,7 +115,7 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
-1. Start with [the October22 single-lane/full-GEMV analysis](active/2026-10-22_single_lane_gemv_reuse.md): record N/P/A, M/K, actual data/check/partial ownership and every visit of the same faulty physical lane. Compare whole-M checking with repeated independent small groups; do not claim two global checks cover arbitrary output reuse.
+1. Start with [the October23 step-by-step/source-backed clarification](active/2026-10-23_lane_reuse_explained_and_sources.md) and [the October22 single-lane/full-GEMV analysis](active/2026-10-22_single_lane_gemv_reuse.md): record N/P/A, M/K, actual data/check/partial ownership and every visit of the same faulty physical lane. Compare whole-M checking with repeated independent small groups; do not claim two global checks cover arbitrary output reuse.
 2. Separate repeated accumulation into the SAME output from reuse for DIFFERENT outputs. Track K-dependent work, R coefficient storage and output/accumulator range without multiplying final-error coordinates by K. Recalculate support if K is spatially split or reductions change owners.
 3. Verify the LP6 cross-PU candidate and HBM inner-product versus output-per-SIMD-lane candidate with actual bank/layout/commands/scales. Count widened checks/limbs/reconstruction, first diagnosis, metadata, copies, movement, comparisons and recovery. Scalar checksum count is not total physical storage or performance.
 4. Use [the October21 operation map](active/2026-10-21_pum_operations_erasure_abft_handoff.md) and [the October22 intermediate-stage idea](active/2026-10-22_multistage_abft_checksum_reuse.md) to refine the operation/capture/partial-boundary obligations. Same-R reuse does not increase code capacity or supply mismatched intermediate expectations.

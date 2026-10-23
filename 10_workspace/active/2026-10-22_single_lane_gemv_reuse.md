@@ -277,3 +277,14 @@ D={3,4,5,8,16,32,64,128}, M=1..256의2048개 균등 support 배치를 직접 세
 - [같은 revision KernelTestCases.h](https://github.com/SAITPublic/PIMSimulator/blob/3703d1f19c8f027360cc33a3243eb271e3bb6898/src/tests/KernelTestCases.h), expectAccuracy의 fp16ReduceSum. 해당 함수들을 읽었으며 simulator 전체 fault campaign을 실행하지 않았다.
 - [Venieri et al., AME-PIM, arXiv:2604.27808v1](https://arxiv.org/html/2604.27808v1), §§2.1,2.3,3.2.5,5:16-lane 구조·outer-product 배치·기존 inner-product reduction 비교. 구현 방식의 참고이며 PIEC 정정의 실험 증거가 아님.
 - [Tonchev, An Introduction to Coding Theory](https://pages.mtu.edu/~tonchev/Coding-Theory-Tohoku-June-09), Theorem2.12/2.16: parity-check 열 독립성과 distance 상한. 위의 D/M 공식과 표는 이 rank 조건을 명시한 이번 분석의 도출 결과다.
+
+## 2026-10-23 근거 보완 — 기존 실행 스케줄을 기준선으로 사용
+
+사용자가 단계별 설명과 후속 문헌·스펙 확인을 PDF로 만들고 GitHub에 기록하도록 요청했다. [설명·출처 통합본](2026-10-23_lane_reuse_explained_and_sources.md)과 그 PDF를 함께 읽는다.
+
+- LP6 첨부 초안 §7.5.4 / Figure6, PDF p.21은 서로 다른 행4개의 부분 내적을 명시한다. §7.5.5 / Figures7–9, pp.23–25는 IR·OR reuse와 auto-increment 스케줄을 제시한다. 기존 노트의 pp.18–20 확인 범위보다 더 직접적인 재사용 근거다. Figure8과 본문에는 OR 설정 표현 차이가 있어 예시를 유일한 의무 스케줄로 승격하지 않는다.
+- HBM fixed-code의8 output contexts×128 input chunk와16-way partial reduction은 FACIL §II-C / Figure4 / 각주1에서도 확인된다. PU8개·M4096의 균등 타일 배치에서는 물리 lane 하나가8 contexts×64 output tiles=512개 출력에 참여할 수 있다. 이는 해당 실행 배치에서 도출한 footprint다.
+- FACIL §IV-C는 매우 큰 행을 여러 PU/채널로 나누고 SoC에서 partial들을 합치는 경우를 설명한다. K만 증가할 때 footprint가 같다는 설명은 output owner가 유지되는 경우의 조건부 결론이다.
+- 실제 스케줄의 data/check/partial/OR 방문을 먼저 추적한다. 30+2는 이 기준선과 변경·비트폭·명령·전송·복구 비용을 비교할 우리의 후보이며, 기존 표준이나 공개 코드가 채택한 ABFT 배치가 아니다.
+
+기존 수학적 count·fault scope·완료 증거를 새 native/FP 검증으로 승격하지 않는다. 이번 저장은 queue 실행이나 scheduler 변경 승인이 아니다.
