@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-23 (Asia/Seoul; 30+2와 추가 하드웨어 32+2의 병렬 비교 요청 반영)
-- **Version:** 0.9
+- **Last updated:** 2026-10-23 (Asia/Seoul; 30+2/32+2에 PU마다 checker lane을 추가하는32+8 비교 요청 반영)
+- **Version:** 0.10
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -14,7 +14,7 @@
 - **사용자 결정:** OD-ECC를 사용하지 않고 해당 redundancy를 checksum에 활용하는 방향을 검토한다. OD-ECC 유지가 현재 설계라고 설명하지 않는다.
 - **사용자 결정:** 정정 불가능한 오류에는 retry를 허용한다. RowHammer 등 대상 밖 fault는 현재 범위에서 제외한다.
 - **보호 목표 / 최신 분석 범위 — 2026-10-22:** 전체 P=N/2개 PU 중 물리 MAC lane 딱 하나가 영구 고장 나는 경우를 먼저 분석한다. 전체 y=Wx 동안 서로 다른 출력과 K 방향 누산, checksum 실행에 재사용되는 모든 방문을 포함한다. PU 전체 고장은 이번 primary 목표에 추가하지 않는다. 이는 사용자 지정 분석 범위이며 native 정정 보장·gate fault catalogue의 확정은 아니다. [D20, C12]
-- **사용자 지정 비교 범위 — 2026-10-23:** 기존32 MAC lane 중2개를 checksum에 전용하는30+2와, 기존 데이터 lane32개를 유지하며 물리 MAC lane2개를 추가하는32+2를 모두 비교한다. 하드웨어 추가는 허용 후보이나 특정 구현·code·실측 결과의 채택은 아니다. [D21, C13]
+- **사용자 지정 비교 범위 — 2026-10-23:** 기존32 MAC lane 중2개를 checksum에 전용하는30+2, 데이터 lane32개를 유지하면서 물리 checker lane2개를 추가하는32+2, 8PU마다 checker lane 하나를 추가하는32+8(물리40개)을 모두 비교한다. 추가 하드웨어 허용은 연구 후보이며 특정 code/배치·실측 결과 채택은 아니다. [D21–D22, C13–C14]
 - **사용자 결정 — fault 범위 (2026-10-10):** 선행연구의 모든 fault를 합치지 않고, 초기에는 저장된 W/R의 raw single-cell/single-bit 오류와 MAC 계산 오류에 집중한다. Cell 오류는 한 번 손상되는 경우와 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. 공유 입력 x는 정상 또는 별도 보호라는 경계가 필요하며, 모든 PIM cell을 보호한다고 주장하지 않는다. 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. [D15–D17, C08]
 - **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
 - **수치 방향:** 초기 FP8 대화에서 기존 FP8 MAC을 유지하며 고정밀 checksum 두 개와 유일 후보 정정을 쓰는 방안을 선택했다. 이후 V-ABFT를 참고한 FP 대응을 논의했다. 실제 checksum 정밀도와 최종 전체 구성은 미정이며, 정수 기반 첫 모델은 assistant 제안이다.
@@ -94,6 +94,7 @@
 | D19 | 2026-10-21 | PuM의 동작별 위험과 오류 전파를 분석하고 각각의 보호 가능성을 검토한다. 사용자가 최근 논의와 밤연구 현황의 GitHub 갱신을 요청했다. 최종 PuM 전환, 모든 fault의 채택, 특정 code/진단 경로나 실행을 승인한 것은 아니다. | C11 |
 | D20 | 2026-10-22 | 전체 bank N개·PU N/2개 중 물리 MAC lane 딱 하나의 영구 고장을 우선 분석한다. 큰 W의 전체 GEMV 동안 data/checksum과 내적·출력 재사용을 모두 반영하고 W의 M×K, x 길이 K에 따른 정정/검출·저장·실행 비용을 기록한다. PU 전체 고장은 이번 primary 분석에서 제외한다. GitHub 기록은 명시 승인했으며 최종 code/매핑·수치 보장이나 대형 실행을 채택한 것은 아니다. | C12 |
 | D21 | 2026-10-23 | 기존 물리 MAC lane 32개 중 2개를 checksum에 전용하는 30+2뿐 아니라 기존 데이터 lane32개를 유지하면서 물리 checksum MAC lane2개를 더하는 32+2도 허용 후보로 함께 비교하고 GitHub에 반영한다. 최종 설계 선택이나 native/FP·성능·면적 보장은 아니다. | C13 |
+| D22 | 2026-10-23 | PU8개 각각에 checker MAC lane1개를 추가하는 물리32 data+8 checksum lane 구성도30+2·32+2와 함께 비교해 GitHub에 기록한다. 여덟 물리 checker가 곧 그룹당 여덟 독립 검사식을 뜻하지 않으며 local/paired/global/pool 매핑·정정 능력과 비용은 검증 전 후보로 둔다. | C14 |
 
 checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적인 tile 크기는 **PROPOSED**이며 위의 결정에 포함되지 않는다.
 
@@ -109,7 +110,7 @@ checksum **3개 또는 4개**, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체
 - 이 경로의 ECC와 오류 보고를 일반적인 MAC 결과의 정확성 보증으로 해석하지 않는다.
 - **D03의 연구 방향은 OD-ECC를 대체하는 변경안이다.** 초안의 기본 동작과 동일하다고 설명하지 않는다.
 
-**OPEN:** PU당 출력 수와 checksum 계산을 어떻게 배치·스케줄링할지, 기존 lane을 재사용할지, 다른 PU에 checksum을 둘지, 보호 그룹이 PU·bank 경계를 어떻게 넘을지. D21에 따라 기존32개 중2개를 전용하는30+2와 **물리 MAC lane2개를 추가하는32+2**를 모두 비용·보장 비교 대상으로 둔다. [후속 비교](10_workspace/active/2026-10-23_lane_reuse_explained_and_sources.md)
+**OPEN:** PU당 출력 수와 checksum 계산을 어떻게 배치·스케줄링할지, 기존 lane을 재사용할지, 다른 PU에 checksum을 둘지, 보호 그룹이 PU·bank 경계를 어떻게 넘을지. D21–D22에 따라 기존32개 중2개를 전용하는30+2, **물리 checker MAC lane2개를 추가하는32+2**, **PU당 checker lane1개씩 총8개를 추가하는32+8**을 모두 비용·보장 비교 대상으로 둔다. [후속 비교](10_workspace/active/2026-10-23_lane_reuse_explained_and_sources.md)
 
 **용어·최신 분석:** MAC unit=PU, MAC lane=PU 내부 내적·누산 경로로 구분한다. 초안 §7.4의256/b 입력 lane과 §7.5의4 MAC lane은 단위가 다르다. Table8의4×B 곱셈 항 수를 실제 곱셈기 개수나 cycle 처리량으로 단정하지 않는다. P=N/2, 전체 물리 lane L=4P=2N이다. 전체 GEMV 동안 동일한 물리 결함 위치를 고정한 [차원/재사용 분석](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)을 먼저 따른다. Native cross-PU 매핑은 여전히 OPEN이다.
 
@@ -202,7 +203,7 @@ Erasure는 위치 F가 독립적으로 알려진 손상이다. 같은 H에서 s=
 
 **PROPOSED / exact count reference:** 데이터와 checks를 D개의 disjoint 출력 집합에 균등 배치하고 각 필요한 H 부분행렬의 rank가 충분하면, 임의 within-lane 값 오류 envelope에서 검출 전용/known-erasure 총 check 행은 ceil(M/(D-1)), unknown 정정은 2*ceil(M/(D-2))다(D>=3). 독립 그룹마다 데이터D-2개+check2개를 배치해 동일 lane을 여러 그룹에 재사용하는 방식도 같은 총수를 갖는다. 그룹당2개와 전체 tensor에2개를 혼동하지 않는다.
 
-LP6 N16, 기본 물리 L32, M4096에서 데이터만 lane당128출력이다. 기존 lane을 전용하는30+2는 정정 그룹137개/check274행, 새 물리 lane2개를 추가하는32+2는 그룹128개/check256행인 조건부 count다. 후자는 기존 LP6 초안이 제공한 MAC lane 구조가 아니라 하드웨어 추가 후보다. K만 증가하면 count는 같고 R의 coefficient 개수·work·누산 범위는 증가한다. R 정밀도와 모든 limb/merge ownership·first diagnosis·native 명령/전송 비용은 별도로 검증해야 한다.
+LP6 N16, 기본 물리 L32, M4096에서 데이터만 lane당128출력이다. 기존 lane을 전용하는30+2는 정정 그룹137개/check274행, 새 물리 lane2개를 추가하는32+2는 그룹128개/check256행인 조건부 count다. 후자와 32+8은 기존 LP6 초안이 제공한4-lane/PU 구조가 아니라 추가 MAC 경로를 설계하는 후보다. 32+8의 여덟 *물리* checker를 여덟 *독립 그룹 checksum*으로 자동 해석하지 않는다. Pair8+2와 local4+1의 group 크기·검사식/보장·R 저장량을 [후속 비교](10_workspace/active/2026-10-23_lane_reuse_explained_and_sources.md)에서 구분한다. K만 증가하면 count는 같고 R의 coefficient 개수·work·누산 범위는 증가한다. R 정밀도와 모든 limb/merge ownership·first diagnosis·native 명령/전송 비용은 별도로 검증해야 한다.
 
 HBM은 PU당 SIMD16개 [R17–R19]지만, 한 PU의16 lane이 매 출력의 내적에 함께 참여하면 final-output 영향 집합은 PU별로 겹쳐 D=P가 될 수 있다. 출력별 SIMD lane 분리 후보의D=16P와 구분한다. 이는 PU 전체 고장을 범위에 추가한 것이 아니다. [수식·표·반례·계산기와 한계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)를 따른다. 초기 FP8/단일 static T 및 FP/T/품질 후속 검증 유예를 유지한다.
 
@@ -430,6 +431,7 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 | C11 | 2026-10-21 | PuM 각 동작의 위험 및 보호 가능성 분석과 ABFT 적용 모양을 요청. 이어 최근 논의·현재 밤연구 현황의 GitHub 갱신을 명시적으로 요청. |
 | C12 | 2026-10-22 | LP6/HBM의 PU·MAC lane 용어 및 전체 PU의 lane1개 고장 범위를 명확화. 이어 PU 전체 고장을 우선 제외하고 큰 W의 전체 GEMV에서 lane 재사용과 W/x dimension을 반영해 분석·GitHub 업로드하도록 명시 요청. |
 | C13 | 2026-10-23 | 그룹별 단일 정정/두 오류 검출과 checksum lane 전용·erasure를 논의한 뒤, 사용자가 물리 MAC lane 추가를 허용하고 30+2/32+2 두 안의 병렬 비교 및 GitHub 반영을 명시 요청. |
+| C14 | 2026-10-23 | 두 체크섬을 유지하며 영구 lane의 신뢰 가능한 진단 후 erasure 복구와 추가 오류 검출의 결합을 질문하고, 이어 MAC unit(PU)마다 checker lane1개를 추가하는 물리32+8도 비교해 GitHub에 기록하도록 명시 요청. |
 
 ## 13. Manual Update — 다음 세션에서 사용할 방법
 
@@ -508,6 +510,13 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 ### 2026-10-23 — v0.9 기존 lane 전용과 물리 lane 추가 비교
 
 - D21/C13: LP6 기본32 MAC lane에서30+2 예약안과 물리 lane2개 추가32+2안을 둘 다 비교하도록 승인한 사용자 연구 범위를 기록.
-- 동일 단일 영구 lane/그룹당 최대한 값1개·정확한 H 조건을 두고 M4096의 그룹137/R274 대128/R256, W8/R32 계수 저장 예시26.76% 대25%를 구분. 물리 lane +6.25%를 die 면적·실측 성능으로 해석하지 않음.
+- 동일 단일 영구 lane/그룹당 값 최대1개·정확한 H 조건을 두고 M4096의 그룹137/R274 대128/R256, W8/R32 계수 저장 예시26.76% 대25%를 구분. 물리 lane +6.25%를 die 면적·실측 성능으로 해석하지 않음.
 - 진단된 erasure와 one-check 재인코딩은 별도 후보이며, checksum 생성 lane과 verifier를 구분. Native LP6 배치·FP threshold·전체 비용은 OPEN.
 - 사용자 명시적 GitHub 갱신 요청에 따라 active 비교·CURRENT·OPEN을 연결. 기존 PDF는 전 시점 산출물로 보존, queue/scheduler와 이미 완료된 실험 상태는 변경하지 않음.
+
+### 2026-10-23 — v0.10 PU별 checksum lane 32+8 및 진단 후 erasure 여유
+
+- D22/C14: 기존 30+2·32+2에 물리 checker lane8개를 PU당 하나씩 추가하는32+8도 병렬 비교하도록 승인한 범위를 기록. 8 물리 lane과 그룹당 검사식 수를 분리.
+- Local4+1 검출/known-erasure, pair8+2 unknown 단일 정정, global32+8 및 checker pool2를 같은 M4096 기준으로 조건부 비교. r_total local/paired/global8=1024, pool2=256; W8/R32 예시 계수 저장은100%/25%, 실제 area·성능·precision 근거가 아님.
+- 두 검사식을 유지하고 고장 lane을 **독립적으로 신뢰 가능하게 진단**한 경우 q_f=s1-f s0 잔여 검사로 erasure 정정 후 같은 그룹의 추가 미지 값 하나를 검출·거부할 수 있다는 exact-syndrome 도출을 기록. 동시 정정·첫 진단·FP threshold 보장은 아님.
+- 사용자 명시적 GitHub 저장 요청에 따른 문서와 CURRENT/OPEN 연결. 기존 PDF·완료 실험·queue/scheduler/유예된 대형 검증 상태는 변경하지 않음.

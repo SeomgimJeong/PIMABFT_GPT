@@ -4,7 +4,7 @@
 - 사용자 요청: 직전 단계별 설명과 LP6/HBM 기존 문서·코드 확인을 PDF로 만들고 GitHub에 기록.
 - PDF: [PIM_MAC_Lane_Reuse_ABFT_20261023.pdf](2026-10-23_lane_reuse_explained_and_sources/PIM_MAC_Lane_Reuse_ABFT_20261023.pdf)
 - 상태: 기존 scope 유지. 출처 사실 / 조건부 분석 / 제안·미검증을 구분한다.
-- **후속 업데이트:** 문서 끝에 30+2 및 물리 lane 추가 32+2의 조건부 비교를 덧붙였다. 위 PDF는 이전 시점의 10쪽 설명이며 후속 비교는 포함하지 않는다.
+- **후속 업데이트:** 문서 끝에 30+2, 물리 lane 추가 32+2/32+8 및 진단 후 두-check erasure 검사 비교를 덧붙였다. 위 PDF는 이전 시점의 10쪽 설명이며 후속 비교는 포함하지 않는다.
 
 ## PIM MAC lane 재사용과 ABFT
 
@@ -368,3 +368,42 @@ Erasure는 별도의 선택 축이다. 물리 lane의 고장 ID와 현재 mappin
 비교 시 보고할 비용: (1) lane 위치와 추가 multiplier/accumulator/OR·배선 면적, 전력; (2) R의 실제 dtype/precision·limbs와 저장 bits, 추가 W/R fetch·input 전달; (3) bank/PU 경계를 넘는 30 또는32개 output의 집계 및 checksum 비교·데이터 반환; (4) per-group cycle·command·대역폭·energy와 기본 GEMV 처리량; (5) fault가 data, checksum, verifier, partial/merge에 미치는 *완전한* footprint; (6) 최초 진단·ID 유지·retry/복구 비용과 잔류 오정정. 30+2의 data lane 2개 예약이 언제 병목인지와 32+2의 추가 계산 경로가 메모리/command 병목 때문에 실제 처리량을 유지하는지도 측정할 항목이다.
 
 **인계:** 같은 W,x, native 가능한 schedule와 동일 단일 lane fault/catalogue에서 두 후보를 병렬로 trace·비교한다. LP6 Figure6·§7.5.5의 4-row 부분 내적과 IR/OR 재사용은 기존 참고 스케줄이지 이 보호 배치 자체를 검증한 것은 아니다. FP8의 host 사전 metadata 단일 threshold, 추후 대형 GPU/native 검증 유예, W/R cell 모델, PU 전체 고장 제외, queue/scheduler 현 상태를 유지한다.
+
+## 2026-10-23 추가 검토: 32+8은 체크섬 lane의 *물리적 배치*와 *그룹의 검사식 수*를 분리해야 한다
+
+**사용자 요청:** 앞의 30+2/32+2 비교에, 매 MAC unit(PU)에 checker MAC lane 하나씩 추가하는 **32 data+8 added checker MAC lanes**도 포함한다. 기존 초안의16 bank→8 PU×4 data MAC lane=32를 예시로 사용하므로, 32+8은 *총40개 물리 MAC lane*, 각 PU에서4 data+1 checker인 제안이다. "MAC마다"를 기존 MAC *lane* 32개 각각으로 읽은32+32가 아니다. LP6 초안 §6.1(PDF p.13), §7.5.2(p.19)은 PU 수·4-lane 예시를 뒷받침하지만, 5-lane PU·ABFT 확장을 채택한 문서는 아니다.
+
+**핵심 구분:** 체크섬 *물리 lane 8개*가 있다고 해서 *한 그룹당 독립 체크섬 값 8개*를 계산한다는 뜻은 아니다. 같은 8개 물리 lane을 어떤 범위의 data output과 엮고, 몇 개의 검사식으로, 동시/순차로 사용하는지에 따라 보장과 전체 R 행 수가 달라진다.
+
+| 조건부 배치 (M=4096) | 그룹당 data/check | 동시 그룹 수의 이상적 상한 | 전체 보호 그룹 J | 전체 R coefficient 행 | exact-model 단일 미지 값 정정 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 기존32 lane 중2개 전용: 30+2 | 30/2 | 1 | 137 | 274 | 조건부 가능 |
+| 기본32 data + 추가2: 32+2 | 32/2 | 1 | 128 | 256 | 조건부 가능 |
+| 추가8 중2개만 전역 사용: 32+8 pool | 32/2 | 1 | 128 | 256 | 조건부 가능, 남는6개는 해당 라운드 유휴 |
+| 8PU 각자 4 data+1 local check | PU당4/1, 8PU 각각 독립 | 8 | 1,024 | 1,024 | **불가:** local 한 검사식으로 4개 중 오류 위치를 임의 값에서 구별할 수 없음 |
+| 2PU씩 pair, 각4 data+1 check: 8+2 ×4 pairs | pair당8/2 | 4 | 512 | 1,024 | pair마다 조건부 가능 |
+| 8PU 전역, 8개 check 모두 사용: 32+8 global | 전체32/8 | 1 | 128 | 1,024 | 적절한8검사식/code rank를 만들면 가능, 단일 결함에는 과잉 가능 |
+
+"동시 그룹 수"는 단순 자원 배정의 상한이며 cycle/성능 측정값이 아니다. Local 방식은 각 PU가 4096/8=512개의 data output을 맡고, 4개씩128 local group을 반복하므로 PU8개 전체에1024개 그룹이 있다. Pair 방식은 4쌍이 각각128 group을 반복하므로 전체512개다. Global 방식은 한 번에32개 data output을 처리해128 group이다. 모든 경우 마지막 그룹 처리, input/R 공급, register·명령과 verifier의 실제 제약을 다시 모델링한다.
+
+**물리 배치를 살리면서 단일 미지 lane을 정정하는 의미 있는 32+8 후보는 pair 8+2다.** 인접한 두 PU가 각자 4 data lane을 쓰고 각자의 checker lane이 서로 다른 검사식 하나를 계산한다. Group당 8 data output·2 checks의 서로 다른10개 fault owner, 정확한 H rank, faultable checksum/partial/merge의 단일-symbol footprint가 확인되어야 한다. Checksum (R=CW)는 정상 W를 기준으로 host에서 사전 생성해 checker PU에 놓을 수 있으므로 상대 PU의 원본 W를 매번 읽는다고 *단정하지 않는다*. 하지만 각 검사식의 계수 저장 위치, activation 접근, 두 PU의 data/check output 집계와 비교 통신은 필수로 평가한다. Local 4+1은 **trusted erasure라면 1개 복구**가 가능하지만, 고장 ID 미상의 단일 값 정정은 보장하지 못한다.
+
+**32+8의 비용 예시:** 추가 물리 MAC lane8개는 기본32개 대비 lane *개수* +25%이며 전체 die면적 +25%를 뜻하지 않는다. Global8·pair8+2·local4+1 모두 예시에서는 r_total=1024라서 W=4096×4096의8bit coefficient가16 MiB, R을32bit coefficient로 *가정*하면 R=1024×4096×4 B=16 MiB, W 대비 **100% 저장**이다. 같은 물리32+8이라도 전역2검사식만 쓰는 pool은 R행256개, W 대비25%이나 checker6개가 해당 라운드 유휴다. 이 수치는 check dtype/precision의 채택이 아니고, command/energy·대역폭·area·정밀도·수용량 제약이 없는 실제 효율을 뜻하지 않는다. Single permanent lane correction 목표와 비용 기준에서 pair/global8/local1 중 어느 배치가 가치 있는지 native trace로 대조한다.
+
+### 기존 두 검사를 유지한 진단 후 erasure: 한 검사식의 여유를 추가 오류 검출에 쓸 수 있는가?
+
+**그렇다 — exact-model 조건부로 가능하다.** 그룹에서 합과 가중합을 \(z_0=\sum_j y_j\), \(z_1=\sum_j j y_j\), 관측 잔차를 \(s_0=\sum_j\hat y_j-\hat z_0\), \(s_1=\sum_j j\hat y_j-\hat z_1\)라 하자. 진단이 독립적으로 확정한 고장 data lane의 그룹 내 위치가 \(f\)라면, \(f\)만 틀린 모든 크기 \(\delta\)에 대해 \(s_0=\delta,\;s_1=f\delta\)다. 따라서
+
+\[
+q_f=s_1-f s_0.
+\]
+
+- \(q_f=0\): **가정한 고장 집합 안에서** \(f\)만 잘못된 것으로 간주하고 \(y_f=\hat y_f-s_0\)로 복구한다. 정상·비발현 결함(\(s_0=0\))도 포함한다.
+- \(q_f\ne0\): 진단된 erasure 하나만으로 설명되지 않으므로 정정을 승인하지 않고 alarm/retry/상위 복구로 넘긴다.
+- 추가로 하나의 미지 data 위치 \(j\ne f\)에서 오류 크기 \(\epsilon\ne0\)가 나면 \(q_f=(j-f)\epsilon\ne0\)다. 두 checker 중 하나가 추가로 틀려도 \(H=[C\mid-I]\)의 해당 checker 열이 \(f\)열과 비례하지 않으면 \(q_f\ne0\)다. 알려진 결함이 checker lane인 경우도 그 checker 열을 소거하는 선형식으로 같은 원리를 적용한다.
+
+이것은 **한 erasure의 정정 + 같은 그룹에서 별도로 발생한 미지의 오류 값1개의 검출·정정 거부**이지 두 값의 동시 정정은 아니다. 두 번째 오류의 위치를 특정할 필요도 없고, 동시2개 이상 추가 오류나 공유 입력·공통 경로 오류까지 보장하지 않는다. 그 미지 오류가 알려진 erasure와 같은 결과 좌표에서 합쳐지면 여전히 한 erasure로 본다. 최초의 lane ID를 두 검사식의 불완전한 단일 오류 추측만으로 영구 확정해서는 안 된다. 진단 재검증과 매핑·ID 상태 보호가 필요하다. 두 식을 그대로 유지하므로 **30+2는274 R행, 32+2는256 R행이 그대로**이며 post-diagnosis 검사능력이 생겼다고 추가 lane/행이 생긴 것도 아니다. 32+8 *pair* 역시 같은 두식이면 알려진 한 erasure 복구+한 추가 미지 값 검출 후보이며, local 한식은 같은 local group 내에서 이 잔여 검사를 만들 수 없다.
+
+위 \(q_f\) 등식과 검출 조건은 각 그룹의 완전한 결과 좌표, 서로 독립적인 \(H\)의 두 열, 오차 없는 선형 산술에서 도출했다. [Buffalo coding theory notes, §1.4](https://cse.buffalo.edu/faculty/atri/courses/coding-theory/book/chapters/chap1.pdf)는 minimum distance3의 오류1개 정정·2개 검출·2개 erasure 복구와 혼합 error/erasure 복호의 조건을 설명한다. 여기의 *진단 후 추가 오류 검출*은 그 일반 성질을 위 syndrome 제거식으로 적용한 **이번 분석의 도출**이지 LP6/PIEC 실측 결과가 아니다. 실제 FP8·단일 static metadata threshold가 \(q_f\)의 작은 비영 residual을 숨기거나 정확한 복구를 막는지는 후속 검증으로 둔다.
+
+**다음 비교:** 30+2, 32+2, 32+8의 local4+1 / pair8+2 / global8 및 pool을 같은 물리 한 lane 영구 고장에 대해 data/check/partial/merge 방문 trace, 원본 W/R 저장·width·전송, verifier/metadata 보호, latency/energy/area로 나눠 계산한다. 그룹당 독립 체크식 수와 물리 추가 lane 수를 별도 축으로 표시한다. 단일 영구 lane 외 **추가 독립 오류**는 정정 거부 여유를 분석하는 별도 stress 범위이고 현재 primary 주입 범위를 자동 확대하지 않는다. Queue/스케줄·무거운 native/GPU 실험은 이 기록만으로 실행하지 않는다.
