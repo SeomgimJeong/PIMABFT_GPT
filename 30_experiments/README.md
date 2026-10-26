@@ -21,6 +21,7 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- [2026-10-26 latest r3 and common backlog validation](2026-10-26_backlog_validation/README.md) — user-selected latest-r3/common scope executed; 10 bounded software stages and independent validators passed. [Results and remaining scope](2026-10-26_backlog_validation/RESULT_ANALYSIS.md) preserve the unsafe audit-write and outside-envelope interleaving counterexamples. `./run.sh full` repeats all selected stages with automatic analysis; native interfaces and unexecuted historical components remain explicit.
 - [2026-10-11 single-cell repair and MAC/checksum execution](2026-10-11_single_cell_mac_recovery/README.md) — both declared integer campaigns completed on 2026-10-12: MAC Stage0/K32 pilot and cell K64 deterministic/K128 follow-up. All 28 independent validations passed. Run `./run.sh` from that campaign to repeat the bounded pilot, or `./run.sh validate` for build/gate/smoke checks only. Source, fixtures, per-case results and validation receipts are retained.
 - [2026-10-08 MAC-lane propagation and ABFT decoder safety](2026-10-08_mac_lane_abft_safety/README.md)
 - [Research analysis](2026-10-08_mac_lane_abft_safety/ANALYSIS.md)
@@ -46,6 +47,9 @@ commands. Changes to this file apply to the next experiment invocation.
 The October 11/12 campaign also reads this file, with the proposal's additional
 cap of four concurrent processes and 600 seconds per experiment. Its shared
 build cache avoids source/executable copies for repeated runs.
+
+The October 26 batch reads the same file with its proposals' stricter one-worker
+cap. It executes stages serially and records both configured and actual workers.
 
 ## Execution and evidence
 

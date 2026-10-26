@@ -20,6 +20,32 @@ This file is the handoff between research reasoning and heavy Linux-server execu
 
 ---
 
+## 2026-10-26 daytime execution reconciliation
+
+The user authorized constructing/executing the accumulated experiments and then explicitly selected **latest r3 and common validation**. The table below is the current execution ledger for those slices and supersedes historical nightly `PROPOSED` wording for the listed completed slices only. Original proposal bodies and chronology are preserved. Native feasibility and unexecuted parts are not marked DONE.
+
+[Reproducible launcher / exact scope](2026-10-26_backlog_validation/README.md) · [Reviewed results](2026-10-26_backlog_validation/RESULT_ANALYSIS.md) · [Final run with automatic analysis](2026-10-26_backlog_validation/runs/20261026T161351_619472+0900/RESULT_ANALYSIS.md) · [Manifest](2026-10-26_backlog_validation/runs/20261026T161351_619472+0900/manifest.json)
+
+| EXP | Executed slice / status | Evidence boundary or remaining work |
+|---|---|---|
+| 20261024-01 | **DONE** selected r3 Stage0/Stage1 MODEL; 19,899 logical checks; 5,778 MAC-fault records +27 controls | Native containment/limbs/verifier support/cost OPEN |
+| 20261026-01 | **DONE** Stage0/Stage1 MODEL; 1,282,419 pure-erasure checks; 25,272 faulty policy records +45 controls | Physical diagnosis GIVEN, native routing OPEN |
+| 20261024-02 | **DONE** common-word/transfer MODEL; 13,936 logical +2,112 transfer records; 46 boundaries | Native acceptance/encode/commit/source retention OPEN; opaque N 186 UNAVAILABLE |
+| 20261026-02 | **DONE** declared complete-slot MODEL; 6,174 windows +12 adverse controls | 72 outside-envelope CONTIG wrong accepts retained; actual footprints/cost OPEN |
+| 20261019-01 | **DONE** static StageA/R0; 129,600 method records +78 reused/control records | Optional old chronology/recurrence integration not run |
+| 20261018-01 | **DONE** audit-MAC StageA; 1,116 records; selected freshness/authority gates | Unsafe U false writes 12; safe write 0; full StageB/C/watch not run |
+| 20261013-01 | **DONE** Part B; 24,600 byte-code mutations +5 witnesses; overall native/trace gate **PARTIAL** | Part A native OPEN; Part C NOT EXECUTED, only165/2,055 requested physical traces retained |
+| 20261022-01 | **DONE** scalar Boolean arithmetic subgate336; overall schedule gate **PARTIAL** | Complete G4 S/A/V graph, primitive/source-epoch matrices and native commands not executed |
+| 20261021-01 | **DONE** analytical56 access geometries + selected shared causal gates | Old r2 query/recurrence matrix excluded from this execution |
+| 20261014/17/23 | **EXCLUDED FROM THIS EXECUTION** r2-exclusive large matrices | User selected latest r3/common scope; proposals not falsely marked DONE |
+| 20261008-03 | **DEFERRED** unchanged | FP/T calibration and task-quality work not executed |
+
+All 10 selected software stages passed independent replay. [18 unit tests](2026-10-26_backlog_validation/validation/unit_tests.log) and [UBSAN r3 gate/MAC validation](2026-10-26_backlog_validation/runs/20261026T160502_405648+0900/manifest.json) passed. Repeated runs and paired policy/method records are not independent physical fault samples. Source/reference/verifier/control/retention/correction/publication assumptions and missing native interfaces remain explicit.
+
+Historical October26 reports correctly described their then-missing Explore input. At this execution's main HEAD4296b9b the Explore report is present; historical PARTIAL labels are preserved as chronology, not asserted to describe current file availability. No canonical design/FP/T promotion or remote publication follows from this run.
+
+---
+
 ## Template
 
 ### EXP-YYYYMMDD-NN — Short title
