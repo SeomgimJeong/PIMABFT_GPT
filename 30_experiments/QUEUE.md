@@ -1723,6 +1723,10 @@ Require README.md with approved stages, actual main execution commit, exact comm
 
 - **Status:** PROPOSED
 - **Priority:** HIGH — Stage0 receipt first; Stage1 requires separate daytime approval.
+
+- **2026-10-26 synthesis checkpoint — PARTIAL input coverage:** 2026-10-26 Explore remains absent at reconciled main head36548501684e722d6a512bfac1e92608b67aeeb1. Both current-night Stress and Alternatives reports were read in full. The newly available [PARTIAL Stress report](../10_workspace/nightly/2026-10-26_02_stress_missing_explore_checker_boundary.md) was read in full: its five exact shared-checker controls corroborate the existing outside-q_g<=1 miscorrection/zero-syndrome negative gate, not an inside-premise code failure. The [Alternatives report](../10_workspace/nightly/2026-10-26_03_alternatives_erasure_placement_and_interleaving.md) motivates conditional EXP-20261026-01/02 below; no complete staged comparison is possible without Explore. See [partial summary](../10_workspace/nightly/2026-10-26_04_summary_missing_predecessors_r3_gate.md). This item stays PROPOSED/HIGH; retain Stage0-first review and separate Stage1 approval. No current-night self-review completion, new campaign result, job launch is implied. New EXP-20261026-01/02 are separately PROPOSED, not approvals of this item.
+- **Stage0 verifier-route clarification, 2026-10-26 — analytically checked; implementation still PROPOSED:** for the EXISTING G29/G32 P/M/C profiles with every received augmented word decoded as signed64, define B=2^63 and B_s,a=(sum_i |C_ai|+1)*B. Using first nonzero pivot p of each augmented h_j, bound each constant-times-syndrome direction/projection test by |h_jp|*B_s,k+|h_jk|*B_s,p; bound the corrected candidate by B+B_s,p/|h_jp|. Across these six profiles the conservative required signed widths are at most78 for syndromes/corrected candidates and80 for generic cross-products. Checked signed128 therefore has range for THIS operation route, provided operands widen BEFORE multiply/add/subtract and all checks really use that route. This is not a proof of native128 support, code rank, diagnosis, ownership, nonfinite handling or an arbitrary new G/profile. Tail subsets cannot increase the full-group L1 bounds. A conservative full post-correction H recheck using the updated <=2^77 word envelope needs at most92 signed bits across these profiles, still within128; preserve checked casts for that pass too.
+- **Do not replace that route with a syndrome-quadratic identity in checked128 without a new bound:** for M's identity s0*s2=2*s1²+s0*s1+s0², conservative expression bounds need145/146 signed bits at G29/G32. Even the supported G32 one-error value delta=-2^63 at t16 gives positive s0*s2=529*2^126, requiring137 signed bits. Use the specified constant-times-syndrome tests, or explicitly widen/check an alternative. Add verifier_range_receipt.json to Stage0 receipts, documenting L1 sums, input envelope, every actual intermediate, widening-before-operation and overflow rejection; unimplemented/native paths remain OPEN. These six small range calculations are not an operation/fault campaign or FP/T validation.
 - **Proposed by:** 2026-10-24 04 Synthesis / Experiment Planner.
 - **Decision question:** Does the conic profile's lower peak exact R width retain SECDED/erasure+DED with faultable checks in an implementable complete-owner path, and does it beat positive/modified-centered profiles after packing, weighted verification, limbs and publication costs?
 - **Why now:** D23/D24 select r3 and 13–17+ bit study, superseding older r2 rankings. Tonight establishes a G29 16/16/17 comparison and reaches wrapping/shared-checker escapes. The next information is a declared representation and whole-codeword owner/format receipt, not another ideal r2 simulation.
@@ -1859,3 +1863,98 @@ Advance W only if actual rounded/opaque byte preservation or source release supp
 Run path: 30_experiments/2026-10-24_migration_checkpoint/runs/EXP-20261024-02_common_word_gate/<unique-run-id>/
 
 Require README/config/approved-stage and actual main commit/commands/environment/source+binary hashes/resources/partial counts; frozen_objects_and_layouts.json; field_rank_and_common_word_receipts.json; freeze_encode_transfer_owner_graph.json; mutation_and_transfer_catalogue.csv; common_word_results.csv; group_vs_event_metrics.json; global_policy_controls.json; source_retention_reload_and_rollback_ledger.csv; native_interface_unknowns.md; independent_byte_validator_receipts.json; analysis/figure scripts. Preserve failed/partial artifacts and checksummed references for oversized traces. Future required paths, not completed results.
+
+---
+
+### EXP-20261026-01 — Postdiagnosis cost-directed checksum erasure and role routing
+
+- **Status:** PROPOSED
+- **Priority:** HIGH, CONDITIONAL — after EXP-20261024-01 Stage0; obtain a real owner/routing cost receipt before approving any operation matrix.
+- **Proposed by:** 2026-10-26 04 Synthesis / Experiment Planner, PARTIAL because current-night Explore is absent.
+- **Decision question:** After independently qualified permanent-lane diagnosis, does moving its known erasure to the costliest check beat same-map skip-and-fill or healthy-spare replacement at equal exact e1+DED2 publication obligations?
+- **Why now:** today's Alternatives gives a conditional rejection proof and ideal traffic savings, but routing/packing/transition can erase them; arithmetic coefficient rankings can reverse after diagnosis.
+- **Executor:** user's VS Code Codex @ Linux, after explicit approval of named stages. Nothing executed by this proposal.
+- **Estimated resource/runtime:** implementation/runtime UNKNOWN. Stage0 static receipts <=120s CPU, one worker, <=512MiB aggregate RAM, <=10MiB output; separately approved Stage1 <=600s including validator, one worker, <=1GiB RAM, <=50MiB. Stop/preserve failures and exact partial counts at caps. No automatic launch of dependencies, long/native simulation, device benchmark, RTL or FP/T calibration.
+- **Dependencies:** EXP24-01's exact P/M/C profiles, representable physical formats and complete-owner trace; independent BigInt validator. Physical diagnosis, current mapping/version, protected transition/reset/retention/x/config/reference/verifier and source routing are OPEN until independently supplied. GIVEN fault IDs are mathematical test inputs, never evidence of runtime diagnosis. Missing October26 Explore requires later reconciliation before a full-night verdict.
+- **Related:** [summary](../10_workspace/nightly/2026-10-26_04_summary_missing_predecessors_r3_gate.md), [Alternatives §3](../10_workspace/nightly/2026-10-26_03_alternatives_erasure_placement_and_interleaving.md), [Stress](../10_workspace/nightly/2026-10-26_02_stress_missing_explore_checker_boundary.md).
+
+#### Exact configuration and stages
+
+Stage0 first, with no native execution: import the approved/current EXP24-01 graph and coefficient/format receipt, not its approval state. Use G29 existing32, G32 added35 and G32 pool40; data/check/limb/merge/return owners must be complete. All physical widths and coefficient maps are exactly EXP24-01, including first-subset tails and original correctly encoded R; no re-encoding. Explicitly mark native source relocation, bank/OR/scale/merge/delivery unavailable rather than invent it. Keep prediagnosis three-check SECDED unchanged.
+
+Compare five fixed policy arms at a fresh group boundary:
+1. SAME: omit the diagnosed owner's original augmented coordinate and pure-erasure-fill it; if owner idle, ordinary healthy processing. This is the fair skip-bad-data/check baseline, not eager execution of a known bad result.
+2–4. CHECK0/1/2: assign the retired owner to z_a and omit that execution. Swap its former data/check role to the healthy former z_a owner; no swap when already z_a. If retired owner was idle in this group, leave mapping unchanged and do not invent a saving. Enumerate a=0,1,2; a later chosen a must come from a declared cost model frozen before fault outcomes, not best-case per-injection selection.
+5. SPARE: pool40 only, replace the retired active owner with the lowest-index healthy unassigned complete owner for that group; include source delivery/reset and confirm a usable physical path. Other layouts report N/A, not a fictitious spare.
+
+For check erasure, compute only the two live residuals, require them exactly zero, then optionally fill z_a=(C*y)_a. This fill is tautological and adds no independent residual. No projected unknown-error correction. For SAME use generic span(h_f) pure erasure. No stale partial/retained return from the old map may enter the new group's publication. Consume only current sources. No numerical W/R write.
+
+Stage0 logical tests: for each G29/G32 P/M/C profile and every erased augmented coordinate f, test erased offsets -2/0/+2 (ignored/omitted), healthy outside values, every outside singleton and every outside unordered pair with nonzero amplitudes ±1. Construct valid exact y/z from fixture Z below; require rejection for every outside singleton/pair and healthy reconstruction otherwise. Separately enumerate every retired physical owner, policy arm and group/tail to check live q_g<=1, distinct complete owners, exclusion of retired results and exact source/return association. Count exact enumerated/completed/missing cases; no claim of reproducing the Alternatives report's different 9,012-case sample.
+
+Separately approved Stage1 uses the SAME M65,K4,W8/X8 Z/D/X fixtures, physical source formats and three layouts as EXP24-01:
+Z W=0,x=(1,1,1,1);
+D W[h,k]=((71h+13k+3hk) mod256)-128,x=(1,-2,3,-4);
+X W[h,k]=-128 if h+k even, else127,x=(-128,127,-128,127).
+Groups are 29+29+7 or32+32+1. r3 P/M/C parameters/width eligibility are inherited exactly, no rounding. Data/check outputs signed64 wrap MODEL; healthy verifier/reference use BigInt or the checked generic route with its actual range receipt. No syndrome-quadratic signed128 shortcut.
+
+One diagnosed bad physical owner among all32/35/40 remains fixed across the FULL GEMV, all checks/limbs/merges/resets/transition/fallback. Six separate modes are product-zero, product-sign inversion, accumulator bit0/63 force0/1 after reset and EVERY MAC update including zero products. Retirement must exclude every affected visit; resets do not heal the defect. No final-output/syndrome injection. Use all owners x all6 modes x all3 fixtures x all3 code profiles x the four nonspare arms: 23,112 paired whole-GEMV records; add 2,160 pool40 SPARE records, total25,272. Include 36 clean nonspare and9 clean spare controls (one per code/fixture/policy, canonical retired ID0 but no injected defect). Reuse matching validated EXP24-01 immutable base captures where possible and record provenance; do not count reused episodes as independent new evidence. If runtime cap precludes completion, stop with exact missing cells.
+
+Raw W/R cell corruption, FP8/tolerance, source repair, arbitrary control/selector/diagnosis faults, whole-PU failure and mixed faults are excluded. A stale-map control is a separate out-of-contract boundary test; no new control-fault protection is claimed.
+
+#### Metrics and decisions
+
+Record actual retired ID versus GIVEN f, map epochs, group/tail/policy, all complete owners/captures, manifested q_g, y/z/s/live residuals, candidate/final tuple, wrong publication, correction/CE/DUE and all raw writes (must be zero). Every supported tuple must equal independent exact reference; one wrong accepted supported result, any retired return consumed, invalid overflow acceptance or unapproved canonical write fails the policy implementation.
+
+At M=K4096 also report analytical costs using actual full/tail counts J and J_d: SAME useful rows M-J_d+3J versus check-erasure M+2J; savings [J*b_R,a-J_d*b_W]*K bits only in the bad-data case. A prior check-owner swap saves J*(b_R,a-b_R,b)*K. Resident R capacity stays three rows. Cost actual command/limb counts, general weighted verification, projection/fill, source reads/copies, routing/reset/setup, protected diagnosis/mapping/transition, retention/fallback and final verification. Do not translate command counts into chip area/energy/timing. Expose unavailable trace-derived totals and break-even bounds.
+
+Advance cost-directed check erasure only if exact e1+DED2 tests and real owner/transition receipt pass AND full charged cost is below the cheaper applicable SAME/SPARE comparator at a declared future-GEMV reuse count. Otherwise retain SAME/SPARE or leave native feasibility OPEN. A byte/word tie or transition cost above saved wide-check work changes the ranking even if ideal bits improve. FP/T adoption remains deferred.
+
+#### Required outputs
+
+Run directory: 30_experiments/2026-10-26_erasure_routing/runs/EXP-20261026-01_cost_directed_erasure/<unique-run-id>/
+
+Require README.md, config.json, exact commands/environment/main/source+binary hashes and approved-stage record; profile_and_verifier_range_receipt.json; original_and_transition_owner_graph.json; role_tail_and_erasure_tests.csv; operation_results.csv if approved/executed; independent_validator_receipts.json; group_vs_event_metrics.json; fair_skip_spare_cost_and_break_even.csv; native_interface_unknowns.md; resources_and_partial_counts.json; analysis/figure script. Paths are future output requirements, not completed results.
+
+---
+
+### EXP-20261026-02 — Qualified migration footprints versus codeword interleaving
+
+- **Status:** PROPOSED
+- **Priority:** MEDIUM, CONDITIONAL — obtain the actual complete-symbol transfer catalogue and accepted-object contract before the operation pilot.
+- **Proposed by:** 2026-10-26 04 Synthesis / Experiment Planner; PARTIAL predecessor coverage.
+- **Decision question:** Can ordering the SAME r3 codewords make every group of a qualified migration event recoverable at lower total movement/retention/rollback cost than contiguous placement or extra checkpoint protection?
+- **Why now:** Alternatives enumerates a favorable short contiguous support envelope and an adverse strided example; physical locality, widths and complete-event recovery remain unvalidated.
+- **Executor:** user's VS Code Codex @ Linux, explicit named-stage approval required; not executed tonight.
+- **Estimated resource/runtime:** build/runtime UNKNOWN. Stage0 catalogue/packing/proof receipt <=120s CPU, one worker, <=512MiB RAM, <=10MiB output; separately approved Stage1 exact bounded pilot <=300s including independent validator, same worker/RAM, <=25MiB. Stop with partial/missing cases. No heavy simulation, native device/server run, RTL or FP/T calibration.
+- **Dependencies:** actual source/transfer/destination/verification/publication graph and permitted event supports; protected accepted source/association/verifier/retained rollback path. EXP24-01 complete-word/range receipt where applicable. EXP24-02 accepted-byte object gate is a specification dependency, not approval or assumed executed evidence. Missing current-night Explore still needs reconciliation.
+- **Related:** [summary](../10_workspace/nightly/2026-10-26_04_summary_missing_predecessors_r3_gate.md), [Alternatives §4](../10_workspace/nightly/2026-10-26_03_alternatives_erasure_placement_and_interleaving.md).
+
+#### Exact configuration and fault contract
+
+Stage0 must translate authorized migration sites into complete-symbol event sets including all data/check limbs, partial capture, reconstruction, tails/padding and post-check transport. R coefficient bits are not result-word bits. Record exact slot byte widths and repeated-resource strides. An unqualified contiguous footprint is only a MODEL assumption; missing actual catalogue means feasibility OPEN, not a measured reliability gain. Interleave all checks as well as data; do not change group membership/C/R or regenerate R from destination.
+
+Two paired layouts for D=2/4/8, G8,n11,r3:
+CONTIG slot=11*g+j; INTERLEAVE slot=D*j+g, g=0..D-1,j=0..10 (data j0..7, then z0..2).
+Same valid object, fields and publication obligation. Exact integer reference pilot only: M=8D,K4,W8/X8; P columns h_i=(1,i,i²), i=1..8, H=[C|-I3], original R=CW prepared before exposure. W8, stored exact R signed16 per row (minimal per-row bounds11/14/16 also reported), four signed32 output/check bytes little-endian per slot, all coefficient products/healthy sums exact and checked. Use the Z/D/X fixtures from EXP26-01 with global h=0..M-1 and k=0..3. Every healthy signed32 result must be independently range-checked before encoding. BigInt verifier; no FP/T or native rounded-codeword claim.
+
+Main MODEL migration event: one destination capture-path defect forces bit0=1 in each transferred signed32 word for L consecutive complete slots at a fixed start; begins on first capture, persists for exactly L transfers, then ceases. Source, x, C/R, encoder, destination correction path, retained reference and verifier are healthy/protected. It never modifies W/R or MAC arithmetic. Exhaustively enumerate L=1..D+1 and every noncyclic start0..11D-L for each D, same logical fault operator in each layout. 63/210/756 windows respectively, total1,029 per fixture/layout =6,174 paired-layout event records across three fixtures. Masked writes remain in denominators and distinct from manifested q_g. This is a newly proposed migration MODEL, not an adopted hardware catalogue or a permanent-MAC fault chopped into transient errors.
+
+Separate adverse MODEL controls for D8: slots{0,16}; every slot0,8,...,80 on a persistently reused capture resource; and L=9 (already in matrix). Inject the same bit operator at every listed slot; log actual manifestation, not assumed support. Resource defect in the repeated-owner control remains active for the whole batch and any replay; no healing/independent retry. These controls delimit eligibility and are not a new RowHammer/burst/control-fault claim. L<=D mathematical guarantee applies only when the real complete-symbol footprint meets that envelope.
+
+Decode each group with full three-equation exact radius-one SECDED, one correction per group; any q2 group must reject, q>=3 has no universal rejection guarantee. No oracle f given to recovery. Freeze the full batch until ALL affected groups are correct, all final checks pass and object/source association holds. Multiple group corrections in one event are explicitly this group-local D24 policy; do not silently equate it to a one-correction-global raw outer-code policy.
+
+Fallback is at most ONE full-batch reload from protected retained source followed by fresh FULL verification; if an exposed permanent resource remains on that route, model it again and terminate DUE on failure. Report initial event recovery separately from reload recovery and do not count DUE as corrected. Numerical destination protection, retained-source compare/reload and EXP24-02 extra raw parity remain cost comparators; unequal encoded stream lengths and policies have separate denominators. Rounded/opaque accepted objects require their independently selected byte-preservation contract; do not apply this exact numerical guarantee to merely T-accepted FP tuples.
+
+#### Metrics and decision criteria
+
+Record layout/word+beat map, physical site/start/persistence, active versus manifested sets, q_g for every affected group, all syndromes/candidates/overflows, CE/DUE/miscorrection/wrong publication, whole-event initial/final correctness, reload/rollback state, raw writes (zero), actual exposures and partial counts. Retain every q>=3 wrong acceptance as outside-supported coverage, not suppressed failure. Before-encode corruption, coherent wrong codeword, data-only interleaving and after-last-check damage are separate boundary controls; no universal protection inferred.
+
+Logical success: for the exact qualified B<=D complete-slot envelope, all manifested groups have q<=1 and EVERY event returns the exact original batch; zero supported wrong accepts. Required q2 rejection and strided adverse support must appear when manifested (Z makes bit0 changes visible); any violation fails implementation. Occupancy counts alone are not correction outcomes or physical probabilities.
+
+Decision gate: prefer interleaving only when the ACTUAL permitted event catalogue plus complete packing supports improve whole-event recovery and actual charged cost beats the cheaper contiguous/checkpoint/retained-source solution. Count scatter/gather or materialized transpose (full extra read+write), padding/tails, live result buffers (D*11 words here), syndrome state (3D versus3), source/metadata retention, association/protection, encoder/decoder, final commit and rollback. Native unavailable timing/energy stays UNKNOWN. A strided/persistent catalogue that concentrates errors or a copy/retention cost that consumes the benefit rejects the candidate placement. No fault-rate sample, confidence interval, area/speedup or FP claim.
+
+#### Required outputs
+
+Run directory: 30_experiments/2026-10-26_migration_interleaving/runs/EXP-20261026-02_qualified_footprints/<unique-run-id>/
+
+Require README.md, config.json, exact commands/environment/main/source+binary hashes and approved-stage record; qualified_vs_model_catalogue.csv; complete_slot_and_owner_map.json; frozen_objects_and_range_receipt.json; support_windows.csv; mutation_and_decoder_results.csv; group_vs_event_metrics.json; independent_byte_integer_validator_receipts.json; movement_retention_and_rollback_cost.csv; native_interface_unknowns.md; resources_and_partial_counts.json; analysis/figure script. Future required paths only; no run claimed.
