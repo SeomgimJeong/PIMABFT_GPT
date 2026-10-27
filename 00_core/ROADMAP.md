@@ -1,5 +1,18 @@
 # Research Roadmap
 
+## Current priorities — 2026-10-27 meeting (supersedes conflicting October23 objectives)
+
+[Meeting decisions](../10_workspace/meetings/2026-10-27_pim_pud_decisions.md) · [Detailed research plan and simulator shortlist](../10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). The older sections below are retained for historical rationale. They do **not** authorize current FP validation, PIM postdiagnosis erasure experiments, PuD retry, or the same r=3 baseline for PuD.
+
+1. **PIM architecture gate:** one PU/MAC per bank; propose four lanes/PU and 61 data+3 checks within 64 physical lanes per subchannel. Check LP6 Edge profile commands, 8-even/8-odd set restrictions, simultaneous lane count, W/R placements, multi-command schedule and group-local hard-lane output support `q_g≤1` across the complete GEMV. A physical MAC lane is not identical to one corrupted output symbol. No added dedicated checksum MAC lane. Erasure only a paper comment, no new erasure validation.
+2. **PIM code and correction gate:** exact INT, H=[C|-I3] three-column rank including checker faults; prove SECDED and sweep coefficient/accumulator/syndrome widths and physical storage. Place correction where complete data+checker results can be seen before commit; compare PU-local/shared bank logic, OD-ECC-adjacent path and controller/host under cross-bank access and area constraints.
+3. **PIM performance:** first inspect lightweight existing GEMV PIM simulators, then build minimal LPDDR6 timing + PIM GEMV trace if feasible. Measure cycles/output, sustained GEMV throughput, pipeline overlap, storage/commands, correction latency and area cost. A non-LP6 simulator is a labeled proxy and cannot establish native LP6 throughput.
+4. **PuD reliability:** define one abstract per-MAJ fault p and `F~Binomial(m,p)` as a starting model; independently measure fault propagation to data/check output-symbol support. Search checkpoint interval m and r≥4 (DEC), r≥6 (TEC), stronger r if desired safe rejection; only evaluate checkpoints with valid numeric partial-state syndrome and recoverable inputs.
+5. **PuD hardware/performance:** no retry. Explore bank OD-ECC-adjacent correction implementation with access/writeback proof and logic/route/buffer area. Count extra MAJs, row commands, transfers, verifier latency, and end-to-end throughput in MAJ trace + PuD simulator. Report exact success, conditional correction, DUE, wrong accept separately and set the 99% metric's denominator.
+6. **Common INT sweep:** compare T=0 exact checks with T>0; quantify overflow, threshold missed faults and loss of formal SECDED/DEC/TEC guarantees. Sweep declared high-level p without first assigning physical cell/MAC/operation source shares, while always specifying the per-exposure unit. Keep previous 2026-10-26 MODEL results as historical evidence, not validation of this new design.
+
+**Current status:** record/plan only; simulator selection, physical timing/area and new correctness experiment remain OPEN. GitHub recording does not modify nightly schedule or approve heavy runs.
+
 Use this file for the current ordered research priorities.
 
 ## User-defined protection objectives — PIM versus PuM, 2026-10-23
