@@ -10,6 +10,24 @@ Each entry should include:
 - Status
 - Related files
 
+## 2026-10-27 currently open: PIM 61+3, PuD DEC/TEC and checkpoint correction
+
+[Meeting](../10_workspace/meetings/2026-10-27_pim_pud_decisions.md) · [Worked analysis](../10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). Older sections preserve prior r3/erasure/FP discussion; conflicting prior objectives are superseded.
+
+| Question / status | Why and decisive evidence |
+|---|---|
+| PIM 1PU/bank × 4 lanes, 61+3: single instruction or two bank sets? **OPEN** | LP6 draft Edge 1PU/bank has incomplete details; Mobile LdMAC is even/odd 8-bank set and four-lane example. Need command/register/activation schedule, group placement, actual concurrent lanes and pipeline timing. |
+| Can one hard physical lane affect ≤1 (data or checker) output symbol per group over full GEMV? **OPEN** | Trace lane owners, W/R loads and K reuse; SECDED r3 only protects unknown *single-symbol* error, not arbitrary lane fanout. Check q_g=2 rejection and q_g≥3 miscorrection witnesses. |
+| Where does PIM correction happen? **OPEN** | Complete group 61+3 and checker result access before commit; PU/bank shared output-register stage vs OD-ECC-adjacent vs controller/host; wiring, read/writeback, data bandwidth, throughput and decoder area. OD-ECC correction circuitry is not automatically an ABFT decoder. |
+| How many bits and how much storage? **OPEN** | For signed INT8 and C_i=(1,i,i²), i1..61, R needs minimum signed 14/19/25 bits; then calculate INT4/8 W, x INT8/16, accumulator and H arithmetic, packing and alternatives with proven rank. Compare ideal 3/61 coefficient count, actual bit and allocation overhead. |
+| What is PuD's 99% metric? **OPEN** | Define p per MAJ, workload n, tested p range; report unconditional exact success vs conditional correction given ≥1 injected error, DUE and wrong acceptance. A single MAJ event can damage >1 symbol. |
+| Where can PuD checkpoint a valid syndrome? **OPEN** | Completed numeric partials with aligned W/x prefix and R=CW, live y/z visibility, trusted reference and recoverable state. For a raw MAJ microstep, derive a separate invariant or use a later numeric boundary. Measure extra checker MAJs and errors in checks. |
+| PuD r,m/DEC/TEC tradeoff and correction hardware? **OPEN** | r4 DEC and r6 TEC require rank; r5 DEC+extra1 reject/r7 TEC+extra1 reject are stronger alternatives. Model binomial primitive errors then trace symbol support, checkpoint window length, no-retry DUE, bank-level OD-ECC-adjacent access/writeback/area. |
+| INT T=0 or T>0? **OPEN** | Correct equation with width/overflow/scale model and exact decoder first. Test threshold acceptance, false negatives, algebraic reassociation/quantization, different row coefficients. T>0 loses exact zero-syndrome guarantee unless a separate proof is given. |
+| Which simulators? **OPEN** | Inspect Ramulator2.1 LPDDR6 base + minimal GEMV PIM extension, existing PIMsimulator GEMV or HBM3-PIM as labeled proxies, and MAJ trace + MIMDRAM PuD timing. No native LP6-PIM GEMV or PuD area/throughput number established. |
+
+**Scope exclusions:** no FP validation, erasure campaign, checksum-only extra physical MAC lanes, or PuD retry in the current study. Previous completed MODEL and proposals remain historical; no new scheduler change or run authorization from this text.
+
 ## PIM hard-lane SECDED / erasure+DED and PuM correction objective — 2026-10-23
 
 - **Confirmed study goals:** PIM uses group-local symbol SECDED before trustworthy permanent MAC-lane diagnosis, then e=1 erasure correction plus up to two additional unknown-symbol error detections/rejections. PuM targets higher corrected-event coverage for defined operation/migration errors using smaller logical groups and appropriate intermediate checks. Both study paths retain r=3 logical checksum rows per group and the 13–17+ bit precision search.
