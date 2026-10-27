@@ -13,11 +13,11 @@
 
 | 경로 | 최신 결정 | 필요한 검증 |
 |---|---|---|
-| PIM | 뱅크당 MAC/PU 하나, **61 data + 3 checker** 출력 그룹, 미지 **1심볼 정정·2심볼 탐지/거부** 목표, 추가 checksum 전용 MAC lane 없음. Erasure는 본문 코멘트 수준, 이번 검증에서는 제외. | LP6 Edge의 PU당 lane4와 16-bank 동시 명령은 명세 확정이 아님. grouping/전 GEMV lane 재사용/정정 위치 및 throughput 검증. |
+| PIM | 뱅크당 PU/MAC unit 하나 및 **PU당 MAC lane 4개(사용자 확정)**, **61 data + 3 checker** 출력 그룹, 미지 **1심볼 정정·2심볼 탐지/거부** 목표, 추가 checksum 전용 MAC lane 없음. Erasure는 본문 코멘트 수준, 이번 검증에서는 제외. | LP6 Edge에서 4 lane/PU는 사용자 설계 결정이지 초안의 Edge 규정은 아님. 16-bank 동시 명령은 미확정. grouping/전 GEMV lane 재사용/정정 위치 및 throughput 검증. |
 | PuD | **No retry, correction only**, checksum을 늘려 DEC/TEC를 탐색하고 여러 MAJ 후 중간 검사/복구. 99% 이상 정정 목표, bank-level OD-ECC 근방 correction logic 후보. | MAJ p와 binomial 가정, MAJ fault→오류 심볼 전파, 체크포인트 불변식·state 복원, area 및 성능 추적. 정정 불가 사건은 DUE/실패로 계수. |
 | 공통 | **FP 제외, INT만**. T=0 정확 신드롬과 T>0 정수 허용 threshold 모두 탐색. 물리 원인별 셀/MAC/연산 BER을 나누기 전에 단위를 정의한 high-level p sweep. | checksum·accumulator 폭/overflow, threshold 허용으로 사라지는 exact 보장, 확률 분모와 안전성. |
 
-- **LP6 프로파일 경계:** 제공된 LPDDR6-PIM 2026 초안 §4.1은 Mobile 0.5 PU/bank 및 Edge/Server 1 PU/bank를 구분한다. 4 lanes/PU와 even/odd 8-bank set LdMAC 설명은 Mobile 경로이며 Edge 상세가 TBD다. 16 banks/subchannel × 4 lanes=64 **물리** lane이라는 것은 새 설계 가정이고 64 동시 실행 증거는 아니다.
+- **LP6 프로파일 경계:** 제공된 LPDDR6-PIM 2026 초안 §4.1은 Mobile 0.5 PU/bank 및 Edge/Server 1 PU/bank를 구분한다. 4 lanes/PU와 even/odd 8-bank set LdMAC 설명은 Mobile 경로이며 Edge 상세가 TBD다. 16 banks/subchannel × 4 lanes=64 **물리** lane은 이번 사용자 확정 연구 구성이고, LP6 Edge 초안의 규정이나 64 동시 실행 증거는 아니다.
 - **r=3 PIM 부호의 조건부 보장:** 정확 INT에서 `H=[C|-I_3]`의 임의 3열이 독립일 때 출력 심볼 1개 정정/2개 검출·거부. 하나의 물리 lane 고장이 그룹의 출력값 `q_g>1`개를 손상하면 해당 정정 보장은 성립하지 않는다. `C=(1,i,i²)`, i=1..61, signed INT8에서 정확 R 최소폭은 14/19/25 bits, 실제 packing·K누산 폭 미정.
 - **PuD 수학적 하한:** output/check 심볼 수준 미지 오류 DEC는 r≥4, TEC는 r≥6. m번 독립 MAJ 중 오류수 F는 가정 아래 `Binomial(m,p)`; F와 오염된 출력 심볼 수는 다르다. 99% 목표의 분모·p·workload 범위는 열려 있다.
 - **기존 결과:** [2026-10-26 software MODEL](30_experiments/2026-10-26_backlog_validation/RESULT_ANALYSIS.md)은 이전 r3·erasure 논리 실험 등을 완료했지만 새 61+3 물리 배치, INT threshold, PuD DEC/TEC, native throughput/area의 검증 결과는 없다.
@@ -550,3 +550,8 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - D24/C16: PIM은 영구 MAC lane에 진단 전 symbol SECDED, 독립 진단 후 e=1 erasure 정정+추가 미지 오류 2개 검출·거부를 목표로 명시. e=1+t=1 동시 정정 정책과 혼동하지 않음.
 - PuM은 실제 연산/이동 전파를 따라 그룹당 q_g≤1을 가능한 한 확보하여 전체 정정 성공 사건 비율을 높이는 방향. 이동된 데이터와 checksum 기준의 공통 손상, 중간 상태 복구 및 bit-serial/이동 비용도 검토. 임의 fault catalogue 확정은 아님.
 - R 3개/그룹·13~17 bit 이상 폭 탐색 유지. 이론적 symbol 조건과 실측 FP/PuM 결과를 분리하고, 새 simulation/queue/schedule은 승인·변경하지 않음.
+
+### 2026-10-27 — v0.13 미팅 결정 및 후속 4-lane 확정
+
+- PIM을 Edge/Server 표의 bank당 PU1개와 사용자 지정 PU당 MAC lane4개로 연구한다. 16 banks/subchannel에서 64개 물리 lane, 61+3 그룹을 목표로 한다. Edge의 4-lane 구성은 초안의 확정 명세가 아니며 명령별 동시 동작은 검증 과제다.
+- PIM erasure 검증과 FP를 제외하고, PuD는 retry 없이 DEC/TEC·중간 정정 및 MAJ binomial/전파 모델을 탐색한다. 최신 결정은 문서 첫 절이 우선한다.
