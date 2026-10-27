@@ -20,6 +20,50 @@ This file is the handoff between research reasoning and heavy Linux-server execu
 
 ---
 
+## 2026-10-27 user-approved execution request — current
+
+The user requested detailed immediate GitHub handoff to VS Code GPT. [Start here](2026-10-27_pum_throughput_ber_request/README.md). The three entries below are **APPROVED / NOT RUN**, for staged implementation and bounded execution in VSC. No run was launched by registering them. Existing DONE evidence and EXP-20261027-01 PROPOSED status are preserved; scheduler unchanged.
+
+### EXP-20261027-02 — MIMDRAM+PIEC vs MIMDRAM+C2M protection throughput
+
+- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
+- **Decision question:** On the same MIMDRAM GEMV, what compute/movement/verification/recovery overhead and exact-goodput do PIEC and C2M ECC protection impose?
+- **Scope:** M0 unprotected normalization, MP_t t1/2/3/4, MC_h C2M-ECC-adapted h1/2/3. Same bit-serial arithmetic, geometry and useful W[M,K] workload. Native Johnson-counter comparison and C2M+PIEC excluded.
+- **Config:** INT8 W/x, exact wide checks; tiny M4/8 K16/64, pilot M256K256, selected M1024/4096 K256/4096; banks1/4/16, finite verifier/ECC resources. [Detailed timing/adapter contract](2026-10-27_pum_throughput_ber_request/PUM_THROUGHPUT.md).
+- **Dependencies:** functional primitive interpreter+gem5-CIMD/MIMDRAM feature audit, integer width agreement, C2M RCA+ECC parity lifecycle/replay proof. Proxy/native subgates separated. [VSC stages/resources](2026-10-27_pum_throughput_ber_request/VSC_TASK.md).
+- **Metrics:** p0 overhead, attempts/completed useful ops/exact-goodput, latency, MAJ/AP/AAP/moves/ECC/encode/gather/reset/replay counts/bytes, finite resource utilization.
+- **Success/failure:** exact p0 data, proven adapted ECC semantics, matched functional/timing counts; disclose conservative adaptation and unresolved native features. Do not fabricate performance from old C2M TableI multipliers.
+- **Resources:** CPU jobs≤8/start4, bringup30min/pilot1h/main4h configurable caps per spec; actual expected runtime UNKNOWN until pilot. No GPU or scheduling needed.
+- **Outputs:** `30_experiments/runs/EXP-20261027-02_pum_throughput/<timestamp>/`: manifest, configs/hashes, reproduction/proof, timing/operation CSV, figures, RESULT_ANALYSIS, LIMITATIONS.
+
+### EXP-20261027-03 — PuM SEC/DEC/TEC/QEC binomial and BER sweep
+
+- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
+- **Decision question:** How do t1/2/3/4 strength and numeric checkpoint spacing change actual correctable PuM events, whole-GEMV success and exact-goodput under declared MAJ-bit BER?
+- **Mandatory:** SEC/DEC/TEC/QEC with minimum r2/4/6/8 candidates, optional extra-reject r3/5/7/9. Verify H=[C|-I] and actual decoder including checksum faults; PIEC no retry. QEC is mandatory even if large-G native timing remains partial.
+- **Config:** tinyG4/8K16/64 then pilotG16K64/256 and selectedG32/64K4096; m4/16/64/256/final as feasible; T0 primary, T>0 separate. [BER protocol](2026-10-27_pum_throughput_ber_request/BER_PROTOCOL.md).
+- **Fault/sampling:** one MAJ active-bitline result opportunity per p, actual F→Qdata/Qcheck→decoder; same p grid across arms based on M0 N_ref. fixed-F f0..10 initial, tail≤1e-4 adaptive or directMC; whole C2M replay/fault-dependent paths directMC; pilot1000 trials/f split across3seeds, expand by weighted CI and budget.
+- **Metrics:** whole-GEMV exact accepted, conditional data correction/codeword restoration/checksum-only, masking, DUE/SDC/miscorrection, F→Q, tail/95%CI; conditional correction not equated to exact_accepted.
+- **Success/failure:** all t verified tiny; no arithmetic overflow or oracle Q≤t decoder; fixed-N reweight validated against MC; 99% claim requires lowerCI≥.99 with tail accounting, otherwise report measured limit/partial.
+- **Resources:** CPU; adaptive bounded stages per VSC task. QEC >64bit and scalable decoder are explicit gates.
+- **Outputs:** `30_experiments/runs/EXP-20261027-03_pum_sec_to_qec_ber/<timestamp>/`: code proof, manifests, propagation/strata/reweighted/directMC/CI CSV, figures, analysis/limits.
+
+### EXP-20261027-04 — PIM61+3 simulator-independent binomial and BER
+
+- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
+- **Decision question:** In the target 61+3 integer GEMV mapping, how do declared accumulator/storage bit errors and a persistent physical lane propagate into group symbols and actual SECDED outcomes?
+- **Scope:** functional integer engine only. **PIM simulator selection/installation and native throughput deferred**. Keep 16banks×1PU/bank×4lanes, G61r3; no extra dedicated checksum MAC lanes, no erasure/FP. Concurrent64lane execution is unproven.
+- **Config:** K64/256/4096, M61/122/244/4096, actual ownership/limb visits, exact H/widths, data/check faults. PanelA iid MAC accumulator-result bit; PanelB persistent lane0..63 over full GEMV; PanelC stored W/R bit/window persistent until rewrite. Separate units and denominators.
+- **Sampling/metrics:** fixed-N binomial+MC crosscheck where valid; persistent lane separate no binomial p. Report q_g, whole exact success, conditional correction, masking, DUE/SDC/miscorrection, CI/tail. [Full protocol](2026-10-27_pum_throughput_ber_request/BER_PROTOCOL.md).
+- **Success/failure:** p0 exact and data/check symbol tests, actual hard-lane support tracked; no assumption q_g≤1; ideal wide-check and unverified physical mapping explicitly MODEL. No LP6/HBM throughput claim.
+- **Resources:** CPU stages per VSC task; no native PIM simulator dependency.
+- **Outputs:** `30_experiments/runs/EXP-20261027-04_pim_binomial_ber/<timestamp>/`: manifest/mapping, code proof, BER/strata/CI, hard-lane support, plots, analysis/limits.
+
+---
+
 ## 2026-10-26 daytime execution reconciliation
 
 The user authorized constructing/executing the accumulated experiments and then explicitly selected **latest r3 and common validation**. The table below is the current execution ledger for those slices and supersedes historical nightly `PROPOSED` wording for the listed completed slices only. Original proposal bodies and chronology are preserved. Native feasibility and unexecuted parts are not marked DONE.
@@ -2078,3 +2122,4 @@ Advance S only if individually compatible paths/source authority and full valida
 Run directory: 30_experiments/2026-10-27_first_diagnosis/runs/EXP-20261027-01_compatible_replay/<unique-run-id>/
 
 Require README.md; config.json with approved-stage/main commit and exact commands/environment/source+binary/input hashes; compatibility_graph_and_source_basis.json; p0_p1_query_witnesses_or_infeasibility.json; complete_owner_limb_return_graph.json; source_window_authority_receipt.json; profile_and_verifier_ranges.json; raw_A_B_or_scan_reference_and_diagnosis.csv; transition_and_boundary_controls.csv; independent_validator_receipts.json; attribution_vs_publication_metrics.json; first_diagnosis_steady_cost_and_break_even.csv; native_unknowns.md; resource_enforcement_and_partial_counts.json; analysis/figure scripts. Large captures may use checksummed external references. Future paths only, no execution/results claimed.
+

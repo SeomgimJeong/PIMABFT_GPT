@@ -1,0 +1,147 @@
+{
+  "schema_version": "experiment-request-v1",
+  "status": "APPROVED_NOT_RUN",
+  "native_simulator_config": false,
+  "user_request_date": "2026-10-27_KST",
+  "arithmetic": {
+    "W": "signed_INT8",
+    "x": "signed_INT8",
+    "reference": "arbitrary_precision_integer",
+    "overflow": "forbid_and_assert",
+    "primary_T": 0,
+    "optional_T": [
+      1,
+      2,
+      4
+    ]
+  },
+  "constraints": {
+    "C2M_plus_PIEC": false,
+    "native_C2M_counting_comparison": false,
+    "new_PIM_simulator_selection": false,
+    "PIM_throughput": false,
+    "PuM_PIEC_retry": false,
+    "PIM_erasure": false,
+    "FP": false
+  },
+  "seeds": [
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031
+  ],
+  "experiment_id": "EXP-20261027-04",
+  "architecture_target": {
+    "memory": "LP6_research_configuration",
+    "banks_per_subchannel": 16,
+    "PU_per_bank": 1,
+    "lanes_per_PU": 4,
+    "physical_lanes": 64,
+    "concurrent_command_lanes": null
+  },
+  "engine": "simulator_independent_exact_integer_MAC_model",
+  "simulator_selection": "DEFERRED_BY_USER",
+  "code": {
+    "G": 61,
+    "r": 3,
+    "target": "SECDED_one_unknown_symbol_correction_two_symbol_reject",
+    "C": null,
+    "H_three_column_independence_required": true,
+    "extra_checksum_dedicated_MAC_lanes": false
+  },
+  "workloads": {
+    "M_progression": [
+      61,
+      122,
+      244,
+      4096
+    ],
+    "K_progression": [
+      64,
+      256,
+      4096
+    ],
+    "record_padding": true
+  },
+  "campaigns": [
+    {
+      "name": "accumulator_iid",
+      "unit": "one_accumulator_result_bit_after_one_physical_lane_MAC_update",
+      "scope": "data_and_checksum",
+      "N": "sum_real_update_widths",
+      "method": "fixed_F_then_direct_MC_crosscheck"
+    },
+    {
+      "name": "persistent_lane",
+      "unit": "one_fixed_physical_lane_for_whole_GEMV",
+      "lane_ids": "0..63",
+      "modes": [
+        "product_stuck0",
+        "product_sign_inversion",
+        "accumulator_selected_bit_stuck0",
+        "accumulator_selected_bit_stuck1"
+      ],
+      "iid_binomial": false,
+      "p": null,
+      "all_data_checksum_visits_required": true
+    },
+    {
+      "name": "storage_iid",
+      "unit": "one_stored_W_or_R_bit_per_declared_window",
+      "persist_until_rewrite": true,
+      "xor_flip_is_not_native_VRT_model": true
+    }
+  ],
+  "sampling": {
+    "fixed_N_only": "uniform_f_distinct_sites_without_replacement",
+    "initial_f": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "pilot_trials_per_f_total_across_seeds": 1000,
+    "tail_mass_target": 0.0001,
+    "success_CI_halfwidth_target": 0.002,
+    "target_99pct": "one_sided_95pct_lower_bound_ge_0.99_including_tail",
+    "adaptive_recovery_and_full_C2M_retry": "direct_Monte_Carlo",
+    "crosscheck_p_count": 3
+  },
+  "p_grid": {
+    "separate_by_fault_unit": true,
+    "basis": "unprotected_reference_N_of_same_model",
+    "lambda_ref": [
+      0.001,
+      0.01,
+      0.1,
+      0.3,
+      1,
+      3,
+      10
+    ],
+    "include_zero": true
+  },
+  "recovery": "first_attempt_correction_or_reject_DUE_downstream_recovery_out_of_scope",
+  "mapping_labels": [
+    "MODEL_unverified_physical_mapping",
+    "IDEAL_WIDE_CHECK_until_real_limb_schedule"
+  ],
+  "must_record": [
+    "lane_group_output_K_limb_owner",
+    "Qdata_Qcheck_per_group",
+    "whole_GEMV_exact_accepted",
+    "conditional_correction",
+    "SDC_miscorrection_DUE",
+    "masking",
+    "CI_and_tail"
+  ],
+  "native_timing_results_allowed": false
+}

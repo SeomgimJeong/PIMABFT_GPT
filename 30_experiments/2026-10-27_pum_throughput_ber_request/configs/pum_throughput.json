@@ -1,0 +1,157 @@
+{
+  "schema_version": "experiment-request-v1",
+  "status": "APPROVED_NOT_RUN",
+  "native_simulator_config": false,
+  "user_request_date": "2026-10-27_KST",
+  "arithmetic": {
+    "W": "signed_INT8",
+    "x": "signed_INT8",
+    "reference": "arbitrary_precision_integer",
+    "overflow": "forbid_and_assert",
+    "primary_T": 0,
+    "optional_T": [
+      1,
+      2,
+      4
+    ]
+  },
+  "constraints": {
+    "C2M_plus_PIEC": false,
+    "native_C2M_counting_comparison": false,
+    "new_PIM_simulator_selection": false,
+    "PIM_throughput": false,
+    "PuM_PIEC_retry": false,
+    "PIM_erasure": false,
+    "FP": false
+  },
+  "seeds": [
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031
+  ],
+  "experiment_id": "EXP-20261027-02",
+  "architecture": "MIMDRAM_common_geometry",
+  "backend": {
+    "candidate": "tud-ccc/gem5-CIMD",
+    "commit": "754789f1062b4d1c4d7c51da14a06c8f6175cb0a",
+    "requires_shadow_primitive_interpreter": true,
+    "requires_MIMDRAM_MAT_feature_audit": true,
+    "unimplemented_native_features_result_label": "PuD_PROXY"
+  },
+  "arms": [
+    "MIMDRAM_unprotected",
+    "MIMDRAM_PIEC_SEC",
+    "MIMDRAM_PIEC_DEC",
+    "MIMDRAM_PIEC_TEC",
+    "MIMDRAM_PIEC_QEC",
+    "MIMDRAM_C2M_ECC_adapted"
+  ],
+  "PIEC": {
+    "t": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "r_primary": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "r_optional_extra_reject": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "G": [
+      16,
+      32,
+      64
+    ],
+    "m": [
+      16,
+      64,
+      256,
+      "final_only"
+    ],
+    "checksum_C": null,
+    "checksum_widths": "derive_from_actual_C_K_arithmetic",
+    "recovery": "correction_only_no_retry"
+  },
+  "C2M_adaptation": {
+    "arithmetic": "same_MIMDRAM_bitserial_NOT_Johnson_counter",
+    "source_path": "paper_Section_VII_and_RCA_ECC_Section_VIII_C_Fig17",
+    "FR_repetitions_per_macro": [
+      1,
+      2,
+      3
+    ],
+    "max_retries_default": 3,
+    "max_retries_sensitivity": [
+      0,
+      1,
+      7
+    ],
+    "retry_count_excludes_first_attempt": true,
+    "ECC_candidate": "extended_Hamming",
+    "payload_bits_candidate": 128,
+    "actual_parity_bits": "derive_from_code",
+    "parity_lifecycle_proof_required": true,
+    "conservative_reencode_adapter_allowed": true,
+    "conservative_adapter_is_not_optimal_C2M_cost": true
+  },
+  "workload": {
+    "pilot": {
+      "M": 256,
+      "K": 256,
+      "G": 16,
+      "banks": 1
+    },
+    "selective_main_M": [
+      1024,
+      4096
+    ],
+    "selective_main_K": [
+      256,
+      4096
+    ],
+    "banks": [
+      1,
+      4,
+      16
+    ],
+    "run_full_cartesian": false
+  },
+  "resource_model": {
+    "bank_verifier_or_ECC_ports": 1,
+    "buffer_groups": [
+      2,
+      8
+    ],
+    "service_time_fraction_of_baseline_segment": [
+      0,
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1
+    ],
+    "zero_service_time_label": "latency_lower_bound_throughput_upper_bound"
+  },
+  "metrics": [
+    "p0_overhead",
+    "attempted_GEMVs_per_second",
+    "completed_useful_operations_per_second",
+    "exact_goodput",
+    "latency_mean_p95_p99",
+    "MAJ_AP_AAP_ACT_PRE_LC_GB_counts",
+    "ECC_checks_encodes",
+    "gather_writeback_bytes",
+    "checkpoint_restore_replay",
+    "buffer_occupancy"
+  ]
+}

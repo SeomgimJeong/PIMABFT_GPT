@@ -2,13 +2,23 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-27 (Asia/Seoul; user-provided PIM/PuD meeting directions and simulator candidates). October26 software MODEL campaign is complete, but new 61+3 mapping, PuD DEC/TEC, LP6 throughput and area are unverified. No scheduler changes or new run recorded.
+**Last checked:** 2026-10-27 (Asia/Seoul; user-requested MIMDRAM protection comparison and PuM SEC–QEC/PIM BER execution handoff). New requests are APPROVED for VSC implementation/staged experiments, NOT RUN here. October26 MODEL results remain historical evidence. No schedule change.
 
 ## GitHub write authorization
 
 Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update, October22 intermediate-stage checksum reuse and the latest October22 global single-lane/full-GEMV-reuse/dimension analysis, October23 PDF/GitHub explanation, 30+2/32+2 comparison, the 32+8 per-PU checker-lane comparison, and the October23 checksum-precision/partial-verification discussion, followed by the explicit October23 decision to study three independent checksum rows per group and 13–17+ bit precision in PIM/PuM, and the subsequent user-approved GitHub record of separate PIM hard-lane and PuM operation/migration correction goals.
 
-## Active research question — October27, current over older sections
+## Latest user execution request — read first (2026-10-27)
+
+[Entry point](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) · [Throughput](../30_experiments/2026-10-27_pum_throughput_ber_request/PUM_THROUGHPUT.md) · [BER protocol](../30_experiments/2026-10-27_pum_throughput_ber_request/BER_PROTOCOL.md) · [VSC task](../30_experiments/2026-10-27_pum_throughput_ber_request/VSC_TASK.md) · [QUEUE](../30_experiments/QUEUE.md).
+
+- **EXP-20261027-02 — APPROVED / NOT RUN:** same MIMDRAM arithmetic/geometry, PIEC protection vs C2M ECC protection adaptation. Reproduce C2M RCA+ECC logic, FR/parity lifecycle and actual replay costs. No native Johnson-counter comparison; C2M+PIEC excluded. p0 throughput first, then error-dependent exact-goodput.
+- **EXP-20261027-03 — APPROVED / NOT RUN:** PuM SEC/DEC/TEC/QEC, t1/2/3/4 and minimum r2/4/6/8 candidates; exact INT, data/check faults, valid numeric checkpoints, no PIEC retry. Fixed-F propagation and binomial reweight only on fixed N; dynamic recovery directMC. Tail/CI and whole-GEMV metrics required.
+- **EXP-20261027-04 — APPROVED / NOT RUN:** PIM61+3 simulator-independent functional probability engine, accumulator/storage BER and full-GEMV persistent single-lane support. **PIM simulator selection/installation and native PIM throughput deferred by user.**
+
+User explicitly requested immediate GitHub experiment registration for VSC GPT. This supersedes conflicting old simulator-selection/prior-native/DEC-TEC-only instructions and is not a run result. No erasure/FP/C2M+PIEC/scheduler work added. Old EXP-20261027-01 remains PROPOSED and is not promoted by this request. The old ZIP is superseded by unpacked source/specs in the entry point; do not execute its conflicting scopes.
+
+## Meeting snapshot — October27 before the latest follow-up (historical where conflicting)
 
 The user explicitly authorized this October27 GitHub update. [Meeting decision ledger](meetings/2026-10-27_pim_pud_decisions.md) · [Math, architecture and simulator plan](active/2026-10-27_pim61_pud_maj_research_plan.md). **Read these before October23 or earlier proposals.** The previous group r3-erasure+DED, PuD retry and FP/13–17-bit baseline are superseded as current objectives; preserve their results as past evidence.
 
@@ -103,6 +113,8 @@ Keep the in-scope implications—independent reference preparation, shared-input
 
 ## Next priorities and open decisions
 
+**Latest execution priorities are EXP-20261027-02/03/04 above. The following list is an older snapshot, not authority to restart deferred PIM simulator/erasure/FP work.**
+
 1. Start with the **PIM prediagnosis SECDED / postdiagnosis erasure+DED and PuM corrected-event** objectives, the **r=3 baseline and 13–17+ bit goal** in the updated October23 checksum-precision note. Treat the 30+2 versus added-hardware 32+2/32+8 appendix in [the October23 step-by-step/source-backed clarification](active/2026-10-23_lane_reuse_explained_and_sources.md) and [the October22 single-lane/full-GEMV analysis](active/2026-10-22_single_lane_gemv_reuse.md): record N/P/A, M/K, actual data/check/partial ownership and every visit of the same faulty physical lane. Compare whole-M checking with repeated independent small groups; do not claim two global checks cover arbitrary output reuse.
 2. For each actual r=3 group and coefficient code, compare b_R=13–17 and >=18 (mixed widths where useful), with independent checks of accumulator/syndrome range, physical PIM access and PuM bit-serial/bit-plane cost; do not reinterpret the historical r=2 budget tables as r=3. Separate repeated accumulation into the SAME output from reuse for DIFFERENT outputs. Track K-dependent work, R coefficient storage and output/accumulator range without multiplying final-error coordinates by K. Recalculate support if K is spatially split or reductions change owners.
 3. Re-evaluate physical r=3 options (29+3 reserve, 32+3 add, time-share, and 32+8 with three independent equations where feasible) against bank/layout/commands/scales; retain LP6 30+2/32+2 and 32+8 local1/pair2/global8/pool2 as labeled historical comparisons. Keep HBM inner-product versus output-per-SIMD-lane reference. Count added hardware/area and delivery path, widened checks/limbs/reconstruction, first diagnosis, metadata, copies, movement, comparisons and recovery. Scalar checksum count is not total physical storage or performance.
@@ -117,3 +129,4 @@ Do not launch deferred threshold/quality calibration or any unapproved heavy job
 The intended research passes remain Explore / Falsify / Alternatives / Synthesis. The user asked for this priority to be recorded in GitHub instead of creating a separate automation. Existing nightly schedules were not changed or verified as active; do not create a replacement schedule from this handoff. The earlier save/recovery and scheduler uncertainty are recorded in [the October 8 audit](active/2026-10-08_repository_audit.md); successful documentation saving alone does not establish scheduler activation.
 
 Historical reports and completed experiment artifacts remain evidence for their original stated models, even where the current primary scope is narrower.
+

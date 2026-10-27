@@ -1,5 +1,9 @@
 # Research Roadmap
 
+## Latest follow-up — approved VSC experiments (2026-10-27)
+
+[Execution entry](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) and [QUEUE](../30_experiments/QUEUE.md) are current. The user selected **MIMDRAM+PIEC vs MIMDRAM+C2M ECC protection on the same MIMDRAM arithmetic**, excluding C2M+PIEC/native counting comparison. PuM probability must cover **SEC/DEC/TEC/QEC** (t1/2/3/4; minimum r2/4/6/8 candidates, proof required). Implement p0 throughput then primitive probability/goodput. PIM simulator selection and native timing are deferred; first implement simulator-independent PIM61+3 binomial/BER and persistent-lane propagation. EXP-20261027-02/03/04 are **APPROVED / NOT RUN**. No schedule change. Older priorities below are historical where conflicting.
+
 ## Current priorities — 2026-10-27 meeting (supersedes conflicting October23 objectives)
 
 [Meeting decisions](../10_workspace/meetings/2026-10-27_pim_pud_decisions.md) · [Detailed research plan and simulator shortlist](../10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). The older sections below are retained for historical rationale. They do **not** authorize current FP validation, PIM postdiagnosis erasure experiments, PuD retry, or the same r=3 baseline for PuD.
@@ -80,3 +84,4 @@ See [the active discussion](../10_workspace/active/2026-10-08_static_threshold_r
 The later threshold study should evaluate actual weight tensors with representative activation conditions to choose shared versus tensor/operator-specific profiles. Include model/weight/quantization/configuration validity.
 
 The user discussed host-selected static T delivery. Compare fairly with host-generated/cached-weight V-ABFT where input availability permits it; separate host computation, transfer, DRAM verification and recovery. Protocol and measured benefit remain open. This extends deferred EXP-20261008-03 and does not approve a simulator run.
+

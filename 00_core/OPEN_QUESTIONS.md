@@ -1,5 +1,9 @@
 # Open Questions
 
+## Latest execution questions — 2026-10-27 follow-up
+
+[Approved VSC request](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) supersedes conflicting simulator-selection/native-C2M/DEC-TEC-only entries below. Questions now are: (1) how to port C2M RCA+ECC parity lifecycle and replay to the same MIMDRAM without uncounted encoding/copy costs; (2) actual PIEC SEC/DEC/TEC/QEC code widths/decoder/correctable event rates and checkpoint tradeoff; (3) same-base p0 and BER-dependent throughput/goodput; (4) PIM61+3 functional F→Q and hard-lane support, **without choosing a PIM simulator yet**. All are implementation/measurement questions, not proven capabilities. EXP-20261027-02/03/04 APPROVED, NOT RUN. PIEC PuM no retry/INT and PIM no erasure remain.
+
 Track unresolved design and evaluation questions here.
 
 Each entry should include:
@@ -132,3 +136,4 @@ Each entry should include:
 - **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
 - **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
 - **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
+

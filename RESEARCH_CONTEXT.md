@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-27 (Asia/Seoul; 미팅 결정: PIM 61+3, PuD DEC/TEC·중간 정정, INT only)
-- **Version:** 0.13
+- **Last updated:** 2026-10-27 (Asia/Seoul; MIMDRAM 보호 비교 및 PuM SEC–QEC / PIM BER 실험 요청)
+- **Version:** 0.14
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -9,20 +9,22 @@
 
 ## 0. Read First — 2026-10-27 현재 범위
 
+**최신 후속 사용자 지시 — 실험 요청 등록:** [VSC 실행 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md), [QUEUE](30_experiments/QUEUE.md). PuM throughput은 **같은 MIMDRAM에서 PIEC 대 C2M의 ECC 보호 이식**을 비교한다. **C2M+PIEC와 native C2M counting-system 비교는 이번 범위에서 제외**한다. PuM 확률 실험은 **SEC/DEC/TEC/QEC(t=1/2/3/4; 최소 r=2/4/6/8 후보)**를 모두 포함한다. PIM simulator 선정·native timing은 보류하고 **PIM61+3 기능 모델의 binomial/BER와 persistent-lane 전파**를 먼저 구현한다. 사용자가 GitHub에 VSC용 상세 실험 요청을 올리라고 명시하여 **EXP-20261027-02/03/04는 APPROVED, 실행 전**이다. 이 등록은 결과나 native feasibility의 검증이 아니며 schedule을 바꾸지 않는다. 아래 10월27일 미팅 기록과 충돌하면 이 후속 지시가 우선한다.
+
 **최신 사용자 전달 미팅 결정:** [미팅 기록](10_workspace/meetings/2026-10-27_pim_pud_decisions.md), [수식·방법 및 후속 계획](10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). 이 섹션은 이전 날짜의 상충되는 FP, erasure, PuM retry 및 공통 r=3 제안을 대체한다. 아래 오래된 절의 결정/실험은 역사적 분석으로 보존했으며 현행 구현 지시가 아니다.
 
 | 경로 | 최신 결정 | 필요한 검증 |
 |---|---|---|
 | PIM | 뱅크당 PU/MAC unit 하나 및 **PU당 MAC lane 4개(사용자 확정)**, **61 data + 3 checker** 출력 그룹, 미지 **1심볼 정정·2심볼 탐지/거부** 목표, 추가 checksum 전용 MAC lane 없음. Erasure는 본문 코멘트 수준, 이번 검증에서는 제외. | LP6 Edge에서 4 lane/PU는 사용자 설계 결정이지 초안의 Edge 규정은 아님. 16-bank 동시 명령은 미확정. grouping/전 GEMV lane 재사용/정정 위치 및 throughput 검증. |
-| PuD | **No retry, correction only**, checksum을 늘려 DEC/TEC를 탐색하고 여러 MAJ 후 중간 검사/복구. 99% 이상 정정 목표, bank-level OD-ECC 근방 correction logic 후보. | MAJ p와 binomial 가정, MAJ fault→오류 심볼 전파, 체크포인트 불변식·state 복원, area 및 성능 추적. 정정 불가 사건은 DUE/실패로 계수. |
+| PuD | **No retry, correction only**, checksum을 늘려 SEC/DEC/TEC/QEC를 탐색하고 여러 MAJ 후 중간 검사/복구. 99% 이상 정정 목표, bank-level OD-ECC 근방 correction logic 후보. | MAJ p와 binomial 가정, MAJ fault→오류 심볼 전파, 체크포인트 불변식·state 복원, area 및 성능 추적. 정정 불가 사건은 DUE/실패로 계수. |
 | 공통 | **FP 제외, INT만**. T=0 정확 신드롬과 T>0 정수 허용 threshold 모두 탐색. 물리 원인별 셀/MAC/연산 BER을 나누기 전에 단위를 정의한 high-level p sweep. | checksum·accumulator 폭/overflow, threshold 허용으로 사라지는 exact 보장, 확률 분모와 안전성. |
 
 - **LP6 프로파일 경계:** 제공된 LPDDR6-PIM 2026 초안 §4.1은 Mobile 0.5 PU/bank 및 Edge/Server 1 PU/bank를 구분한다. 4 lanes/PU와 even/odd 8-bank set LdMAC 설명은 Mobile 경로이며 Edge 상세가 TBD다. 16 banks/subchannel × 4 lanes=64 **물리** lane은 이번 사용자 확정 연구 구성이고, LP6 Edge 초안의 규정이나 64 동시 실행 증거는 아니다.
 - **r=3 PIM 부호의 조건부 보장:** 정확 INT에서 `H=[C|-I_3]`의 임의 3열이 독립일 때 출력 심볼 1개 정정/2개 검출·거부. 하나의 물리 lane 고장이 그룹의 출력값 `q_g>1`개를 손상하면 해당 정정 보장은 성립하지 않는다. `C=(1,i,i²)`, i=1..61, signed INT8에서 정확 R 최소폭은 14/19/25 bits, 실제 packing·K누산 폭 미정.
-- **PuD 수학적 하한:** output/check 심볼 수준 미지 오류 DEC는 r≥4, TEC는 r≥6. m번 독립 MAJ 중 오류수 F는 가정 아래 `Binomial(m,p)`; F와 오염된 출력 심볼 수는 다르다. 99% 목표의 분모·p·workload 범위는 열려 있다.
+- **PuD 수학적 하한:** output/check 심볼 수준 미지 오류 SEC/DEC/TEC/QEC는 각각 r≥2/4/6/8. m번 독립 MAJ 중 오류수 F는 가정 아래 `Binomial(m,p)`; F와 오염된 출력 심볼 수는 다르다. 99% 목표의 분모·p·workload 범위는 열려 있다.
 - **기존 결과:** [2026-10-26 software MODEL](30_experiments/2026-10-26_backlog_validation/RESULT_ANALYSIS.md)은 이전 r3·erasure 논리 실험 등을 완료했지만 새 61+3 물리 배치, INT threshold, PuD DEC/TEC, native throughput/area의 검증 결과는 없다.
 - **범위:** 이전 W/R single-bit·MAC fault 정성 분석과 full-GEMV 한 hard lane 시나리오는 참고 기반이다. 이번 probability sweep은 셀/MAC/MAJ 별 원인 분해를 먼저 요구하지 않는다. 공유 activation/checker fault 및 수치 계산 오류는 명확한 모델 경계가 필요하다.
-- **문서/승인:** 이 미팅 기록은 연구 계획과 GitHub 반영 요청의 승인이다. 새로운 simulator 실행·스케줄 변경 승인은 아니다. 과거 보고서/queue 완료 증거는 보존한다.
+- **문서/승인:** 앞선 미팅 기록은 계획 등록이었다. 최신 후속 요청은 EXP-20261027-02/03/04의 VSC 구현·단계별 실험 인계를 명시한다. 현재 ChatGPT에서는 실험을 실행하지 않았고 schedule 변경은 승인·실행하지 않았다. 과거 결과는 보존한다.
 
 ## 1. 이 문서를 읽고 갱신하는 규칙
 
@@ -97,8 +99,10 @@
 | D22 | 2026-10-23 | PU8개 각각에 checker MAC lane1개를 추가하는 물리32 data+8 checksum lane 구성도30+2·32+2와 함께 비교해 GitHub에 기록한다. 여덟 물리 checker가 곧 그룹당 여덟 독립 검사식을 뜻하지 않으며 local/paired/global/pool 매핑·정정 능력과 비용은 검증 전 후보로 둔다. | C14 |
 | D23 | 2026-10-23 | 이후 PIM/PuM ABFT 연구 기준을 **보호 그룹당 독립 checksum row 3개(r=3)**로 정한다. 저장 checksum 계수 bit 폭 13·14·15·16·17 및 그 이상을 비교해 적절한 구성을 찾는다. Row별 다른 폭은 검토 후보이고, 이전 r=2 물리 안들은 비교 자료로 남기되 r=3의 물리 배치, 실제 폭/포맷, 계수/rank, FP threshold 검증 및 보장은 미정이다. 이번 요청은 GitHub 기록이며 실험 실행 승인이나 예약 변경이 아니다. | C15 |
 | D24 | 2026-10-23 | PIM 목표는 영구 MAC lane hard error의 그룹별 **진단 전 symbol SECDED → 독립 진단 후 erasure 1개 정정 + 추가 2개 미지 symbol 검출·거부(DED)**. PuM 목표는 연산·migration fault의 그룹별 전파를 줄여 **정정 가능한 사건 비율 최대화**. D23의 r=3 기준에 따른 조건부 연구 목표이며 PIM의 e=1/q_g≤1·PuM의 q_g≤1/참조 독립성을 검증한다. 실제 fault catalogue·FP/native 보장·실험 실행은 확정하지 않고 GitHub 기록만 승인했다. | C16 |
+| D25 | 2026-10-27 | PuM throughput을 **MIMDRAM+PIEC vs MIMDRAM+C2M(ECC 보호 이식)**으로 비교하고 C2M+PIEC를 제외한다. PuM 확률은 SEC/DEC/TEC/QEC 모두, PIM은 simulator 선정을 보류한 61+3 binomial/BER 기능 실험을 요청한다. VSC GPT가 구현·실험할 수 있도록 상세 요청을 GitHub에 바로 저장하도록 승인. EXP-20261027-02/03/04의 연구 질문·실행 인계이며 최종 코드/수치 결과나 native feasibility 검증을 뜻하지 않는다. | [VSC 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md) |
 
-checksum **r=3 연구 기준과 PIM/PuM별 보호 목표 D24는 CONFIRMED**다. r=4 및 r=3의 물리 배치, SIMDRAM/MIMDRAM, 정수 기반 첫 실험, 구체적 tile 크기와 최적 폭은 **PROPOSED/OPEN**이다. 두-check 방안은 이전 비교안이다.
+
+위 D00–D24의 상충되는 과거 기준은 최신 §0·D25가 우선한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
 
 ## 4. Current Design — 적용 경로와 기준 아키텍처
 
@@ -555,3 +559,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 
 - PIM을 Edge/Server 표의 bank당 PU1개와 사용자 지정 PU당 MAC lane4개로 연구한다. 16 banks/subchannel에서 64개 물리 lane, 61+3 그룹을 목표로 한다. Edge의 4-lane 구성은 초안의 확정 명세가 아니며 명령별 동시 동작은 검증 과제다.
 - PIM erasure 검증과 FP를 제외하고, PuD는 retry 없이 DEC/TEC·중간 정정 및 MAJ binomial/전파 모델을 탐색한다. 최신 결정은 문서 첫 절이 우선한다.
+
+
+### 2026-10-27 — v0.14 PuM 보호 비교 및 SEC–QEC/PIM BER 실행 인계
+
+- D25: MIMDRAM+PIEC 대 MIMDRAM+C2M 보호 이식으로 비교 범위를 수정. native C2M counting 비교와 C2M+PIEC 제외.
+- PuM SEC/DEC/TEC/QEC와 binomial→실제 F/Q 전파→decoder 결과·CI·goodput 실험을 요청. PIM simulator 선정·throughput은 보류하고 61+3 기능/확률·영구 lane 모델부터 진행.
+- EXP-20261027-02/03/04를 사용자 요청에 따른 APPROVED VSC 인계로 등록. 현재 실험은 미실행, 기존 DONE/PROPOSED 항목·스케줄은 보존.
+
