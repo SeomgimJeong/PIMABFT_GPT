@@ -16,7 +16,7 @@ Each entry should include:
 
 | Question / status | Why and decisive evidence |
 |---|---|
-| PIM 1PU/bank × 4 lanes, 61+3: single instruction or two bank sets? **OPEN** | LP6 draft Edge 1PU/bank has incomplete details; Mobile LdMAC is even/odd 8-bank set and four-lane example. Need command/register/activation schedule, group placement, actual concurrent lanes and pipeline timing. |
+| User-confirmed PIM 1PU/bank × 4 lanes, 61+3: single instruction or two bank sets? **EXECUTION OPEN; lane count CONFIRMED** | Edge 4-lane PU is the chosen design, not a finalized Edge spec. Mobile LdMAC is an even/odd 8-bank set with four-lane PU. Need command/register/activation schedule, group placement, actual concurrent lanes and pipeline timing. |
 | Can one hard physical lane affect ≤1 (data or checker) output symbol per group over full GEMV? **OPEN** | Trace lane owners, W/R loads and K reuse; SECDED r3 only protects unknown *single-symbol* error, not arbitrary lane fanout. Check q_g=2 rejection and q_g≥3 miscorrection witnesses. |
 | Where does PIM correction happen? **OPEN** | Complete group 61+3 and checker result access before commit; PU/bank shared output-register stage vs OD-ECC-adjacent vs controller/host; wiring, read/writeback, data bandwidth, throughput and decoder area. OD-ECC correction circuitry is not automatically an ABFT decoder. |
 | How many bits and how much storage? **OPEN** | For signed INT8 and C_i=(1,i,i²), i1..61, R needs minimum signed 14/19/25 bits; then calculate INT4/8 W, x INT8/16, accumulator and H arithmetic, packing and alternatives with proven rank. Compare ideal 3/61 coefficient count, actual bit and allocation overhead. |
