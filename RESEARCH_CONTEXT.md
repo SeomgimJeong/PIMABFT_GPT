@@ -1,29 +1,28 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-23 (Asia/Seoul; PIM 진단 전 SECDED/진단 후 erasure+DED, PuM 연산·migration 정정 목표)
-- **Version:** 0.12
+- **Last updated:** 2026-10-27 (Asia/Seoul; 미팅 결정: PIM 61+3, PuD DEC/TEC·중간 정정, INT only)
+- **Version:** 0.13
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 현재 상태
+## 0. Read First — 2026-10-27 현재 범위
 
-**연구 목표는 PIM의 신뢰성을 ABFT로 높이고, 안전하게 정정할 수 있는 결과는 복구하며 나머지는 retry하는 것이다.** 사용자는 PuM의 각 동작에서 위험과 최종 오류 전파를 분석하고 각각의 보호 방법을 검토하도록 요청했다. PuM 아키텍처·전체 fault catalogue의 채택이나 보장 확정은 아니다. [D19, C11]
+**최신 사용자 전달 미팅 결정:** [미팅 기록](10_workspace/meetings/2026-10-27_pim_pud_decisions.md), [수식·방법 및 후속 계획](10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). 이 섹션은 이전 날짜의 상충되는 FP, erasure, PuM retry 및 공통 r=3 제안을 대체한다. 아래 오래된 절의 결정/실험은 역사적 분석으로 보존했으며 현행 구현 지시가 아니다.
 
-- **사용자 결정:** OD-ECC를 사용하지 않고 해당 redundancy를 checksum에 활용하는 방향을 검토한다. OD-ECC 유지가 현재 설계라고 설명하지 않는다.
-- **사용자 결정:** 정정 불가능한 오류에는 retry를 허용한다. RowHammer 등 대상 밖 fault는 현재 범위에서 제외한다.
-- **보호 목표 / 최신 분석 범위 — 2026-10-22:** 전체 P=N/2개 PU 중 물리 MAC lane 딱 하나가 영구 고장 나는 경우를 먼저 분석한다. 전체 y=Wx 동안 서로 다른 출력과 K 방향 누산, checksum 실행에 재사용되는 모든 방문을 포함한다. PU 전체 고장은 이번 primary 목표에 추가하지 않는다. 이는 사용자 지정 분석 범위이며 native 정정 보장·gate fault catalogue의 확정은 아니다. [D20, C12]
-- **사용자 지정 비교 범위 — 2026-10-23:** 기존32 MAC lane 중2개를 checksum에 전용하는30+2, 데이터 lane32개를 유지하면서 물리 checker lane2개를 추가하는32+2, 8PU마다 checker lane 하나를 추가하는32+8(물리40개)을 모두 비교한다. 추가 하드웨어 허용은 연구 후보이며 특정 code/배치·실측 결과 채택은 아니다. [D21–D22, C13–C14]
-- **사용자 결정 — fault 범위 (2026-10-10):** 선행연구의 모든 fault를 합치지 않고, 초기에는 저장된 W/R의 raw single-cell/single-bit 오류와 MAC 계산 오류에 집중한다. Cell 오류는 한 번 손상되는 경우와 정상 rewrite 후 같은 weak/retention cell에서 재발하는 경우를 구분한다. 공유 입력 x는 정상 또는 별도 보호라는 경계가 필요하며, 모든 PIM cell을 보호한다고 주장하지 않는다. 주소 decoder·열 선택·임의 제어 오류는 초기 주입 대상에 추가하지 않는다. [D15–D17, C08]
-- **적용 대상:** LPDDR6-PIM 기반 디지털 PU를 논의해 왔고, 이후 PUM으로의 적용을 요청했다. PUM으로 완전히 전환했다고 단정하지 않는다.
-- **사용자 확정 연구 목표 — 2026-10-23:** PIM은 단일 영구 MAC lane hard error에 대해 진단 전 그룹별 출력값 단위 SECDED, 독립적인 진단 후 그룹별 e=1 erasure 정정+추가 2개 미지 오류 검출·거부(DED)를 목표로 한다. PuM은 구체적 연산·migration 오류를 그룹별로 분리해 안전하게 정정 가능한 사건 비율을 최대화한다. 둘 다 조건부 목표이며 native/FP/PuM 보장은 미검증이다. [D24, C16]
-- **수치 방향:** 초기 FP8·2-check 대화는 이전 설계 검토다. 최신 연구 기준은 **PIM과 적용 가능한 PuM의 보호 그룹당 독립 checksum row 3개(r=3)**이고, checksum 계수 저장 폭은 **13~17 bit 및 그 이상**에서 비교한다. FP 포맷, 계수·실제 폭, 누산/신드롬 폭, 물리 MAC 배치는 아직 미정이다. [D23, C15]
-- **사용자 결정 — FP threshold:** 기존 checksum correction을 유지하고, rounding error보다 충분히 큰 단일 허용 threshold를 사전에 정해 metadata로 저장한다. 실행 중 weight·activation 평균/분산 등을 구해 threshold를 계산하는 방식은 현재 방향이 아니다. RangeGuard의 대표값 대체는 채택하지 않는다. [D10–D12, C06]
-- **사용자 결정 — 후속 검증:** tensor·값 범위·dtype·layer 등 조건별 threshold 수치, 품질 영향 및 정정 안전성 검증은 GPU sim을 포함한 대형 시뮬레이터에서 수행할 후속 과제로 남긴다. 이번 요청은 기록 승인이고 실험 실행 승인이 아니다. [D13, C06]
-- **참고자료:** PinMAT은 이 프로젝트의 연구 주제가 아니라 참고자료다. PinMAT의 구성·성능·면적 수치를 PIEC의 결정이나 결과로 가져오지 않는다.
-- **진행 상태:** 설계 검토 단계이며 정수 T=0 모델의 저장 복구·재발 및 MAC/checksum software campaign은 완료됐다. Native LPDDR6/FP8/PuM 및 전체 end-to-end 검증은 미완료다. 10월21일 기준 날짜별 밤 보고서 53개가 있으나 새 대형 campaign 결과는 없으며, 상세 증거·PARTIAL 구간은 [최신 현황](10_workspace/active/2026-10-21_nightly_progress_review.md)을 따른다.
-- **미확정:** 그룹당 논리 checksum row 수는 연구 기준 r=3으로 선정했으나 보호 그룹의 크기·경계, 물리 MAC/checker 배치, 개별 checksum row·누산기·신드롬의 실제 폭/포맷, 산술 영역, FP threshold 수치·metadata 단위·residual scale 처리, retry 단위·횟수, simulator와 benchmark는 미정. 사전 metadata 기반 단일 허용 threshold라는 방향은 확정했으나 효과·안전성은 입증되지 않았다.
+| 경로 | 최신 결정 | 필요한 검증 |
+|---|---|---|
+| PIM | 뱅크당 MAC/PU 하나, **61 data + 3 checker** 출력 그룹, 미지 **1심볼 정정·2심볼 탐지/거부** 목표, 추가 checksum 전용 MAC lane 없음. Erasure는 본문 코멘트 수준, 이번 검증에서는 제외. | LP6 Edge의 PU당 lane4와 16-bank 동시 명령은 명세 확정이 아님. grouping/전 GEMV lane 재사용/정정 위치 및 throughput 검증. |
+| PuD | **No retry, correction only**, checksum을 늘려 DEC/TEC를 탐색하고 여러 MAJ 후 중간 검사/복구. 99% 이상 정정 목표, bank-level OD-ECC 근방 correction logic 후보. | MAJ p와 binomial 가정, MAJ fault→오류 심볼 전파, 체크포인트 불변식·state 복원, area 및 성능 추적. 정정 불가 사건은 DUE/실패로 계수. |
+| 공통 | **FP 제외, INT만**. T=0 정확 신드롬과 T>0 정수 허용 threshold 모두 탐색. 물리 원인별 셀/MAC/연산 BER을 나누기 전에 단위를 정의한 high-level p sweep. | checksum·accumulator 폭/overflow, threshold 허용으로 사라지는 exact 보장, 확률 분모와 안전성. |
+
+- **LP6 프로파일 경계:** 제공된 LPDDR6-PIM 2026 초안 §4.1은 Mobile 0.5 PU/bank 및 Edge/Server 1 PU/bank를 구분한다. 4 lanes/PU와 even/odd 8-bank set LdMAC 설명은 Mobile 경로이며 Edge 상세가 TBD다. 16 banks/subchannel × 4 lanes=64 **물리** lane이라는 것은 새 설계 가정이고 64 동시 실행 증거는 아니다.
+- **r=3 PIM 부호의 조건부 보장:** 정확 INT에서 `H=[C|-I_3]`의 임의 3열이 독립일 때 출력 심볼 1개 정정/2개 검출·거부. 하나의 물리 lane 고장이 그룹의 출력값 `q_g>1`개를 손상하면 해당 정정 보장은 성립하지 않는다. `C=(1,i,i²)`, i=1..61, signed INT8에서 정확 R 최소폭은 14/19/25 bits, 실제 packing·K누산 폭 미정.
+- **PuD 수학적 하한:** output/check 심볼 수준 미지 오류 DEC는 r≥4, TEC는 r≥6. m번 독립 MAJ 중 오류수 F는 가정 아래 `Binomial(m,p)`; F와 오염된 출력 심볼 수는 다르다. 99% 목표의 분모·p·workload 범위는 열려 있다.
+- **기존 결과:** [2026-10-26 software MODEL](30_experiments/2026-10-26_backlog_validation/RESULT_ANALYSIS.md)은 이전 r3·erasure 논리 실험 등을 완료했지만 새 61+3 물리 배치, INT threshold, PuD DEC/TEC, native throughput/area의 검증 결과는 없다.
+- **범위:** 이전 W/R single-bit·MAC fault 정성 분석과 full-GEMV 한 hard lane 시나리오는 참고 기반이다. 이번 probability sweep은 셀/MAC/MAJ 별 원인 분해를 먼저 요구하지 않는다. 공유 activation/checker fault 및 수치 계산 오류는 명확한 모델 경계가 필요하다.
+- **문서/승인:** 이 미팅 기록은 연구 계획과 GitHub 반영 요청의 승인이다. 새로운 simulator 실행·스케줄 변경 승인은 아니다. 과거 보고서/queue 완료 증거는 보존한다.
 
 ## 1. 이 문서를 읽고 갱신하는 규칙
 
