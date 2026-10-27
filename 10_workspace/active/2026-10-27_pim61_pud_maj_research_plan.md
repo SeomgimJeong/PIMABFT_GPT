@@ -4,7 +4,7 @@
 
 ## 1. 먼저 맞춰야 할 세 단위: bank, PU/MAC lane, output symbol
 
-LP6-PIM 제공 초안 `02-tg426_9-20260317-1899.99-Micron-LPDDR6_PIM_Standard_DRAFT.pdf`: 16 banks/subchannel, Mobile은 2 bank당 PU1개 × 4 lane = 32 물리 lane/subchannel, 짝수 또는 홀수 bank-set 8개를 선택한다. Edge/Server의 표는 **PU/bank=1.0**을 표시하지만 PU lane 수 및 해당 profile의 상세 명령은 TBD다. 이번 PIM **연구 가정**은 bank당 PU1개, PU당 lane4개를 유지하여 **16×4=64 물리 lane/subchannel**을 상정한다. 이를 61 data 결과+3 check 결과로 배정한다. 이는 초안에서 검증된 64-lane 동시 LdMAC이 아니다. 특히 기존 even/odd 8-bank set LdMAC이 그대로라면 한 명령에서 실행 lane은 8×4=32, full 61+3을 위해 두 bank set/두 단계의 누산, buffer, epoch/tag, 결과 결합과 추가 시간이 필요하다. 실제 Edge 명령 또는 수정 아키텍처를 고정한 후 throughput을 주장한다.
+LP6-PIM 제공 초안 `02-tg426_9-20260317-1899.99-Micron-LPDDR6_PIM_Standard_DRAFT.pdf`: 16 banks/subchannel, Mobile은 2 bank당 PU1개 × 4 lane = 32 물리 lane/subchannel, 짝수 또는 홀수 bank-set 8개를 선택한다. Edge/Server의 표는 **PU/bank=1.0**을 표시하지만 PU lane 수 및 해당 profile의 상세 명령은 TBD다. 이번 PIM **확정 설계 결정**은 bank당 PU1개 및 PU당 MAC lane4개, 즉 **16×4=64 물리 MAC lane/subchannel**이다. 이는 Edge의 lane4를 LP6 초안이 명시했다는 뜻은 아니다. 이를 61 data 결과+3 check 결과로 배정한다. 이는 초안에서 검증된 64-lane 동시 LdMAC이 아니다. 특히 기존 even/odd 8-bank set LdMAC이 그대로라면 한 명령에서 실행 lane은 8×4=32, full 61+3을 위해 두 bank set/두 단계의 누산, buffer, epoch/tag, 결과 결합과 추가 시간이 필요하다. 실제 Edge 명령 또는 수정 아키텍처를 고정한 후 throughput을 주장한다.
 
 checksum 전용 MAC **하드웨어를 추가하지 않는다**는 것은 3 check 결과의 계산이 무료라는 뜻이 아니다. 같은 64 lane의 3개를 그룹별로 checks에 사용(고정 역할이 아닌 스케줄 재배정도 가능)한다면 피크 data 결과는 61개다. 다른 시간에 순차 실행하면 data 64개+추가 3개 수행이므로 '61+3 동시'와 다른 설계다. 물리 조직·checksum weight 저장 위치·activation broadcast·cross-bank 수집을 도식화해야 한다.
 
@@ -50,7 +50,7 @@ checksum 전용 MAC **하드웨어를 추가하지 않는다**는 것은 3 check
 
 | 순서 | 산출물 | 다음 단계로 가는 관문 |
 |---|---|---|
-| A. 아키텍처 계약 | LP6 Edge/Server 또는 수정 Mobile의 1PU/bank·lane 수·bank-set concurrency·W/R mapping·명령/epoch·GEMV k loop 명세 | 실제 61+3 output group 경계와 각 MAC fault의 `q_g` 추적 가능 |
+| A. 아키텍처 계약 | 확정된 1PU/bank×4 lane을 LP6 Edge/Server 모델에 적용; bank-set concurrency·W/R mapping·명령/epoch·GEMV k loop 명세 | 실제 61+3 output group 경계와 각 MAC fault의 `q_g` 추적 가능 |
 | B. 정수 code 설계 | INT4/8 and input precision 별 H full-spark, R bits·accum/syndrome widths·physical storage, checker fault cases | exact T=0에서 q_g=1 전수 정정, q_g=2 전수 거부; 위험한 q_g≥3 반례 공개 |
 | C. correction 경로 | PU 후단 vs bank-level ECC 근처 vs host의 값 접근·수집·수정·commit 설계/면적 견적 | 최소 한 경로에서 cross-bank 61+3을 안전하게 수집 가능 |
 | D. PIM timing | 소형 GEMV command/timing model로 baseline, check, correction cycle/throughput, bank conflicts 및 pipeline overlap | 명령 스케줄로 overlapping 가능성을 보여주고 수치 도출 |
