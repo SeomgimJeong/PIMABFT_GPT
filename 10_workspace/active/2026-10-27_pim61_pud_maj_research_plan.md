@@ -14,6 +14,12 @@ checksum 전용 MAC **하드웨어를 추가하지 않는다**는 것은 3 check
 
 `G=61`, `r=3`, data weight INT8이라고 가정하고 matrix에 출력 row별 weight가 K개씩 저장된다면 논리적 checker coefficient 수는 `3K` 대 data `61K`, **계수 수 오버헤드 `3/61≈4.92%`**이다. 모두 같은 8-bit이면 저장 bit도 4.92%; 3개 모두 13-bit라고 단순 가정하면 `3×13/(61×8)=7.99%`. 그러나 넓힌 정확 checksum coefficients를 무턱대고 13-bit로 저장할 수 없다. `C_{j,i}=i^j` for i=1..61,j=0..2, signed INT8 W=-128..127의 최악값에서 R의 signed 최소 폭은 **14/19/25 bits** (각 `128 Σ_i i^j` 범위). 이상적 bit packing 시 `(14+19+25)/(61×8)=11.89%`; byte/16-bit packing, extra buffers/accumulators, metadata, physical placement는 별도. 계수 재설계로 폭을 줄일 수 있으나 H 전열의 3열 독립성과 실제 overflow-free 구현을 같이 확인해야 한다. PIM INT4·INT8, x INT8·INT16, output accumulator·신드롬/검증기 폭을 각각 계산한다.
 
+### 61+3에서 추가되는 syndrome reduction과 파이프라인
+
+`R x`의 세 checker 출력 `z`를 구하는 것 외에도 실제 데이터 출력 61개에서 `C y`의 세 값을 형성해야 한다. `s_j=Σ_{i=1}^{61}C_{j,i} y_i-z_j`에는 그룹 전체를 가로지르는 수집, 가중 정수 합산(계수에 따른 shift/add 또는 곱셈), 넓은 누산기, checksum fault 보호와 완성된 결과를 기다리는 장벽이 필요하다. 기존 data MAC lane을 checksum 전용으로 **증설하지 않아도** 이 reduction과 decode 경로의 하드웨어 또는 명령 비용은 남는다. 위치·출력 순서를 바꿔 스트리밍으로 누적할 수 있는지와 검사기의 공통 원인 오류는 함께 확인한다.
+
+두 bank set을 직렬로 읽는 경우 checker 세 개를 동시 64 lane처럼 가정하면 처리율을 과대평가한다. 명령 레벨 baseline/추가 비용은 `T_load, T_data, T_check, T_Cy, T_decode, T_commit, T_transfer` 및 even/odd serialization·bank conflict로 분해한다. 충분한 독립 GEMV 그룹 사이에 pipeline이 성립하고 자원이 분리된 경우에만 정상상태 throughput의 주기 하한이 각 stage의 최대값에 가까워진다. 단일 그룹의 결과 지연은 모든 필요한 stage와 집합 장벽을 거쳐야 한다. '파이프라이닝이 될 것'은 별도 trace로 검증할 가설이다.
+
 ### PIM correction 위치 비교 실험
 
 | 경로 | 필요한 data visibility | 성능·면적 질문 |
