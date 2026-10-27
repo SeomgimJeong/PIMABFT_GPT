@@ -6,14 +6,14 @@
 
 | 항목 | 결정 / 경계 |
 |---|---|
-| 조직 | **뱅크마다 MAC/PU 하나**를 연구 아키텍처로 가정. 기존 Mobile 초안의 뱅크 두 개당 PU 하나와 구별. '1 PU당 4 MAC lane'도 채택한다면 16 bank/subchannel × 4 = 64 물리 lane/subchannel. 이 lane 수는 새 조직에서 검증할 설계 가정이다. |
+| 조직 | **뱅크마다 PU/MAC unit 하나, PU당 MAC lane 4개**를 연구 설계로 확정. 기존 Mobile 초안의 뱅크 두 개당 PU 하나와 구별. 16 bank/subchannel × 4 = **64 물리 MAC lane/subchannel**. 해당 4-lane Edge/Server 조합은 사용자 결정이며 LP6 초안의 세부 Edge 구현 규정이라는 뜻은 아니다. |
 | 코드 | 물리 64개 lane을 사용하는 **61 data + 3 checksum 출력값 그룹**을 목표로, 위치 미지 출력 심볼 1개 정정 + 2개 오류 탐지·거부(SECDED)를 연구한다. Checksum row는 세 개. |
 | 하드웨어 | **추가로 설치한 checksum 전용 MAC lane 없음**. 그룹의 3 checksum 출력은 기존 lane/시간 자원을 사용하며, 실제 배치·재사용·동시성은 미정. 61+3을 64+3으로 오독하지 않는다. |
 | 정정 장소 | 미결정. PU 내부 출력 누산기 뒤, 뱅크 주변 공유 정정 블록, 메모리 컨트롤러/호스트 중에 데이터 이동·접근 가능성과 면적·지연을 비교한다. |
 | erasure | **이번 설계·정량 검증에서 제외**. 논문에는 알려진 위치를 사용하는 이론상 후속 옵션으로 간단히 언급 가능. 이전 erasure+DED 목표와 관련 실험은 과거 근거이지 현행 실험 요구가 아니다. |
 | 성능 | 파이프라인 가능성을 **가설**로 두고 GEMV 전용 추적에서 throughput, 검증·정정 지연, 명령/대역폭/면적을 측정. LP6-PIM 전용 소형 모델 우선, 구현이 불가하면 다른 PIM 모델은 제약을 명시한 대리 평가로 사용. |
 
-**LP6 초안과의 충돌 검사:** 제공된 `02-tg426_9-20260317-1899.99-Micron-LPDDR6_PIM_Standard_DRAFT.pdf`의 §4.1 Table 1은 Mobile/Compute 0.5 PU/bank, Edge/Server 1.0 PU/bank(세부 TBD)를 적는다. §5.1–5.2의 16 bank/subchannel 및 even/odd 8-bank command 설명과 §7.5의 **N=4 lane/PU는 Mobile 예시**다. 뱅크별 PU에 4 lane을 유지하는 Edge 조직, 양 bank set의 동시 실행, LdMAC 명령·register·축적 타이밍은 **초안에서 자동으로 따라오지 않는다**. 이것을 먼저 명시적 설계 변경으로 규정해야 61+3과 throughput을 해석할 수 있다.
+**LP6 초안과의 충돌 검사:** 제공된 `02-tg426_9-20260317-1899.99-Micron-LPDDR6_PIM_Standard_DRAFT.pdf`의 §4.1 Table 1은 Mobile/Compute 0.5 PU/bank, Edge/Server 1.0 PU/bank(세부 TBD)를 적는다. §5.1–5.2의 16 bank/subchannel 및 even/odd 8-bank command 설명과 §7.5의 **N=4 lane/PU는 Mobile 예시**다. **사용자가 뱅크별 PU에 4 lane을 두는 Edge/Server 연구 구성을 확정했다.** 다만 이는 초안이 Edge lane 수를 확정했다는 뜻이 아니며, 양 bank set의 동시 실행·LdMAC 명령·register·축적 타이밍은 여전히 초안에서 자동으로 따라오지 않는다. 이 동작을 명시적으로 모델링해야 61+3과 throughput을 해석할 수 있다.
 
 ## PuD: 확정된 방향
 
