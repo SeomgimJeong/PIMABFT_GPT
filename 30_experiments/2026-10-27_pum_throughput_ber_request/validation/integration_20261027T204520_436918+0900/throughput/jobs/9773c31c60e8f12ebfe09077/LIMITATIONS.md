@@ -1,0 +1,3 @@
+# Limits
+
+All timing is PuD_PROXY, not native MIMDRAM. Same signed bitserial arithmetic and commonwidth/layout are explicit. gem5-CIMD native MAT identities, LC/GB-MOV, decoder placement and exactcode bankhardware remain OPEN. Servicefraction is sensitivity, not synthesized latency. C2M is the executable conservative reencode adapter, not the optimized original RCA+ECC path and not Johnsoncounter arithmetic. Primitive/ECC/scratch/encoder work is charged; no dominance over optimal C2M is established. MC direct goodput uses a serial onebank command/codec proxy; native C2M timing and crossbank micro-macro overlap remain OPEN.

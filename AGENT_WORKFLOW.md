@@ -11,6 +11,14 @@ This repository separates confirmed state, high-churn exploration, evidence, mee
 - Existing explicit authorization applies only to its stated task/output scope. Do not extend authorization for scheduled nightly outputs to new daytime ideas or notes.
 - Every storage, promotion, CURRENT update, queue update, or archival instruction below is subject to this authorization rule. A new explicit request that includes those updates already supplies approval within that scope.
 
+### Standing experiment-publication authorization — user instruction, 2026-10-28
+
+- After each user-authorized experiment, the user explicitly requires committing and pushing its code/configuration, validation, results and analysis. This standing instruction supplies GitHub saving approval for those experiment outputs; do not ask again after each run.
+- Before publication, verify actual completed/partial/failed status, preserve provenance and negative results, and update the relevant experiment index. Publish partial and failed outcomes with their limitations; do not label an unfinished experiment DONE.
+- Fetch/pull and reconcile remote changes while preserving local work and other agents' reports. Commit the experiment-scoped changes directly to `main`, push without force, then verify the live remote commit and local synchronization. Report the resulting commit or any concrete publication failure.
+- Keep source/build caches and very large raw trees out of Git. Preserve original local evidence and publish compact summaries or losslessly archived records with checksums, extraction instructions and reproducibility links.
+- This instruction does not approve new experiments, expand research scope, promote hypotheses to confirmed decisions, or create/change schedulers. Unrelated daytime ideas still follow the saving-authorization rule above.
+
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
 2. After the user requests or approves GitHub saving, put the authorized ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.

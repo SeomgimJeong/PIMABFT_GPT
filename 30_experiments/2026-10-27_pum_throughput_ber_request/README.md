@@ -1,6 +1,6 @@
 # VSC experiment request: MIMDRAM protection throughput and PuM/PIM BER
 
-요청일: **2026-10-27 KST**. 상태: **APPROVED — 사용자 요청에 따른 VS Code GPT 구현·단계별 실험 인계; 아직 실행하지 않음**.
+요청일: **2026-10-27 KST**. 실행 상태: **bounded pilot17,234 jobs 완료, 실패0; 전체 요청은 PARTIAL**. native gem5 build는30min+단회10min cap에서 미완료로 종료했다. 대형/정밀도/native 및 비용 교차검증 미완료를 구분했다. [실제 실행·검증·결과 위치](EXECUTION.md). 아래의 인계 시점 설명과 원래 조건은 보존한다.
 
 ## 1. 최신 사용자 요청과 비교 범위
 

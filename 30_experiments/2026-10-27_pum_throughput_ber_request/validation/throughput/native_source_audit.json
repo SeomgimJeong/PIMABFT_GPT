@@ -1,0 +1,122 @@
+{
+  "status": "PARTIAL",
+  "sources": {
+    "gem5-CIMD": {
+      "url": "https://github.com/tud-ccc/gem5-CIMD",
+      "sha": "754789f1062b4d1c4d7c51da14a06c8f6175cb0a"
+    },
+    "MIMDRAM": {
+      "url": "https://github.com/CMU-SAFARI/MIMDRAM",
+      "sha": "23495f10950d891a95a0b8a05d0a6a88e92de154"
+    }
+  },
+  "files": {
+    "src/mem/dram_interface.cc": "4f62bcef3c3b6ff668dfdc539abc01345f4dc70f5bab2981727cba0d0af850cd",
+    "src/mem/abstract_mem.cc": "dd7b4b0f38bbbb0b6dddb3ffa71f1a775014c5107a00a1bc75e8f5800901f8be",
+    "configs/cim/cim.py": "42c5f7aec4122afd25d0ef85725329d97010297547f621c21c1a475dbb3bc6f5",
+    "src/mem/ambit_microprograms/verify.py": "ef66a3d035959fb15e3230338e6d5d34decf066f6127f96b0d11c8f7287e32e2",
+    "src/mem/ambit_microprograms/README.md": "e9dd9717b5a96b688d0449845b9c24e9f645201a739f2bb88402b5d183a5ecf2",
+    "tests/test-progs/cim/src/cim_core.cpp": "ce89d56a0e9c2a7b7190922f5bb02dd8382fc4ce0f1a23faace21547acf42c93",
+    "tests/test-progs/cim/src/cim_core.h": "4bd1d06059614cb9e303e6816914b258882571fdc17286a6c8a9ca7e4fc6a7ef"
+  },
+  "upstream_interpreter": "PASS",
+  "native_build": "See native_build.json/build_state.json",
+  "AP_AAP_timing": "SOURCE_BACKED",
+  "functional_ROWOP": "separate perform_rowop C++ path",
+  "multiply_contract": {
+    "upstream_native": "ROWMULT low_n truncation",
+    "upstream_microprogram": "mul emits2n full unsigned product",
+    "corrected_exact_path": "src/pum destructive full signed dot and throughput.c2m full signed width; native source not silently patched",
+    "native_exact_multiply": "OPEN; native guest packed-output/allocation API amendment not executed"
+  },
+  "MAT_ownership": {
+    "parseRowToken": "I/O/S actual rows all mapto dummy0 in754789f1",
+    "native_row_source_destination_binding": "OPEN",
+    "native_LC_GB_MIMD": "NOT ESTABLISHED; old reference retains provenance, proxy serializesbank"
+  },
+  "native_timing_scope": "Small timing CPU baseline only when native build/run receipt succeeds",
+  "source_papers": [
+    {
+      "url": "https://arxiv.org/html/2402.19080v1",
+      "sections": "4.1.1,6.1,Table2"
+    },
+    {
+      "url": "https://cfaed.tu-dresden.de/files/Images/people/chair-cc/publications/2602_Lima_HPCA.pdf",
+      "sections": "VII A-D;VIII C/Fig17"
+    }
+  ],
+  "C2M_adaptation": "Conservative executable encoded-row FR + reencode; optimized original RCA+ECC remainsOPEN",
+  "native_counter_audit": "nrMaj3 increments AP only; AAP with triple-row source also sensesMAJ but nrRowClones increments. Count primitive opportunities from parsedsource, not only native nrMaj3.",
+  "microprogram_counts": [
+    {
+      "op": "add",
+      "bits": 4,
+      "AP": 5,
+      "AAP": 36,
+      "actual_MAJ_sense_per_column": 13
+    },
+    {
+      "op": "mul",
+      "bits": 4,
+      "AP": 22,
+      "AAP": 198,
+      "actual_MAJ_sense_per_column": 62
+    },
+    {
+      "op": "add",
+      "bits": 8,
+      "AP": 11,
+      "AAP": 67,
+      "actual_MAJ_sense_per_column": 25
+    },
+    {
+      "op": "mul",
+      "bits": 8,
+      "AP": 87,
+      "AAP": 853,
+      "actual_MAJ_sense_per_column": 264
+    },
+    {
+      "op": "add",
+      "bits": 16,
+      "AP": 19,
+      "AAP": 142,
+      "actual_MAJ_sense_per_column": 50
+    },
+    {
+      "op": "mul",
+      "bits": 16,
+      "AP": 374,
+      "AAP": 3610,
+      "actual_MAJ_sense_per_column": 1106
+    },
+    {
+      "op": "add",
+      "bits": 32,
+      "AP": 54,
+      "AAP": 246,
+      "actual_MAJ_sense_per_column": 96
+    },
+    {
+      "op": "mul",
+      "bits": 32,
+      "AP": 1540,
+      "AAP": 14843,
+      "actual_MAJ_sense_per_column": 4488
+    },
+    {
+      "op": "add",
+      "bits": 64,
+      "AP": 107,
+      "AAP": 490,
+      "actual_MAJ_sense_per_column": 192
+    },
+    {
+      "op": "mul",
+      "bits": 64,
+      "AP": 7022,
+      "AAP": 58578,
+      "actual_MAJ_sense_per_column": 18054
+    }
+  ]
+}

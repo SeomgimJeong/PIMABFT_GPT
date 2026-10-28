@@ -1,0 +1,164 @@
+{
+  "status": "DONE",
+  "job_id": "07240fe9c10cd5a8b899409b",
+  "spec": {
+    "backend": "pim",
+    "G": 61,
+    "M": 61,
+    "K": 4,
+    "panel": "accumulator_iid",
+    "seed": 20261027,
+    "fixture": "dense",
+    "trials": 3,
+    "independent_trials": 3,
+    "trace_limit": 1,
+    "write_mapping": false,
+    "p_grid": [
+      0.0,
+      1e-06
+    ],
+    "family": "direct_mc",
+    "p": 1e-06,
+    "profile_id": "integration_pim"
+  },
+  "result": {
+    "N": 4732,
+    "N_ref": 4392,
+    "M": 61,
+    "K": 4,
+    "G": 61,
+    "r": 3,
+    "groups": 1,
+    "checkpoint_cap": 1,
+    "panel": "accumulator_iid",
+    "width_contract": {
+      "source_bits": [
+        8,
+        14,
+        19,
+        25
+      ],
+      "product_bits": [
+        16,
+        22,
+        27,
+        33
+      ],
+      "accumulator_bits": [
+        18,
+        23,
+        28,
+        34
+      ],
+      "healthy_product_ranges": [
+        [
+          -16256,
+          16384
+        ],
+        [
+          -991616,
+          999424
+        ],
+        [
+          -30740096,
+          30982144
+        ],
+        [
+          -1260343936,
+          1270267904
+        ]
+      ],
+      "healthy_prefix_ranges": [
+        [
+          -65024,
+          65536
+        ],
+        [
+          -3966464,
+          3997696
+        ],
+        [
+          -122960384,
+          123928576
+        ],
+        [
+          -5041375744,
+          5081071616
+        ]
+      ],
+      "R_minimum_signed_bits": [
+        14,
+        19,
+        25
+      ],
+      "overflow_policy": "forbid healthy overflow; explicitly wrap faulted fixed-width state and count it",
+      "check_implementation": "IDEAL_WIDE_CHECK; whole scalar owner; no native INT8 limb schedule"
+    },
+    "scalar_MAC_updates": 256,
+    "unprotected_scalar_MAC_updates": 244,
+    "padding_data_rows": 0,
+    "padding_exposed": false,
+    "fixture_mapping_sha256": "d57ee43552fd0129afb76047a8ac4d45db5a8b4006b8bcc5c2e7c825b63a85ea",
+    "coefficient_sha256": "902c76d4298c2f1762cd206c1cb6d31936ef033b187dcbb8a5bd3b16c27e348e",
+    "coefficient_contract": "C[a,i]=(i+1)^a, a=0..2; H=[C|-I3]; tail first subset, no padding exposures",
+    "fault_unit": "one accumulator result bit after MAC update",
+    "mapping_status": "MODEL_unverified_physical_mapping",
+    "check_status": "IDEAL_WIDE_CHECK",
+    "source_storage_allocation": "tight logical bit packing of W8 and exact R14/R19/R25; native packing OPEN",
+    "storage_retention_window": "one GEMV; frozen bit image persists through all reads until rewrite",
+    "manifested_updates_scope": "post-MAC accumulator XOR/stuck changes only; product faults classified by Q and owner visits",
+    "native_timing": false,
+    "correction": "first_attempt_protected_integer_decoder_no_retry",
+    "exact_accepted": 3,
+    "due": 0,
+    "wrong_accepted": 0,
+    "miscorrected_accepted": 0,
+    "alarm": 0,
+    "prewrong_data": 0,
+    "corrected_data_accepted": 0,
+    "prewrong_codeword": 0,
+    "restored_codeword_accepted": 0,
+    "checksum_only_wrong": 0,
+    "checksum_only_restored": 0,
+    "masked_codeword": 0,
+    "masked_checkpoints": 0,
+    "injected_checkpoints": 0,
+    "source_changed_words": 0,
+    "manifested_updates": 0,
+    "overflow_updates": 0,
+    "touched_dots": 0,
+    "injected_any": 0,
+    "trials": 3,
+    "f": null,
+    "p": 1e-06,
+    "family": "direct_mc",
+    "seed": 20261027,
+    "fixture": "dense",
+    "mapping": "identity",
+    "lane": null,
+    "mode": null,
+    "bit": null,
+    "checkpoint_trials": 3,
+    "checkpoint_count": 1,
+    "correction_metric_unit": "checkpoint",
+    "masking_metric_unit": "whole_GEMV; separately report checkpoint masking",
+    "F_histogram": {
+      "0": 3
+    },
+    "independent_replayed_trials": 3,
+    "execution_status": "DONE_FUNCTIONAL_MODEL",
+    "status": "DONE",
+    "elapsed_seconds": 0.005393918603658676,
+    "limitations": [
+      "No native PIM simulator/timing or 64-lane concurrency claim",
+      "Whole-coordinate wide check MACs are IDEAL_WIDE_CHECK; real limb/carry ownership OPEN",
+      "Ordinary control/x/reference/encoder/decoder/correction/publication protected",
+      "Storage iid XOR per frozen retention window is not a VRT or native ECC-PIM reproduction",
+      "Persistent owner is one device-location hypothesis, not independent device samples"
+    ]
+  },
+  "elapsed_seconds": 0.006355598568916321,
+  "finished_at": "2026-10-27T20:45:21.004706+09:00",
+  "job_sha256": "2352041743d87b09e060ad11df6d9e17f428a7cfdfcc95f9ad357af1a4b4027a",
+  "child_maxrss_KiB": 84524
+}

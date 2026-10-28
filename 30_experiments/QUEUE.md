@@ -22,11 +22,11 @@ This file is the handoff between research reasoning and heavy Linux-server execu
 
 ## 2026-10-27 user-approved execution request — current
 
-The user requested detailed immediate GitHub handoff to VS Code GPT. [Start here](2026-10-27_pum_throughput_ber_request/README.md). The three entries below are **APPROVED / NOT RUN**, for staged implementation and bounded execution in VSC. No run was launched by registering them. Existing DONE evidence and EXP-20261027-01 PROPOSED status are preserved; scheduler unchanged.
+The user requested detailed immediate GitHub handoff to VS Code GPT and then explicitly requested implementation, repeated validation and launch on this Linux server, with at most63 CPU workers. [Start here](2026-10-27_pum_throughput_ber_request/README.md) · [Execution/validation record](2026-10-27_pum_throughput_ber_request/EXECUTION.md). **PARTIAL completed:** all17,234 bounded-pilot jobs completed, zero job failures; native/large/precision subgates remain explicit and the whole requests are not DONE. Native build30min plus single10min resume stopped at caps; no compiler left running. Original registration was APPROVED/NOT RUN; that historical statement is not the current execution status. Existing DONE evidence and EXP-20261027-01 PROPOSED status are preserved; scheduler unchanged.
 
 ### EXP-20261027-02 — MIMDRAM+PIEC vs MIMDRAM+C2M protection throughput
 
-- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Status:** BLOCKED with completed subgates — functional/C2M parity+replay proofs and94-job proxy pilot DONE; native build timed out at30min+10min, native full timing OPEN. A4.473% mismatch between two proxy cost paths also needs reconciliation before promotion. [Run](runs/EXP-20261027-02_pum_throughput/pilot_20261027T204548_946735+0900/manifest.json).
 - **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
 - **Decision question:** On the same MIMDRAM GEMV, what compute/movement/verification/recovery overhead and exact-goodput do PIEC and C2M ECC protection impose?
 - **Scope:** M0 unprotected normalization, MP_t t1/2/3/4, MC_h C2M-ECC-adapted h1/2/3. Same bit-serial arithmetic, geometry and useful W[M,K] workload. Native Johnson-counter comparison and C2M+PIEC excluded.
@@ -34,12 +34,12 @@ The user requested detailed immediate GitHub handoff to VS Code GPT. [Start here
 - **Dependencies:** functional primitive interpreter+gem5-CIMD/MIMDRAM feature audit, integer width agreement, C2M RCA+ECC parity lifecycle/replay proof. Proxy/native subgates separated. [VSC stages/resources](2026-10-27_pum_throughput_ber_request/VSC_TASK.md).
 - **Metrics:** p0 overhead, attempts/completed useful ops/exact-goodput, latency, MAJ/AP/AAP/moves/ECC/encode/gather/reset/replay counts/bytes, finite resource utilization.
 - **Success/failure:** exact p0 data, proven adapted ECC semantics, matched functional/timing counts; disclose conservative adaptation and unresolved native features. Do not fabricate performance from old C2M TableI multipliers.
-- **Resources:** CPU jobs≤8/start4, bringup30min/pilot1h/main4h configurable caps per spec; actual expected runtime UNKNOWN until pilot. No GPU or scheduling needed.
+- **Resources:** latest user override max63 shared CPU workers, reserveCPU63; build4 slots means sweep≤59. Pilot1h/main4h configurable; source build initial30min plus one bounded10min cache-resume, immutable attempt receipts. No GPU or scheduler.
 - **Outputs:** `30_experiments/runs/EXP-20261027-02_pum_throughput/<timestamp>/`: manifest, configs/hashes, reproduction/proof, timing/operation CSV, figures, RESULT_ANALYSIS, LIMITATIONS.
 
 ### EXP-20261027-03 — PuM SEC/DEC/TEC/QEC binomial and BER sweep
 
-- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Status:** APPROVED remaining stages; PARTIAL completed — all strengths independently verified;8,208 pilot jobs DONE (456,000 trials). Primary moment tiny and separately labeled scalable integer-RS profiles; native/large primary decoder/precision limits retained, main scaling not launched. [Run](runs/EXP-20261027-03_pum_sec_to_qec_ber/pilot_20261027T204548_999527+0900/manifest.json).
 - **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
 - **Decision question:** How do t1/2/3/4 strength and numeric checkpoint spacing change actual correctable PuM events, whole-GEMV success and exact-goodput under declared MAJ-bit BER?
 - **Mandatory:** SEC/DEC/TEC/QEC with minimum r2/4/6/8 candidates, optional extra-reject r3/5/7/9. Verify H=[C|-I] and actual decoder including checksum faults; PIEC no retry. QEC is mandatory even if large-G native timing remains partial.
@@ -52,7 +52,7 @@ The user requested detailed immediate GitHub handoff to VS Code GPT. [Start here
 
 ### EXP-20261027-04 — PIM61+3 simulator-independent binomial and BER
 
-- **Status:** APPROVED — ready for VSC implementation/staged execution; NOT RUN.
+- **Status:** APPROVED remaining stages; PARTIAL completed —61+3 proof/independent full-owner validation passed;8,932 accumulator/storage/permanent-lane pilot jobs DONE (307,460 independently replayed trials). No native PIM selection/timing; main scaling not launched. [Run](runs/EXP-20261027-04_pim_binomial_ber/pilot_20261027T204551_335094+0900/manifest.json).
 - **Priority:** HIGH. **Executor:** VS Code GPT/Codex on user Linux server.
 - **Decision question:** In the target 61+3 integer GEMV mapping, how do declared accumulator/storage bit errors and a persistent physical lane propagate into group symbols and actual SECDED outcomes?
 - **Scope:** functional integer engine only. **PIM simulator selection/installation and native throughput deferred**. Keep 16banks×1PU/bank×4lanes, G61r3; no extra dedicated checksum MAC lanes, no erasure/FP. Concurrent64lane execution is unproven.

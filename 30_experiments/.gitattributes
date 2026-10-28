@@ -8,3 +8,9 @@
 2026-10-24_r3_format_owner/runs/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 2026-10-26_erasure_routing/runs/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 2026-10-26_migration_interleaving/runs/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve verbatim generated SVG path formatting and compiler output. These
+# are evidence artifacts, not source; normal source whitespace checks remain.
+2026-10-27_pum_throughput_ber_request/validation/**/*.svg -text -whitespace
+2026-10-27_pum_throughput_ber_request/validation/**/*.log -text -whitespace
+runs/EXP-20261027-*/pilot_*/figures/*.svg -text -whitespace
