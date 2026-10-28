@@ -2218,3 +2218,94 @@ Export operation/width/byte/retention/writeback counts into the same-MIMDRAM EXP
 Run directory: 30_experiments/2026-10-28_pum_singleton_closure/runs/EXP-20261028-01_pascal_continuation_gate/<unique-run-id>/
 
 Require README/config/approved-slice; exact commands/environment/main+source/binary/input hashes; augmented_code_proof_and_decoder_receipts.json; width_and_physical_packing.csv; actual_primitive_state_and_consumer_graph.json; normal_and_branch_opportunity_catalogue.csv; all_singleton_outcomes.csv; selected_pairs_and_reachability.csv; live_state_commit_reset_receipts.json; mixed_guard_threshold_controls.csv; cone_voter_coverage_and_negative_controls.csv if reviewed; h_D_h_S_and_missing_sites.json; independent_validator_receipts.json; operation_cost_and_native_unknowns.csv; resource_and_partial_counts.json; analysis/figure scripts. Large traces may be externalized with hashes and replay commands. These are future outputs, not executed results.
+
+---
+
+### EXP-20261029-01 — Wide-check return contract: rectangular terms versus bit-contribution frontiers
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — normal trace/packing/return/closure gate before a new BER curve.
+- **Proposed by:** 2026-10-29 04 Synthesis / Experiment Planner, COMPLETE predecessor coverage.
+- **Decision question:** Does the valid input-bit checkpoint formulation improve actual no-retry whole-GEMV exact acceptance enough to pay for eightfold verification and real mat/return/helper costs, against the cheaper full-term rectangular control? Which representation-dependent data/check error law replaces equal-check-exposure forecasts?
+- **Executor:** user's VS Code Codex on Linux after daytime approval of named slices. Not run tonight.
+- **Relationship to previous work:** reuse matching immutable approved pilot/EXP28-01 trace or decoder receipts by hash; do not count reuse as new evidence. This job adds a distinct unsigned G8, variable-width/return and bit-contribution comparison. Existing EXP27-02/03/04 partial/completed subgates, EXP28-02 analytical DONE and EXP28-01 PROPOSED are preserved. No new approval inherited, no C2M+PIEC, FP, PIM erasure/simulator/native timing or resource expansion.
+- **Resources/runtime:** implementation/runtime UNKNOWN. A static/normal gate <=600s wall, one worker, <=2GiB aggregate RAM, <=100MiB compact outputs; B actual single-site/continuation gate <=1800s, one worker, <=2GiB/250MiB. Any probability integration C is separately reviewed, <=1800s/one worker/4GiB/250MiB. D below is static feasibility only within A budget. Build cap180s, no automatic retry of old capped native builds. Enforce/record actual aggregate limits; stop with exact missing configurations/sites/trials, no unbounded product sweep. No heavy/nightly execution or RTL.
+- **Dependencies:** actual destructive row interpreter and independent BigInt decoder/reference; width/active-bitline/TRA/capture/consumer graph; preserved pristine W/R/x/constants; declared healthy bank verification/encoding; real MAT capacity and source tiling/return/writeback paths. Missing native features remain PuD_PROXY/OPEN/UNAVAILABLE. Source/control/metadata boundaries are explicit, not a new arbitrary selector/control-fault catalogue.
+- **Related:** [summary](../10_workspace/nightly/2026-10-29_04_summary_wide_checks_bit_frontier_gate.md), [Explore](../10_workspace/nightly/2026-10-29_01_explore_wide_checker_exposure.md), [Stress](../10_workspace/nightly/2026-10-29_02_stress_checker_only_miscorrection.md), [Alternatives](../10_workspace/nightly/2026-10-29_03_alternatives_bit_contribution_checkpoints.md), CURRENT-linked [follow-up](2026-10-28_pudghost_ber_analysis/VSC_TASK.md) and [BER protocol](2026-10-27_pum_throughput_ber_request/BER_PROTOCOL.md).
+
+#### A. Freeze mathematics, arithmetic and physical return interfaces
+
+UINT8 W/x in0..255; exact T=0, no PIEC retry. G8 primary reference, all t1/2/3/4 with r=2t. Compare power C[j,i]=i^j and Pascal C[j,i]=choose(i+j-1,j), i1..G,j0..r-1. H=[C|-I], s=C*y_hat-z_hat, original R=CW separately pre-encoded for EACH code/group. New Pascal R/syndromes require their own augmented decoder, not a moment decoder or transformed old check-error sparsity. Reuse exact rank proof/minor receipts only for the identical coefficient/arithmetic hash.
+
+Reference target is M256,K64,G8; do not execute that whole matrix automatically. First smoke G4,M8,K2; decisive small comparison G8,M16,K2, both two groups. Parent precision bound is K64 even in the K2 smoke so high allocated planes are exercised. Extend only selected passing configurations to G8,K16/64 and M256 with measured budget/complete capacity gate. Tail control M9/G8 uses first actual-size parent C columns, with actual physical padding/source allocation recorded. Missing large primary decoder stays explicit; do not substitute scalable integer-RS as the same coefficient profile.
+
+Deterministic inputs:
+Z all W=0,x=0 (all zero bits still execute);
+A all W=x=255;
+D W[h,k]=(17h+13k+3hk) mod256, x[k]=(29k+11) mod256, global h/k;
+O all0 except W[0,0]=1,x[0]=2.
+No-fault fixtures/seeds N/A. Source copies must preserve original W/R/x/constants through every destructive AND. O must produce2 after all eight bits; destructive reuse of canonical W at the first zero bit produces0 and is ineligible. Check independent R too, since coherent source destruction may hide at zero syndrome.
+
+For G8 define S_j=sum_i C[j,i], b_j=bitlength(255*S_j), d_j=bitlength(64*255²*S_j). Data b8,d22. Power b=11/14/16/19/22/24/27/30, d=25/28/30/33/36/38/41/44; Pascal b=11/14/15/17/18/19/20/21, d=25/28/29/31/32/33/34/35. Recompute G4/tails separately; these are unsigned healthy bounds, not arbitrary faulty-return/verifier bounds.
+
+Mandatory arithmetic arms:
+1. SQ_TERM: original square b-by-b multiplication with zero-extended x8, full2b product, ACC a=max(2b,d); one completed input term per frontier. Its m(b)=4b²-3b count is a template check, not actual trace evidence.
+2. RECT_TERM: actual two-width b-by-8 full(b+8) product, ACC max(b+8,d), complete term frontiers. Candidate multiply count b+4b(8-1)=29b must be checked against the real destructive program with all carries; do not call pruning a native feature without proof.
+3. BIT: input bits h0..7 in fixed order, never skip zeros. AND coefficient scratch with x[k]_h using actual MAJ(w_bit,x_h,0), shift into the full d-bit accumulator, and complete/correct/close every numeric (k,h) frontier. First global contribution initializes from the AND; all later contributions perform the actual full accumulation.
+
+BIT invariant at each synchronized frontier:
+y(k,h)=sum_{l<k} W[:,l]*x_l + W[:,k]*(x_k mod2^(h+1));
+z(k,h)=same using original R, so z=C*y exactly.
+All data/check columns must reach the SAME (k,h); an arbitrary MAJ phase or unaligned prefix is not this invariant.
+
+For each arm compare actual MIXED mat-separated precision contexts with COMMON maximum-width program contexts. MIXED is unavailable if real per-mat/active-mask placement cannot support it; no imaginary per-column independent-width SIMD. Charge available mats/program engines/allocated columns, source rows, ACC/product/scratch/constants, tiling, x replication, LC/GB movement and synchronization. EQUAL8 is an analytical reference only, not a representable exact wide-R arm. At K64, b_j*K can exceed1024 rows before scratch; fitting512 columns alone does not pass capacity.
+
+Freeze TWO numeric data-return policies per eligible layout:
+- FULL_EXEC_WORD: all physical accumulator bits enter numeric H/decoder and later consumption/publication.
+- DATA_LOW22_CANONICAL (G8/parentK64): data is sliced to22 bits at the stated frontier; after acceptance, materialize that value zero-extended into the full executing accumulator, close carry/aliases, and publish only the declared data value. Checks retain their declared full execution return. G4/tail policy derives its own parent data bound. A mere readout slice leaving future high/carry state unspecified is ineligible.
+
+Derive each full faulty data/check word bound BEFORE verifier arithmetic; checked multiprecision or BigInt mandatory unless every intermediate is proved safe. COMMON SQ QEC returning60-bit data/checks needs signed syndrome widths64/67/69/72/75/77/80/83; node8 bit59 alone gives s7=2^80. MIXED's max61-bit table cannot cover it. A DATA_LOW22 policy masks that isolated high data bit only if physical closure prevents later influence. Record predecode/repaired word policies; no accidental truncation, host overflow or amplitude-based refusal of a supported correctable pattern.
+
+BASIC Stage A decoder controls for each t/family: healthy, each data/check singleton at low/sign/high return bits, representative all-location support<=t patterns with amplitudes+1 and alternating signs; independent actual observed-syndrome decode and full H/support/range recheck. Gold and injected IDs score only. Include CHECK_ONLY_OVERLOAD: zero intended tuple, +1 in first t+1 checks; competing -1 at data1 and remaining t-1 checks. Decoder can create wrong all-ones tuple. Expected labels prewrong_data=false, prewrong_codeword=true, wrong_accepted=true; do not classify check-only success. Optional guard r=2t+1 is a separate explicit control, not a silent strength change. T_j=1/all-inclusive acceptance with data1+1 is an unsafe-threshold sensitivity only.
+
+#### B. Actual one-site and full continuation gate
+
+First complete QEC RECT_TERM versus BIT for D, both families and eligible layouts/return policies, then fill SEC/DEC/TEC/Z/A/O within the cap. All strengths must retain their own status; no QEC omission or coefficient substitution. Record planned/completed/missing cells; normalization/performance is on the same useful workload and actual resource footprint.
+
+Fault model is MAJ_ONLY_COMMON_P: one actually active physical-bitline MAJ sense-result is one opportunity; a command over B bitlines has B opportunities. F=1 exhausts every NORMAL-path site of each selected fixed input/arm. Invert that single sense result once and write the same faulty result consistently to all three TRA-overwritten participating cells; continue real state with all later faults disabled for this singleton test. The corrupted state lasts until actual overwrite; do not XOR anew per read or inject final y/z. AP/AAP/NOT/copy with no MAJ have p=0 in this panel but actual propagation/time/bytes remain. MAJ-bearing AAP is not omitted or double counted. Shared command issue does not create one artificial multi-column event.
+
+Include data AND/MUL/ACC, every check row/plane, shifts implemented with MAJ, carry/init, tiling, correction/reset/commit/return MAJs. Split role/bitplane/actual overwritten cells, normal N0 and sole-fault executed path N_a. Healthy bank verifier/encoder is explicit for both candidates, not a free PuM helper path. Preserve constants/source copies, include all real writeback and finite port/buffer counts.
+
+After each accepted correction, actually materialize corrected data/check ACC and every future-consumed limb/carry/alias or prove it dead; drain stale writes. Continue the interpreter through later bits/terms/groups and final publication. No retry; unsupported decode/restoration ends DUE. An intermediate mismatch that a later real check repairs is not automatically final SDC; retain stage labels and actual whole-attempt E exact-data accepted / D DUE / S wrong-data accepted.
+
+F1 exhaustiveness is relative to the no-fault path only: recovery-only MAJs cannot be reached as the first fault on that path. Count those on N_a and test reached recovery sites in selected pairs/direct MC; never infer full recovery-fault coverage from a normal-path F1 pass.
+
+Record complete joint numeric E_data/E_check, amplitudes/bit patterns, Qdata/Qcheck, masking/cancellation/overwrite, checker-only overload, decoder candidate/support, codeword and live-state restoration, final E/D/S. Marginal q_i or Pr(Q_check>t) is neither SDC nor an empirical joint law. Compare full and sliced return results without giving one policy the other's verifier bound.
+
+Require full F1 site coverage for any h_D/h_S=0 or complete singleton claim. Safe snapshot/suffix replay is permitted only with a complete dependency proof and independently matched full-replay controls; otherwise use literal replay. On cap, save exact untested sites and lower unsafe counts, never fabricate h=0. Selected pair tests capped4096 use lexicographic first64 sites plus reached role-pair representatives; log deterministic selection/unreached sites, not a uniform-F2 estimate.
+
+The square/rect/bit schedules' first/ordinary K64 arithmetic-only count references are comparison checks; actual graph counts include all extra helpers. Bit checking adds448 frontiers/group versus terms, so every gather/Cy/decoder/writeback decision, actual capture width, service time, buffer and synchronization must appear. A bit-level radius-model crossing with padding/helpers omitted is not experiment success.
+
+#### C. Conditional probability integration, separately reviewed
+
+Only after A/B, reuse the approved fixed-F/directMC schema with this NEW trace/input/return hash. At fixed complete N, pilot f0..10, total1000 trials/f across seeds20261029/30/31 (334/333/333), uniform subsets without replacement, actual primitive-state injection. Same p grid0,1e-6,1e-5,9.2e-5,1e-4 for all schemes; preserve actual N_i, not matched Np. The anchor is a transferred sensitivity, not calibrated MIMDRAM BER.
+
+Fault-dependent correction/early termination uses p-specific direct MC (initial total1000 attempts/p across the same seed split), not normal-N reweighting. Report insufficient tail, actual samples/partials and one-sided valid simultaneous CI/rare-SDC bounds. Unmeasured mass is not free success; adaptive looks need predeclared allocation or independent validation. Whole-GEMV exact no-retry, conditional correction, checksum-only restoration and DUE/SDC have separate denominators. No 99% statement from F1, selected pairs, surrogate radius mass or merely zero observed SDC.
+
+#### D. Static narrow-interface fallback, no automatic prime campaign
+
+If real width/row capacity remains decisive, produce a feasibility/cost receipt for unsigned base256 byte slicing with complete carry assembly, against RECT_TERM (mandatory cheaper-work control). R=(255,256),x=(255,255) reconstructs130305; OR/masking65281 is invalid. Several digit dots still form ONE check; charge captures, copies, merges/live partials and full faulted-digit return range.
+
+Only then screen the five-prime arm17/19/23/29/31, product6678671>U4161600. C_p[a,i]=(a-r-i)^(-1) modp, i0..7,a0..r-1; pristine R_p=C_p*W modp, x_p=x modp. It is8 data plus5r check scalars, not8+r. Native5x5 is required for its count margin; reduce ordinary raw dot captures in qualified charged bank logic, decode all fields, always CRT-lift ALL data into[0,U], including zero syndromes, enforce global raw-data edits plus changed check residues<=t, full field rechecks and explicit modular continuation state. No independent-prime probability multiplication.
+
+Keep the delta392863=P/17 checker-only alias and separately labeled32-bit raw0→P canonicalization control; the latter is not representable in a strict22-bit word. Five field decoders/CRT/input conversions/new storage/ports are not existing OD-ECC capabilities. This slice remains static unless separately specified/approved; no field-code adoption, raw-word DED guarantee, C2M+PIEC or prime simulator launch.
+
+#### Decision and output contract
+
+Advance BIT only if its real numeric/source/packing/return/closure gates pass AND full exposure, E/D/S and charged cost improve the decision over RECT_TERM at a named workload/p range. Common padding or finite verifier serialization can reverse the ranking; preserve that negative result. Advance RECT/byte arithmetic as a cost/representation choice only after actual products/merges, faulted returns and state tests; fewer counts alone do not prove safer decoding. Prefer Pascal only with a qualified new decoder and measured full benefit. If no tested candidate meets target, report outside-target-in-declared-model/grid, not physical impossibility. No native throughput from proxy counts or unresolved4.473% cost mismatch.
+
+Keep native C2M RAW→XOR-ECC, same-MIMDRAM C2M_ECC_adapted, and MIMDRAM_PIEC arm names distinct. Existing pilot17234 jobs/763932 heterogeneous records remain published evidence, not new cases. Do not restart native builds or change old completed/approval/scheduler states.
+
+Run directory: 30_experiments/2026-10-29_wide_check_frontiers/runs/EXP-20261029-01_rect_vs_bit_return_gate/<unique-run-id>/
+
+Require README/config/approved-slice, main/source/binary/input/code/trace hashes and exact commands/environment; representation_width_return_bounds.json; augmented_decoder_receipts.json; mat_rows_columns_tiling_and_active_masks.csv; normal_trace_and_helpers.csv; source_preservation_and_prefix_receipts.json; all_singleton_and_selected_pair_outcomes.csv; joint_data_check_amplitude_histograms.csv; live_state_and_publication_receipts.json; check_only_overload_and_high_plane_controls.csv; capture_decode_writeback_resource_cost.csv; optional strata/directMC/CI tables only if reviewed; narrow_fallback_feasibility.md; resources_missing_sites_and_limits.json; analysis/figure scripts. Externalize large traces losslessly with hashes/replay commands. Future required outputs only.
