@@ -1,15 +1,23 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-27 (Asia/Seoul; MIMDRAM 보호 비교 및 PuM SEC–QEC / PIM BER 실험 요청)
-- **Version:** 0.14
+- **Last updated:** 2026-10-28 (Asia/Seoul; PuDGhost 기준 BER, native C2M 무보호→XOR-ECC 분리, output 단위 중간 정정 분석)
+- **Version:** 0.15
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 2026-10-27 현재 범위
+## 0. Read First — 2026-10-28 현재 범위
 
-**최신 후속 사용자 지시 — 실험 요청 등록:** [VSC 실행 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md), [QUEUE](30_experiments/QUEUE.md). PuM throughput은 **같은 MIMDRAM에서 PIEC 대 C2M의 ECC 보호 이식**을 비교한다. **C2M+PIEC와 native C2M counting-system 비교는 이번 범위에서 제외**한다. PuM 확률 실험은 **SEC/DEC/TEC/QEC(t=1/2/3/4; 최소 r=2/4/6/8 후보)**를 모두 포함한다. PIM simulator 선정·native timing은 보류하고 **PIM61+3 기능 모델의 binomial/BER와 persistent-lane 전파**를 먼저 구현한다. 사용자가 GitHub에 VSC용 상세 실험 요청을 올리라고 명시하여 **EXP-20261027-02/03/04는 APPROVED, 실행 전**이다. 이 등록은 결과나 native feasibility의 검증이 아니며 schedule을 바꾸지 않는다. 아래 10월27일 미팅 기록과 충돌하면 이 후속 지시가 우선한다.
+**최신 사용자 분석·저장 요청:** [대화 정리](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md), [재현 분석](30_experiments/2026-10-28_pudghost_ber_analysis/README.md), [VSC 후속 명세](30_experiments/2026-10-28_pudghost_ber_analysis/VSC_TASK.md). PuDGhost Base post-screen MAJ3 BER `9.2e-5`를 기준으로 uniform-all-rowops와 MAJ-only sensitivity를 계산했다. correction 단위는 **부분합 output 값 하나**이고 data/check output 오류를 함께 SEC/DEC/TEC/QEC에 포함한다. **이번 native C2M 분석은 XOR-ECC 없는 counting 자체를 먼저 평가하고, XOR-ECC 적용을 이후 별도 모델로 평가한다.** 아래 October27의 native counting 제외 문구는 그때의 same-MIMDRAM throughput 요청에 관한 역사적 범위이며 이번 분석을 금지하지 않는다. 기존 C2M+PIEC 실행 제외와 no-retry PIEC/INT/PIM simulator 유예는 유지한다.
+
+**근거와 상태:** 663은8bit MUL의 AAP/AP 합계이며 실제 MAJ sensing은232; a-bit ADD는3a MAJ다. C2M J1001은 host virtual IARM에서 재현했지만 physical lowering/flush는 미검증이다. `q=1-(1-p)^U`는 fault 노출 확률이며 output 오류로 쓴 표는 모든 fault가 손상으로 남는 가정이다. uniform MAJ에서 XOR wrapper의 first-order escape를 확인했고, 논문처럼 homogeneous MAJ 오류를 rare로 두는 sensitivity와 분리했다. **분석 코드·산술 검증 완료; native fault propagation/decoder/throughput 결과 아님.** 새 heavy campaign은 자동 실행하지 않았다.
+
+**기존 pilot 상태 정정:** EXP27-02/03/04의 bounded pilot17,234 jobs는 게시 완료이고 전체 native/large/precision 요청은 PARTIAL이다. [EXECUTION](30_experiments/2026-10-27_pum_throughput_ber_request/EXECUTION.md)이 현재 실행 근거다. 아래 초기 등록의 APPROVED/실행 전 문구는 역사적 기록이다.
+
+### 2026-10-27 등록·미팅 snapshot — 위 최신 변경을 우선 적용
+
+**2026-10-27 후속 사용자 지시 — 실험 요청 등록:** [VSC 실행 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md), [QUEUE](30_experiments/QUEUE.md). PuM throughput은 **같은 MIMDRAM에서 PIEC 대 C2M의 ECC 보호 이식**을 비교한다. **C2M+PIEC와 native C2M counting-system 비교는 이번 범위에서 제외**한다. PuM 확률 실험은 **SEC/DEC/TEC/QEC(t=1/2/3/4; 최소 r=2/4/6/8 후보)**를 모두 포함한다. PIM simulator 선정·native timing은 보류하고 **PIM61+3 기능 모델의 binomial/BER와 persistent-lane 전파**를 먼저 구현한다. 사용자가 GitHub에 VSC용 상세 실험 요청을 올리라고 명시하여 **EXP-20261027-02/03/04는 APPROVED, 실행 전**이다. 이 등록은 결과나 native feasibility의 검증이 아니며 schedule을 바꾸지 않는다. 아래 10월27일 미팅 기록과 충돌하면 이 후속 지시가 우선한다.
 
 **최신 사용자 전달 미팅 결정:** [미팅 기록](10_workspace/meetings/2026-10-27_pim_pud_decisions.md), [수식·방법 및 후속 계획](10_workspace/active/2026-10-27_pim61_pud_maj_research_plan.md). 이 섹션은 이전 날짜의 상충되는 FP, erasure, PuM retry 및 공통 r=3 제안을 대체한다. 아래 오래된 절의 결정/실험은 역사적 분석으로 보존했으며 현행 구현 지시가 아니다.
 
@@ -100,6 +108,7 @@
 | D23 | 2026-10-23 | 이후 PIM/PuM ABFT 연구 기준을 **보호 그룹당 독립 checksum row 3개(r=3)**로 정한다. 저장 checksum 계수 bit 폭 13·14·15·16·17 및 그 이상을 비교해 적절한 구성을 찾는다. Row별 다른 폭은 검토 후보이고, 이전 r=2 물리 안들은 비교 자료로 남기되 r=3의 물리 배치, 실제 폭/포맷, 계수/rank, FP threshold 검증 및 보장은 미정이다. 이번 요청은 GitHub 기록이며 실험 실행 승인이나 예약 변경이 아니다. | C15 |
 | D24 | 2026-10-23 | PIM 목표는 영구 MAC lane hard error의 그룹별 **진단 전 symbol SECDED → 독립 진단 후 erasure 1개 정정 + 추가 2개 미지 symbol 검출·거부(DED)**. PuM 목표는 연산·migration fault의 그룹별 전파를 줄여 **정정 가능한 사건 비율 최대화**. D23의 r=3 기준에 따른 조건부 연구 목표이며 PIM의 e=1/q_g≤1·PuM의 q_g≤1/참조 독립성을 검증한다. 실제 fault catalogue·FP/native 보장·실험 실행은 확정하지 않고 GitHub 기록만 승인했다. | C16 |
 | D25 | 2026-10-27 | PuM throughput을 **MIMDRAM+PIEC vs MIMDRAM+C2M(ECC 보호 이식)**으로 비교하고 C2M+PIEC를 제외한다. PuM 확률은 SEC/DEC/TEC/QEC 모두, PIM은 simulator 선정을 보류한 61+3 binomial/BER 기능 실험을 요청한다. VSC GPT가 구현·실험할 수 있도록 상세 요청을 GitHub에 바로 저장하도록 승인. EXP-20261027-02/03/04의 연구 질문·실행 인계이며 최종 코드/수치 결과나 native feasibility 검증을 뜻하지 않는다. | [VSC 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md) |
+| D26 | 2026-10-28 | PuDGhost post-screen MAJ BER9.2e-5를 기준으로 MIMDRAM과 **XOR-ECC 없는 native C2M counting**의 실패 가능성을 먼저 계산하고 이후 C2M XOR-ECC를 별도 분석한다. 부분합 output 하나가 correction 단위이며 checksum 오류·그룹 크기·checkpoint 간격을 포함해 예상 정정률을 계산하고 대화를 GitHub에 저장한다. scalar 독립 BER·ideal-code 가정은 분석 모델이며 물리/decoder 검증이나 새 heavy 실행 승인으로 승격하지 않는다. | [분석](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md) |
 
 
 위 D00–D24의 상충되는 과거 기준은 최신 §0·D25가 우선한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
@@ -567,3 +576,10 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - PuM SEC/DEC/TEC/QEC와 binomial→실제 F/Q 전파→decoder 결과·CI·goodput 실험을 요청. PIM simulator 선정·throughput은 보류하고 61+3 기능/확률·영구 lane 모델부터 진행.
 - EXP-20261027-02/03/04를 사용자 요청에 따른 APPROVED VSC 인계로 등록. 현재 실험은 미실행, 기존 DONE/PROPOSED 항목·스케줄은 보존.
 
+
+### 2026-10-28 — v0.15 PuDGhost BER와 output 정정 단위
+
+- 사용자 요청대로 native C2M RAW를 XOR-ECC와 구분하고, 기존 same-MIMDRAM 보호 비교를 보존했다.
+- output 단위 SEC–QEC, checksum 오류 포함, 그룹·조건부·전체 GEMV 분모와 중간 상태 복원 요구를 기록했다.
+- PuDGhost Base9.2e-5의 실제 조건, command/MAJ 계수 정정, virtual C2M count, uniform/paper-pattern XOR 민감도를 재현 가능한 분석으로 저장했다.
+- 기존 pilot 게시 상태를 반영했으며 native 실험·새 대형 실행·scheduler 변경은 수행하지 않았다.

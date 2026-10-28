@@ -1,0 +1,171 @@
+{
+  "p": 9.2e-05,
+  "p_rare": 1e-20,
+  "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+  "limitations": [
+    "Boolean toy only, not a native C2M implementation.",
+    "Ideal NOT, copies, operand restoration and per-bit checker.",
+    "Any-IR residual is a wrapper event, not a final-output event.",
+    "Scalar repetitions do not establish exact native command counts.",
+    "No claim that all native operand patterns are equally distributed.",
+    "p_rare is an explicit assumption, not a measured PuDGhost value."
+  ],
+  "records": [
+    {
+      "fr_repetitions_per_wrapper": 2,
+      "rows": [
+        {
+          "input": "00",
+          "accept_probability": 0.999724025392,
+          "detect_probability": 0.0002759746080000001,
+          "accepted_any_ir_bad_joint_probability": 7.786880099999999e-13,
+          "any_ir_bad_after_retry_until_accept": 7.789029674411095e-13,
+          "and_bad_after_retry_until_accept": 1.0002760338591148e-20,
+          "or_bad_after_retry_until_accept": 7.789029574392693e-13,
+          "expected_attempts_until_accept": 1.000276050791009
+        },
+        {
+          "input": "01",
+          "accept_probability": 0.9996320507824425,
+          "detect_probability": 0.00036794921755744776,
+          "accepted_any_ir_bad_joint_probability": 1.557232721408e-12,
+          "any_ir_bad_after_retry_until_accept": 1.5578059148754849e-12,
+          "and_bad_after_retry_until_accept": 7.789029574377424e-13,
+          "or_bad_after_retry_until_accept": 7.789029574377424e-13,
+          "expected_attempts_until_accept": 1.000368084654018
+        },
+        {
+          "input": "10",
+          "accept_probability": 0.9996320507824425,
+          "detect_probability": 0.00036794921755744776,
+          "accepted_any_ir_bad_joint_probability": 1.557232721408e-12,
+          "any_ir_bad_after_retry_until_accept": 1.5578059148754849e-12,
+          "and_bad_after_retry_until_accept": 7.789029574377424e-13,
+          "or_bad_after_retry_until_accept": 7.789029574377424e-13,
+          "expected_attempts_until_accept": 1.000368084654018
+        },
+        {
+          "input": "11",
+          "accept_probability": 0.999724025392,
+          "detect_probability": 0.0002759746080000001,
+          "accepted_any_ir_bad_joint_probability": 7.786880099999999e-13,
+          "any_ir_bad_after_retry_until_accept": 7.789029674411095e-13,
+          "and_bad_after_retry_until_accept": 7.789029574392693e-13,
+          "or_bad_after_retry_until_accept": 1.0002760338591148e-20,
+          "expected_attempts_until_accept": 1.000276050791009
+        }
+      ],
+      "mean_detect_probability_per_attempt": 0.0003219619127787239,
+      "mean_accepted_any_ir_bad_joint_probability": 1.1679603657040001e-12,
+      "mean_any_ir_bad_after_retry_until_accept": 1.1683544411582972e-12,
+      "mean_expected_attempts_until_accept": 1.0003220677225135,
+      "leading_order_joint_residual_if_p_rare_zero": 1.1680320000000002e-12,
+      "leading_order_detect_probability": 0.000322,
+      "independent_512_bit_row_detect_proxy": 0.1519969460708213
+    },
+    {
+      "fr_repetitions_per_wrapper": 4,
+      "rows": [
+        {
+          "input": "00",
+          "accept_probability": 0.9995400846322136,
+          "detect_probability": 0.00045991536778652175,
+          "accepted_any_ir_bad_joint_probability": 1.659081489348672e-20,
+          "any_ir_bad_after_retry_until_accept": 1.6598448775159833e-20,
+          "and_bad_after_retry_until_accept": 1.000460093120355e-20,
+          "or_bad_after_retry_until_accept": 6.594767928604069e-21,
+          "expected_attempts_until_accept": 1.000460126987259
+        },
+        {
+          "input": "01",
+          "accept_probability": 0.9994481269444274,
+          "detect_probability": 0.0005518730555726855,
+          "accepted_any_ir_bad_joint_probability": 1.3180417753997311e-20,
+          "any_ir_bad_after_retry_until_accept": 1.318769568791256e-20,
+          "and_bad_after_retry_until_accept": 6.59384784395628e-21,
+          "or_bad_after_retry_until_accept": 6.59384784395628e-21,
+          "expected_attempts_until_accept": 1.0005521777876154
+        },
+        {
+          "input": "10",
+          "accept_probability": 0.9994481269444274,
+          "detect_probability": 0.0005518730555726855,
+          "accepted_any_ir_bad_joint_probability": 1.3180417753997311e-20,
+          "any_ir_bad_after_retry_until_accept": 1.318769568791256e-20,
+          "and_bad_after_retry_until_accept": 6.59384784395628e-21,
+          "or_bad_after_retry_until_accept": 6.59384784395628e-21,
+          "expected_attempts_until_accept": 1.0005521777876154
+        },
+        {
+          "input": "11",
+          "accept_probability": 0.9995400846322136,
+          "detect_probability": 0.00045991536778652175,
+          "accepted_any_ir_bad_joint_probability": 1.659081489348672e-20,
+          "any_ir_bad_after_retry_until_accept": 1.6598448775159833e-20,
+          "and_bad_after_retry_until_accept": 6.594767928604069e-21,
+          "or_bad_after_retry_until_accept": 1.000460093120355e-20,
+          "expected_attempts_until_accept": 1.000460126987259
+        }
+      ],
+      "mean_detect_probability_per_attempt": 0.0005058942116796036,
+      "mean_accepted_any_ir_bad_joint_probability": 1.4885616323742013e-20,
+      "mean_any_ir_bad_after_retry_until_accept": 1.4893072231536197e-20,
+      "mean_expected_attempts_until_accept": 1.0005061523874372,
+      "leading_order_joint_residual_if_p_rare_zero": 9.886222848e-21,
+      "leading_order_detect_probability": 0.000506,
+      "independent_512_bit_row_detect_proxy": 0.22824132601937383
+    },
+    {
+      "fr_repetitions_per_wrapper": 6,
+      "rows": [
+        {
+          "input": "00",
+          "accept_probability": 0.9993561777167486,
+          "detect_probability": 0.0006438222832515728,
+          "accepted_any_ir_bad_joint_probability": 9.999999548061449e-21,
+          "any_ir_bad_after_retry_until_accept": 1.000644191834454e-20,
+          "and_bad_after_retry_until_accept": 1.0006441862523942e-20,
+          "or_bad_after_retry_until_accept": 9.201404683862651e-25,
+          "expected_attempts_until_accept": 1.0006442370574247
+        },
+        {
+          "input": "01",
+          "accept_probability": 0.9992642369483986,
+          "detect_probability": 0.0007357630516015159,
+          "accepted_any_ir_bad_joint_probability": 1.1155905586983323e-28,
+          "any_ir_bad_after_retry_until_accept": 1.1164119733787098e-28,
+          "and_bad_after_retry_until_accept": 5.582059866893549e-29,
+          "or_bad_after_retry_until_accept": 5.582059866893549e-29,
+          "expected_attempts_until_accept": 1.000736304797466
+        },
+        {
+          "input": "10",
+          "accept_probability": 0.9992642369483986,
+          "detect_probability": 0.0007357630516015159,
+          "accepted_any_ir_bad_joint_probability": 1.1155905586983323e-28,
+          "any_ir_bad_after_retry_until_accept": 1.1164119733787098e-28,
+          "and_bad_after_retry_until_accept": 5.582059866893549e-29,
+          "or_bad_after_retry_until_accept": 5.582059866893549e-29,
+          "expected_attempts_until_accept": 1.000736304797466
+        },
+        {
+          "input": "11",
+          "accept_probability": 0.9993561777167486,
+          "detect_probability": 0.0006438222832515728,
+          "accepted_any_ir_bad_joint_probability": 9.999999548061449e-21,
+          "any_ir_bad_after_retry_until_accept": 1.000644191834454e-20,
+          "and_bad_after_retry_until_accept": 9.201404683862651e-25,
+          "or_bad_after_retry_until_accept": 1.0006441862523942e-20,
+          "expected_attempts_until_accept": 1.0006442370574247
+        }
+      ],
+      "mean_detect_probability_per_attempt": 0.0006897926674265443,
+      "mean_accepted_any_ir_bad_joint_probability": 4.999999829810252e-21,
+      "mean_any_ir_bad_after_retry_until_accept": 5.0032210149928684e-21,
+      "mean_expected_attempts_until_accept": 1.0006902709274454,
+      "leading_order_joint_residual_if_p_rare_zero": 8.367699018547199e-29,
+      "leading_order_detect_probability": 0.00069,
+      "independent_512_bit_row_detect_proxy": 0.297630535101393
+    }
+  ]
+}

@@ -2,13 +2,25 @@
 
 This file is the compact bridge between daytime discussion and nightly research.
 
-**Last checked:** 2026-10-27 (Asia/Seoul; user-requested MIMDRAM protection comparison and PuM SEC–QEC/PIM BER execution handoff). New requests are APPROVED for VSC implementation/staged experiments, NOT RUN here. October26 MODEL results remain historical evidence. No schedule change.
+**Last checked:** 2026-10-28 (Asia/Seoul; user-authorized PuDGhost BER / native C2M RAW then XOR-ECC / partial-output correction analysis and publication). Analytical results COMPLETE; native functional work NOT RUN here.
 
 ## GitHub write authorization
 
 Upload/update ideas, analysis, notes, handoffs or plans only after an explicit user saving request or acceptance of a concrete saving proposal. Direct writes to main specify the destination, not blanket permission. See `AGENT_WORKFLOW.md`. The user explicitly authorized the October10 fault scope, October13 group-size handoff, October21 discussion/status update, October22 intermediate-stage checksum reuse and the latest October22 global single-lane/full-GEMV-reuse/dimension analysis, October23 PDF/GitHub explanation, 30+2/32+2 comparison, the 32+8 per-PU checker-lane comparison, and the October23 checksum-precision/partial-verification discussion, followed by the explicit October23 decision to study three independent checksum rows per group and 13–17+ bit precision in PIM/PuM, and the subsequent user-approved GitHub record of separate PIM hard-lane and PuM operation/migration correction goals.
 
-## Latest user execution request — read first (2026-10-27)
+## Latest analysis — 2026-10-28: read before historical execution request
+
+[Discussion](active/2026-10-28_pudghost_mimdram_c2m_ber.md) · [Reproduction](../30_experiments/2026-10-28_pudghost_ber_analysis/README.md) · [VSC follow-up](../30_experiments/2026-10-28_pudghost_ber_analysis/VSC_TASK.md).
+
+- User: use PuDGhost9.2e-5 as a simple reference, analyze **native C2M counting without XOR-ECC first**, then XOR-ECC separately; correction symbol is one partial output. Store conversation and quantitative forecasts on main.
+- Verified source:9.2e-5 is Base post-screen execution MAJ3 BER, not universal AAP/copy BER; best screening reports91x reduction. IID/transfer to architectural MIMDRAM is an explicit assumption.
+- Analytical raw exposure for M256/N64: MIM19006 MAJ/53583 rowops; C2M virtualJ1001 generic lowering17017/42042. Uniform all-rowops exposure/output99.2773%/97.9101%, not measured output failures.
+- Data/check symbols both faultable in SEC–QEC ideal-code forecasts. g8, each complete term corrected, MAJ-only whole-job TEC/QEC: MIM41.7336%/90.5090%; C2M virtual55.8100%/94.1487%. Equal-check-exposure and clean-state-restoration assumptions apply.
+- XOR wrapper has single-fault escapes under uniform MAJ p; the paper's very low residual relies on homogeneous000/111 being rare. Boolean analysis is separate from native rowECC/GEMV.
+- Scripts/results and independent numerical checks are complete. VSC follow-up specification is ready; no new native/heavy campaign launched. EXP28-01 keeps its original PROPOSED status. Existing PIEC no-retry, INT, C2M+PIEC execution exclusion and deferred PIM simulator remain.
+- October27 pilots actually completed and were published; see [EXECUTION](../30_experiments/2026-10-27_pum_throughput_ber_request/EXECUTION.md). Initial NOT RUN statements below are historical. Whole request remains PARTIAL due native/precision/scale gaps.
+
+## Historical user execution request (2026-10-27)
 
 [Entry point](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) · [Throughput](../30_experiments/2026-10-27_pum_throughput_ber_request/PUM_THROUGHPUT.md) · [BER protocol](../30_experiments/2026-10-27_pum_throughput_ber_request/BER_PROTOCOL.md) · [VSC task](../30_experiments/2026-10-27_pum_throughput_ber_request/VSC_TASK.md) · [QUEUE](../30_experiments/QUEUE.md).
 

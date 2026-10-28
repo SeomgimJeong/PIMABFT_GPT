@@ -1,0 +1,455 @@
+{
+  "p": 9.2e-05,
+  "model": "uniform independent output flip on IR_OR, IR_AND, and each FR AND",
+  "limitations": [
+    "Scalar toy model; not measured hardware or full C2M execution.",
+    "NOT and copies are ideal; this is not the all-command fault model.",
+    "Ideal bit-by-bit XOR checker; not a real row-ECC decoder.",
+    "FR repetition count here is per wrapper and is not mapped to paper Table I.",
+    "No shared/persistent faults; pristine operands restored on every retry.",
+    "Uniform input distribution is illustrative, not native C2M operand statistics.",
+    "Do not use these scalar probabilities as whole GEMV or native C2M residual rates."
+  ],
+  "rows": [
+    {
+      "input": "00",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9998160253904427,
+      "detected_reject_probability_per_attempt": 0.000183974609557376,
+      "accepted_bad_joint_probability_per_attempt": 9.199153600000002e-05,
+      "bad_probability_after_retry_until_accept": 9.200846322109709e-05,
+      "expected_attempts_until_accept": 1.0001840084624423,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1"
+          ],
+          "fault_flags": [
+            0,
+            1,
+            0
+          ],
+          "target_value": 1,
+          "fr_values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "input": "01",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9997240423184427,
+      "detected_reject_probability_per_attempt": 0.00027595768155737603,
+      "accepted_bad_joint_probability_per_attempt": 8.464e-09,
+      "bad_probability_after_retry_until_accept": 8.466336350550583e-09,
+      "expected_attempts_until_accept": 1.0002760338552201,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9997240423184427,
+      "detected_reject_probability_per_attempt": 0.00027595768155737603,
+      "accepted_bad_joint_probability_per_attempt": 8.464e-09,
+      "bad_probability_after_retry_until_accept": 8.466336350550583e-09,
+      "expected_attempts_until_accept": 1.0002760338552201,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9998160253904427,
+      "detected_reject_probability_per_attempt": 0.000183974609557376,
+      "accepted_bad_joint_probability_per_attempt": 1.6926442624e-08,
+      "bad_probability_after_retry_until_accept": 1.692955723268186e-08,
+      "expected_attempts_until_accept": 1.0001840084624423,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "00",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9998160253904427,
+      "detected_reject_probability_per_attempt": 0.000183974609557376,
+      "accepted_bad_joint_probability_per_attempt": 1.6926442624e-08,
+      "bad_probability_after_retry_until_accept": 1.692955723268186e-08,
+      "expected_attempts_until_accept": 1.0001840084624423,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "01",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9997240423184427,
+      "detected_reject_probability_per_attempt": 0.00027595768155737603,
+      "accepted_bad_joint_probability_per_attempt": 8.464e-09,
+      "bad_probability_after_retry_until_accept": 8.466336350550583e-09,
+      "expected_attempts_until_accept": 1.0002760338552201,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9997240423184427,
+      "detected_reject_probability_per_attempt": 0.00027595768155737603,
+      "accepted_bad_joint_probability_per_attempt": 8.464e-09,
+      "bad_probability_after_retry_until_accept": 8.466336350550583e-09,
+      "expected_attempts_until_accept": 1.0002760338552201,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 1,
+      "accept_probability_per_attempt": 0.9998160253904427,
+      "detected_reject_probability_per_attempt": 0.000183974609557376,
+      "accepted_bad_joint_probability_per_attempt": 9.199153600000002e-05,
+      "bad_probability_after_retry_until_accept": 9.200846322109709e-05,
+      "expected_attempts_until_accept": 1.0001840084624423,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1"
+          ],
+          "fault_flags": [
+            1,
+            0,
+            0
+          ],
+          "target_value": 0,
+          "fr_values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "input": "00",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9997240338544426,
+      "detected_reject_probability_per_attempt": 0.0002759661455573761,
+      "accepted_bad_joint_probability_per_attempt": 9.198307277868803e-05,
+      "bad_probability_after_retry_until_accept": 9.200846399985672e-05,
+      "expected_attempts_until_accept": 1.0002760423238934,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1",
+            "FR_2"
+          ],
+          "fault_flags": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "target_value": 1,
+          "fr_values": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "input": "01",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9996320507824427,
+      "detected_reject_probability_per_attempt": 0.00036794921755737615,
+      "accepted_bad_joint_probability_per_attempt": 7.78688e-13,
+      "bad_probability_after_retry_until_accept": 7.789746231030679e-13,
+      "expected_attempts_until_accept": 1.0003680846540177,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9996320507824427,
+      "detected_reject_probability_per_attempt": 0.00036794921755737615,
+      "accepted_bad_joint_probability_per_attempt": 7.78688e-13,
+      "bad_probability_after_retry_until_accept": 7.789746231030679e-13,
+      "expected_attempts_until_accept": 1.0003680846540177,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9997240338544426,
+      "detected_reject_probability_per_attempt": 0.00027596614555737615,
+      "accepted_bad_joint_probability_per_attempt": 8.463221312e-09,
+      "bad_probability_after_retry_until_accept": 8.46555751927859e-09,
+      "expected_attempts_until_accept": 1.0002760423238934,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "00",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9997240338544426,
+      "detected_reject_probability_per_attempt": 0.0002759661455573761,
+      "accepted_bad_joint_probability_per_attempt": 8.463221312e-09,
+      "bad_probability_after_retry_until_accept": 8.46555751927859e-09,
+      "expected_attempts_until_accept": 1.0002760423238934,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "01",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9996320507824427,
+      "detected_reject_probability_per_attempt": 0.00036794921755737615,
+      "accepted_bad_joint_probability_per_attempt": 7.78688e-13,
+      "bad_probability_after_retry_until_accept": 7.789746231030679e-13,
+      "expected_attempts_until_accept": 1.0003680846540177,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9996320507824427,
+      "detected_reject_probability_per_attempt": 0.00036794921755737615,
+      "accepted_bad_joint_probability_per_attempt": 7.78688e-13,
+      "bad_probability_after_retry_until_accept": 7.789746231030679e-13,
+      "expected_attempts_until_accept": 1.0003680846540177,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 2,
+      "accept_probability_per_attempt": 0.9997240338544426,
+      "detected_reject_probability_per_attempt": 0.00027596614555737615,
+      "accepted_bad_joint_probability_per_attempt": 9.198307277868803e-05,
+      "bad_probability_after_retry_until_accept": 9.200846399985672e-05,
+      "expected_attempts_until_accept": 1.0002760423238934,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1",
+            "FR_2"
+          ],
+          "fault_flags": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "target_value": 0,
+          "fr_values": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "input": "00",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9996320592425496,
+      "detected_reject_probability_per_attempt": 0.00036794075745045775,
+      "accepted_bad_joint_probability_per_attempt": 9.197461033599238e-05,
+      "bad_probability_after_retry_until_accept": 9.200846399992837e-05,
+      "expected_attempts_until_accept": 1.0003680761876816,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1",
+            "FR_2",
+            "FR_3"
+          ],
+          "fault_flags": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "target_value": 1,
+          "fr_values": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "input": "01",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9995400846322138,
+      "detected_reject_probability_per_attempt": 0.00045991536778637853,
+      "accepted_bad_joint_probability_per_attempt": 7.1639296e-17,
+      "bad_probability_after_retry_until_accept": 7.167225917343782e-17,
+      "expected_attempts_until_accept": 1.0004601269872588,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9995400846322138,
+      "detected_reject_probability_per_attempt": 0.00045991536778637853,
+      "accepted_bad_joint_probability_per_attempt": 7.1639296e-17,
+      "bad_probability_after_retry_until_accept": 7.167225917343782e-17,
+      "expected_attempts_until_accept": 1.0004601269872588,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9996320592425496,
+      "detected_reject_probability_per_attempt": 0.00036794075745045775,
+      "accepted_bad_joint_probability_per_attempt": 8.461664222544002e-09,
+      "bad_probability_after_retry_until_accept": 8.46477875965248e-09,
+      "expected_attempts_until_accept": 1.0003680761876816,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "00",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9996320592425496,
+      "detected_reject_probability_per_attempt": 0.00036794075745045775,
+      "accepted_bad_joint_probability_per_attempt": 8.461664222544002e-09,
+      "bad_probability_after_retry_until_accept": 8.46477875965248e-09,
+      "expected_attempts_until_accept": 1.0003680761876816,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "01",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9995400846322138,
+      "detected_reject_probability_per_attempt": 0.00045991536778637853,
+      "accepted_bad_joint_probability_per_attempt": 7.1639296e-17,
+      "bad_probability_after_retry_until_accept": 7.167225917343782e-17,
+      "expected_attempts_until_accept": 1.0004601269872588,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "10",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9995400846322138,
+      "detected_reject_probability_per_attempt": 0.00045991536778637853,
+      "accepted_bad_joint_probability_per_attempt": 7.1639296e-17,
+      "bad_probability_after_retry_until_accept": 7.167225917343782e-17,
+      "expected_attempts_until_accept": 1.0004601269872588,
+      "undetected_single_faults": []
+    },
+    {
+      "input": "11",
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 3,
+      "accept_probability_per_attempt": 0.9996320592425496,
+      "detected_reject_probability_per_attempt": 0.00036794075745045775,
+      "accepted_bad_joint_probability_per_attempt": 9.197461033599238e-05,
+      "bad_probability_after_retry_until_accept": 9.200846399992837e-05,
+      "expected_attempts_until_accept": 1.0003680761876816,
+      "undetected_single_faults": [
+        {
+          "fault_flags_order": [
+            "IR_OR",
+            "IR_AND",
+            "FR_1",
+            "FR_2",
+            "FR_3"
+          ],
+          "fault_flags": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "target_value": 0,
+          "fr_values": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "uniform_input_summaries": [
+    {
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 1,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.3010581362757717e-05,
+      "mean_expected_attempts_until_accept": 1.0002300211588313,
+      "mean_detected_reject_probability_per_first_attempt": 0.000229966145557376,
+      "pooled_accepted_first_attempt_bad_probability": 2.3011639508696775e-05
+    },
+    {
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 1,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.3010581362757717e-05,
+      "mean_expected_attempts_until_accept": 1.0002300211588313,
+      "mean_detected_reject_probability_per_first_attempt": 0.000229966145557376,
+      "pooled_accepted_first_attempt_bad_probability": 2.3011639508696775e-05
+    },
+    {
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 2,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.300423277883131e-05,
+      "mean_expected_attempts_until_accept": 1.0003220634889556,
+      "mean_detected_reject_probability_per_first_attempt": 0.0003219576815573761,
+      "pooled_accepted_first_attempt_bad_probability": 2.3005291119536407e-05
+    },
+    {
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 2,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.300423277883131e-05,
+      "mean_expected_attempts_until_accept": 1.0003220634889556,
+      "mean_detected_reject_probability_per_first_attempt": 0.0003219576815573761,
+      "pooled_accepted_first_attempt_bad_probability": 2.3005291119536407e-05
+    },
+    {
+      "target": "AND",
+      "fr_repetitions_per_wrapper": 3,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.300423219470784e-05,
+      "mean_expected_attempts_until_accept": 1.0004141015874701,
+      "mean_detected_reject_probability_per_first_attempt": 0.00041392806261841814,
+      "pooled_accepted_first_attempt_bad_probability": 2.3005290535430855e-05
+    },
+    {
+      "target": "OR",
+      "fr_repetitions_per_wrapper": 3,
+      "input_distribution": "00,01,10,11 equally likely; fixed during retry",
+      "mean_bad_probability_after_retry_until_accept": 2.300423219470784e-05,
+      "mean_expected_attempts_until_accept": 1.0004141015874701,
+      "mean_detected_reject_probability_per_first_attempt": 0.00041392806261841814,
+      "pooled_accepted_first_attempt_bad_probability": 2.3005290535430855e-05
+    }
+  ]
+}

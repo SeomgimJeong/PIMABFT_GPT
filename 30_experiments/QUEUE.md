@@ -20,6 +20,18 @@ This file is the handoff between research reasoning and heavy Linux-server execu
 
 ---
 
+## 2026-10-28 PuDGhost BER analysis and native C2M separation
+
+### EXP-20261028-02 — Output-symbol cadence forecast at screened-MAJ reference BER
+
+- **Status: DONE for analytical calculation and source verification only.** Native functional continuation below is **PROPOSED**, not launched or automatically approved by this publication request.
+- User request: PuDGhost9.2e-5, MIMDRAM vs native C2M **without XOR-ECC**, expected SEC/DEC/TEC/QEC partial-output correction; analyze C2M XOR-ECC afterwards and save discussion.
+- [Detailed discussion](../10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md) · [Code/results](2026-10-28_pudghost_ber_analysis/README.md) · [VSC specification](2026-10-28_pudghost_ber_analysis/VSC_TASK.md).
+- Completed: source condition audit, uniform-all-rowops/MAJ-only exposure calculations, g4/8/16/32 ideal-code cadence/whole-job denominators, C2M host virtualJ1001 prefix validation, uniform XOR counterexample and paper-pattern truth-table sensitivity, independent SciPy/Boolean checks.
+- Not completed: physical/native C2M trace and carry mask/flush costs, functional output corruption, actual PIEC/rowECC decoding and SDC, calibrated native throughput. Ideal-code predictions are not experiment success claims.
+- Decision impact: if measured output propagation is far below exposure, longer checkpoints may be feasible; if scalar-p forecasts survive, g8 TEC/QEC complete-term checkpoints do not meet whole99.9% at this p. Checksum width/occupancy/correction costs must decide candidate feasibility.
+- Preserve EXP27-02's same-MIMDRAM C2M_ECC_adapted comparison and EXP28-01's original status. A new native C2M RAW analysis does not rename old adapter results or authorize a C2M+PIEC campaign.
+
 ## 2026-10-27 user-approved execution request — current
 
 The user requested detailed immediate GitHub handoff to VS Code GPT and then explicitly requested implementation, repeated validation and launch on this Linux server, with at most63 CPU workers. [Start here](2026-10-27_pum_throughput_ber_request/README.md) · [Execution/validation record](2026-10-27_pum_throughput_ber_request/EXECUTION.md). **PARTIAL completed:** all17,234 bounded-pilot jobs completed, zero job failures; native/large/precision subgates remain explicit and the whole requests are not DONE. Native build30min plus single10min resume stopped at caps; no compiler left running. Original registration was APPROVED/NOT RUN; that historical statement is not the current execution status. Existing DONE evidence and EXP-20261027-01 PROPOSED status are preserved; scheduler unchanged.

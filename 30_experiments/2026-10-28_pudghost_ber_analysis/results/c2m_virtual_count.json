@@ -1,0 +1,2371 @@
+{
+  "status": "verified_virtual_host_schedule_not_physical_trace",
+  "source": {
+    "url": "https://cfaed.tu-dresden.de/files/Images/people/chair-cc/publications/2602_Lima_HPCA.pdf",
+    "location": "Algorithm 2, PDF page 8"
+  },
+  "scenario": {
+    "matrix_shape": [
+      256,
+      64
+    ],
+    "all_weights": 255,
+    "all_inputs": 1,
+    "unsigned_weight_bits": 8,
+    "radix": 10,
+    "johnson_bits_per_digit": 5,
+    "counter_digits": 7,
+    "iteration_order": "input term, UINT bit slice ascending, radix digit LSD first",
+    "masks": "All data output masks are 1 for every weight bit slice"
+  },
+  "summary": {
+    "virtual_calls_total": 1001,
+    "direct_nonzero_digit_calls": 832,
+    "propagated_plus_two_calls": 169,
+    "calls_by_digit": [
+      512,
+      368,
+      113,
+      8,
+      0,
+      0,
+      0
+    ],
+    "final_digits": [
+      0,
+      2,
+      2,
+      6,
+      0,
+      0,
+      0
+    ],
+    "final_pending_overflow": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "final_value_including_pending": 16320,
+    "canonical_digit_only_value": 6220,
+    "exact_final_output_per_column": 16320,
+    "all_bit_slice_prefix_checks_passed": true
+  },
+  "limitations": [
+    "Counts virtual host ISSUE_CIM calls, not measured DRAM commands or MAJ sites.",
+    "Physical microprogram lowering and carry mask generation are not validated.",
+    "Final and periodic checkpoint normalization/flush/reencoding costs are excluded.",
+    "Checkpoint boundaries observe this uninterrupted schedule; correction that resets virtual state may change later counts.",
+    "All data masks are active; checksum masks and widths are not represented.",
+    "No fault propagation, BER, correction, retry, timing, or throughput simulation."
+  ],
+  "term_prefixes": [
+    {
+      "terms_completed": 1,
+      "virtual_calls_cumulative": 14,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        8,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 255,
+      "exact_partial_sum": 255,
+      "counter_digits": [
+        5,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 2,
+      "virtual_calls_cumulative": 30,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        16,
+        11,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 510,
+      "exact_partial_sum": 510,
+      "counter_digits": [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 3,
+      "virtual_calls_cumulative": 46,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        24,
+        17,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 765,
+      "exact_partial_sum": 765,
+      "counter_digits": [
+        5,
+        6,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 4,
+      "virtual_calls_cumulative": 62,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        32,
+        23,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 1020,
+      "exact_partial_sum": 1020,
+      "counter_digits": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 5,
+      "virtual_calls_cumulative": 76,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        40,
+        28,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 1275,
+      "exact_partial_sum": 1275,
+      "counter_digits": [
+        5,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 6,
+      "virtual_calls_cumulative": 92,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        48,
+        34,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 1530,
+      "exact_partial_sum": 1530,
+      "counter_digits": [
+        0,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 7,
+      "virtual_calls_cumulative": 108,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        56,
+        40,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 1785,
+      "exact_partial_sum": 1785,
+      "counter_digits": [
+        5,
+        8,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 8,
+      "virtual_calls_cumulative": 125,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        64,
+        46,
+        14,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 2040,
+      "exact_partial_sum": 2040,
+      "counter_digits": [
+        0,
+        4,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 9,
+      "virtual_calls_cumulative": 139,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        72,
+        51,
+        15,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 2295,
+      "exact_partial_sum": 2295,
+      "counter_digits": [
+        5,
+        8,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 10,
+      "virtual_calls_cumulative": 155,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        80,
+        57,
+        17,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 2550,
+      "exact_partial_sum": 2550,
+      "counter_digits": [
+        0,
+        4,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 11,
+      "virtual_calls_cumulative": 171,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        88,
+        63,
+        19,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 2805,
+      "exact_partial_sum": 2805,
+      "counter_digits": [
+        5,
+        0,
+        7,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 12,
+      "virtual_calls_cumulative": 187,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        96,
+        69,
+        21,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 3060,
+      "exact_partial_sum": 3060,
+      "counter_digits": [
+        0,
+        6,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 13,
+      "virtual_calls_cumulative": 202,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        104,
+        74,
+        23,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 3315,
+      "exact_partial_sum": 3315,
+      "counter_digits": [
+        5,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 14,
+      "virtual_calls_cumulative": 217,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        112,
+        80,
+        24,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 3570,
+      "exact_partial_sum": 3570,
+      "counter_digits": [
+        0,
+        6,
+        4,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 15,
+      "virtual_calls_cumulative": 233,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        120,
+        86,
+        26,
+        1,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 3825,
+      "exact_partial_sum": 3825,
+      "counter_digits": [
+        5,
+        2,
+        7,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 16,
+      "virtual_calls_cumulative": 250,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        128,
+        92,
+        28,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 4080,
+      "exact_partial_sum": 4080,
+      "counter_digits": [
+        0,
+        8,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 17,
+      "virtual_calls_cumulative": 265,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        136,
+        97,
+        30,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 4335,
+      "exact_partial_sum": 4335,
+      "counter_digits": [
+        5,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 18,
+      "virtual_calls_cumulative": 280,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        144,
+        103,
+        31,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 4590,
+      "exact_partial_sum": 4590,
+      "counter_digits": [
+        0,
+        8,
+        4,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 19,
+      "virtual_calls_cumulative": 296,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        152,
+        109,
+        33,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 4845,
+      "exact_partial_sum": 4845,
+      "counter_digits": [
+        5,
+        4,
+        7,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 20,
+      "virtual_calls_cumulative": 312,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        160,
+        115,
+        35,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 5100,
+      "exact_partial_sum": 5100,
+      "counter_digits": [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 21,
+      "virtual_calls_cumulative": 327,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        168,
+        120,
+        37,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 5355,
+      "exact_partial_sum": 5355,
+      "counter_digits": [
+        5,
+        4,
+        3,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 22,
+      "virtual_calls_cumulative": 343,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        176,
+        126,
+        39,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 5610,
+      "exact_partial_sum": 5610,
+      "counter_digits": [
+        0,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 23,
+      "virtual_calls_cumulative": 358,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        184,
+        132,
+        40,
+        2,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 5865,
+      "exact_partial_sum": 5865,
+      "counter_digits": [
+        5,
+        6,
+        7,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 24,
+      "virtual_calls_cumulative": 375,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        192,
+        138,
+        42,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 6120,
+      "exact_partial_sum": 6120,
+      "counter_digits": [
+        0,
+        2,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 25,
+      "virtual_calls_cumulative": 390,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        200,
+        143,
+        44,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 6375,
+      "exact_partial_sum": 6375,
+      "counter_digits": [
+        5,
+        6,
+        3,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 26,
+      "virtual_calls_cumulative": 406,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        208,
+        149,
+        46,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 6630,
+      "exact_partial_sum": 6630,
+      "counter_digits": [
+        0,
+        2,
+        6,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 27,
+      "virtual_calls_cumulative": 421,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        216,
+        155,
+        47,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 6885,
+      "exact_partial_sum": 6885,
+      "counter_digits": [
+        5,
+        8,
+        7,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 28,
+      "virtual_calls_cumulative": 437,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        224,
+        161,
+        49,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 7140,
+      "exact_partial_sum": 7140,
+      "counter_digits": [
+        0,
+        4,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 29,
+      "virtual_calls_cumulative": 452,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        232,
+        166,
+        51,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 7395,
+      "exact_partial_sum": 7395,
+      "counter_digits": [
+        5,
+        8,
+        3,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 30,
+      "virtual_calls_cumulative": 468,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        240,
+        172,
+        53,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 7650,
+      "exact_partial_sum": 7650,
+      "counter_digits": [
+        0,
+        4,
+        6,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 31,
+      "virtual_calls_cumulative": 484,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        248,
+        178,
+        55,
+        3,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 7905,
+      "exact_partial_sum": 7905,
+      "counter_digits": [
+        5,
+        0,
+        9,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 32,
+      "virtual_calls_cumulative": 500,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        256,
+        184,
+        56,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 8160,
+      "exact_partial_sum": 8160,
+      "counter_digits": [
+        0,
+        6,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 33,
+      "virtual_calls_cumulative": 515,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        264,
+        189,
+        58,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 8415,
+      "exact_partial_sum": 8415,
+      "counter_digits": [
+        5,
+        0,
+        3,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 34,
+      "virtual_calls_cumulative": 531,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        272,
+        195,
+        60,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 8670,
+      "exact_partial_sum": 8670,
+      "counter_digits": [
+        0,
+        6,
+        6,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 35,
+      "virtual_calls_cumulative": 547,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        280,
+        201,
+        62,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 8925,
+      "exact_partial_sum": 8925,
+      "counter_digits": [
+        5,
+        2,
+        9,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 36,
+      "virtual_calls_cumulative": 562,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        288,
+        207,
+        63,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 9180,
+      "exact_partial_sum": 9180,
+      "counter_digits": [
+        0,
+        8,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 37,
+      "virtual_calls_cumulative": 577,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        296,
+        212,
+        65,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 9435,
+      "exact_partial_sum": 9435,
+      "counter_digits": [
+        5,
+        2,
+        3,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 38,
+      "virtual_calls_cumulative": 593,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        304,
+        218,
+        67,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 9690,
+      "exact_partial_sum": 9690,
+      "counter_digits": [
+        0,
+        8,
+        6,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 39,
+      "virtual_calls_cumulative": 609,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        312,
+        224,
+        69,
+        4,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 9945,
+      "exact_partial_sum": 9945,
+      "counter_digits": [
+        5,
+        4,
+        9,
+        8,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 40,
+      "virtual_calls_cumulative": 626,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        320,
+        230,
+        71,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 10200,
+      "exact_partial_sum": 10200,
+      "counter_digits": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 41,
+      "virtual_calls_cumulative": 640,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        328,
+        235,
+        72,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 10455,
+      "exact_partial_sum": 10455,
+      "counter_digits": [
+        5,
+        4,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 42,
+      "virtual_calls_cumulative": 656,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        336,
+        241,
+        74,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 10710,
+      "exact_partial_sum": 10710,
+      "counter_digits": [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 43,
+      "virtual_calls_cumulative": 672,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        344,
+        247,
+        76,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 10965,
+      "exact_partial_sum": 10965,
+      "counter_digits": [
+        5,
+        6,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 44,
+      "virtual_calls_cumulative": 688,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        352,
+        253,
+        78,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 11220,
+      "exact_partial_sum": 11220,
+      "counter_digits": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 45,
+      "virtual_calls_cumulative": 702,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        360,
+        258,
+        79,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 11475,
+      "exact_partial_sum": 11475,
+      "counter_digits": [
+        5,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 46,
+      "virtual_calls_cumulative": 718,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        368,
+        264,
+        81,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 11730,
+      "exact_partial_sum": 11730,
+      "counter_digits": [
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 47,
+      "virtual_calls_cumulative": 734,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        376,
+        270,
+        83,
+        5,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 11985,
+      "exact_partial_sum": 11985,
+      "counter_digits": [
+        5,
+        8,
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 48,
+      "virtual_calls_cumulative": 751,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        384,
+        276,
+        85,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 12240,
+      "exact_partial_sum": 12240,
+      "counter_digits": [
+        0,
+        4,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 49,
+      "virtual_calls_cumulative": 765,
+      "virtual_calls_this_term": 14,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 1,
+      "calls_by_digit_cumulative": [
+        392,
+        281,
+        86,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 12495,
+      "exact_partial_sum": 12495,
+      "counter_digits": [
+        5,
+        8,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 50,
+      "virtual_calls_cumulative": 781,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        400,
+        287,
+        88,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 12750,
+      "exact_partial_sum": 12750,
+      "counter_digits": [
+        0,
+        4,
+        6,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 51,
+      "virtual_calls_cumulative": 797,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        408,
+        293,
+        90,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 13005,
+      "exact_partial_sum": 13005,
+      "counter_digits": [
+        5,
+        0,
+        9,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 52,
+      "virtual_calls_cumulative": 813,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        416,
+        299,
+        92,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 13260,
+      "exact_partial_sum": 13260,
+      "counter_digits": [
+        0,
+        6,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 53,
+      "virtual_calls_cumulative": 828,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        424,
+        304,
+        94,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 13515,
+      "exact_partial_sum": 13515,
+      "counter_digits": [
+        5,
+        0,
+        5,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 54,
+      "virtual_calls_cumulative": 843,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        432,
+        310,
+        95,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 13770,
+      "exact_partial_sum": 13770,
+      "counter_digits": [
+        0,
+        6,
+        6,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 55,
+      "virtual_calls_cumulative": 859,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        440,
+        316,
+        97,
+        6,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 14025,
+      "exact_partial_sum": 14025,
+      "counter_digits": [
+        5,
+        2,
+        9,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 56,
+      "virtual_calls_cumulative": 876,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        448,
+        322,
+        99,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 14280,
+      "exact_partial_sum": 14280,
+      "counter_digits": [
+        0,
+        8,
+        2,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 57,
+      "virtual_calls_cumulative": 891,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        456,
+        327,
+        101,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 14535,
+      "exact_partial_sum": 14535,
+      "counter_digits": [
+        5,
+        2,
+        5,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 58,
+      "virtual_calls_cumulative": 906,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        464,
+        333,
+        102,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 14790,
+      "exact_partial_sum": 14790,
+      "counter_digits": [
+        0,
+        8,
+        6,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 59,
+      "virtual_calls_cumulative": 922,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        472,
+        339,
+        104,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 15045,
+      "exact_partial_sum": 15045,
+      "counter_digits": [
+        5,
+        4,
+        9,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 60,
+      "virtual_calls_cumulative": 938,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        480,
+        345,
+        106,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 15300,
+      "exact_partial_sum": 15300,
+      "counter_digits": [
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 61,
+      "virtual_calls_cumulative": 953,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        488,
+        350,
+        108,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 15555,
+      "exact_partial_sum": 15555,
+      "counter_digits": [
+        5,
+        4,
+        5,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 62,
+      "virtual_calls_cumulative": 969,
+      "virtual_calls_this_term": 16,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 3,
+      "calls_by_digit_cumulative": [
+        496,
+        356,
+        110,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 15810,
+      "exact_partial_sum": 15810,
+      "counter_digits": [
+        0,
+        0,
+        8,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 63,
+      "virtual_calls_cumulative": 984,
+      "virtual_calls_this_term": 15,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 2,
+      "calls_by_digit_cumulative": [
+        504,
+        362,
+        111,
+        7,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 16065,
+      "exact_partial_sum": 16065,
+      "counter_digits": [
+        5,
+        6,
+        9,
+        4,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "terms_completed": 64,
+      "virtual_calls_cumulative": 1001,
+      "virtual_calls_this_term": 17,
+      "direct_calls_this_term": 13,
+      "propagated_calls_this_term": 4,
+      "calls_by_digit_cumulative": [
+        512,
+        368,
+        113,
+        8,
+        0,
+        0,
+        0
+      ],
+      "decoded_value": 16320,
+      "exact_partial_sum": 16320,
+      "counter_digits": [
+        0,
+        2,
+        2,
+        6,
+        0,
+        0,
+        0
+      ],
+      "pending_overflow": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}
