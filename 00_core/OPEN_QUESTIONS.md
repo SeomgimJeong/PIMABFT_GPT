@@ -1,5 +1,20 @@
 # Open Questions
 
+## Immediate decision — T=0 external-corrector grouping/checkpoints, 2026-10-29
+
+**CONFIRMED research focus; numerical selection OPEN.** [Full instruction](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md).
+
+| Question | Required output |
+|---|---|
+| Which g,L for each M,N and t? | Same-baseline selection table with whole-GEMV target, feasible/infeasible region and reason; no fixed g=8 or percentage-of-N assumption |
+| How do wide checksum operations affect the choice? | Per-check weight/ACC/syndrome width, actual or labelled-model MAJ/movement/storage and fault exposure |
+| What separate-corrector resources are needed? | Normal capture/check cost, error-dependent correction/writeback, transfer bandwidth, finite service/queue/buffer sensitivity |
+| Which claims are already supported? | Separate ideal radius probability from actual exact/DUE/SDC; reuse relevant receipts and name only decisive missing evidence |
+
+Keep exact INT T=0 and PuD no retry, SEC/DEC/TEC/QEC, faultable data/checks. External corrector is the baseline; executing correction inside PuD is a later/occasional fallback. T>0 is deferred. Broader codes, bit-frontier/CRT/cone alternatives and old PIM/FP/erasure questions below are not new prerequisites. Resolve the table first and identify at most one smallest next task; no new run/scheduler approval.
+
+## Historical and parallel questions — not the current nightly agenda
+
 ## Latest execution questions — 2026-10-27 follow-up
 
 [Approved VSC request](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) supersedes conflicting simulator-selection/native-C2M/DEC-TEC-only entries below. Questions now are: (1) how to port C2M RCA+ECC parity lifecycle and replay to the same MIMDRAM without uncounted encoding/copy costs; (2) actual PIEC SEC/DEC/TEC/QEC code widths/decoder/correctable event rates and checkpoint tradeoff; (3) same-base p0 and BER-dependent throughput/goodput; (4) PIM61+3 functional F→Q and hard-lane support, **without choosing a PIM simulator yet**. All are implementation/measurement questions, not proven capabilities. EXP-20261027-02/03/04 APPROVED, NOT RUN. PIEC PuM no retry/INT and PIM no erasure remain.

@@ -42,6 +42,14 @@ Default schedule (Asia/Seoul):
 
 The four passes form a self-review loop rather than four repetitions of the same task. These times describe the intended schedule; verify activation in the actual scheduler. GitHub Actions is not the scheduler for this repository.
 
+### Current nightly focus — user instruction, 2026-10-29
+
+The authoritative immediate question is: **At exact T=0, with a separate corrector for PuD, how should group size g and checkpoint interval L be selected for W[M,N]?** Read [the focused handoff](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) and CURRENT first. PuD-executed syndrome/decoding/correction is a later or occasional fallback idea, not a required baseline axis. Existing INT/no-PIEC-retry and SEC–QEC comparisons remain; T>0 is deferred.
+
+For this focus, Explore derives the M,N,t,g,L comparison; Stress tests assumptions that can change that choice; Alternatives first varies g,L, placement and external-corrector sharing within the same design; Synthesis returns the selection table/rule and at most one decision-relevant next task. Broader code/cone/CRT/bit-frontier proposals are secondary and must not block this deliverable. Do not manufacture a new alternative or queue item each night. A parametric cost/coverage table with explicit OPEN fields is useful progress; complete native/RTL or every speculative stress test is not a universal prerequisite.
+
+This focus overrides conflicting general pass wording below. It records user-authorized repository instructions, not new experiment approval or scheduler changes.
+
 ### Research-priority handoff — user instruction, 2026-10-13
 
 The user requested group-size correction/detection exploration through a GitHub handoff and explicitly rejected the assistant-created extra one-time automation. Record this authorized priority in an active note and CURRENT so the existing nightly workflow can read it. Do not create a substitute automation because the existing scheduler is not visible. A research-priority recording is not a request to change schedule times or cadence; schedule creation/changes need an explicit scheduling request. GitHub saving and actual scheduler activation remain separate facts.
@@ -79,13 +87,13 @@ Do not rescan the entire repository, all historical workspace files, or all meet
 Investigate the primary open question deeply: literature, math, architecture options, fault propagation, code choices, and candidate mechanisms. Distinguish source-backed facts, inference, and new proposals.
 
 ### Pass 2 — Falsify / stress
-Attack the strongest candidate from pass 1. Search for counterexamples, aliasing, SDC/miscorrection paths, checksum corruption, persistent lane/accumulator faults, shared-path failures, FP/threshold corner cases, invalid assumptions, and cases where retry would not trigger or help.
+Attack the strongest in-scope candidate from pass 1. Check counterexamples, aliasing, SDC/miscorrection, checksum corruption, propagation and invalid assumptions that change the active decision. Historical FP/threshold/retry questions apply only if current user scope includes them; do not reintroduce deferred work.
 
 ### Pass 3 — Alternative search
-Deliberately step outside the current design. Search for genuinely different checksum/code constructions, group mappings, retry policies, redundancy uses, or problem formulations. Do not invent alternatives for novelty alone; an alternative should change a meaningful trade-off, resolve a stress-pass weakness, or motivate a discriminating experiment.
+Follow the current focus before widening the design. For the October29 task, first explore group sizes, completed-term checkpoint intervals and separate-corrector resource choices within the fixed baseline. Different codes, bit-level checkpoints or PuD correction may be brief secondary ideas only when a demonstrated bottleneck motivates them. No alternative is required merely to fill this pass.
 
 ### Pass 4 — Synthesis / experiment planner
-Compare what survived all three passes. Rank at most three candidate directions, identify the most decision-relevant uncertainty, and design the highest-information next experiment with explicit fault model, parameters, metrics, success/failure criteria, and the result that would change the design decision.
+Compare what survived all three passes and first deliver the active decision output. For the October29 task, return the M,N,t,g,L cost/reliability table and selection rule, then at most one smallest decision-relevant next task. Do not substitute a list of new code/architecture campaigns for that table. Any experiment proposal states the fault model, parameters, metrics, success/failure criteria and what result would change the choice.
 
 If the useful next experiment is heavy, long-running, server-specific, or would consume excessive interactive/nightly resources, **do not attempt to execute it in the scheduled task**. Add or update a PROPOSED item in `30_experiments/QUEUE.md` with enough detail for the user's VS Code Codex on the Linux server to execute it reproducibly.
 

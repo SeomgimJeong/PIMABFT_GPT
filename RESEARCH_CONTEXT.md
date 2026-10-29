@@ -1,13 +1,21 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-28 (Asia/Seoul; PuDGhost 기준 BER, native C2M 무보호→XOR-ECC 분리, output 단위 중간 정정 분석)
-- **Version:** 0.15
+- **Last updated:** 2026-10-29 (Asia/Seoul; T=0 PuD 별도 정정기 기준 M×N별 그룹·checkpoint 집중 지시)
+- **Version:** 0.16
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 2026-10-28 현재 범위
+## 0. Read First — 2026-10-29 현재 최우선 질문
+
+**CONFIRMED — D27:** T=0의 PuD에서 **별도 정정기**를 사용하는 기준으로, W∈Z^(M×N)의 M,N에 맞는 그룹 크기 g와 checkpoint 간격 L의 선택 기준을 집중 연구한다. PuD에 정정을 맡기는 방안은 나중 또는 중간의 보조 아이디어이며 우선 구현·필수 비교 대상이 아니다. **T>0는 보류한다.** INT, PuD PIEC no-retry, data/check 오류와 SEC/DEC/TEC/QEC 기존 범위는 유지한다.
+
+[사용자 지시와 다음 보고서 산출물](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) · [현재 인계](10_workspace/CURRENT.md). M=출력 수, N=내적 길이, g=그룹당 data 출력 수, L=완성된 내적 항 단위 검사 간격으로 통일한다. 별도 정정기의 정상 검사/오류 정정/전송/writeback/유한 자원 대기 비용과 실제 checksum 폭을 포함한 M,N,t,g,L 비교표·선택 이유가 우선 산출물이다. 건강한 외부 정정기는 명시적 분석 가정으로 둘 수 있으나 지연·대역폭·면적을 0으로 두지 않는다.
+
+기존 계수/산술 기준안을 먼저 비교한다. PuD 정정 offload·비트별 checkpoint·다른 부호/CRT/복제 구조는 이 질문을 대체하거나 전체 사전검증 패키지가 되지 않는다. 과거 절의 T>0/FP/retry/r3 공통 기준·다른 최우선 과제 문구와 충돌하면 이 절과 D27이 우선한다. PIM61+3와 기존 C2M 과제 및 완료·승인 상태는 별도로 보존한다. 이번 변경은 연구 인계이며 새 대형 실험 실행이나 scheduler 변경이 아니다.
+
+### 2026-10-28 분석 기록 — 위 최신 우선순위와 충돌하지 않는 범위에서 유지
 
 **최신 사용자 분석·저장 요청:** [대화 정리](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md), [재현 분석](30_experiments/2026-10-28_pudghost_ber_analysis/README.md), [VSC 후속 명세](30_experiments/2026-10-28_pudghost_ber_analysis/VSC_TASK.md). PuDGhost Base post-screen MAJ3 BER `9.2e-5`를 기준으로 uniform-all-rowops와 MAJ-only sensitivity를 계산했다. correction 단위는 **부분합 output 값 하나**이고 data/check output 오류를 함께 SEC/DEC/TEC/QEC에 포함한다. **이번 native C2M 분석은 XOR-ECC 없는 counting 자체를 먼저 평가하고, XOR-ECC 적용을 이후 별도 모델로 평가한다.** 아래 October27의 native counting 제외 문구는 그때의 same-MIMDRAM throughput 요청에 관한 역사적 범위이며 이번 분석을 금지하지 않는다. 기존 C2M+PIEC 실행 제외와 no-retry PIEC/INT/PIM simulator 유예는 유지한다.
 
@@ -63,6 +71,8 @@
 
 ## 2. Research Goal — 목표와 검토할 기여
 
+**현재 밤 연구 목표는 §0·D27의 T=0 별도 정정기 기준 M,N,g,L 선택이다. 아래 retry 중심 설명은 초기 연구 배경으로 보존하며 현재 PuD PIEC에 retry를 재도입하지 않는다.**
+
 **CONFIRMED:** PIM reliability 연구에 ABFT를 활용하고, 검출·정정과 retry를 연결한다. [C01–C04]
 
 주요 질문은 다음과 같다.
@@ -109,9 +119,10 @@
 | D24 | 2026-10-23 | PIM 목표는 영구 MAC lane hard error의 그룹별 **진단 전 symbol SECDED → 독립 진단 후 erasure 1개 정정 + 추가 2개 미지 symbol 검출·거부(DED)**. PuM 목표는 연산·migration fault의 그룹별 전파를 줄여 **정정 가능한 사건 비율 최대화**. D23의 r=3 기준에 따른 조건부 연구 목표이며 PIM의 e=1/q_g≤1·PuM의 q_g≤1/참조 독립성을 검증한다. 실제 fault catalogue·FP/native 보장·실험 실행은 확정하지 않고 GitHub 기록만 승인했다. | C16 |
 | D25 | 2026-10-27 | PuM throughput을 **MIMDRAM+PIEC vs MIMDRAM+C2M(ECC 보호 이식)**으로 비교하고 C2M+PIEC를 제외한다. PuM 확률은 SEC/DEC/TEC/QEC 모두, PIM은 simulator 선정을 보류한 61+3 binomial/BER 기능 실험을 요청한다. VSC GPT가 구현·실험할 수 있도록 상세 요청을 GitHub에 바로 저장하도록 승인. EXP-20261027-02/03/04의 연구 질문·실행 인계이며 최종 코드/수치 결과나 native feasibility 검증을 뜻하지 않는다. | [VSC 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md) |
 | D26 | 2026-10-28 | PuDGhost post-screen MAJ BER9.2e-5를 기준으로 MIMDRAM과 **XOR-ECC 없는 native C2M counting**의 실패 가능성을 먼저 계산하고 이후 C2M XOR-ECC를 별도 분석한다. 부분합 output 하나가 correction 단위이며 checksum 오류·그룹 크기·checkpoint 간격을 포함해 예상 정정률을 계산하고 대화를 GitHub에 저장한다. scalar 독립 BER·ideal-code 가정은 분석 모델이며 물리/decoder 검증이나 새 heavy 실행 승인으로 승격하지 않는다. | [분석](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md) |
+| D27 | 2026-10-29 | 밤 연구를 **T=0 PuD에서 별도 정정기를 사용할 때 M×N별 그룹 크기 g와 checkpoint 간격 L을 정하는 문제**에 집중하도록 지시. PuD 내부 정정은 나중 또는 간헐적 차선책으로 내리고 T>0는 보류한다. 기존 INT/no-retry·SEC–QEC 범위, 완료 결과와 승인 상태는 유지하며 새 대형 실행/예약 변경은 승인하지 않는다. | [집중 지시](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) |
 
 
-위 D00–D24의 상충되는 과거 기준은 최신 §0·D25가 우선한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
+과거 결정의 상충되는 기준은 최신 §0·D27이 우선한다. D25/D26의 기존 비교·실행 범위는 이 우선순위와 충돌하지 않는 범위에서 유지한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
 
 ## 4. Current Design — 적용 경로와 기준 아키텍처
 
@@ -362,6 +373,8 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 
 ## 10. Next Actions — 연결된 실험 순서
 
+**2026-10-29 우선:** [D27 집중 지시](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md)에 따라 별도 정정기 기준 M,N,t,g,L 비교표와 선택 기준을 먼저 완성한다. 아래 D24/과거 구현 순서는 역사적 기록이며 현재 우선순위나 실행 지시가 아니다.
+
 **최신 연구 방향 D24:** PIM은 진단 전 SECDED와 진단 후 erasure 정정+DED를 그룹별 data/checksum 손상 지지집합·독립 진단 조건과 함께 분석한다. PuM은 연산·migration 단계에서 q_g와 공통 참조 오류를 추적해 정정 성공 사건 비율 대 총 비용을 최적화한다. 두 경로에서 그룹당 r=3, R 저장 폭 13~17 bit 이상 비교를 유지한다. 이번 요청은 GitHub 연구 목표 기록이며 실험 실행/예약 상태 변경이 아니다.
 
 **기존 우선 분석 D20/D23:** 전체 PU 중 단일 영구 MAC lane을 고정하고 W의 M×K/x 길이 K 및 data/checksum 전체 재사용으로부터 **그룹당 r=3** 기준 보호 그룹·총 R 행수·13~17 bit 및 이상 폭별 정정/검출·비용을 비교한다. PU 전체 고장으로 확대하지 않는다. [10월22일 차원·재사용 인계](10_workspace/active/2026-10-22_single_lane_gemv_reuse.md)
@@ -386,6 +399,8 @@ PUM primitive는 원본·임시 row를 바꿀 수 있으므로 명령 재발행�
 ## 11. Open Questions and Superseded Directions
 
 ### 우선 결정할 질문
+
+현재 답할 질문은 §0·D27의 그룹 크기·checkpoint 선택과 외부 정정기의 비용 민감도다. 다음 목록은 과거 미해결 질문 보관용이며 FP/erasure/retry 재개나 PuD 내부 정정 우선 구현을 뜻하지 않는다.
 
 1. LPDDR6-PIM의 디지털 PU를 주 대상으로 유지할지, PUM을 주 대상으로 삼을지, 둘을 공통 모델로 비교할지?
 2. 최종 FP 타입·정밀도와 정수 correctness 모델의 역할은 무엇인가?
@@ -583,3 +598,9 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - output 단위 SEC–QEC, checksum 오류 포함, 그룹·조건부·전체 GEMV 분모와 중간 상태 복원 요구를 기록했다.
 - PuDGhost Base9.2e-5의 실제 조건, command/MAJ 계수 정정, virtual C2M count, uniform/paper-pattern XOR 민감도를 재현 가능한 분석으로 저장했다.
 - 기존 pilot 게시 상태를 반영했으며 native 실험·새 대형 실행·scheduler 변경은 수행하지 않았다.
+
+### 2026-10-29 — v0.16 별도 정정기 기준 그룹·checkpoint 집중
+
+- D27: 사용자가 밤 연구를 T=0에서 별도 정정기를 사용하는 PuD의 M×N별 g,L 선택 문제로 좁히도록 지시했다.
+- PuD 정정 offload는 이후/간헐적 보조 아이디어, T>0는 보류로 명시했다. 외부 정정기·checksum 폭을 포함한 비교표와 선택 기준을 다음 산출물로 구체화했다.
+- CURRENT를 간결한 현재 인계로 정리하고 일반적인 대안 탐색 절차를 이 질문 안으로 제한했다. 기존 보고서·실험 결과·승인 상태는 보존하고 새 실행·scheduler 변경은 하지 않았다.

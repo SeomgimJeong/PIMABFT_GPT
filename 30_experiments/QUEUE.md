@@ -1,5 +1,13 @@
 # Experiment Queue
 
+## Current research-priority notice — 2026-10-29 user direction
+
+**Primary nightly deliverable: exact T=0 PuD, separate-corrector M,N,t,g,L selection table and rule.** [Focused handoff](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md). PuD-executed correction is a later/occasional fallback; T>0 is deferred. Include wide checks, completed-term checkpoints and external capture/check/correction/writeback/queue costs. Deliver the analytical/parametric comparison before opening new code/architecture campaigns.
+
+This notice changes research priority, not existing execution status or approval. EXP27-02/03/04 partial/completed subgates, EXP28-02 analytical DONE and all original evidence stay intact. EXP28-01/29-01 stay PROPOSED: use only relevant baseline width/term/restoration material for this question; their optional PuD/cone/Pascal/BIT/CRT packages are not adopted or automatic prerequisites. Existing PIM61+3/C2M work is separate and not a prerequisite to selecting g,L.
+
+No new EXP-ID or heavy run is created by this handoff. Reuse compatible existing evidence; only propose a bounded follow-up if a named missing quantity changes the g,L decision. Any new broader architecture remains secondary pending a separate decision. Scheduler unchanged.
+
 This file is the handoff between research reasoning and heavy Linux-server execution.
 
 ## Status values

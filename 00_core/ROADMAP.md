@@ -1,5 +1,18 @@
 # Research Roadmap
 
+## Current primary focus — user instruction, 2026-10-29
+
+**Exact T=0 PuD with a separate corrector: select g and L for W[M,N].** [Focused handoff](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) is the current deliverable contract; it overrides conflicting priorities below.
+
+1. Fix the existing coefficient/arithmetic/mapping baseline; M=output count, N=dot length, g=data/group, L=completed terms/checkpoint. Keep INT/no-PIEC-retry and SEC–QEC, with faultable data/check values and real widths.
+2. Derive per-M,N,t,g,L width/storage/MAJ/movement/check counts and a clearly labelled whole-GEMV reliability model. Preserve finite-tail and supported-correction limits; do not equate radius coverage with actual exact acceptance.
+3. Add separate-corrector capture, normal checks, correction/writeback and finite service/queue costs. Unknown hardware parameters get sensitivity ranges rather than free service or mandatory immediate RTL.
+4. Deliver the feasible g,L table and selection rule; if the target is not met under the model, identify the binding assumption. Propose at most one smallest follow-up that changes that choice.
+
+PuD correction offload is a later/occasional fallback. T>0 is deferred. BIT/Pascal/CRT/cones are secondary, not primary campaigns or prerequisites. PIM/C2M existing work and approvals are preserved separately. Completed pilot state is in EXECUTION/QUEUE, not the old NOT RUN snapshots below. This is research-priority recording, not a new run or schedule approval.
+
+## Historical roadmap entries — apply only when consistent with the current focus
+
 ## Latest follow-up — approved VSC experiments (2026-10-27)
 
 [Execution entry](../30_experiments/2026-10-27_pum_throughput_ber_request/README.md) and [QUEUE](../30_experiments/QUEUE.md) are current. The user selected **MIMDRAM+PIEC vs MIMDRAM+C2M ECC protection on the same MIMDRAM arithmetic**, excluding C2M+PIEC/native counting comparison. PuM probability must cover **SEC/DEC/TEC/QEC** (t1/2/3/4; minimum r2/4/6/8 candidates, proof required). Implement p0 throughput then primitive probability/goodput. PIM simulator selection and native timing are deferred; first implement simulator-independent PIM61+3 binomial/BER and persistent-lane propagation. EXP-20261027-02/03/04 are **APPROVED / NOT RUN**. No schedule change. Older priorities below are historical where conflicting.
