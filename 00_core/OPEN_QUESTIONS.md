@@ -13,6 +13,10 @@
 
 Keep exact INT T=0 and PuD no retry, SEC/DEC/TEC/QEC, faultable data/checks. External corrector is the baseline; executing correction inside PuD is a later/occasional fallback. T>0 is deferred. Broader codes, bit-frontier/CRT/cone alternatives and old PIM/FP/erasure questions below are not new prerequisites. Resolve the table first and identify at most one smallest next task; no new run/scheduler approval.
 
+## Quality and implementation questions — 2026-10-29 follow-up
+
+[Plan and metric definitions](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md). First resolve the smallest unknown: actual post-decoder residual size and return rate in the existing baseline. Then ask which per-operation distributions meet a measured model-quality budget; whether h=1/2/4 preserves a valid prefix/restoration at acceptable cost; and whether input-LSB/MSB protection is needed. E2=1% and accuracy loss 0.5%p are proposed search points. Runtime B_G certificates require an actual valid error bound; radius probabilities cannot supply one for arbitrary miscorrection. Report unconditional quality success and yield, not only accuracy on accepted cases.
+
 ## Historical and parallel questions — not the current nightly agenda
 
 ## Latest execution questions — 2026-10-27 follow-up

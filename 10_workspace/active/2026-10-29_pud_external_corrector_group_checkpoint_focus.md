@@ -1,5 +1,7 @@
 # 2026-10-29 — T=0 PuD의 별도 정정기 기준 그룹 크기·checkpoint 집중 지시
 
+**후속 기록:** [출력 품질·모델 tolerance·실험/구현 계획](2026-10-29_pud_quality_aware_experiment_plan.md). 이 문서의 T=0/별도 정정기/no-retry 기준은 유지한다. 후속안의 E2/accuracy 기준과 bit/precision 선택은 PROPOSED이며, 실제 잔류 오류 계측과 반환율을 기존 g,L 비교에 연결한다.
+
 ## 사용자 확정 방향
 
 > PuD에 맡기는 건 나중 아이디어 (또는 중간중간 시도해볼만한 차선책) 정도로 생각하자.

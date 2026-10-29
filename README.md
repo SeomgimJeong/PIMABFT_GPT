@@ -10,6 +10,10 @@ Merged `position_results.csv` files under `30_experiments/**/runs/<experiment>/<
 
 The [initial migration record](90_archive/2026-10-08_repository_migration.json) and [return record](90_archive/2026-10-08_repository_return.json) document the repository changes, original-to-LFS commit mapping, and local history backups.
 
+## Latest implementation discussion
+
+[2026-10-29: PuD output quality, model tolerance and experiment/implementation plan](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) — actual decoder residuals and yield first, followed by model sensitivity and group/checkpoint cost selection. Preserves T=0, separate correction and no PIEC retry; numerical targets and new mechanisms remain proposals.
+
 ## Core loop
 This repository is organized around a day/night research loop with a weekly professor-meeting checkpoint and a separate heavy-experiment execution path.
 

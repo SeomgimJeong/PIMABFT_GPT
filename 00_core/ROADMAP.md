@@ -11,6 +11,10 @@
 
 PuD correction offload is a later/occasional fallback. T>0 is deferred. BIT/Pascal/CRT/cones are secondary, not primary campaigns or prerequisites. PIM/C2M existing work and approvals are preserved separately. Completed pilot state is in EXECUTION/QUEUE, not the old NOT RUN snapshots below. This is research-priority recording, not a new run or schedule approval.
 
+## Output-quality extension — recorded 2026-10-29, implementation PROPOSED
+
+[Detailed plan](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) preserves the D27 baseline. First add actual decoder residual-error and yield accounting to compatible existing results; then measure operation-specific model tolerance and connect it to the g,L cost/quality table. Valid bit-checkpoints and input-LSB/MSB alternatives are conditional follow-ups. Exact success remains reported alongside numeric/model quality. The candidate 1% E2 and 0.5%p accuracy-loss targets are not validated limits. New model/native campaigns remain unrun and are not authorized by publication alone.
+
 ## Historical roadmap entries — apply only when consistent with the current focus
 
 ## Latest follow-up — approved VSC experiments (2026-10-27)

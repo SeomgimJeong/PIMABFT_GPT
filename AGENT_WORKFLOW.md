@@ -50,6 +50,10 @@ For this focus, Explore derives the M,N,t,g,L comparison; Stress tests assumptio
 
 This focus overrides conflicting general pass wording below. It records user-authorized repository instructions, not new experiment approval or scheduler changes.
 
+### Output-quality discussion addendum — authorized recording, 2026-10-29
+
+Read [the latest experiment/implementation plan](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) with CURRENT. Preserve D27's exact T=0, external-corrector, no-PIEC-retry baseline; add proposed numeric/model-quality and yield evaluation to the g,L decision. First proposed implementation is actual decoder residual/return accounting. Keep computable parametric tables moving without requiring later GPU/native/RTL completion. Bit checkpoints and low/high-bit mechanisms remain conditional candidates, not required baseline axes. Do not treat 1% GEMV error or 0.5%p accuracy loss as verified tolerances, or radius forecasts as actual DUE/SDC. This saved plan does not itself approve new heavy runs or change scheduling.
+
 ### Research-priority handoff — user instruction, 2026-10-13
 
 The user requested group-size correction/detection exploration through a GitHub handoff and explicitly rejected the assistant-created extra one-time automation. Record this authorized priority in an active note and CURRENT so the existing nightly workflow can read it. Do not create a substitute automation because the existing scheduler is not visible. A research-priority recording is not a request to change schedule times or cadence; schedule creation/changes need an explicit scheduling request. GitHub saving and actual scheduler activation remain separate facts.

@@ -1,6 +1,14 @@
 # Current Working Handoff
 
-**Last checked:** 2026-10-29, Asia/Seoul. Latest user direction: focus nightly research on exact T=0 PuD with a **separate corrector**, selecting group size and checkpoint interval for W[M,N].
+**Last checked:** 2026-10-29, Asia/Seoul. D27 baseline remains exact T=0 PuD with a **separate corrector**, selecting grouping/checkpoints for W[M,N]. D28 authorizes recording the latest output-quality/model-tolerance discussion and proposed implementation path.
+
+## Latest discussion and proposed implementation path
+
+Read [the quality-aware experiment/implementation plan](active/2026-10-29_pud_quality_aware_experiment_plan.md) together with the focused handoff. Keep exact success/DUE/wrong acceptance, and add final numeric-error distributions, model accuracy/PPL and yield. Cancellation inside an output is valid; signed averaging across outputs/runs is not the quality metric. T=0 stays fixed; output ε is separate.
+
+**PROPOSED sequence:** instrument actual decoder residuals and return status first; characterize per-operation model tolerance; use that evidence to select g,L and, where justified, bit-checkpoint h or protected precision with full cost. The first bounded follow-up is §8-A of the plan. Do not wait for all later GPU/native/RTL work before producing the existing parametric selection table.
+
+GEMV E2=1%, accuracy drop 0.5%p and the wider sweep are candidate targets, not established safe values. Prior analytical tables are archived as discussion values pending original width/trace reproduction. Input truncation/MSB protection/split or skipped contributions remain proposals. Existing experiment statuses and approvals are unchanged; no new campaign was launched by this saving request.
 
 ## Read first: one primary question
 
@@ -14,7 +22,7 @@ PuD performs GEMV/checksum accumulation. Separate logic checks and corrects the 
 
 ## Next output and bounded workflow
 
-Return a **M,N,t,g,L selection table** with checksum/accumulator widths, storage and MAJ/movement/check counts, declared whole-GEMV reliability metric, external-corrector cost and recommendation/rejection reasons. Explain sensitivity to matrix dimensions and corrector throughput/bandwidth. Use completed-term checkpoints first; distinguish storage tile size. Include last partial groups/windows.
+Return a **M,N,t,g,L selection table** with checksum/accumulator widths, storage and MAJ/movement/check counts, declared whole-GEMV reliability metric, external-corrector cost and recommendation/rejection reasons. Add actual E2 tails, yield and model-quality columns when measured, otherwise OPEN; show conditional h/b candidates separately. Keep both exact and quality objectives visible. Explain sensitivity to matrix dimensions and corrector throughput/bandwidth. Use completed-term checkpoints first; distinguish storage tile size. Include last partial groups/windows.
 
 Keep ideal probability of remaining within correction radius separate from actual exact accepted / DUE / wrong accepted results. Use 9.2e-5 only as the previously sourced, transferred MAJ reference with explicit assumptions and p sensitivity; no automatic MOV BER transfer. If no configuration reaches the target in the declared model, report that boundary instead of silently changing the code or inventing a hardware impossibility.
 
@@ -24,7 +32,7 @@ Explore calculates the table; Stress tests decisive assumptions; Alternatives fi
 
 ## Current evidence and selected reads
 
-- [RESEARCH_CONTEXT v0.16](../RESEARCH_CONTEXT.md), especially §0/D27, and the three files in [00_core](../00_core/).
+- [RESEARCH_CONTEXT v0.17](../RESEARCH_CONTEXT.md), especially §0/D27, and the three files in [00_core](../00_core/).
 - [Focused handoff](active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md).
 - [October28 BER/source analysis](active/2026-10-28_pudghost_mimdram_c2m_ber.md) and [reproduction](../30_experiments/2026-10-28_pudghost_ber_analysis/README.md): analytical DONE, physical/native continuation not established.
 - [October27 pilot execution](../30_experiments/2026-10-27_pum_throughput_ber_request/EXECUTION.md): 17,234 jobs / 763,932 heterogeneous trial records published. PuM456,000; PIM307,460; throughput472. Job completion is not zero DUE/SDC or hardware validation.

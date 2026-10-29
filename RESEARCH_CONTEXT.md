@@ -1,7 +1,7 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-29 (Asia/Seoul; T=0 PuD 별도 정정기 기준 M×N별 그룹·checkpoint 집중 지시)
-- **Version:** 0.16
+- **Last updated:** 2026-10-29 (Asia/Seoul; 별도 정정기 기준 유지, 출력 품질·모델 tolerance 논의 및 구현 계획 저장)
+- **Version:** 0.17
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -14,6 +14,14 @@
 [사용자 지시와 다음 보고서 산출물](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) · [현재 인계](10_workspace/CURRENT.md). M=출력 수, N=내적 길이, g=그룹당 data 출력 수, L=완성된 내적 항 단위 검사 간격으로 통일한다. 별도 정정기의 정상 검사/오류 정정/전송/writeback/유한 자원 대기 비용과 실제 checksum 폭을 포함한 M,N,t,g,L 비교표·선택 이유가 우선 산출물이다. 건강한 외부 정정기는 명시적 분석 가정으로 둘 수 있으나 지연·대역폭·면적을 0으로 두지 않는다.
 
 기존 계수/산술 기준안을 먼저 비교한다. PuD 정정 offload·비트별 checkpoint·다른 부호/CRT/복제 구조는 이 질문을 대체하거나 전체 사전검증 패키지가 되지 않는다. 과거 절의 T>0/FP/retry/r3 공통 기준·다른 최우선 과제 문구와 충돌하면 이 절과 D27이 우선한다. PIM61+3와 기존 C2M 과제 및 완료·승인 상태는 별도로 보존한다. 이번 변경은 연구 인계이며 새 대형 실험 실행이나 scheduler 변경이 아니다.
+
+### 2026-10-29 후속 논의 — 출력 품질·모델 tolerance
+
+**D28은 논의와 실험/구현 방향의 GitHub 기록 요청이다.** [전체 정리·문헌·구현 순서](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md). D27의 INT/T=0/별도 정정기/no-retry를 유지하면서, 완전 정답률 외에 실제 최종 수치 오차, 모델 accuracy/PPL, 결과 반환율을 함께 평가하는 방향을 기록했다. 한 출력 내부에서 실제 상쇄된 오류는 최종 오차로 평가하고, 서로 다른 출력·실행의 signed 평균으로 큰 오류를 숨기지 않는다.
+
+**PROPOSED:** 실제 decoder 잔류 오류 계측 → 연산별 모델 민감도 → g,L 및 조건부 bit-checkpoint h/보호 비트·비용 선택. GEMV 상대 L2 0.1/0.5/1/2/5%, accuracy 감소 0.5%p 중심은 탐색 제안이며 보장된 안전선이나 최종 채택값이 아니다. 정정 반경 초과 확률은 실제 DUE/SDC가 아니다. 기존 exact outcome을 보존하고 P(return), P(quality|return), P(return∧quality)를 분리한다. 문헌마다 오류 %의 단위·모델·재학습 조건이 다르며 공통 허용치는 확인되지 않았다.
+
+첫 최소 후속은 기존 decoder의 실제 잔류 오류·반환율 계측이다. 입력 LSB 생략/최종 MSB 보호/기여분 분리·생략은 조건부 미채택 후보다. 대화의 예측 수치는 재현 상태를 표시해 보존했고 새 품질/native/GPU 캠페인 완료나 승인으로 표시하지 않는다. D27의 g,L 분석표를 모든 후속 실험이 끝날 때까지 미루지 않는다.
 
 ### 2026-10-28 분석 기록 — 위 최신 우선순위와 충돌하지 않는 범위에서 유지
 
@@ -120,6 +128,7 @@
 | D25 | 2026-10-27 | PuM throughput을 **MIMDRAM+PIEC vs MIMDRAM+C2M(ECC 보호 이식)**으로 비교하고 C2M+PIEC를 제외한다. PuM 확률은 SEC/DEC/TEC/QEC 모두, PIM은 simulator 선정을 보류한 61+3 binomial/BER 기능 실험을 요청한다. VSC GPT가 구현·실험할 수 있도록 상세 요청을 GitHub에 바로 저장하도록 승인. EXP-20261027-02/03/04의 연구 질문·실행 인계이며 최종 코드/수치 결과나 native feasibility 검증을 뜻하지 않는다. | [VSC 요청](30_experiments/2026-10-27_pum_throughput_ber_request/README.md) |
 | D26 | 2026-10-28 | PuDGhost post-screen MAJ BER9.2e-5를 기준으로 MIMDRAM과 **XOR-ECC 없는 native C2M counting**의 실패 가능성을 먼저 계산하고 이후 C2M XOR-ECC를 별도 분석한다. 부분합 output 하나가 correction 단위이며 checksum 오류·그룹 크기·checkpoint 간격을 포함해 예상 정정률을 계산하고 대화를 GitHub에 저장한다. scalar 독립 BER·ideal-code 가정은 분석 모델이며 물리/decoder 검증이나 새 heavy 실행 승인으로 승격하지 않는다. | [분석](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md) |
 | D27 | 2026-10-29 | 밤 연구를 **T=0 PuD에서 별도 정정기를 사용할 때 M×N별 그룹 크기 g와 checkpoint 간격 L을 정하는 문제**에 집중하도록 지시. PuD 내부 정정은 나중 또는 간헐적 차선책으로 내리고 T>0는 보류한다. 기존 INT/no-retry·SEC–QEC 범위, 완료 결과와 승인 상태는 유지하며 새 대형 실행/예약 변경은 승인하지 않는다. | [집중 지시](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) |
+| D28 | 2026-10-29 | 출력 오차·상쇄·모델 tolerance까지 최근 논의를 GitHub에 저장하고 실험/구현 방향을 정리하도록 요청. D27 기준을 유지한 잔류 오류/모델 품질/반환율 평가 계획을 기록한다. 1% GEMV 오차, 0.5%p accuracy 감소, bit-checkpoint·근사/MSB 구조는 PROPOSED이며 새 대형 실행을 승인한 것으로 해석하지 않는다. | [품질·구현 계획](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) |
 
 
 과거 결정의 상충되는 기준은 최신 §0·D27이 우선한다. D25/D26의 기존 비교·실행 범위는 이 우선순위와 충돌하지 않는 범위에서 유지한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
@@ -604,3 +613,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - D27: 사용자가 밤 연구를 T=0에서 별도 정정기를 사용하는 PuD의 M×N별 g,L 선택 문제로 좁히도록 지시했다.
 - PuD 정정 offload는 이후/간헐적 보조 아이디어, T>0는 보류로 명시했다. 외부 정정기·checksum 폭을 포함한 비교표와 선택 기준을 다음 산출물로 구체화했다.
 - CURRENT를 간결한 현재 인계로 정리하고 일반적인 대안 탐색 절차를 이 질문 안으로 제한했다. 기존 보고서·실험 결과·승인 상태는 보존하고 새 실행·scheduler 변경은 하지 않았다.
+
+
+### 2026-10-29 — v0.17 출력 품질·모델 tolerance 및 구현 계획 기록
+
+- D28의 명시적 GitHub 저장 요청에 따라 최근 오류 상쇄, 그룹/전체 확률, 출력 비트/입력 정밀도, 품질 보장 조건과 문헌 비교를 하나의 active note로 정리했다.
+- 한 출력 내부 상쇄를 인정하고 exact·quality outcome, DUE/오정정, 반환율과 전체 시도 분모를 분리했다. T=0과 출력 ε는 다른 변수다.
+- 실제 decoder 잔류 오류 계측을 첫 최소 후속으로 제안하고 모델 민감도·g,L,h·외부 정정 비용 연결을 명세했다. 원문 확인 범위 및 이전 대화 수치의 미재현 상태를 보존했다.
+- CURRENT/core/QUEUE/AGENT_WORKFLOW를 연결했다. 새 모델 품질 실험, 새 하드웨어, 최종 허용치 또는 scheduler 변경은 수행하지 않았다.

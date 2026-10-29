@@ -1,5 +1,13 @@
 # Experiment Queue
 
+## 2026-10-29 quality-aware follow-up — PROPOSED, not launched
+
+The user requested saving the latest discussion and experiment/implementation direction. [Full plan](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) records numeric/model-quality and yield evaluation while preserving INT/T=0/external correction/no PIEC retry and SEC–QEC.
+
+**One smallest proposed next task:** instrument/re-analyze the actual EXP27-03 decoder output and return status (§8-A), keeping its coefficient/width/model identities. Start with compatible small existing cases; if raw residuals were not retained, explicitly identify the bounded rerun needed. Export F/Q/decoder outcome, final residual magnitude/bit position, exact/quality classifications and return rate. The decision is whether small residuals or a large-error tail governs the g,L choice. This is a proposed extension, not an executed experiment or automatic expansion of earlier approvals; no new EXP-ID/campaign is launched here.
+
+Later model sensitivity, bit-frontier, LSB/MSB and cost stages are a staged plan, not multiple newly approved jobs. Keep P(return∧quality_pass) distinct from P(quality_pass|return), and preserve exact SDC/miscorrection labels even for numerically tolerable results. Candidate 1% E2/0.5%p accuracy loss are not established thresholds. Original queue entries and completed evidence below retain their status.
+
 ## Current research-priority notice — 2026-10-29 user direction
 
 **Primary nightly deliverable: exact T=0 PuD, separate-corrector M,N,t,g,L selection table and rule.** [Focused handoff](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md). PuD-executed correction is a later/occasional fallback; T>0 is deferred. Include wide checks, completed-term checkpoints and external capture/check/correction/writeback/queue costs. Deliver the analytical/parametric comparison before opening new code/architecture campaigns.
