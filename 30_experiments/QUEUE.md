@@ -2325,3 +2325,58 @@ Keep native C2M RAW→XOR-ECC, same-MIMDRAM C2M_ECC_adapted, and MIMDRAM_PIEC ar
 Run directory: 30_experiments/2026-10-29_wide_check_frontiers/runs/EXP-20261029-01_rect_vs_bit_return_gate/<unique-run-id>/
 
 Require README/config/approved-slice, main/source/binary/input/code/trace hashes and exact commands/environment; representation_width_return_bounds.json; augmented_decoder_receipts.json; mat_rows_columns_tiling_and_active_masks.csv; normal_trace_and_helpers.csv; source_preservation_and_prefix_receipts.json; all_singleton_and_selected_pair_outcomes.csv; joint_data_check_amplitude_histograms.csv; live_state_and_publication_receipts.json; check_only_overload_and_high_plane_controls.csv; capture_decode_writeback_resource_cost.csv; optional strata/directMC/CI tables only if reviewed; narrow_fallback_feasibility.md; resources_missing_sites_and_limits.json; analysis/figure scripts. Externalize large traces losslessly with hashes/replay commands. Future required outputs only.
+
+---
+
+### EXP-20261030-01 — One retained TEC case: residual/return and external-callback accounting
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — formalizes the existing D28 §8-A / current queue notice as ONE bounded task, not an additional code/architecture campaign.
+- **Decision question:** In the compatible existing TEC functional case, what residual magnitudes, wrong-acceptance/yield and reached normal/alarm/repair work actually occur? Which missing normal/error service quantity can reverse the parametric g,L decision? This single-case measurement does not validate large UINT8 live-prefix rows.
+- **Source:** [2026-10-30 Synthesis](../10_workspace/nightly/2026-10-30_04_summary_external_corrector_selection.md), today's Explore/Stress/Alternatives, CURRENT's D27/D28 notes. No run tonight. Daytime approval required; no old approval automatically expands to this instrumentation.
+- **Executor/resources:** user's Linux VS Code Codex. First inspect/re-analyze retained records; <=300s wall, one worker/native thread, <=2GiB aggregate RAM, <=100MiB compact outputs. If lossless trial replay is possible, <=600s additional wall for at most1001 attempts, same worker/RAM/output cap. Reuse frozen binary/source; no native build, GPU, RTL, main sweep, fresh Monte Carlo or scheduler change. Runtime to recover missing artifacts is UNKNOWN; stop with missing-evidence/replay requirements if cap or compatibility fails.
+- **Dependencies:** immutable EXP27-03 run/profile/job hashes, original generated W/x and fault-site/seed identities, actual decoder output/return and checkpoint records; hash-qualified interpreter/binary and exact decoder; no aggregate-count reconstruction of residual vectors. Preserve all completed/approved states and prior outputs.
+
+#### Exact identity and precision — resolve before reanalysis
+
+Reuse ONLY:
+`30_experiments/runs/EXP-20261027-03_pum_sec_to_qec_ber/pilot_20261027T204548_999527+0900/profiles/pum_MAJ_moment_g4_M4_k16_m4_t3_dense_s20261027/profile.json`
+(blob `f5098fe6553e3b017d0136f5b0c8cdd8f6e1f777` as read on main).
+
+Profile ID `pum_MAJ_moment_g4_M4_k16_m4_t3_dense_s20261027`: M4,N16,g4,t3,r6,L4, positive moment C[j,i]=i^j (j0..5,i1..4), H=[C|-I6], original R=CW, signed INT8 W/x, dense fixture seed20261027, T0, no retry. Uniform source/mat profile, full signed source construction; source role bits8/8/8/8/10/12/13/15/17/19, uniform executed source width19, product27 and accumulator29 bits as declared in the saved profile. Assert actual executed widths against the frozen template instead of inferring from healthy magnitudes. Arbitrary-precision gold, no healthy wrap/saturation. Binary SHA256 `66d381cfeac309ab6075223c5879c6dd15131d8fda14d5215afdddfe21a41e55`; input SHA256 `d0d68c0c283f1655d7665b5ea90f5960c599b02b63a861c857cf8e8436d4eadf`; verify W/x/source hashes in the profile.
+
+**Important mismatch receipt:** checkpoints are `numeric_prefix_segment_fresh_reset` over terms[0,4),[4,8),[8,12),[12,16), not one cumulative live N-prefix. All segments execute even after DUE; publication is withheld. Keep original segment/host-merge semantics, run all declared segments and count reached work accordingly. Gold segment data sums to[14893,-8637,-4643,-32786]. Do not relabel this as the UINT8 square-padded live-prefix M256/N64 table, two groups/M8, Pascal, or G16 integer-RS. Actual callback continuation/merge unavailable in this backend remains OPEN; no universal restoration proof required before reporting scoped residuals.
+
+Every returned data/check word is signed29 bits. Direct syndrome rows require at least32/33/34/36/38/40 signed bits for arbitrary such returns; locator/intermediate products need independent bounds/BigInt. Keep returned-word sign/packing, exact Cy-z and all decoder range/support checks. Check sums/original C with independent arithmetic; gold/injected support/Q only score outcomes, never drive decode/repair.
+
+#### Fault model, locations, persistence and fixed records
+
+Primary unit: one actual MAJ active-bitline sense-result. Reuse declared MAJ-only IID opportunity space, data AND/MUL/ACC and all check roles; one faulty result consistently overwrites all three active TRA participant cells once, then state propagates until the actual overwrite. No per-read reinjection or final-output XOR. NOT/copy/MOV has p0 in this panel; movement remains charged, no transferred MOV BER or selector/control-fault campaign.
+
+Saved normal trace has135680 opportunities (data54272/check81408), four33920-site segments; M0 N_ref31744. Reconcile these exact totals before replay. Healthy separate verification/capture/repair is the scoped baseline; record any actual faultable repair MAJs separately rather than quietly dropping them. Original fixed schedule is retained, no new early-abort policy.
+
+**Reuse first, no fresh sampling.** Select at most one unique F0 clean trial and the first min(100,available) retained trials for each f1..10 of this exact profile, ordered by frozen job/trial ID, not outcome. At most1001 attempts. Record actual IDs/counts and any absent strata; do not imply the subset is an exhaustive singleton enumeration or new IID campaign. Seed20261027 identifies the original fixture/profile; retain every original derived trial RNG seed/site list, not a newly seeded surrogate. If final vectors were omitted but deterministic original inputs/sites/seeds and frozen code are sufficient, an instrumented **exact replay of these same trials** may be executed after approval within the stated cap; validate unchanged original outcomes/counts on matched controls. Changed source gets a new hash and a documented instrumentation-only diff. If exact replay cannot be specified, output the gap and precise bounded replay needed and STOP; do not invent residuals or broaden input/strength/fault sampling.
+
+For retained fixed-F records, sites must be the original uniform distinct subsets without replacement. No probability statement from a selected F subset. Preserve the saved p grid (lambda/N_ref) and any original direct-MC results separately; 9.2e-5 is a transferred sensitivity, not equal to the stored9.450604838709677e-5 grid point. No new p campaign or pooled reweighting; unobserved f-tail is unresolved, not success. Existing SEC/DEC/QEC evidence remains intact and is not rerun by this entry.
+
+#### Required measurements in the same accounting record
+
+Per segment, trial and final publication:
+- F, actual offline Qdata/Qcheck, raw/corrected tuple or lossless reference, actual syndrome/status, corrected positions/magnitudes, checksum-only repair, miscorrection, codeword and continuation/host-merge status.
+- Returned/not returned, DUE point, final exact accepted / DUE / wrong accepted (with partition checks). A wrong accepted result remains that exact label even if its numeric error is small.
+- Final e vector versus the frozen clean signed reference; ||gold||, absolute L2/RMS/Einf, E2 when norm is nonzero, sign/highest changed bit, concentration/affected outputs. Gold norm0 uses absolute metrics with an explicit zero-norm flag; never redefine the relative denominator.
+- Separate per-stratum distributions/median/p95/p99/max and actual sample sizes. Candidate E2 budgets0.1/0.5/1/2/5% are offline columns;1% is not a validated model tolerance. P(return), P(quality|return), P(return and quality) use their actual scoped denominators; no model accuracy/PPL claim or whole99% certification.
+- Reached fixed dispatch, full-width normal Cy, alarm decode, capture/transfer, ACK/repair and committed writeback/merge work, bytes, flags and order. Ten29-bit fields mean290 logical bits /40 per-field byte-rounded payload bytes before headers/alignment; metadata H, actual packets/ports and native alignment are explicit parameters/observations. Patch/full-refresh responses are labeled; do not invent free ACK or callback hardware.
+- Distinguish measured host functional service time from modeled hardware c0/c1 and width-dependent operation counts. If the backend lacks separate callback events, report that fact and parametric cost hooks/OPEN values. One outstanding snapshot/group, group/prefix/format identity and no dependent progress before matching committed validation/repair; test stale prefix handling only if that interface actually exists, no new control-fault catalogue.
+
+#### Success, failure and what changes the decision
+
+Success is a reproducible residual/return-and-reached-service receipt, not a target BER. Require no-fault equality and segment sums, supported-pattern outcome consistency, unchanged sampled original outcomes, exact count/identity match and honest OPEN fields. A mismatch, unavailable raw output/sites, overflow, oracle-driven correction or missing commit/merge is a negative/gap result, not a passed restoration claim.
+
+Actual large/sign/high-plane accepted residuals prevent using radius-exceedance mass as a small-error quality budget and keep exact/wrong acceptance visible. Small residuals in this one case justify only the next scoped model-tolerance question, not adopting1% or transferring to other M,N/widths. High alarm/repair work or a width-dominated normal path strengthens role-dependent c0/c1 sensitivity; fixed dispatch dominance favors testing bounded batching parametrically. Single-case host time cannot choose large TEC/QEC silicon or calibrate native PuD. Keep the existing analytical M,N,t,g,L selection table usable with MODEL/OPEN entries.
+
+#### Required output
+
+`30_experiments/runs/EXP-20261030-01_residual_callback_accounting/<unique-run-id>/`
+
+manifest/config/approved-slice and immutable source/binary/input/profile/job hashes; selected_trial_ids.csv; artifact_availability_and_semantic_mismatch.md; checkpoint_outcomes.csv; gemv_quality.csv; lossless residual vectors/replay references; callback_service_and_bytes.csv; count_and_segment_merge_receipts.json; cost_selection_parametric.csv; resources_missing_trials_and_limits.json; RESULT_ANALYSIS.md and reproduction/plot scripts. No model_quality.csv results without actual model execution. Publish negative/partial status; preserve originals. These are future outputs and this entry stays PROPOSED.
