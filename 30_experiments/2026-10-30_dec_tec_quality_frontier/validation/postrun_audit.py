@@ -191,14 +191,60 @@ def audit_sources(root):
 
 def stage_plans(root):
     answer=[]
+    manifest=load(root/'manifest.json') if(root/'manifest.json').exists() else {}
     for stage in ('safety','pilot','refinement','confirmation'):
         path=root/stage/'plan.json'
         if not path.exists():continue
+        if stage=='refinement':
+            indicated=manifest.get('refinement_combined_plan')
+            candidate=Path(indicated) if indicated else root/'refinement_extra_points/combined_plan.json'
+            if indicated and not candidate.is_absolute():candidate=root/candidate
+            if indicated:demand(candidate.exists(),'manifest references a missing combined refinement plan')
+            if candidate.exists():path=candidate
         if stage=='confirmation' and (root/'confirmation_supplement/combined_plan.json').exists():path=root/'confirmation_supplement/combined_plan.json'
         plan=load(path)
         demand(len({j['job_id'] for j in plan['jobs']})==len(plan['jobs']),'duplicate job in '+str(path))
         answer.append((stage,path,plan))
     return answer
+
+
+def audit_refinement_union(root):
+    candidates=[entry for entry in stage_plans(root) if entry[0]=='refinement']
+    if not candidates:return dict(status='NOT_EXECUTED')
+    _,path,combined=candidates[0];original_path=root/'refinement/plan.json';original=load(original_path)
+    if path.resolve()==original_path.resolve():return dict(status='NO_EXTRA_POINTS',original_plan_sha256=sha(original_path))
+    declaration_path=root/'refinement_extra_points_predeclaration.json'
+    demand(declaration_path.exists(),'combined refinement lacks its prior two-point declaration')
+    declaration=load(declaration_path);config=load(root/'config_snapshot.json');manifest=load(root/'manifest.json')
+    demand(sha(original_path)==declaration['original_plan_sha256'],'original refinement plan was modified')
+    old_profiles=[j['profile'] for j in original['jobs'] if j.get('r',0)>0]
+    demand(len(old_profiles)==declaration['original_protected_profile_count']==46,'original Stage2 producer count differs')
+    demand(plan_jobs.stable_hash(old_profiles)==original['frozen_profile_list_sha256'],'original refinement frozen profile-list hash differs')
+    extras=declaration['profiles'];demand(len(extras)==2 and declaration['attempts_per_profile']==64,'extra-point scope/sample size differs')
+    for p,L in zip(extras,(6,8)):
+        demand(p==dict(architecture='bitplane_segment',M=256,N=256,g=1,code='TEC',L=L,p=9.2e-5,
+                       layout='uniform_width',input_family='synthetic_fullrange'),'extra point differs from the named L6/L8 discovery scope')
+    demand(not any(p in old_profiles for p in extras),'extra profile duplicated an original producer')
+    expected=plan_jobs.make_plan(config,'refinement',old_profiles+extras)
+    demand(combined['jobs']==expected['jobs'],'combined refinement jobs are not the exact original-plus-predeclared union')
+    demand(combined['frozen_profile_list_sha256']==expected['frozen_profile_list_sha256'],'combined refinement list hash differs')
+    protected=[j for j in combined['jobs'] if j.get('r',0)>0]
+    demand(len(protected)==declaration['combined_protected_profile_count']==48,'combined Stage2 producer cap differs/exceeded48')
+    namespace=config['seed_contract']['discovery_namespace']+'/refinement'
+    demand(declaration['seed_namespace']==namespace and all(j['attempts']==64 and j['seed_namespace']==namespace for j in combined['jobs']),
+           'extra points changed frozen discovery namespace or64-attempt sample')
+    for job in original['jobs']:demand(job in combined['jobs'],'combined refinement changed an original job')
+    declared=epoch(declaration['declared_at']);confirmation=manifest.get('stages',{}).get('confirmation',{})
+    if confirmation.get('started_at'):demand(declared<epoch(confirmation['started_at']),'extra discovery points were selected after heldout stage began')
+    old_ids={j['job_id'] for j in original['jobs']}
+    for job in combined['jobs']:
+        if job['job_id'] in old_ids:continue
+        input_file=root/'refinement/jobs'/job['job_id']/'kernel_input.txt'
+        if input_file.exists():demand(declared<=input_file.stat().st_mtime+1,'extra sample input was prepared before predeclaration')
+    return dict(status='PASS',original_producers=46,extra_producers=2,combined_producers=48,
+        fixed_attempts=64,namespace=namespace,original_plan_sha256=sha(original_path),combined_plan_sha256=sha(path),
+        declaration_sha256=sha(declaration_path),declared_at=declaration['declared_at'],
+        statistical_scope='adaptive discovery only; no new heldout or confirmatory claims from these64-point cells')
 
 
 def audit_records(root,out):
@@ -423,6 +469,7 @@ def selftest():
             writer=csv.DictWriter(stream,fieldnames=list(front[0]));writer.writeheader();writer.writerows(front)
         save(root/'confidence.json',dict(intervals=confidence))
         catalog,totals,warnings=audit_records(root,out)
+        refinement=audit_refinement_union(root);save(out/'refinement_union_contract_audit.json',refinement)
         demand(totals['unique_whole_attempts']==4 and totals['policy_outputs']==8 and not warnings,'metadata plumbing totals differ')
         folder,rows=written[0];rows[0]['policies'][next(iter(rows[0]['policies']))]['quality1']=False
         with gzip.open(folder/'trials.jsonl.gz','wt') as stream:
@@ -430,6 +477,39 @@ def selftest():
         try:audit_records(root,out)
         except ValueError:pass
         else:raise AssertionError('postrun audit accepted corrupted numerical success label')
+    with tempfile.TemporaryDirectory(prefix='exp30_postaudit_union_') as tmp:
+        root=Path(tmp);(root/'refinement').mkdir();(root/'refinement_extra_points').mkdir()
+        cfg=load(CAMPAIGN/'config.json')
+        old=[]
+        for g in (1,2,4):
+            for code in ('DEC','TEC'):
+                for length in (1,2,4,8,16):
+                    for family in ('synthetic_fullrange','synthetic_narrow_signed'):
+                        old.append(dict(architecture='full_product_segment',M=256,N=256,g=g,code=code,L=length,
+                                        p=9.2e-5,layout='uniform_width',input_family=family))
+        old=old[:46];original=plan_jobs.make_plan(cfg,'refinement',old)
+        save(root/'refinement/plan.json',original);save(root/'config_snapshot.json',cfg)
+        extras=[dict(architecture='bitplane_segment',M=256,N=256,g=1,code='TEC',L=L,p=9.2e-5,
+                     layout='uniform_width',input_family='synthetic_fullrange') for L in (6,8)]
+        combined=plan_jobs.make_plan(cfg,'refinement',old+extras);save(root/'refinement_extra_points/combined_plan.json',combined)
+        declaration=dict(profiles=extras,attempts_per_profile=64,original_protected_profile_count=46,
+            combined_protected_profile_count=48,original_plan_sha256=sha(root/'refinement/plan.json'),
+            seed_namespace=cfg['seed_contract']['discovery_namespace']+'/refinement',
+            declared_at=datetime.fromtimestamp(time.time()-10).astimezone().isoformat())
+        save(root/'refinement_extra_points_predeclaration.json',declaration)
+        save(root/'manifest.json',dict(refinement_combined_plan='refinement_extra_points/combined_plan.json',
+            stages=dict(confirmation=dict(started_at=stamp()))))
+        demand(audit_refinement_union(root)['combined_producers']==48,'valid refinement union rejected')
+        changed=json.loads(json.dumps(combined));changed['jobs'][0]['attempts']=63
+        save(root/'refinement_extra_points/combined_plan.json',changed)
+        try:audit_refinement_union(root)
+        except ValueError:pass
+        else:raise AssertionError('changed refinement sample size accepted')
+        save(root/'refinement_extra_points/combined_plan.json',combined)
+        with (root/'refinement/plan.json').open('a') as stream:stream.write('\n')
+        try:audit_refinement_union(root)
+        except ValueError:pass
+        else:raise AssertionError('changed original immutable plan bytes accepted')
     print(json.dumps(dict(status='PASS',scope='metadata and exact metric/CI unit tests only; no exporter compile or simulation')))
 
 

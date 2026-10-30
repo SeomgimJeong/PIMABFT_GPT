@@ -253,11 +253,22 @@ def aggregate_combined(root,combined,folder):
     for name in GENERATED_NAMES:
         if (root/name).exists():shutil.copy2(root/name,snapshot/name)
     if (root/'figures').exists():shutil.copytree(root/'figures',snapshot/'figures')
+    immutable_plan_hashes={str(p.relative_to(root)):sha(p) for p in
+        (root/'confirmation/plan.json',root/'refinement/plan.json') if p.exists()}
+    extra_refinement=root/'refinement_extra_points/combined_plan.json'
+    refinement_input=extra_refinement if extra_refinement.exists() else root/'refinement/plan.json'
+    refinement_input_sha256=sha(refinement_input) if refinement_input.exists() else None
     import reporting
     with tempfile.TemporaryDirectory(prefix='exp30_combined_report_view_') as tmp:
         view=Path(tmp)
-        for stage in ('safety','pilot','refinement'):
+        for stage in ('safety','pilot'):
             if (root/stage).exists():(view/stage).symlink_to(root/stage,target_is_directory=True)
+        if extra_refinement.exists():
+            (view/'refinement').mkdir()
+            save(view/'refinement/plan.json',load(extra_refinement))
+            (view/'refinement/jobs').symlink_to(root/'refinement/jobs',target_is_directory=True)
+        elif (root/'refinement').exists():
+            (view/'refinement').symlink_to(root/'refinement',target_is_directory=True)
         (view/'confirmation').mkdir()
         save(view/'confirmation/plan.json',combined)
         (view/'confirmation/jobs').symlink_to(root/'confirmation/jobs',target_is_directory=True)
@@ -276,9 +287,17 @@ def aggregate_combined(root,combined,folder):
             shutil.copy2(path,root/name)
         if (view/'figures').exists():
             shutil.copytree(view/'figures',root/'figures',dirs_exist_ok=True)
+    for relative,digest in immutable_plan_hashes.items():
+        if sha(root/relative)!=digest:raise AssertionError('original stage plan changed during combined reporting: '+relative)
+    if refinement_input_sha256 and sha(refinement_input)!=refinement_input_sha256:
+        raise AssertionError('refinement reporting input changed during aggregation')
     save(folder/'combined_reporting_receipt.json',dict(receipt,
         primary_plan_preserved=True,view='temporary read-only symlinks; no data copies or frozen-source edits',
         actual_report_root=str(root),all_replay_factor_paths_relative_to_actual_root=True,
+        immutable_original_plan_hashes=immutable_plan_hashes,
+        refinement_reporting_input=str(refinement_input.relative_to(root)) if refinement_input.exists() else None,
+        refinement_reporting_input_sha256=refinement_input_sha256,
+        combined_refinement_extra_points_included=extra_refinement.exists(),
         primary_report_snapshot=str(snapshot.relative_to(root))))
     with (root/'RESULT_ANALYSIS.md').open('a') as stream:
         stream.write('\n## Predeclared shorter-L confirmation supplement\n\n'
@@ -289,6 +308,12 @@ def aggregate_combined(root,combined,folder):
             'Previously completed identical M0 companions are shared, not resampled or counted twice. '
             'All work shares the original4h confirmation deadline,8h campaign deadline,32worker-hour and resource budgets. '
             'A preexisting PARTIAL campaign remains PARTIAL even if the added confirmation batches finish.\n')
+        if extra_refinement.exists():
+            stream.write('\nThe combined discovery/refinement input is '
+                '`refinement_extra_points/combined_plan.json`, including the separately predeclared bounded extra discovery points '
+                'and their M0 companions. The original `refinement/plan.json` remains byte-for-byte immutable. '
+                'Primary pre-combination report files are retained losslessly under '
+                '`confirmation_supplement/primary_reports`; actual raw/replay references remain relative to this run root.\n')
     generated=[root/name for name in GENERATED_NAMES if name!='report_checksums.json' and (root/name).exists()]
     generated+=list((root/'figures').glob('*')) if (root/'figures').exists() else []
     save(root/'report_checksums.json',{str(p.relative_to(root)):sha(p) for p in generated if p.is_file()})
@@ -560,29 +585,46 @@ def selftest():
         primary_plan=plan_jobs.make_plan(fake_config,'confirmation',primary_profiles)
         combined_plan=plan_jobs.make_plan(fake_config,'confirmation',primary_profiles+[{**base,'code':'TEC'}])
         save(root/'confirmation/plan.json',primary_plan);original_sha=sha(root/'confirmation/plan.json')
+        fake_config['stages']['refinement']['attempts_per_profile']=2
+        refinement_profiles=[{**base,'code':'TEC'}]
+        original_refinement=plan_jobs.make_plan(fake_config,'refinement',refinement_profiles)
+        combined_refinement=plan_jobs.make_plan(fake_config,'refinement',refinement_profiles+
+            [{**base,'code':'TEC','L':6},{**base,'code':'TEC','L':8}])
+        save(root/'refinement/plan.json',original_refinement)
+        refinement_sha=sha(root/'refinement/plan.json')
+        save(root/'refinement_extra_points/combined_plan.json',combined_refinement)
         (root/'RESULT_ANALYSIS.md').write_text('PRIMARY_REPORT_SENTINEL\n')
-        for job in combined_plan['jobs']:
-            job_folder=root/'confirmation/jobs'/job['job_id'];job_folder.mkdir()
-            save(job_folder/'result.json',dict(status='DONE',completed_attempts=2,
-                costs=dict(MAJ=10,capture_field_bytes=4,normal_verification_terms=0)))
-            with gzip.open(job_folder/'trials.jsonl.gz','wt') as stream:
-                for trial in range(2):
-                    stream.write(json.dumps(dict(trial=trial,policies={label:dict(output=[100],gold=[100],error=[0],
-                        squared_error=0,squared_norm=10000,quality1=True,quality2=True,quality3=True,returned=True)
-                        for label in job['policy_labels']}))+'\n')
+        for stage,plan in (('confirmation',combined_plan),('refinement',combined_refinement)):
+            for job in plan['jobs']:
+                job_folder=root/stage/'jobs'/job['job_id'];job_folder.mkdir(parents=True)
+                save(job_folder/'result.json',dict(status='DONE',completed_attempts=2,
+                    costs=dict(MAJ=10,capture_field_bytes=4,normal_verification_terms=0)))
+                with gzip.open(job_folder/'trials.jsonl.gz','wt') as stream:
+                    for trial in range(2):
+                        stream.write(json.dumps(dict(trial=trial,policies={label:dict(output=[100],gold=[100],error=[0],
+                            squared_error=0,squared_norm=10000,quality1=True,quality2=True,quality3=True,returned=True)
+                            for label in job['policy_labels']}))+'\n')
         supplement_dir=root/'confirmation_supplement';supplement_dir.mkdir()
         aggregate_combined(root,combined_plan,supplement_dir)
         assert sha(root/'confirmation/plan.json')==original_sha
+        assert sha(root/'refinement/plan.json')==refinement_sha
         assert (supplement_dir/'primary_reports/RESULT_ANALYSIS.md').read_text()=='PRIMARY_REPORT_SENTINEL\n'
         assert 'exp30_combined_report_view_' not in (root/'RESULT_ANALYSIS.md').read_text()
         with gzip.open(root/'residual_moments.jsonl.gz','rt') as stream:
-            assert all('exp30_combined_report_view_' not in line for line in stream)
+            factors=[json.loads(line) for line in stream]
+            assert all(not Path(row['residual_factor_file']).is_absolute() and
+                       'exp30_combined_report_view_' not in row['residual_factor_file'] for row in factors)
         for name,digest in load(root/'report_checksums.json').items():assert sha(root/name)==digest
-        assert load(root/'reporting_receipt.json')['policy_rows']==7  # 2 protected*3 + one deduplicatedM0.
+        assert load(root/'reporting_receipt.json')['policy_rows']==19  # confirmation7 + refinement3*3+3 M0.
+        intervals=load(root/'confidence.json')['intervals']
+        assert sum(row['stage']=='refinement' for row in intervals)==12
+        receipt=load(supplement_dir/'combined_reporting_receipt.json')
+        assert receipt['combined_refinement_extra_points_included'] and receipt['refinement_reporting_input']=='refinement_extra_points/combined_plan.json'
     return dict(status='PASS',scope='metadata/unit checks only, no physical attempts',
         checks=['fixed three-point prefix','M0 deduplication','shared12 cap','original4h projection','no outcome-based selection',
                 'strict2000/DONE/binary reuse identity','exclusive immutable metadata','heldout namespaces retained',
-                'temporary combined reporter input','unchanged primary plan','lossless primary reports','relative replay factors','deduplicated controls','output checksums'])
+                'temporary combined reporter input','unchanged primary plan','lossless primary reports','relative replay factors','deduplicated controls','output checksums',
+                'combined L6/L8 refinement policies and M0 included','original refinement plan unchanged'])
 
 
 def main():
