@@ -332,6 +332,7 @@ class Supplement:
         self.child_as=min(1536*1024**2,self.mem_cap//(2*self.workers+1))
         self.build=load(self.root/'build_receipt.json')
         if sha(self.build['binary'])!=self.build['binary_sha256']:raise ValueError('original executable changed')
+        if sha(self.build['solver_file'])!=self.build['solver_sha256']:raise ValueError('original decoder solver table changed')
         if sha(HERE/'src/kernel.cpp')!=self.build['source_sha256'] or sha(HERE/'src/backend.py')!=self.build['backend_sha256']:
             raise ValueError('frozen original backend source changed')
         self.initial_source_hashes=load(self.root/'source_hashes.json')
@@ -491,8 +492,16 @@ class Supplement:
             self.worker_seconds+=time.monotonic()-aggregate_started
             self.manifest['reporting_worker_seconds']=time.monotonic()-aggregate_started
             self.manifest['combined_output_bytes']=primary.output_bytes(self.root)
+            post_report_rss=max(primary.owned_rss(os.getpid()),resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024)
+            self.manifest['post_report_peak_RSS_bytes']=post_report_rss
+            if self.manifest['combined_output_bytes']>5*1024**3 or post_report_rss>self.mem_cap:
+                self.manifest['status']='PARTIAL_RESOURCE_LIMIT'
+                self.manifest['stop_reason']='POST_REPORT_RAW_OR_MEMORY_CAP'
             self.persist()
             current=load(self.root/'manifest.json')
+            if self.manifest['status']=='PARTIAL_RESOURCE_LIMIT':
+                current['status']='PARTIAL'
+                current['post_report_resource_failure']=self.manifest['stop_reason']
             current['consumed_worker_seconds']=self.initial_worker_seconds+self.worker_seconds
             current['elapsed_wall_seconds']=time.time()-parsed(current['started_at']).timestamp()
             current['combined_confirmation_reporting']='primary+predeclared supplement, original plan unchanged'
