@@ -1,0 +1,61 @@
+{
+  "experiment_id": "EXP-20261030-03",
+  "declared_at": "2026-10-30T18:14:41.936113+09:00",
+  "status": "PRESPECIFIED_BEFORE_ANY_HELDOUT_SAMPLE",
+  "profiles_in_priority_order": [
+    {
+      "architecture": "bitplane_segment",
+      "M": 256,
+      "N": 256,
+      "g": 1,
+      "code": "TEC",
+      "L": 1,
+      "p": 9.2e-05,
+      "layout": "uniform_width",
+      "input_family": "synthetic_fullrange"
+    },
+    {
+      "architecture": "bitplane_segment",
+      "M": 256,
+      "N": 256,
+      "g": 1,
+      "code": "TEC",
+      "L": 2,
+      "p": 9.2e-05,
+      "layout": "uniform_width",
+      "input_family": "synthetic_fullrange"
+    },
+    {
+      "architecture": "bitplane_segment",
+      "M": 256,
+      "N": 256,
+      "g": 1,
+      "code": "TEC",
+      "L": 3,
+      "p": 9.2e-05,
+      "layout": "uniform_width",
+      "input_family": "synthetic_fullrange"
+    }
+  ],
+  "attempts_per_profile": 2000,
+  "policies": [
+    "M1",
+    "P0",
+    "P1"
+  ],
+  "selection_basis": "Fixed shorter-L TEC controls chosen from discovery-only evidence before any heldout draw; prevent longest-32/32 point from displacing shorterL99 controls. No quality monotonicity assumption.",
+  "allocation_rule": "After primary frozen selection, take admissible prefix inL1,L2,L3 order, deduplicate existing exactprofiles, and enforce<=12 combineduniqueprotectedproducers; choose solely by frozenprofilecount and discoveryruntime projection, neverheldout outcomes.",
+  "seed_namespace": "EXP30-03-heldout-v1/confirmation",
+  "resource_contract": {
+    "workers_max": 4,
+    "confirmation_deadline": "same original primaryconfirmation start+14400s, notanother4h",
+    "campaign_deadline": "original campaign start+28800s",
+    "combined_worker_hours_max": 32,
+    "aggregate_RAM_cap_bytes": 17179869184,
+    "combined_raw_cap_bytes": 5368709120
+  },
+  "M0_reuse": "Only identicalnaturaldatawidth/source/binary/namespace/fixture profile andfull2000DONE; preserve M0 assharedpairedcontrol, do notsampleduplicatecontrols.",
+  "inference": "Pointwise exactbinomial intervals perpredeclaredprofile/policy; no familywideclaim; complete2000beforecertificate; nooutcomedependentstopping.",
+  "source_commit": "817793d824b5f0de8c8ffe44037f0b7bc0f32155",
+  "original_attempts_repeated": false
+}
