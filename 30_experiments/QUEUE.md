@@ -1,10 +1,10 @@
 # Experiment Queue
 
-## 2026-10-29 quality-aware follow-up — PROPOSED, not launched
+## 2026-10-29 quality-aware follow-up — first retained-case slice completed 2026-10-30; later stages PROPOSED
 
 The user requested saving the latest discussion and experiment/implementation direction. [Full plan](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) records numeric/model-quality and yield evaluation while preserving INT/T=0/external correction/no PIEC retry and SEC–QEC.
 
-**One smallest proposed next task:** instrument/re-analyze the actual EXP27-03 decoder output and return status (§8-A), keeping its coefficient/width/model identities. Start with compatible small existing cases; if raw residuals were not retained, explicitly identify the bounded rerun needed. Export F/Q/decoder outcome, final residual magnitude/bit position, exact/quality classifications and return rate. The decision is whether small residuals or a large-error tail governs the g,L choice. This is a proposed extension, not an executed experiment or automatic expansion of earlier approvals; no new EXP-ID/campaign is launched here.
+**Scoped execution update:** the user approved EXP-20261030-01 on2026-10-30. The existing signed M4 TEC case was replayed for1,001 original trials with unchanged binary/input/sites and4,004 independent checkpoint decoder matches. [Code/results](2026-10-30_residual_callback_accounting/README.md). Returned residuals were zero in this subset, while DUE reduced yield; raw predecode tails were large. Full live-prefix/native service and later model-sensitivity stages remain OPEN/PROPOSED. The original §8-A residual/return task is completed only for this frozen case; no wider architecture or BER campaign is implied.
 
 Later model sensitivity, bit-frontier, LSB/MSB and cost stages are a staged plan, not multiple newly approved jobs. Keep P(return∧quality_pass) distinct from P(quality_pass|return), and preserve exact SDC/miscorrection labels even for numerically tolerable results. Candidate 1% E2/0.5%p accuracy loss are not established thresholds. Original queue entries and completed evidence below retain their status.
 
@@ -2330,7 +2330,8 @@ Require README/config/approved-slice, main/source/binary/input/code/trace hashes
 
 ### EXP-20261030-01 — One retained TEC case: residual/return and external-callback accounting
 
-- **Status:** PROPOSED
+- **Status:** DONE_SCOPED — user approved2026-10-30;1,001 same-trial replays and4,004 independent checkpoint checks completed. Actual native callback/ACK/commit/queue/timing remain OPEN because those interfaces do not exist in the frozen backend.
+- **Execution:** [campaign/code](2026-10-30_residual_callback_accounting/README.md), [analysis](runs/EXP-20261030-01_residual_callback_accounting/replay_20261030T144445_695456+0900/RESULT_ANALYSIS.md), [independent validation](runs/EXP-20261030-01_residual_callback_accounting/replay_20261030T144445_695456+0900/independent_validation.json). Signed M4/N16/g4/t3/r6/L4 fresh-reset semantics and original binary/source/input/fault-site identities preserved; no native build/fresh sampling. f1..3 each100 exact; f4..10 exact98/97/89/82/76/64/55 of100; remaining cases DUE and no observed wrong acceptance. A separate checker-only overload control miscorrects, so this is no zero-SDC guarantee. Remaining paragraphs preserve the original proposal/output contract.
 - **Priority:** HIGH — formalizes the existing D28 §8-A / current queue notice as ONE bounded task, not an additional code/architecture campaign.
 - **Decision question:** In the compatible existing TEC functional case, what residual magnitudes, wrong-acceptance/yield and reached normal/alarm/repair work actually occur? Which missing normal/error service quantity can reverse the parametric g,L decision? This single-case measurement does not validate large UINT8 live-prefix rows.
 - **Source:** [2026-10-30 Synthesis](../10_workspace/nightly/2026-10-30_04_summary_external_corrector_selection.md), today's Explore/Stress/Alternatives, CURRENT's D27/D28 notes. No run tonight. Daytime approval required; no old approval automatically expands to this instrumentation.
@@ -2379,7 +2380,7 @@ Actual large/sign/high-plane accepted residuals prevent using radius-exceedance 
 
 `30_experiments/runs/EXP-20261030-01_residual_callback_accounting/<unique-run-id>/`
 
-manifest/config/approved-slice and immutable source/binary/input/profile/job hashes; selected_trial_ids.csv; artifact_availability_and_semantic_mismatch.md; checkpoint_outcomes.csv; gemv_quality.csv; lossless residual vectors/replay references; callback_service_and_bytes.csv; count_and_segment_merge_receipts.json; cost_selection_parametric.csv; resources_missing_trials_and_limits.json; RESULT_ANALYSIS.md and reproduction/plot scripts. No model_quality.csv results without actual model execution. Publish negative/partial status; preserve originals. These are future outputs and this entry stays PROPOSED.
+manifest/config/approved-slice and immutable source/binary/input/profile/job hashes; selected_trial_ids.csv; artifact_availability_and_semantic_mismatch.md; checkpoint_outcomes.csv; gemv_quality.csv; lossless residual vectors/replay references; callback_service_and_bytes.csv; count_and_segment_merge_receipts.json; cost_selection_parametric.csv; resources_missing_trials_and_limits.json; RESULT_ANALYSIS.md and reproduction/plot scripts. No model_quality.csv results without actual model execution. Publish negative/partial status; preserve originals. This original output contract was fulfilled for the retained-case scope in the linked run; unavailable native fields remain explicitly OPEN.
 
 
 ### EXP-20261030-02 — Large signed INT8 partial-bit and per-bit reliability validation
