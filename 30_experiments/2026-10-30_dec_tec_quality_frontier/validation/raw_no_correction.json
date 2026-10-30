@@ -1,0 +1,170 @@
+{
+  "status": "DONE_REANALYSIS_ONLY",
+  "source_commit": "3520439129675109fccca59079aca2682ee09d10",
+  "source_record_sha256": "06c8840c0ab4ce9f7c910fb68ac6bd8b8b06309aef60dac9ccd810ec3e1fc3c1",
+  "fixture_sha256": "f731f108917f36049e297634ca6b6c555bc8450ae3ae5e96e7e1314e9b077f0a",
+  "profile": "signed INT8 M4 N16 g4 t3 r6 L4, independent fresh-reset segments",
+  "metric": "whole-GEMV final relative L2 <= threshold; same-output cancellation retained",
+  "policies": {
+    "M1_no_correction": "Sum all raw received data segments; same original checksum-bearing trace; no correction or clipping",
+    "TEC_raw_DUE": "Sum accepted published data and unmodified raw data for rejected segments; no clipping"
+  },
+  "validation": [
+    "all 1001 raw sums match raw_whole",
+    "returned sums match original final",
+    "segment references match independent integer GEMV",
+    "final corrected errors match sum of segment errors"
+  ],
+  "limitations": [
+    "fixed F strata and one W/x fixture; not an IID-BER population rate",
+    "M1 is not M0 without checksum work",
+    "no new decoder or fault simulation",
+    "small dimensions do not validate large-matrix quality",
+    "DEC not present in these retained records"
+  ],
+  "summaries": [
+    {
+      "fixed_fault_count": 0,
+      "attempts": 1,
+      "original_returned": 1,
+      "M1_no_correction_exact": 1,
+      "M1_no_correction_le_1pct": 1,
+      "M1_no_correction_le_2pct": 1,
+      "M1_no_correction_le_3pct": 1,
+      "TEC_raw_DUE_exact": 1,
+      "TEC_raw_DUE_le_1pct": 1,
+      "TEC_raw_DUE_le_2pct": 1,
+      "TEC_raw_DUE_le_3pct": 1
+    },
+    {
+      "fixed_fault_count": 1,
+      "attempts": 100,
+      "original_returned": 100,
+      "M1_no_correction_exact": 62,
+      "M1_no_correction_le_1pct": 70,
+      "M1_no_correction_le_2pct": 72,
+      "M1_no_correction_le_3pct": 76,
+      "TEC_raw_DUE_exact": 100,
+      "TEC_raw_DUE_le_1pct": 100,
+      "TEC_raw_DUE_le_2pct": 100,
+      "TEC_raw_DUE_le_3pct": 100
+    },
+    {
+      "fixed_fault_count": 2,
+      "attempts": 100,
+      "original_returned": 100,
+      "M1_no_correction_exact": 40,
+      "M1_no_correction_le_1pct": 56,
+      "M1_no_correction_le_2pct": 61,
+      "M1_no_correction_le_3pct": 65,
+      "TEC_raw_DUE_exact": 100,
+      "TEC_raw_DUE_le_1pct": 100,
+      "TEC_raw_DUE_le_2pct": 100,
+      "TEC_raw_DUE_le_3pct": 100
+    },
+    {
+      "fixed_fault_count": 3,
+      "attempts": 100,
+      "original_returned": 100,
+      "M1_no_correction_exact": 28,
+      "M1_no_correction_le_1pct": 45,
+      "M1_no_correction_le_2pct": 48,
+      "M1_no_correction_le_3pct": 49,
+      "TEC_raw_DUE_exact": 100,
+      "TEC_raw_DUE_le_1pct": 100,
+      "TEC_raw_DUE_le_2pct": 100,
+      "TEC_raw_DUE_le_3pct": 100
+    },
+    {
+      "fixed_fault_count": 4,
+      "attempts": 100,
+      "original_returned": 98,
+      "M1_no_correction_exact": 14,
+      "M1_no_correction_le_1pct": 29,
+      "M1_no_correction_le_2pct": 29,
+      "M1_no_correction_le_3pct": 31,
+      "TEC_raw_DUE_exact": 99,
+      "TEC_raw_DUE_le_1pct": 100,
+      "TEC_raw_DUE_le_2pct": 100,
+      "TEC_raw_DUE_le_3pct": 100
+    },
+    {
+      "fixed_fault_count": 5,
+      "attempts": 100,
+      "original_returned": 97,
+      "M1_no_correction_exact": 7,
+      "M1_no_correction_le_1pct": 19,
+      "M1_no_correction_le_2pct": 22,
+      "M1_no_correction_le_3pct": 23,
+      "TEC_raw_DUE_exact": 97,
+      "TEC_raw_DUE_le_1pct": 98,
+      "TEC_raw_DUE_le_2pct": 98,
+      "TEC_raw_DUE_le_3pct": 98
+    },
+    {
+      "fixed_fault_count": 6,
+      "attempts": 100,
+      "original_returned": 89,
+      "M1_no_correction_exact": 2,
+      "M1_no_correction_le_1pct": 9,
+      "M1_no_correction_le_2pct": 9,
+      "M1_no_correction_le_3pct": 10,
+      "TEC_raw_DUE_exact": 90,
+      "TEC_raw_DUE_le_1pct": 93,
+      "TEC_raw_DUE_le_2pct": 93,
+      "TEC_raw_DUE_le_3pct": 93
+    },
+    {
+      "fixed_fault_count": 7,
+      "attempts": 100,
+      "original_returned": 82,
+      "M1_no_correction_exact": 3,
+      "M1_no_correction_le_1pct": 14,
+      "M1_no_correction_le_2pct": 17,
+      "M1_no_correction_le_3pct": 19,
+      "TEC_raw_DUE_exact": 84,
+      "TEC_raw_DUE_le_1pct": 89,
+      "TEC_raw_DUE_le_2pct": 89,
+      "TEC_raw_DUE_le_3pct": 89
+    },
+    {
+      "fixed_fault_count": 8,
+      "attempts": 100,
+      "original_returned": 76,
+      "M1_no_correction_exact": 4,
+      "M1_no_correction_le_1pct": 11,
+      "M1_no_correction_le_2pct": 14,
+      "M1_no_correction_le_3pct": 15,
+      "TEC_raw_DUE_exact": 80,
+      "TEC_raw_DUE_le_1pct": 85,
+      "TEC_raw_DUE_le_2pct": 86,
+      "TEC_raw_DUE_le_3pct": 86
+    },
+    {
+      "fixed_fault_count": 9,
+      "attempts": 100,
+      "original_returned": 64,
+      "M1_no_correction_exact": 3,
+      "M1_no_correction_le_1pct": 8,
+      "M1_no_correction_le_2pct": 9,
+      "M1_no_correction_le_3pct": 9,
+      "TEC_raw_DUE_exact": 69,
+      "TEC_raw_DUE_le_1pct": 72,
+      "TEC_raw_DUE_le_2pct": 72,
+      "TEC_raw_DUE_le_3pct": 73
+    },
+    {
+      "fixed_fault_count": 10,
+      "attempts": 100,
+      "original_returned": 55,
+      "M1_no_correction_exact": 3,
+      "M1_no_correction_le_1pct": 4,
+      "M1_no_correction_le_2pct": 4,
+      "M1_no_correction_le_3pct": 5,
+      "TEC_raw_DUE_exact": 62,
+      "TEC_raw_DUE_le_1pct": 66,
+      "TEC_raw_DUE_le_2pct": 66,
+      "TEC_raw_DUE_le_3pct": 67
+    }
+  ]
+}

@@ -1,13 +1,21 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-29 (Asia/Seoul; 별도 정정기 기준 유지, 출력 품질·모델 tolerance 논의 및 구현 계획 저장)
-- **Version:** 0.17
+- **Last updated:** 2026-10-30 (Asia/Seoul; 작은 g·긴 L의 DEC/TEC 1% 출력 품질 및 무정정 비교 VSC 실행 승인)
+- **Version:** 0.18
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 2026-10-29 현재 최우선 질문
+## 0. Read First — 2026-10-30 현재 사용자 요청
+
+**CONFIRMED — D29:** 가능한 작은 그룹 g와 긴 검사 간격 L에서 **DEC/TEC로 최종 GEMV 상대 L2 오차<=1%인 실행의 확률/비율** 경계를 찾는다. 성공률99%가 우선이고95%/90%도 유용한 비교다. 정정 불가는 원래 수신값을 그대로 출력하며 재시도하지 않는다. 동일 출력 내부의 양·음 잔차는 최종 합산 후 평가하므로 상쇄를 반영한다. 서로 다른 출력/시행의 signed 평균은 성공 기준이 아니다. 사용자는 이 실험을 VSC GPT가 돌리도록 여러 조건을 GitHub에 올리라고 명시했고, **correction이 없는 수치도 함께 표시**하도록 추가 요청했다.
+
+[EXP-20261030-03 실행 인계](30_experiments/2026-10-30_dec_tec_quality_frontier/VSC_TASK.md)는 **APPROVED, 서버 실행은 이 인계에서 시작하지 않음**이다. 완성된 WX의 L항 fresh segment가 주경로이고, 입력 비트별 기여 및 외부 WX 합산은 별도 비교다. g1/2/4 우선, g8 비교, DEC r4 / TEC r6, 실제 무체크 M0와 동일 trace 정정-off M1을 모두 둔다. 정정 후보 범위 검사는 assistant 제안의 별도 ablation이며 raw clipping 채택이 아니다. INT/T0/별도 정상 정정기/no-retry는 유지한다. 1%는 이번 수치 실험의 확정 목표이지 모델 accuracy/PPL 보장이 아니다.
+
+기존 실험은 보존한다. 이번 분석적 bitplane 충분조건과 작은 fixed-F 무정정 재분석은 대형 전체-WX의 실측 경계를 대신하지 않는다. scheduler, 다른 PIM/C2M/FP/native/RTL 과제 범위는 변경하지 않는다.
+
+### 2026-10-29 기준 — 위 최신 요청과 양립하는 부분을 유지
 
 **CONFIRMED — D27:** T=0의 PuD에서 **별도 정정기**를 사용하는 기준으로, W∈Z^(M×N)의 M,N에 맞는 그룹 크기 g와 checkpoint 간격 L의 선택 기준을 집중 연구한다. PuD에 정정을 맡기는 방안은 나중 또는 중간의 보조 아이디어이며 우선 구현·필수 비교 대상이 아니다. **T>0는 보류한다.** INT, PuD PIEC no-retry, data/check 오류와 SEC/DEC/TEC/QEC 기존 범위는 유지한다.
 
@@ -129,9 +137,10 @@
 | D26 | 2026-10-28 | PuDGhost post-screen MAJ BER9.2e-5를 기준으로 MIMDRAM과 **XOR-ECC 없는 native C2M counting**의 실패 가능성을 먼저 계산하고 이후 C2M XOR-ECC를 별도 분석한다. 부분합 output 하나가 correction 단위이며 checksum 오류·그룹 크기·checkpoint 간격을 포함해 예상 정정률을 계산하고 대화를 GitHub에 저장한다. scalar 독립 BER·ideal-code 가정은 분석 모델이며 물리/decoder 검증이나 새 heavy 실행 승인으로 승격하지 않는다. | [분석](10_workspace/active/2026-10-28_pudghost_mimdram_c2m_ber.md) |
 | D27 | 2026-10-29 | 밤 연구를 **T=0 PuD에서 별도 정정기를 사용할 때 M×N별 그룹 크기 g와 checkpoint 간격 L을 정하는 문제**에 집중하도록 지시. PuD 내부 정정은 나중 또는 간헐적 차선책으로 내리고 T>0는 보류한다. 기존 INT/no-retry·SEC–QEC 범위, 완료 결과와 승인 상태는 유지하며 새 대형 실행/예약 변경은 승인하지 않는다. | [집중 지시](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) |
 | D28 | 2026-10-29 | 출력 오차·상쇄·모델 tolerance까지 최근 논의를 GitHub에 저장하고 실험/구현 방향을 정리하도록 요청. D27 기준을 유지한 잔류 오류/모델 품질/반환율 평가 계획을 기록한다. 1% GEMV 오차, 0.5%p accuracy 감소, bit-checkpoint·근사/MSB 구조는 PROPOSED이며 새 대형 실행을 승인한 것으로 해석하지 않는다. | [품질·구현 계획](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) |
+| D29 | 2026-10-30 | 작은 g·긴 L에서 DEC/TEC의 최종 GEMV 상대 L2<=1% 성공률99/95/90% 경계를 찾도록 요청. DUE는 raw 그대로 출력, 무정정 M0/M1 비교와 연산·데이터·정정기 전체 비용을 필수로 한다. 전체 WX 정정을 우선하고 bitplane 구조를 구분한다. 여러 조건의 VSC 구현·제한된 실행 인계 및 GitHub 게시를 명시적으로 승인. 2%/3%는 같은 잔차의 보조 기준이며 모델 accuracy 보장은 아님. | [EXP-20261030-03](30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) |
 
 
-과거 결정의 상충되는 기준은 최신 §0·D27이 우선한다. D25/D26의 기존 비교·실행 범위는 이 우선순위와 충돌하지 않는 범위에서 유지한다. PIM은 r3 SECDED를 유지하고 PuM은 SEC–QEC를 모두 실험한다. MIMDRAM 기반 비교와 VSC 실험 인계는 사용자 요청이며 실제 코드·폭·매핑·보장·성능은 구현/검증 과제다.
+과거 결정의 상충되는 기준은 최신 §0·D29가 우선한다. 이번 캠페인은 DEC/TEC와 무정정 비교에 집중하며 D25/D26의 기존 PIM/C2M/SEC–QEC 비교·실행 승인과 완료 결과는 보존한다. 실제 코드·폭·매핑·보장·성능은 각 실험의 구현/검증 근거로 판단한다. 새 VSC 실행 승인은 EXP-20261030-03의 제한된 범위이며 scheduler 변경은 포함하지 않는다.
 
 ## 4. Current Design — 적용 경로와 기준 아키텍처
 
@@ -621,3 +630,10 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - 한 출력 내부 상쇄를 인정하고 exact·quality outcome, DUE/오정정, 반환율과 전체 시도 분모를 분리했다. T=0과 출력 ε는 다른 변수다.
 - 실제 decoder 잔류 오류 계측을 첫 최소 후속으로 제안하고 모델 민감도·g,L,h·외부 정정 비용 연결을 명세했다. 원문 확인 범위 및 이전 대화 수치의 미재현 상태를 보존했다.
 - CURRENT/core/QUEUE/AGENT_WORKFLOW를 연결했다. 새 모델 품질 실험, 새 하드웨어, 최종 허용치 또는 scheduler 변경은 수행하지 않았다.
+
+### 2026-10-30 — v0.18 작은 g·긴 L의 DEC/TEC 품질 경계와 무정정 비교
+
+- D29: 최종 상대 L2 1% 성공률99/95/90%, raw DUE 출력, 전체 WX/bitplane 구분, 무정정 M0/M1 및 전체 비용을 현재 실험 계약으로 정했다. 2%/3%는 보조 결과로 함께 계산한다.
+- EXP-20261030-03의 VSC 구현·제한된 단계별 실행 인계를 사용자 요청으로 승인 등록했다. 실행 계획 생성기는 실제 시뮬레이터가 아니며 서버 실행은 아직 시작하지 않았다.
+- 재현 가능한 조건부 bitplane 수학 분석, 기존 작은 fixed-F 기록의 무정정 재분석, 설정/계획 검증을 추가했다. 이를 대형 전체-WX의 실측 경계로 표현하지 않는다.
+- 기존 실험과 승인 상태를 보존하고 scheduler를 변경하지 않았다.

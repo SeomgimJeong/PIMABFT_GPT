@@ -1,6 +1,12 @@
 # Research Roadmap
 
-## Current primary focus — user instruction, 2026-10-29
+## Current approved campaign — small g, larger L, DEC/TEC, 2026-10-30
+
+[EXP-20261030-03](../30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) supersedes conflicting priorities or PROPOSED-only language below for this scoped campaign. Implement and run the bounded VSC plan to find final relative-L2<=1% success frontiers at99/95/90%, with raw output on DUE and both true unprotected M0 and matched-trace correction-off M1. Prioritize full-product checkpoints; identify external product-merge and bitplane checkpoint comparisons explicitly. Prefer g1/2/4 and test longer L without assuming monotone quality. Include2%/3% secondary thresholds, signed cancellation and complete compute/data/decoder cost.
+
+The package contains conditional analytical bounds and a tiny retained-record reanalysis; the new full-product/large-matrix campaign is NOT STARTED. Existing approvals/results are preserved. Scheduler and unrelated work are unchanged.
+
+## Earlier primary focus — user instruction, 2026-10-29
 
 **Exact T=0 PuD with a separate corrector: select g and L for W[M,N].** [Focused handoff](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) is the current deliverable contract; it overrides conflicting priorities below.
 

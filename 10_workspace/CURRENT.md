@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-10-30 — user-approved small-g / large-L DEC–TEC 1% quality frontier
+
+**Latest user direction supersedes conflicting exact-only priorities below.** The user prefers smaller data groups g and longer checkpoints L, asks for DEC/TEC final-output error<=1% success boundaries (99%, with95%/90% useful), and explicitly requests a VSC execution handoff on GitHub. The follow-up requires no-correction results alongside corrected results. INT/T0, separate healthy corrector and no retry remain. Detected uncorrectable partials are now **returned raw** for this new campaign. Sum signed residuals within each final output before evaluating relative L2; do not cancel across outputs/runs.
+
+**EXP-20261030-03: APPROVED for implementation and bounded VSC execution; server run NOT STARTED by this handoff.** [Start here](../30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) · [VSC task](../30_experiments/2026-10-30_dec_tec_quality_frontier/VSC_TASK.md). Primary arm uses complete signed WX products and fresh L-term segments. Bitplane segments and external product merging are explicitly separate comparisons, with distinct L semantics. g1/2/4 are primary, g8 reference; DEC r4 / TEC r6. M0 is true no-check raw baseline; M1 is the same protected trace with correction disabled. An optional corrected-candidate range guard is an ablation, not permission to clip raw output.
+
+Prepared evidence is deterministic conditional bitplane analysis and retained small-fixture M1 reanalysis, **not a completed large-GEMV quality frontier**. Analytically uncertified long-L points remain empirical candidates. No assumed monotonic E2-versus-L search, no golden DUE fallback, no universal claim from a chosen output norm. Discovery and fixed held-out confirmation are separate; record uncertainty and all compute/data/external costs. Preserve EXP30-01/02 and other experiment outcomes and approvals. No scheduler change or local heavy launch is implied.
+
 ## 2026-10-30 — EXP30-01 retained TEC residual/return accounting completed
 
 The user approved the next task with `응 수행해`. [Code and scope](../30_experiments/2026-10-30_residual_callback_accounting/README.md) and [saved analysis](../30_experiments/runs/EXP-20261030-01_residual_callback_accounting/replay_20261030T144445_695456+0900/RESULT_ANALYSIS.md):1,001 original fixed-F attempts were replayed with unchanged binary/source/input/seeds/sites, and all4,004 checkpoints matched an independent Fraction/RREF decoder. Existing signed M4/N16/g4/t3/r6/L4 fresh-reset segments were preserved; this is not the UINT8 cumulative live-prefix selection-table model.

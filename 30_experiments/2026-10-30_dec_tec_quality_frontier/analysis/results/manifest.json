@@ -1,0 +1,33 @@
+{
+  "status": "ANALYTICAL_ONLY",
+  "baseline_commit": "3520439129675109fccca59079aca2682ee09d10",
+  "script_sha256": "3aa8954421559bc9c419cae0f143c383168111d5cc6cda7e689f249114b30ddb",
+  "python": "3.12.14",
+  "validation": {
+    "poisson_binomial_exhaustive": "PASS",
+    "bounded_second_moment_exhaustive": "PASS",
+    "signed_widths": "PASS",
+    "ragged_counts": "PASS",
+    "p0": "PASS",
+    "raw_moment_exact_fixtures": 16,
+    "raw_squared_error_variance_bound": "PASS",
+    "decoder_or_native_validation": "NOT_RUN"
+  },
+  "uniform_settings": 3600,
+  "frontier_rows": 6000,
+  "mixed_settings": 896,
+  "no_correction_moment_rows": 125,
+  "metric": "P(final relative L2 <= 0.01); not mean signed error",
+  "zero_reference": "If ||y*||=0, primary relative criterion requires exactly zero error; also report absolute error.",
+  "limitations": [
+    "No Monte Carlo/native/model-accuracy results.",
+    "Only bitplane fresh-reset architecture here; full-WX L is a different arm with no fabricated rate.",
+    "Every gamma is a hypothetical input qualification condition, not a measured population distribution.",
+    "Guarded magnitude bound requires rejecting out-of-range corrected candidates; DUE raw unchanged.",
+    "Plain raw-pass DEC/TEC has only all-radius bounds here; no bounded residual claim for unconstrained miscorrections.",
+    "Per-role gate counts/carry cones and actual code/decoder must be validated by executor, especially L>1.",
+    "Normal source/COPY/NOT/transport/external computation and IID disjoint MAJ errors assumed.",
+    "Counts omit load/packet/alignment/finite service unless explicit; no native time/area inferred.",
+    "A zero probability lower bound does not predict zero success."
+  ]
+}

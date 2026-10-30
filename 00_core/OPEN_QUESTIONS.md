@@ -1,5 +1,11 @@
 # Open Questions
 
+## Current experiment boundary — user instruction, 2026-10-30
+
+[Approved bounded VSC task](../30_experiments/2026-10-30_dec_tec_quality_frontier/VSC_TASK.md): which largest tested L and smallest g achieve whole-GEMV final relative L2<=1% at99/95/90% success with DEC/TEC and raw DUE passthrough? Compare full-product checkpoints with separately named bitplane alternatives; show true unprotected M0 and matched-trace M1 alongside both codes. How much do same-output cancellation, width, input norms/populations, p and miscorrection change the boundary? Which candidate is Pareto-efficient in total arithmetic, storage, traffic and finite shared-corrector resources?
+
+Actual large-matrix full-WX rates remain OPEN. Conditional bitplane sufficient bounds do not prove failure outside their certified cells. The earlier proposed1% numeric target is now the selected experimental criterion, not a model-accuracy guarantee. Execution of EXP-20261030-03 is authorized within its stated limits; old no-new-run language below does not block it.
+
 ## Immediate decision — T=0 external-corrector grouping/checkpoints, 2026-10-29
 
 **CONFIRMED research focus; numerical selection OPEN.** [Full instruction](../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md).

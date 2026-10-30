@@ -1,0 +1,69 @@
+{
+  "status": "METADATA_VALIDATION_ONLY_NO_GEMV_EXECUTED",
+  "selftest": {
+    "status": "PASS",
+    "checks": [
+      "bounded pilot/safety counts",
+      "baseline deduplication",
+      "reproducible hashes",
+      "input pairing",
+      "independent W/x seeds",
+      "heldout separation",
+      "semantic data fault seed pairing",
+      "fixed fixture with independently varied faults",
+      "fixed fixture raw companion identity",
+      "invalid L rejection"
+    ],
+    "pilot_physical_attempts": 3584,
+    "safety_physical_attempts": 1404
+  },
+  "source_sha256": {
+    "config.json": "56ee0ae1a2da52cd053faa9c811e3bcbeed6a4c5d6f2215ab080744c4d8980d4",
+    "plan_jobs.py": "3d1c1ef4ab2a9f14f3c27a59f66713f1324f43ddab331727797a3326f194f7d9"
+  },
+  "stage_dryruns": {
+    "safety": {
+      "schema_version": 1,
+      "experiment_id": "EXP-20261030-03",
+      "stage": "safety",
+      "status": "METADATA_ONLY_NOT_EXECUTED",
+      "config_sha256": "aa25aed4da284bfaab4d6e426224c008b41f5122d852df3bfaa29c5271969adf",
+      "frozen_profile_list_sha256": "cee5aab44605247090b57d1496943cdc4d2c3415e423bd8ed068e7298a2a73af",
+      "protected_profile_count": 1296,
+      "raw_baseline_profile_count": 108,
+      "physical_attempt_budget": 1404,
+      "policy_output_record_budget": 3996,
+      "stage_wall_seconds_cap": 1800,
+      "execution_notice": "This file is not an executor. VSC must implement and validate the requested backend; do not replace missing arithmetic with an output-level fault proxy.",
+      "plan_sha256": "560a1e060e8fe634710cc7a05df4146a11b9f19e609fcd76bbe0475531054031"
+    },
+    "pilot": {
+      "schema_version": 1,
+      "experiment_id": "EXP-20261030-03",
+      "stage": "pilot",
+      "status": "METADATA_ONLY_NOT_EXECUTED",
+      "config_sha256": "aa25aed4da284bfaab4d6e426224c008b41f5122d852df3bfaa29c5271969adf",
+      "frozen_profile_list_sha256": "a53ebd2dbe6e1ed907619a238ff28514ea1f88122f5ab35bca1f2c40166fec66",
+      "protected_profile_count": 96,
+      "raw_baseline_profile_count": 16,
+      "physical_attempt_budget": 3584,
+      "policy_output_record_budget": 9728,
+      "stage_wall_seconds_cap": 3600,
+      "execution_notice": "This file is not an executor. VSC must implement and validate the requested backend; do not replace missing arithmetic with an output-level fault proxy.",
+      "plan_sha256": "0272e5fda1e290cf62a92ffde59aec37128d6ac1b199524b38de8b4f08f32f35"
+    }
+  },
+  "resource_limits": {
+    "campaign_wall_seconds_cap": 28800,
+    "campaign_worker_hours_cap": 32,
+    "new_raw_artifact_bytes_cap": 5368709120,
+    "committed_compact_evidence_bytes_cap": 104857600
+  },
+  "refinement_confirmation_status": "NOT_PLANNED: requires frozen ORDERED selection files; profiles and companion M0 complete in that priority order, bounded by resource caps",
+  "maximum_physical_attempt_budgets": {
+    "safety": 1404,
+    "pilot": 3584,
+    "refinement": 6144,
+    "confirmation": 48000
+  }
+}

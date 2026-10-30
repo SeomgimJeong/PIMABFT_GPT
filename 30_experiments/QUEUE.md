@@ -1,5 +1,20 @@
 # Experiment Queue
 
+## 2026-10-30 latest approved execution — EXP-20261030-03
+
+**APPROVED / NOT STARTED on VSC by this handoff:** [Small-g / large-L DEC–TEC quality frontier](2026-10-30_dec_tec_quality_frontier/README.md) · [Execution task](2026-10-30_dec_tec_quality_frontier/VSC_TASK.md) · [Configuration](2026-10-30_dec_tec_quality_frontier/config.json).
+
+- **Authorization:** user explicitly asks for DEC/TEC1% final-output success boundaries, preferring small g / large L, and for VSC GPT to run the experiment via a GitHub handoff; follow-up explicitly adds no-correction comparisons.
+- **Question:** for each architecture/shape/input population/p, which small g and large L reach99/95/90% probability of final relative L2<=1%, at what compute/data/external-corrector cost?
+- **Primary:** complete signed WX products, fresh L-term segments, T0 external DEC(r4)/TEC(r6), no retry, DUE raw passthrough. Separate bitplane and external-product-merge comparisons. g1/2/4 primary, g8 reference; L powers1..256/finalN plus local integer refinement. No assumed quality monotonicity or radius-only pruning.
+- **Mandatory baselines:** true no-check M0 and same-trace correction-off M1. Original raw-passthrough policy and optional corrected-candidate range-guard ablation remain separate. Gold is evaluation-only.
+- **Evidence prepared:** conditional analytical bitplane bounds/costs and existing signed M4N16g4L4 fixed-F no-correction reanalysis. These do not complete the new large-matrix frontier.
+- **Stages:** correctness/primitive/decoder/cost validation; bounded anchor pilot256²; selected1024² and4096²/16384x4096/4096x16384 frontier exploration; frozen held-out confirmation with declared populations/CI. No FP/GPU/native/RTL/C2M prerequisites.
+- **Resources:** default4 workers, maximum63 subject to affinity/core_config/memory; bounded stage and total budgets in VSC_TASK/config; stop truthfully at PARTIAL. No scheduler change.
+- **Output:** `30_experiments/runs/EXP-20261030-03_dec_tec_quality_frontier/<unique-run-id>/`, actual final residual/quality curves with M0/M1/DEC/TEC, confidence and cost Pareto tables, validation/provenance, negative results and reproducible commands. Publish code/results/analysis to main after reconciliation; do not overwrite prior runs.
+
+This entry supersedes older exact-only/no-new-campaign notices only for this explicitly approved task. All existing results, independent approvals and historical entries remain preserved.
+
 ## 2026-10-29 quality-aware follow-up — first retained-case slice completed 2026-10-30; later stages PROPOSED
 
 The user requested saving the latest discussion and experiment/implementation direction. [Full plan](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) records numeric/model-quality and yield evaluation while preserving INT/T=0/external correction/no PIEC retry and SEC–QEC.
