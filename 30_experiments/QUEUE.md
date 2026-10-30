@@ -2,7 +2,7 @@
 
 ## 2026-10-30 latest approved execution — EXP-20261030-03
 
-**APPROVED / NOT STARTED on VSC by this handoff:** [Small-g / large-L DEC–TEC quality frontier](2026-10-30_dec_tec_quality_frontier/README.md) · [Execution task](2026-10-30_dec_tec_quality_frontier/VSC_TASK.md) · [Configuration](2026-10-30_dec_tec_quality_frontier/config.json).
+**RUNNING on VSC since2026-10-30 18:02 KST:** [Small-g / large-L DEC–TEC quality frontier](2026-10-30_dec_tec_quality_frontier/README.md) · [Execution task](2026-10-30_dec_tec_quality_frontier/VSC_TASK.md) · [Configuration](2026-10-30_dec_tec_quality_frontier/config.json) · [actual manifest](runs/EXP-20261030-03_dec_tec_quality_frontier/campaign_20261030T180232_142053+0900/manifest.json). Independent producer/decoder/passthrough gates passed before the campaign; completed stage and attempt counts remain in the live manifest.
 
 - **Authorization:** user explicitly asks for DEC/TEC1% final-output success boundaries, preferring small g / large L, and for VSC GPT to run the experiment via a GitHub handoff; follow-up explicitly adds no-correction comparisons.
 - **Question:** for each architecture/shape/input population/p, which small g and large L reach99/95/90% probability of final relative L2<=1%, at what compute/data/external-corrector cost?

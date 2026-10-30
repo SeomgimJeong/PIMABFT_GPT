@@ -1,7 +1,21 @@
 # EXP-20261030-03 — Small groups, longer checkpoints, DEC/TEC quality frontier
 
-**User-approved implementation and bounded VSC execution; server campaign NOT STARTED by this handoff.**
+**User-approved implementation and bounded VSC execution; server campaign RUNNING from2026-10-30 18:02 KST.**
 Date: 2026-10-30, Asia/Seoul. Frozen starting evidence: `3520439129675109fccca59079aca2682ee09d10`.
+
+## Server execution
+
+The actual implementation is now `src/kernel.cpp` plus `src/backend.py`, with independent literal/Fraction references in `validation/new_reference.py` and `validation/new_backend_validation.py`. The original source campaigns and earlier analytical results are preserved. Run evidence is saved in [campaign_20261030T180232_142053+0900](../runs/EXP-20261030-03_dec_tec_quality_frontier/campaign_20261030T180232_142053+0900/manifest.json). Read the manifest for live stage/completion counts; a running campaign is not a completed result.
+
+```bash
+cd /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-30_dec_tec_quality_frontier
+./run.sh full       # new bounded safety/pilot/refinement/heldout invocation
+./run.sh pilot      # new safety plus32-attempt discovery invocation
+./run.sh validate   # independent controls plus all1404 planned p0 safety jobs
+./run.sh report /absolute/path/to/a/saved/run
+```
+
+Each invocation creates a unique output directory; source and build cache remain shared. `nohup ./run.sh full > frontier.log 2>&1 &` also works. Default4 workers obey `30_experiments/core_config.txt`, CPU affinity (one logical CPU reserved), max63, min(16GiB,25% initial available RAM),32 worker-hours and8h per invocation. Stage limits are30/60/120/240min. A resource-limited stage is PARTIAL with exact remaining jobs; there is no endless automatic resume or false confirmation of interrupted samples. Independent confirmation uses a frozen selection and exactly2000 fresh heldout attempts per selected producer plus its true M0 companion. Infeasible confirmation bundles are recorded before sampling. Host runtime projections are not native hardware timing.
 
 The user requests: “나는 가능한 L을 늘리고 g를 줄이고 싶어. (g는 그룹 사이즈.) DEC/TEC로 하면, 1% 오차 이내에 들어올 비율? 확률?이 합리적으로 되는 경계를 찾아줘. 그리고 이거 관련 실험을 VSC의 gpt가 돌리도록, 여러 조건을 줘서 github에 업로드해줘”. Follow-up: “그리고 correction이 없을 때의 수치도 같이 적어줘/나타내도록 해줘”.
 
