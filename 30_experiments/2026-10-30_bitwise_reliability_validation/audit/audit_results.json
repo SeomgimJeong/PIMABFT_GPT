@@ -1,0 +1,253 @@
+{
+  "scope": "arithmetic audit + analytical independent MAJ fault union bound, not gate fault Monte Carlo or hardware timing",
+  "fault_p": 9.2e-05,
+  "full_adder_truth_cases": 8,
+  "signed_multiply_gate_tests": 400,
+  "gate_count_definition": "K=MN(4a^2+3a), a=16+ceil(log2 N). sign-extended a-by-a modular shift/add multiplier plus a-bit accumulation; AND uses 1 MAJ, full adder 3 MAJ. Per-logical-MAJ external exact vote before next gate.",
+  "repetition_rows": [
+    {
+      "M": 256,
+      "N": 256,
+      "a": 24,
+      "logical_MAJ_bound": 155713536,
+      "3": {
+        "per_gate_failure": 2.5390442624e-08,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 77856768.0
+      },
+      "5": {
+        "per_gate_failure": 7.78580545010489e-12,
+        "whole_GEMV_failure_union_bound": 0.001212355297243904,
+        "minimum_vote_capture_write_bytes": 116785152.0
+      },
+      "7": {
+        "per_gate_failure": 2.506821773964247e-15,
+        "whole_GEMV_failure_union_bound": 3.9034608254576564e-07,
+        "minimum_vote_capture_write_bytes": 155713536.0
+      },
+      "9": {
+        "per_gate_failure": 8.301880802535355e-19,
+        "whole_GEMV_failure_union_bound": 1.2927152152132978e-10,
+        "minimum_vote_capture_write_bytes": 194641920.0
+      }
+    },
+    {
+      "M": 1024,
+      "N": 1024,
+      "a": 26,
+      "logical_MAJ_bound": 2917138432,
+      "3": {
+        "per_gate_failure": 2.5390442624e-08,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 1458569216.0
+      },
+      "5": {
+        "per_gate_failure": 7.78580545010489e-12,
+        "whole_GEMV_failure_union_bound": 0.022712272302576036,
+        "minimum_vote_capture_write_bytes": 2187853824.0
+      },
+      "7": {
+        "per_gate_failure": 2.506821773964247e-15,
+        "whole_GEMV_failure_union_bound": 7.312746139005522e-06,
+        "minimum_vote_capture_write_bytes": 2917138432.0
+      },
+      "9": {
+        "per_gate_failure": 8.301880802535355e-19,
+        "whole_GEMV_failure_union_bound": 2.4217735546958885e-09,
+        "minimum_vote_capture_write_bytes": 3646423040.0
+      }
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "a": 28,
+      "logical_MAJ_bound": 54022635520,
+      "3": {
+        "per_gate_failure": 2.5390442624e-08,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 27011317760.0
+      },
+      "5": {
+        "per_gate_failure": 7.78580545010489e-12,
+        "whole_GEMV_failure_union_bound": 0.42060973006064606,
+        "minimum_vote_capture_write_bytes": 40516976640.0
+      },
+      "7": {
+        "per_gate_failure": 2.506821773964247e-15,
+        "whole_GEMV_failure_union_bound": 0.00013542511900847034,
+        "minimum_vote_capture_write_bytes": 54022635520.0
+      },
+      "9": {
+        "per_gate_failure": 8.301880802535355e-19,
+        "whole_GEMV_failure_union_bound": 4.4848948072585254e-08,
+        "minimum_vote_capture_write_bytes": 67528294400.0
+      }
+    },
+    {
+      "M": 16384,
+      "N": 4096,
+      "a": 28,
+      "logical_MAJ_bound": 216090542080,
+      "3": {
+        "per_gate_failure": 2.5390442624e-08,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 108045271040.0
+      },
+      "5": {
+        "per_gate_failure": 7.78580545010489e-12,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 162067906560.0
+      },
+      "7": {
+        "per_gate_failure": 2.506821773964247e-15,
+        "whole_GEMV_failure_union_bound": 0.0005417004760338814,
+        "minimum_vote_capture_write_bytes": 216090542080.0
+      },
+      "9": {
+        "per_gate_failure": 8.301880802535355e-19,
+        "whole_GEMV_failure_union_bound": 1.7939579229034102e-07,
+        "minimum_vote_capture_write_bytes": 270113177600.0
+      }
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "a": 30,
+      "logical_MAJ_bound": 247631708160,
+      "3": {
+        "per_gate_failure": 2.5390442624e-08,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 123815854080.0
+      },
+      "5": {
+        "per_gate_failure": 7.78580545010489e-12,
+        "whole_GEMV_failure_union_bound": 1.0,
+        "minimum_vote_capture_write_bytes": 185723781120.0
+      },
+      "7": {
+        "per_gate_failure": 2.506821773964247e-15,
+        "whole_GEMV_failure_union_bound": 0.0006207685579394478,
+        "minimum_vote_capture_write_bytes": 247631708160.0
+      },
+      "9": {
+        "per_gate_failure": 8.301880802535355e-19,
+        "whole_GEMV_failure_union_bound": 2.0558089240725415e-07,
+        "minimum_vote_capture_write_bytes": 309539635200.0
+      }
+    }
+  ],
+  "fixed_input_truncation_counterexamples": [
+    {
+      "b": 1,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        2,
+        1
+      ],
+      "gold": 1,
+      "approx": 2,
+      "relative_error": 1.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 2,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        4,
+        3
+      ],
+      "gold": 1,
+      "approx": 4,
+      "relative_error": 3.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 3,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        8,
+        7
+      ],
+      "gold": 1,
+      "approx": 8,
+      "relative_error": 7.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 4,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        16,
+        15
+      ],
+      "gold": 1,
+      "approx": 16,
+      "relative_error": 15.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 5,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        32,
+        31
+      ],
+      "gold": 1,
+      "approx": 32,
+      "relative_error": 31.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 6,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        64,
+        63
+      ],
+      "gold": 1,
+      "approx": 64,
+      "relative_error": 63.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    },
+    {
+      "b": 7,
+      "W_active": [
+        1,
+        -1
+      ],
+      "x_active": [
+        -128,
+        -127
+      ],
+      "gold": -1,
+      "approx": 0,
+      "relative_error": 1.0,
+      "pads_to_MN": "any M>=1,N>=2 by duplicate rows and zero columns"
+    }
+  ],
+  "observable_certificate": {
+    "random_cases": 100000,
+    "certified": 43284,
+    "not_certified": 56716,
+    "max_relative_error_among_certified": 0.009938213983288589,
+    "note": "B constructed as valid bound to audit algebra only, not an implemented fault detector"
+  }
+}

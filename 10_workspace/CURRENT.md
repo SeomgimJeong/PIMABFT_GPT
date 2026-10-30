@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-10-30 — user-requested large-matrix bitwise reliability validation completed
+
+[EXP-20261030-02 report and reproducible code](../30_experiments/2026-10-30_bitwise_reliability_validation/README.md) records the user's direct request to design and test partial-bit/per-bit protection above N64. Scoped software/model validation is DONE: 10,912 analytical settings; 280 synthetic numerical inputs; 1,136 actual MAJ-fault/decoder GEMVs; and 24 integrated adaptive-certificate attempts. Native hardware and model accuracy are OPEN. Existing EXP-20261030-01 remains PROPOSED.
+
+The tested architecture isolates each input-bit contribution (L1 plus one-bit checkpoints), uses existing T0 moment QEC, and moves accumulation into the healthy external corrector. This is a material architecture candidate, not a validation of the older live PuD accumulator. Under IID MAJ p9.2e-5 and the explicit healthy-source/MOV/capture/external boundary, g2 uniform16 QEC gives P(return AND exact)>=99.953696% for both 16384x4096 and4096x16384; g4 uniform23 gives99.556844%. g8 gives99.909440% only with actual role-specific widths; uniform30 g8 does not certify the same99% target. Capture and external work are large; no native efficiency claim is made.
+
+Fixed input LSB omission is rejected as a universal1% guarantee. Adaptive omission uses an observed protected prefix plus an exact residual bound and continues uncomputed planes if certification fails; general signed cases required all8bits. Positive/even controls safely skipped1bit, including fault-injected4096x16384. Mixed g8 low3TEC/high5QEC had1 DUE in4 trials and is not the default recommendation. All negative outcomes, confidence limits, seeds and code are preserved. This experiment does not change a scheduler or adopt an unreviewed final hardware design.
+
 **Last checked:** 2026-10-29, Asia/Seoul. D27 baseline remains exact T=0 PuD with a **separate corrector**, selecting grouping/checkpoints for W[M,N]. D28 authorizes recording the latest output-quality/model-tolerance discussion and proposed implementation path.
 
 ## Latest discussion and proposed implementation path

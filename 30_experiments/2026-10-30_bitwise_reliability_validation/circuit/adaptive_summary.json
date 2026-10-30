@@ -1,0 +1,489 @@
+{
+  "status": "COMPLETED_INTEGRATED_FUNCTIONAL_PROXY",
+  "config": "g4,QEC,r8,uniform23,L1,MSB-first,no retry,healthy external exact correction and 128-bit accumulation",
+  "certificate": "d=max_j(x_j mod 2^h), S_i=sum_j|W_ij|. Stop iff 101^2*d^2*sum_i S_i^2 <= sum_i observed_prefix_i^2. Integer saturating comparison avoids overflow and never uses golden output.",
+  "fault_trace": "Independent fixed RNG seed per candidate plane, seed XOR (0x9e3779b97f4a7c15*(h+1)); execute only reached planes. All touched tuples actual decoder. Fault sites IID per MAJ at p=9.2e-5.",
+  "preconditions": "Original source/storage/copies/capture/control/external logic healthy; no-over-radius event makes processed prefix exact. Full-eight-plane radius bound also bounds adaptively stopped executions. Arbitrary faults outside radius can miscorrect, so this is not an unconditional zero-failure guarantee.",
+  "paired_nofault_faulted_checks": 9,
+  "total_trials": 24,
+  "profiles": [
+    {
+      "M": 256,
+      "N": 256,
+      "family": "fullrange",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "family": "fullrange",
+      "p": 9.2e-05,
+      "trials": 3,
+      "returned": 3,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 9958,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "family": "positive",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.00409011767084,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "family": "positive",
+      "p": 9.2e-05,
+      "trials": 3,
+      "returned": 3,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.00476450708443,
+      "injected_faults": 8735,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "family": "even",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "family": "even",
+      "p": 9.2e-05,
+      "trials": 3,
+      "returned": 3,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 8784,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "fullrange",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "fullrange",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 851728,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "positive",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.00443841041664,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "positive",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.00443841041664,
+      "injected_faults": 743637,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "even",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "family": "even",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 745544,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "fullrange",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "fullrange",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        0
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 3410842,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "positive",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.004453538039,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "positive",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.004453538039,
+      "injected_faults": 2980044,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "even",
+      "p": 0.0,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 0,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    },
+    {
+      "M": 4096,
+      "N": 16384,
+      "family": "even",
+      "p": 9.2e-05,
+      "trials": 1,
+      "returned": 1,
+      "omitted_low_bits": [
+        1
+      ],
+      "max_E2": 0.0,
+      "injected_faults": 2981860,
+      "DUE_tuples": 0,
+      "wrong_accepted_tuples": 0
+    }
+  ],
+  "commands": [
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "fullrange",
+      "1",
+      "202610300",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "fullrange",
+      "3",
+      "202610300",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "positive",
+      "1",
+      "202710303",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "positive",
+      "3",
+      "202710303",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "even",
+      "1",
+      "202810306",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "256",
+      "256",
+      "even",
+      "3",
+      "202810306",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "fullrange",
+      "1",
+      "203610303",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "fullrange",
+      "1",
+      "203610303",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "positive",
+      "1",
+      "203710306",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "positive",
+      "1",
+      "203710306",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "even",
+      "1",
+      "203810309",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "4096",
+      "even",
+      "1",
+      "203810309",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "fullrange",
+      "1",
+      "204610306",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "fullrange",
+      "1",
+      "204610306",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "positive",
+      "1",
+      "204710309",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "positive",
+      "1",
+      "204710309",
+      "0.000092",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "even",
+      "1",
+      "204810312",
+      "0",
+      "4"
+    ],
+    [
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/adaptive_simulator",
+      "/workspace/scratch/dfa2f5cb952b/bit_reliability_work/circuit/solvers.txt",
+      "4096",
+      "16384",
+      "even",
+      "1",
+      "204810312",
+      "0.000092",
+      "4"
+    ]
+  ],
+  "elapsed_seconds": 9.498980522155762,
+  "sha256": {
+    "adaptive_simulator.cpp": "a7ffddbf69fcfe1499da091676b00f42a9051644e0c0d98f0b49168c39688830",
+    "run_adaptive.py": "8901dd41edf63666f74d734444b40782c3badb339d490bb071b49d37b9e31994",
+    "simulator.cpp": "36bbc57f0c9a458f1be9237598c00927b509b008e965cd8e845e397c58a275ef",
+    "solvers.txt": "6c3527b3d00b8e4aa75c20b1cb78441302eaa4ab5f7f6999abc1b7b0ad3fc776",
+    "adaptive_trials.csv": "383c6e32337579fe6bbf58b380a7eed2f063a524bf9a0b4395585a54fd3fb66c"
+  }
+}
