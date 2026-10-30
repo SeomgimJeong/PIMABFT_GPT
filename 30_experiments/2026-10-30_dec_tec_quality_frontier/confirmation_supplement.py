@@ -1,7 +1,9 @@
 """Predeclared shorter-L confirmation within the ORIGINAL EXP30-03 budgets.
 
-This launcher never changes the frozen primary driver/backend/reporting source
-or primary confirmation plan. It cannot resume itself or create a fresh budget.
+This launcher never changes the primary driver/backend or confirmation plan.
+Only the exact version-checked postrun reporter cost-key repair is accepted
+through its strict receipt; this launcher never edits that source itself.
+It cannot resume itself or create a fresh budget.
 """
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from collections import Counter
@@ -245,9 +247,11 @@ GENERATED_NAMES=('frontier.csv','no_correction_comparison.csv','costs.csv','conf
     'job_completion.csv','residual_moments.jsonl.gz','reporting_receipt.json','report_checksums.json')
 
 
-def aggregate_combined(root,combined,folder):
-    """Run the immutable reporter against a temporary read-only metadata view."""
+def aggregate_combined(root,combined,folder,synthetic_metadata=False):
+    """Run the version-checked postprocessor against a read-only metadata view."""
     root=Path(root).resolve();folder=Path(folder)
+    from report_combined import validate_reporter_provenance
+    reporter_provenance=validate_reporter_provenance(root,synthetic_metadata=synthetic_metadata)
     snapshot=folder/'primary_reports'
     snapshot.mkdir(exist_ok=False)
     for name in GENERATED_NAMES:
@@ -292,7 +296,10 @@ def aggregate_combined(root,combined,folder):
     if refinement_input_sha256 and sha(refinement_input)!=refinement_input_sha256:
         raise AssertionError('refinement reporting input changed during aggregation')
     save(folder/'combined_reporting_receipt.json',dict(receipt,
-        primary_plan_preserved=True,view='temporary read-only symlinks; no data copies or frozen-source edits',
+        primary_plan_preserved=True,view='temporary read-only symlinks; no data copies or sampling-core source edits',
+        reporter_provenance=reporter_provenance,
+        strict_repair_receipt='postprocessing_repair_receipt.json' if (root/'postprocessing_repair_receipt.json').exists() else None,
+        strict_repair_receipt_sha256=sha(root/'postprocessing_repair_receipt.json') if (root/'postprocessing_repair_receipt.json').exists() else None,
         actual_report_root=str(root),all_replay_factor_paths_relative_to_actual_root=True,
         immutable_original_plan_hashes=immutable_plan_hashes,
         refinement_reporting_input=str(refinement_input.relative_to(root)) if refinement_input.exists() else None,
@@ -308,6 +315,11 @@ def aggregate_combined(root,combined,folder):
             'Previously completed identical M0 companions are shared, not resampled or counted twice. '
             'All work shares the original4h confirmation deadline,8h campaign deadline,32worker-hour and resource budgets. '
             'A preexisting PARTIAL campaign remains PARTIAL even if the added confirmation batches finish.\n')
+        if reporter_provenance.get('status')=='PASS_POSTRUN_REPORTER_ONLY':
+            stream.write('\nThe sampling-phase reporter is retained by its original Git blob/hash. '
+                'The current postprocessor has only the exact recorded postrun duplicate-workload-key guard/pop repair; '
+                'producer/backend/decoder/seeds and numerical output/CI arithmetic are unchanged. '
+                'See `postprocessing_repair_receipt.json` and its strict diff/hash proof.\n')
         if extra_refinement.exists():
             stream.write('\nThe combined discovery/refinement input is '
                 '`refinement_extra_points/combined_plan.json`, including the separately predeclared bounded extra discovery points '
@@ -362,10 +374,22 @@ class Supplement:
             raise ValueError('frozen original backend source changed')
         self.initial_source_hashes=load(self.root/'source_hashes.json')
         self.nonfunctional_source_changes=[]
+        self.postprocessing_repair_validation=None
         for name,digest in self.initial_source_hashes.items():
             current=sha(REPO/name)
             if Path(name).suffix in ('.py','.cpp','.h','.sh','.json'):
-                if current!=digest:raise ValueError('original executable/config source changed: '+name)
+                if current!=digest:
+                    allowed=str((HERE/'reporting.py').relative_to(REPO))
+                    old='ba70a34b0520cb47e110b9e51a98ad41182520f149e2a0a5e1b493011f2cc2be'
+                    repaired='5f97ca6e7b81f450d278fb1a29845d314553a7c5a64c18843bcccd8404970926'
+                    if name!=allowed or digest!=old or current!=repaired:
+                        raise ValueError('original executable/config source changed: '+name)
+                    from postprocessing_provenance import validate_postprocessing_repair
+                    proof=validate_postprocessing_repair(self.root)
+                    if (proof.get('status')!='PASS_POSTRUN_REPORTER_ONLY' or proof.get('allowed_path')!=name or
+                            proof.get('original_sha256')!=old or proof.get('repaired_sha256')!=repaired):
+                        raise ValueError('strict postrun reporter repair proof differs')
+                    self.postprocessing_repair_validation=proof
             elif current!=digest:
                 self.nonfunctional_source_changes.append(dict(path=name,initial_sha256=digest,current_sha256=current,
                     classification='nonfunctional documentation; not an executed/config input'))
@@ -386,6 +410,7 @@ class Supplement:
             combined_raw_cap_bytes=5*1024**3,admitted_profiles=self.admitted,allocation=self.allocation,
             helper_sha256=sha(__file__),original_source_hashes=self.initial_source_hashes,
             nonfunctional_documentation_changes=self.nonfunctional_source_changes,
+            postprocessing_repair_validation=self.postprocessing_repair_validation,
             new_attempts_count_rule='unique jobs only; reused completed M0 not resampled',no_heldout_outcome_selection=True)
 
     def persist(self):
@@ -605,7 +630,7 @@ def selftest():
                             squared_error=0,squared_norm=10000,quality1=True,quality2=True,quality3=True,returned=True)
                             for label in job['policy_labels']}))+'\n')
         supplement_dir=root/'confirmation_supplement';supplement_dir.mkdir()
-        aggregate_combined(root,combined_plan,supplement_dir)
+        aggregate_combined(root,combined_plan,supplement_dir,synthetic_metadata=True)
         assert sha(root/'confirmation/plan.json')==original_sha
         assert sha(root/'refinement/plan.json')==refinement_sha
         assert (supplement_dir/'primary_reports/RESULT_ANALYSIS.md').read_text()=='PRIMARY_REPORT_SENTINEL\n'

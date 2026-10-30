@@ -77,7 +77,7 @@ def ensure_stopped(root):
         if int(entry.name)==original_pid and 'run_campaign.py' in command:live.append((int(entry.name),command))
         if executable==str(CAMPAIGN/'build/kernel') and str(root) in command:live.append((int(entry.name),command))
         if 'python' in Path(executable).name and str(root) in command and any(name in command for name in
-                ('confirmation_supplement.py','refinement_parallel_completion.py')):live.append((int(entry.name),command))
+                ('confirmation_supplement.py','refinement_parallel_completion.py','refinement_extra_points.py')):live.append((int(entry.name),command))
     # Locks also cover a helper invoked with a relative --run path rather than
     # the absolute root spelling visible in /proc/cmdline.
     for lock_path in (root/'.confirmation_supplement.lock',root/'refinement_parallel_completion/execution.lock'):
@@ -176,17 +176,24 @@ def logical_signature(row):
 
 def audit_sources(root):
     build=load(root/'build_receipt.json')
-    checks=[];documentation=[]
+    checks=[];documentation=[];repair=None
     for rel,digest in load(root/'source_hashes.json').items():
         path=REPO/rel;actual=sha(path)
-        if path.suffix in ('.py','.cpp','.h','.sh','.json'):demand(actual==digest,'frozen executable/config input changed: '+rel)
+        if path.suffix in ('.py','.cpp','.h','.sh','.json'):
+            if actual!=digest:
+                from postprocessing_provenance import ALLOWED_PATH,validate_postprocessing_repair
+                demand(rel==ALLOWED_PATH,'frozen executable/config input changed: '+rel)
+                repair=validate_postprocessing_repair(root)
+                demand(repair['original_sha256']==digest and repair['repaired_sha256']==actual,
+                       'strict reporter-only postrun repair receipt does not cover the source change')
         elif actual!=digest:documentation.append(dict(path=rel,original=digest,current=actual))
         checks.append(dict(path=rel,sha256=actual))
     for key,path in (('binary_sha256',Path(build['binary'])),('solver_sha256',Path(build['solver_file'])),
                      ('source_sha256',CAMPAIGN/'src/kernel.cpp'),('backend_sha256',CAMPAIGN/'src/backend.py'),
                      ('exact_code_source_sha256',REPO/'30_experiments/2026-10-27_pum_throughput_ber_request/src/codes/exact.py')):
         demand(sha(path)==build[key],'frozen '+key+' changed')
-    return dict(status='PASS',executable_and_config_files=len(checks),nonfunctional_documentation_changes=documentation,build=build)
+    return dict(status='PASS',executable_and_config_files=len(checks),nonfunctional_documentation_changes=documentation,
+                postrun_reporter_repair=repair,build=build)
 
 
 def stage_plans(root):

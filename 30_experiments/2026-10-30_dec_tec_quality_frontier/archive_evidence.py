@@ -26,8 +26,10 @@ import time
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
 RAW_ROOTS=('safety/jobs','pilot/jobs','refinement/jobs','confirmation/jobs',
-           'refinement_parallel_completion/fragments')
-ACTORS={'run_campaign.py','confirmation_supplement.py','refinement_parallel_completion.py'}
+           'refinement_parallel_completion/fragments','confirmation_supplement/primary_reports')
+ACTORS={'run_campaign.py','confirmation_supplement.py','refinement_parallel_completion.py',
+        'refinement_extra_points.py','reconcile_completion.py','postrun_audit.py','report_combined.py','plot_frontier.py',
+        'postprocessing_provenance.py'}
 GENERATED={'publication_manifest.json','publication_checksums.json','publication_summary.json',
            'publication_file_index.jsonl.gz','RAW_RECORDS.md','.gitignore','.archive_evidence.lock'}
 ROOT_MARKDOWN={'RESULT_ANALYSIS.md','RAW_RECORDS.md'}
@@ -153,6 +155,13 @@ def quiescence(root):
 def under_raw(path,root):
     relative=str(Path(path).relative_to(root))
     return any(relative==prefix or relative.startswith(prefix+'/') for prefix in RAW_ROOTS)
+
+
+def require_postprocessing_complete(root):
+    """Archive-only gate; read-only report generation is itself postprocessing."""
+    manifest=load(Path(root)/'manifest.json')
+    if 'postprocessing_status' in manifest and manifest['postprocessing_status'] not in ('VERIFIED','DONE'):
+        raise RuntimeError('postprocessing must be VERIFIED/DONE before archiving; current='+str(manifest['postprocessing_status']))
 
 
 def dense_vector(path):
@@ -340,6 +349,7 @@ def git_ignored(paths):
 def package(root,raw_cap=RAW_CAP,compact_cap=COMPACT_CAP,soft_compact_cap=SOFT_COMPACT_CAP,stopped_check=None):
     root=Path(root).resolve(strict=True)
     if not root.is_dir():raise ValueError('ROOT must be a run directory')
+    require_postprocessing_complete(root)
     check=stopped_check(root) if stopped_check else quiescence(root)
     existing=regular_inventory(root)
     if any(str(p.relative_to(root)).startswith('evidence_archives/') for p in existing) or (root/'evidence_archives').exists():
@@ -428,10 +438,29 @@ def package(root,raw_cap=RAW_CAP,compact_cap=COMPACT_CAP,soft_compact_cap=SOFT_C
                 '`server_path` entries if needed; verify SHA256 after copying. No dense vector was deleted.','']
         instructions+=['## Exact original-job replay','',
             'The metadata archive retains every job.json, kernel_input.txt, scalar metrics/seeds/costs, result, logs, negative/partial records '
-            'and nested/flat original backups. Restore it first. Use the frozen implementation commit/source hashes and compiler receipt; '
-            'build with `src.backend.prepare`, then load a saved job.json and call `src.backend.run_job(job, NEW_OUTPUT_DIRECTORY)`. '
+            'and nested/flat original backups, plus the frozen primary-report Markdown/CSV/PNG snapshot tree. '
+            'Snapshot bytes and modes are preserved, including original Markdown whitespace. Restore it first. '
+            'Use the frozen implementation commit/source hashes and compiler receipt; '
+            'build with `src.backend.prepare(new_build_dir)`, then load a saved job.json, explicitly set '
+            '`job["build_dir"]=str(new_build_dir.resolve())` and call `src.backend.run_job(job, NEW_OUTPUT_DIRECTORY)`. '
+            'The saved absolute old-server build_dir is provenance, not a portable cache path; compare rebuilt binary/source/solver hashes '
+            'with the frozen receipts and validate any environment differences before asserting identical replay. '
             'Do not overwrite any restored/original output. For a fragment, its saved trial_offset/namespace reproduces that exact existing trial. '
             'No source/binary cache was copied into these archives; build/source hashes identify them.','',
+            '## Reproduce the final combined reports','',
+            'Use the read-only combined-plan wrapper rather than the original primary-plan-only report command. '
+            'It overlays the predeclared extra refinement and supplemental confirmation plans, preserves this input run, '
+            'and writes a separate new report directory. No statistical samples or simulator jobs are executed.','',
+            '```bash',
+            'python3 30_experiments/2026-10-30_dec_tec_quality_frontier/report_combined.py \\',
+            '  --run CURRENT_RUN_DIRECTORY \\',
+            '  --output NEW_EMPTY_REPORT_DIRECTORY',
+            '```','',
+            'NEW_EMPTY_REPORT_DIRECTORY must be outside CURRENT_RUN_DIRECTORY and contain no previous report. '
+            'If only metadata/scalar records are restored, the wrapper reproduces exact numerical success/CI tables '
+            'and explicitly marks dense residual/covariance information unavailable. Restore/copy the indexed dense originals '
+            'to reproduce those factors; no vectors are fabricated. Covariance/replay references resolve to this actual run, '
+            'not to a disposable metadata view.','',
             'The entire run is a bounded functional/model experiment. Archiving does not promote partial samples, change confidence '
             'labels, alter policies, manufacture native timing or add statistical attempts.','']
         (root/'RAW_RECORDS.md').write_text('\n'.join(instructions)+'\n')
@@ -561,6 +590,16 @@ def selftest():
     # Isolated synthetic metadata only, while the real campaign can keep running.
     assert dense_vector('original_trials.jsonl.gz') and dense_vector('trials.jsonl.gz.original')
     assert not dense_vector('selected_trials.jsonl.gz') and not dense_vector('trial_seeds.jsonl.gz')
+    with tempfile.TemporaryDirectory(prefix='exp30_archive_postprocessing_guard_') as tmp:
+        root=Path(tmp)
+        for pending in ('REPAIR_IN_PROGRESS','PENDING_AUDIT','FAILED'):
+            save(root/'manifest.json',dict(postprocessing_status=pending))
+            try:require_postprocessing_complete(root)
+            except RuntimeError:pass
+            else:raise AssertionError('archive allowed before postprocessing verification')
+        for verified in ('VERIFIED','DONE'):
+            save(root/'manifest.json',dict(postprocessing_status=verified));require_postprocessing_complete(root)
+        save(root/'manifest.json',{});require_postprocessing_complete(root)
     with tempfile.TemporaryDirectory(prefix='exp30_archive_selftest_') as tmp:
         root=Path(tmp)/'run';root.mkdir()
         save(root/'manifest.json',dict(experiment_id='EXP-20261030-03',status='PARTIAL',stages={}))
@@ -573,23 +612,30 @@ def selftest():
             ('refinement/jobs/c/pre_parallel_completion_original/RESULT_ANALYSIS.md',b'IMMUTABLE original Markdown.  \n'),
             ('refinement/jobs/c/pre_parallel_completion_original/trials.jsonl.gz',gzip.compress(b'{"trial":0,"error":[5]}\n')),
             ('confirmation/jobs/d/original_trials.jsonl.gz',gzip.compress(b'{"trial":0,"error":[7]}\n')),
+            ('confirmation_supplement/primary_reports/RESULT_ANALYSIS.md',b'FROZEN primary report.  \n'),
+            ('confirmation_supplement/primary_reports/frontier.csv',b'L,n,success\n1,2000,1996\n'),
+            ('confirmation_supplement/primary_reports/figures/original.png',b'\x89PNG\r\n\x1a\nimmutable figure bytes'),
             ('refinement_parallel_completion/fragments/c/trial_000000/job.json',b'{"trial_offset":0}\n')]:
             path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(payload)
-            if 'original' in relative:path.chmod(0o444)
+            if 'original' in relative or '/primary_reports/' in relative:path.chmod(0o444)
             originals[relative]=(payload,stat.S_IMODE(path.stat().st_mode))
         backup=root/'refinement/jobs/c/pre_parallel_completion_original';backup.chmod(0o555)
+        (root/'confirmation_supplement/primary_reports').chmod(0o555)
         receipt=package(root,raw_cap=8*1024**2,compact_cap=4*1024**2,soft_compact_cap=3*1024**2,
                         stopped_check=lambda r:dict(status='UNIT_TEST_ISOLATED_NO_PROCESSES'))
         assert receipt['dense_archive_published']
+        assert 'report_combined.py' in (root/'RAW_RECORDS.md').read_text() and 'primary-plan-only' in (root/'RAW_RECORDS.md').read_text()
         assert (root/'RESULT_ANALYSIS.md').read_text()=='Measured report.\nNo native claim.\n'
         for name,(payload,mode) in originals.items():
             assert (root/name).read_bytes()==payload and stat.S_IMODE((root/name).stat().st_mode)==mode
         archived=load(root/'evidence_archives/archive_manifest.json')
-        assert archived['metadata_archive']['verification']['members_verified']==5
+        assert archived['metadata_archive']['verification']['members_verified']==8
         assert archived['dense_archive']['verification']['members_verified']==2
         with gzip.open(root/'publication_file_index.jsonl.gz','rt') as stream:index=[json.loads(line) for line in stream]
         assert all(not r['published_directly'] and r['published_indirectly'] for r in index if r['path'] in originals)
         assert all(not any(str(p).startswith(prefix+'/') for prefix in RAW_ROOTS) for p in load(root/'publication_checksums.json'))
+        assert '/confirmation_supplement/primary_reports/' in (root/'.gitignore').read_text()
+        assert (root/'confirmation_supplement/primary_reports/RESULT_ANALYSIS.md').read_bytes()==b'FROZEN primary report.  \n'
         restored=Path(tmp)/'restored'
         restored_info=restore_archives([root/'evidence_archives/metadata.tar.gz',root/'evidence_archives/dense_records.tar.gz'],
             restored,root/'evidence_archives/member_index.jsonl.gz')
@@ -636,7 +682,9 @@ def selftest():
         checks=['all archived member bytes/SHA/modes','0444 flat/nested backups unchanged and restored','safe no-overwrite restore',
                 'metadata/dense publication routes','dense budget skip with originals preserved','raw ignore routes',
                 'outside symlink refusal','path traversal refusal','root Markdown only normalization','final direct checksums',
-                'original combined raw cap prevents duplicate dense archive','immutable Markdown backups never normalized'])
+                'original combined raw cap prevents duplicate dense archive','immutable Markdown backups never normalized',
+                'combined-plan report reproduction instructions','primary MD/CSV/PNG snapshots archived and restored byte-exact',
+                'snapshot Markdown whitespace never normalized','archive-only verified postprocessing gate'])
 
 
 def main():

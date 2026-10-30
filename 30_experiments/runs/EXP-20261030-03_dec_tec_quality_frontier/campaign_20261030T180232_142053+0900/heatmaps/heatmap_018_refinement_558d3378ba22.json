@@ -1,0 +1,161 @@
+{
+  "context": {
+    "stage": "refinement",
+    "architecture": "bitplane_segment",
+    "M": 256,
+    "N": 256,
+    "input_family": "zero_output",
+    "p": 9.2e-05,
+    "sampling_mode": "joint_fixture_fault",
+    "fixed_fixture_seed": "NA",
+    "protected_layout": "uniform_width"
+  },
+  "lengths": [
+    4
+  ],
+  "row_specs": [
+    {
+      "label": "M0: no checks / natural widths (g not intrinsic)",
+      "g": null,
+      "code": "NONE",
+      "policy": "M0"
+    },
+    {
+      "label": "g=1  M1 (DEC trace; no repair)",
+      "g": 1,
+      "code": "DEC",
+      "policy": "M1"
+    },
+    {
+      "label": "g=1  DEC P0 (raw DUE)",
+      "g": 1,
+      "code": "DEC",
+      "policy": "P0"
+    },
+    {
+      "label": "g=1  DEC P1 (candidate guard)",
+      "g": 1,
+      "code": "DEC",
+      "policy": "P1"
+    },
+    {
+      "label": "g=1  M1 (TEC trace; no repair)",
+      "g": 1,
+      "code": "TEC",
+      "policy": "M1"
+    },
+    {
+      "label": "g=1  TEC P0 (raw DUE)",
+      "g": 1,
+      "code": "TEC",
+      "policy": "P0"
+    },
+    {
+      "label": "g=1  TEC P1 (candidate guard)",
+      "g": 1,
+      "code": "TEC",
+      "policy": "P1"
+    }
+  ],
+  "cells": [
+    [
+      {
+        "value": 0.0,
+        "label": "0/64\n0.00%",
+        "n": 64,
+        "successes": 0,
+        "confirmed_target": null,
+        "kind": "MEASURED",
+        "job_id": "raw-d03d5e3bf52dfb09",
+        "policy": "M0",
+        "code": "NONE",
+        "g": null,
+        "declared_attempts": 64,
+        "unresolved_attempts": 0,
+        "source_lower_one_sided95": 0.0
+      }
+    ],
+    [
+      {
+        "value": null,
+        "label": "NA",
+        "n": 0,
+        "successes": null,
+        "confirmed_target": null,
+        "kind": "UNMEASURED"
+      }
+    ],
+    [
+      {
+        "value": null,
+        "label": "NA",
+        "n": 0,
+        "successes": null,
+        "confirmed_target": null,
+        "kind": "UNMEASURED"
+      }
+    ],
+    [
+      {
+        "value": null,
+        "label": "NA",
+        "n": 0,
+        "successes": null,
+        "confirmed_target": null,
+        "kind": "UNMEASURED"
+      }
+    ],
+    [
+      {
+        "value": 0.0,
+        "label": "0/64\n0.00%",
+        "n": 64,
+        "successes": 0,
+        "confirmed_target": null,
+        "kind": "MEASURED",
+        "job_id": "protected-ffa2bbd1c5c8cd32",
+        "policy": "M1",
+        "code": "TEC",
+        "g": 1,
+        "declared_attempts": 64,
+        "unresolved_attempts": 0,
+        "source_lower_one_sided95": 0.0
+      }
+    ],
+    [
+      {
+        "value": 1.0,
+        "label": "64/64\n100.00%",
+        "n": 64,
+        "successes": 64,
+        "confirmed_target": null,
+        "kind": "MEASURED",
+        "job_id": "protected-ffa2bbd1c5c8cd32",
+        "policy": "P0",
+        "code": "TEC",
+        "g": 1,
+        "declared_attempts": 64,
+        "unresolved_attempts": 0,
+        "source_lower_one_sided95": 0.9542702976692375
+      }
+    ],
+    [
+      {
+        "value": 1.0,
+        "label": "64/64\n100.00%",
+        "n": 64,
+        "successes": 64,
+        "confirmed_target": null,
+        "kind": "MEASURED",
+        "job_id": "protected-ffa2bbd1c5c8cd32",
+        "policy": "P1",
+        "code": "TEC",
+        "g": 1,
+        "declared_attempts": 64,
+        "unresolved_attempts": 0,
+        "source_lower_one_sided95": 0.9542702976692375
+      }
+    ]
+  ],
+  "M0_join": "same stage/architecture/shape/input/p/sampling population; native M0 reused for display across protected layouts, never statistically pooled"
+}

@@ -310,6 +310,10 @@ def aggregate(run_dir):
                 if not isinstance(costs, dict):
                     costs = {}
                 numeric_costs = flatten_costs(costs)
+                if "useful_MN_terms" in numeric_costs:
+                    if numeric_costs["useful_MN_terms"] != profile["M"]*profile["N"]:
+                        raise ValueError("observed useful_MN_terms differs from the intended M*N workload")
+                    numeric_costs.pop("useful_MN_terms")
                 # Prefer per-trial observed counters over a formula-only scalar if supplied.
                 averaged=observed_costs[policy]
                 cost_row = dict(stage=stage,job_id=jid,**{k:profile.get(k) for k in PROFILE_FIELDS},policy=policy,

@@ -1,5 +1,7 @@
 # VSC execution request — EXP-20261030-03
 
+**Historical request snapshot; current execution update2026-10-30:** the bounded functional campaign is DONE_BOUNDED, with51,788 unique physical attempts and a full independent postrun audit PASS at22:17:46 KST. [Current scope/results and reproduction](README.md) supersede the initial not-started status below. The requirements remain the original contract, not evidence that every broad-grid/native/model cell was executed or confirmed.
+
 ## Authority, goal and current status
 
 The user explicitly authorizes implementing and running this bounded experiment on the VSC/Linux side and uploading the request/results. This package was prepared in the desktop chat; **the server campaign has not started**. Follow `AGENT_WORKFLOW.md`, preserve existing work, pull/reconcile main and read this package plus its linked evidence. Do not treat an old PROPOSED restriction for other campaigns as blocking this newly approved scope. Do not change automations or run unrelated PIM/C2M/native/RTL/GPU campaigns.

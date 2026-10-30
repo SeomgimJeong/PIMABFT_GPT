@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "experiment_id": "EXP-20261030-03",
+  "stage": "refinement",
+  "status": "METADATA_ONLY_NOT_EXECUTED",
+  "config_sha256": "aa25aed4da284bfaab4d6e426224c008b41f5122d852df3bfaa29c5271969adf",
+  "frozen_profile_list_sha256": "4b9fc309f0050368a31e5a88bdbaf6fd4c7bb910cb97d4c81bb735d833915db4",
+  "protected_profile_count": 2,
+  "raw_baseline_profile_count": 2,
+  "physical_attempt_budget": 256,
+  "policy_output_record_budget": 512,
+  "stage_wall_seconds_cap": 7200,
+  "campaign_resource_caps": {
+    "default_requested_workers": 4,
+    "maximum_workers": 63,
+    "worker_rule": "min(requested, 63, max(1, affinity CPUs-1), core_config if a positive limit is set); BLAS/OpenMP threads1; build workers count against the same cap",
+    "core_config_relative_to_repo": "30_experiments/core_config.txt",
+    "aggregate_RAM_rule": "min(16 GiB, 25% available RAM); auto-reduce workers; do not allocate full trace/matrix copies per process without accounting",
+    "campaign_wall_seconds_cap": 28800,
+    "campaign_worker_hours_cap": 32,
+    "new_raw_artifact_bytes_cap": 5368709120,
+    "committed_compact_evidence_bytes_cap": 104857600,
+    "limit_action": "checkpoint durable state and mark PARTIAL with unexecuted jobs; do not silently restart caps or claim native feasibility"
+  },
+  "execution_bundles": [
+    {
+      "priority": 1,
+      "protected_job": "protected-e63bacafa6a8952e",
+      "companion_raw_job": "raw-8eff1b2e3a6a1dfd",
+      "execution_rule": "Complete this protected profile and its M0 companion before adding lower-priority profiles; reuse a completed deduplicated M0."
+    },
+    {
+      "priority": 2,
+      "protected_job": "protected-a3f015fb73fe9296",
+      "companion_raw_job": "raw-89af9e5f4557e37e",
+      "execution_rule": "Complete this protected profile and its M0 companion before adding lower-priority profiles; reuse a completed deduplicated M0."
+    }
+  ],
+  "execution_notice": "This file is not an executor. VSC must implement and validate the requested backend; do not replace missing arithmetic with an output-level fault proxy.",
+  "jobs": [
+    {
+      "job_id": "protected-e63bacafa6a8952e",
+      "profile": {
+        "architecture": "bitplane_segment",
+        "M": 256,
+        "N": 256,
+        "g": 1,
+        "code": "TEC",
+        "L": 6,
+        "p": 9.2e-05,
+        "layout": "uniform_width",
+        "input_family": "synthetic_fullrange"
+      },
+      "t": 3,
+      "r": 6,
+      "attempts": 64,
+      "policies": [
+        "matched_trace_check_only_no_repair",
+        "bounded_decoder_raw_due",
+        "bounded_decoder_candidate_range_guard_raw_due"
+      ],
+      "policy_labels": [
+        "M1",
+        "P0",
+        "P1"
+      ],
+      "companion_raw_job": "raw-8eff1b2e3a6a1dfd",
+      "L_unit": "input terms of the SAME input-bit plane per independent segment",
+      "readiness": "REQUIRES_VALIDATED_VSC_BACKEND",
+      "seed_namespace": "EXP30-03-discovery-v1/refinement",
+      "trial_zero_seed_examples": {
+        "W": 16807648635409843508,
+        "x": 17512116172564996990,
+        "data_fault": 5862958840562756885,
+        "checksum_fault": 15017055247107065759
+      }
+    },
+    {
+      "job_id": "protected-a3f015fb73fe9296",
+      "profile": {
+        "architecture": "bitplane_segment",
+        "M": 256,
+        "N": 256,
+        "g": 1,
+        "code": "TEC",
+        "L": 8,
+        "p": 9.2e-05,
+        "layout": "uniform_width",
+        "input_family": "synthetic_fullrange"
+      },
+      "t": 3,
+      "r": 6,
+      "attempts": 64,
+      "policies": [
+        "matched_trace_check_only_no_repair",
+        "bounded_decoder_raw_due",
+        "bounded_decoder_candidate_range_guard_raw_due"
+      ],
+      "policy_labels": [
+        "M1",
+        "P0",
+        "P1"
+      ],
+      "companion_raw_job": "raw-89af9e5f4557e37e",
+      "L_unit": "input terms of the SAME input-bit plane per independent segment",
+      "readiness": "REQUIRES_VALIDATED_VSC_BACKEND",
+      "seed_namespace": "EXP30-03-discovery-v1/refinement",
+      "trial_zero_seed_examples": {
+        "W": 16807648635409843508,
+        "x": 17512116172564996990,
+        "data_fault": 5862958840562756885,
+        "checksum_fault": 7859067560158789792
+      }
+    },
+    {
+      "job_id": "raw-89af9e5f4557e37e",
+      "profile": {
+        "architecture": "bitplane_segment",
+        "M": 256,
+        "N": 256,
+        "L": 8,
+        "p": 9.2e-05,
+        "input_family": "synthetic_fullrange",
+        "g": null,
+        "code": "NONE",
+        "layout": "native_data_width_no_checks"
+      },
+      "t": 0,
+      "r": 0,
+      "attempts": 64,
+      "policies": [
+        "raw_no_checks_companion"
+      ],
+      "policy_labels": [
+        "M0"
+      ],
+      "L_unit": "input terms of the SAME input-bit plane per independent segment",
+      "readiness": "REQUIRES_VALIDATED_VSC_BACKEND",
+      "seed_namespace": "EXP30-03-discovery-v1/refinement",
+      "trial_zero_seed_examples": {
+        "W": 16807648635409843508,
+        "x": 17512116172564996990,
+        "data_fault": 5862958840562756885,
+        "checksum_fault": 4934314726836344653
+      }
+    },
+    {
+      "job_id": "raw-8eff1b2e3a6a1dfd",
+      "profile": {
+        "architecture": "bitplane_segment",
+        "M": 256,
+        "N": 256,
+        "L": 6,
+        "p": 9.2e-05,
+        "input_family": "synthetic_fullrange",
+        "g": null,
+        "code": "NONE",
+        "layout": "native_data_width_no_checks"
+      },
+      "t": 0,
+      "r": 0,
+      "attempts": 64,
+      "policies": [
+        "raw_no_checks_companion"
+      ],
+      "policy_labels": [
+        "M0"
+      ],
+      "L_unit": "input terms of the SAME input-bit plane per independent segment",
+      "readiness": "REQUIRES_VALIDATED_VSC_BACKEND",
+      "seed_namespace": "EXP30-03-discovery-v1/refinement",
+      "trial_zero_seed_examples": {
+        "W": 16807648635409843508,
+        "x": 17512116172564996990,
+        "data_fault": 5862958840562756885,
+        "checksum_fault": 13371385858986369279
+      }
+    }
+  ]
+}
