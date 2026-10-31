@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "groups": 11,
+  "integration": [
+    {
+      "partial": false,
+      "unique_attempts": 2,
+      "policy_outputs": 6,
+      "physical_raw_records": 3,
+      "duplicate_replays": 1,
+      "unique_input_fixtures": 2,
+      "partial_producers_or_chunks": [],
+      "fault_law_diagnostics": [
+        {
+          "stage": "benchmark",
+          "job_id": "toy",
+          "complete_fixed_n": true,
+          "n": 2,
+          "p": 0.001,
+          "logical_MAJ_sites": 2000,
+          "observed_F": 2,
+          "expected_F": 2.0,
+          "z": 0.0,
+          "eight_sigma_diagnostic": true,
+          "empirical_F_variance": 0.0,
+          "expected_per_trial_variance": 0.999,
+          "interpretation": "diagnostic only; no physical calibration or pooled probability claim"
+        }
+      ],
+      "frontier_rows": 9,
+      "confidence_rows": 9,
+      "exact_quality_sample_rows": 6
+    },
+    {
+      "partial": true,
+      "unique_attempts": 1,
+      "policy_outputs": 3,
+      "physical_raw_records": 1,
+      "duplicate_replays": 0,
+      "unique_input_fixtures": 1,
+      "partial_producers_or_chunks": [
+        "benchmark/jobs/first",
+        "benchmark/toy"
+      ],
+      "fault_law_diagnostics": [
+        {
+          "stage": "benchmark",
+          "job_id": "toy",
+          "complete_fixed_n": false,
+          "n": 1,
+          "p": 0.001,
+          "logical_MAJ_sites": 1000,
+          "observed_F": 1,
+          "expected_F": 1.0,
+          "z": 0.0,
+          "eight_sigma_diagnostic": true,
+          "empirical_F_variance": 0.0,
+          "expected_per_trial_variance": 0.999,
+          "interpretation": "diagnostic only; no physical calibration or pooled probability claim"
+        }
+      ],
+      "frontier_rows": 9,
+      "confidence_rows": 9,
+      "exact_quality_sample_rows": 3
+    }
+  ],
+  "source_sha256": "0cb32f7f734c9aff00a8b120c86cd5eafad34e6936d69d68069dc6400f3b3440"
+}

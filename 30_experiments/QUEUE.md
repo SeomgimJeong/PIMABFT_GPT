@@ -2,7 +2,7 @@
 
 ## EXP-20261031-02 — SEC-first4K² architecture/g,L frontier
 
-**Status: BOUNDED_DISCOVERY_DONE / LONG_RUN_READY_NOT_STARTED.** User requested broad research, reopened external aggregation for comparison, and authorized upload of necessary long experiments on2026-10-31.
+**Status: BOUNDED_DISCOVERY_DONE / LONG_ENGINES_VALIDATED_READY_TO_RUN.** The user explicitly requested executing new proposals and pushing results on2026-10-31. All five functional backends, bounded launcher and independent validator are implemented; official execution follows the predeclared6h/16-worker maximum contract.
 
 - [Research, measured pilot and source distinctions](2026-10-31_architecture_sec_tec_frontier/README.md)
 - [Concrete VSC implementation/execution contract](2026-10-31_architecture_sec_tec_frontier/VSC_TASK.md)
@@ -14,7 +14,7 @@
 
 **Measured:**8 noisy profiles×4 attempts=32, plus3p0; all saved output/count audits and4 independent full4K² NumPy gold checks PASS. SEC g8/L4, complete products/PuD block trees/healthy external block merge, gives4/4 at all cuts for p1.7e-6 and2.6e-6 graph-IID proxies; M0 gives0/4 each. No99% confirmation.9.2e-5 remains Base; do not call it CS-1. Preserve all failures and wrong-accepted labels.
 
-**Implementation:** SEC pilot exists; long engines for MVDRAM reconstruction, live-prefix feedback, checked hierarchical merge and generalized TEC still require the listed gates. No automatic reuse of one policy's future state after correction; no unchecked final PuD merge. Distinguish B fromL and bit(KW) fromKbit(W). MAJ5 Pe cannot be borrowed from MAJ3 without an explicit assumption.
+**Implementation:** all five long engines passed independent code/primitive/decoder/fault/state-feedback and actual production-CLI gates, plus full4K² p0 controls with an independently regenerated gold fixture. Compact TEC is available at g2/4/8; g16/32/64 TEC remains UNAVAILABLE. No automatic reuse of one policy's future state after correction; no unchecked final PuD merge. Distinguish B fromL and bit(KW) fromKbit(W). MAJ5 Pe cannot be borrowed from MAJ3 without an explicit assumption.
 
 **Bounded execution:** staged32-attempt pilot (cap72producers),128-attempt refinement (cap24), frozen independent2000-attempt confirmation (cap8 producers); benchmark first, default8/cap16 workers subject to affinity/memory,6h wall and20GiB outputs. Stop PARTIAL with preserved records. Multiple policy outputs or replay fragments are not independent samples. Use exact pointwise95% bounds, and predeclare a family for simultaneous claims.
 

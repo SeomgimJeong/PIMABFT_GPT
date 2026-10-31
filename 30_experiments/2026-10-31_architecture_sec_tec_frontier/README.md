@@ -1,6 +1,6 @@
 # 4K² SEC/TEC architecture and g,L frontier — EXP-20261031-02
 
-**Status: bounded SEC discovery DONE; long comparative campaign NOT STARTED.**
+**Status: bounded SEC discovery DONE; long comparative engines implemented and validated; execution prepared on2026-10-31.**
 The user requested broad prior-work review, temporarily reopened external aggregation,
 and authorized publication of a necessary long-run handoff on October31,2026.
 This package does not select a final architecture or certify a99% success probability.
@@ -148,7 +148,26 @@ arithmetic/decoder gates remain mandatory, even where the mathematical code exis
 Run `python3 preflight.py` to verify the published compact evidence, code minors,
 provenance and configuration. `python3 design.py` reproduces structural models.
 The [long-run VSC task](VSC_TASK.md) specifies implementation gates, bounded search,
-frozen heldout confirmation, costs and publication. **It has not been run.**
+frozen heldout confirmation, costs and publication. Its new execution entry point is
+`./run.sh full --workers 16` (default8, maximum16; original6h total budget).
+The native backend implements all five named architectures with separate SEC/TEC
+codes, stateful whole-tuple feedback, natural M0 and correction-disabled M1.
+Compact TEC is available at parent g2/4/8; larger TEC parents are explicitly
+UNAVAILABLE. Build products stay in ignored `build/`; new outputs go under
+`../runs/EXP-20261031-02_architecture_sec_tec_frontier/<unique-run-id>/`.
+
+Before execution, independent checks passed140 code/tail profiles,2448 exact TEC
+solver certificates,3910 decoder cases,65536 clean products, literal fault-site
+replays and all five production CLI architectures. Five full4096² p0 controls
+shared one fixture, independently reproduced by NumPy across all4096 coordinates;
+they are controls, not five statistical draws. Actual native-to-report integration
+and interruption recovery also passed. See the small receipts in [validation/](validation/).
+The official launcher repeats validation inside the original budget before noisy
+pilot32, refinement128 and frozen fresh confirmation2000. Runtime admission can
+leave requested cells untested; a stage cap never creates a statistical certificate.
+`./run.sh report --run ABS_RUN` rebuilds summaries from saved dense evidence;
+`python3 publish.py --run ABS_RUN` packages a quiescent audited run without
+duplicating sources or putting dense vectors into Git.
 The objective is a cost/quality frontier, SEC preferred and TEC compared where
 useful; there may be several nondominated g,L choices rather than a single maximum.
 If M0 meets a target, record that result. Baseline failure is not an admission rule.
