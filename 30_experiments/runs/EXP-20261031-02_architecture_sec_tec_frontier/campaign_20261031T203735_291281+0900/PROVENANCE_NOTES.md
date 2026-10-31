@@ -84,3 +84,18 @@ fallback are separate counters. DUE always preserves the whole raw tuple.
 Dense vectors stay at their original server paths. Publication preserves hashes,
 negative/partial outcomes, exact integer seeds and lossless metadata restoration;
 it does not duplicate simulator source or build products into every run.
+
+## Actual completion
+
+Controller DONE_BOUNDED at2026-11-01 01:18:01 KST, elapsed16826.35s under21600s.
+All918 chunks completed13,503 joint attempts/40,509 policy outputs, no partials
+or replay duplicates. Sampling finished before the original cutoff; reporting
+PASS and postrun audit PASS. All42 source hashes stayed unchanged. The audit
+recomputed1395 interval rows, checked8 existing gold exports and found no logical
+fault-count warnings. All owned workers/controller exited; quiescence was checked
+independently. Numerical failures remain in the actual quality tables.
+
+The admission/FIFO estimate limitation did not cause a cap event: confirmation
+completed10000/10000 in11156.98s versus nominal ordered estimate11243.45s.
+Publication adds verified derived archives without deleting originals; final
+storage and direct checksums are recorded by publication/manifest.json.

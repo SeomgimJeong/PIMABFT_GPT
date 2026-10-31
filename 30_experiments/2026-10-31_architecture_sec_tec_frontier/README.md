@@ -1,30 +1,42 @@
 # 4K² SEC/TEC architecture and g,L frontier — EXP-20261031-02
 
-**Status: RUNNING since2026-10-31 20:37:35 KST; bounded SEC discovery remains DONE.**
+**DONE_BOUNDED at2026-11-01 01:18:01 KST; final reporting and independent postrun audit PASS.**
 
-[Actual run manifest](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/manifest.json):16 workers, original6h total budget; no noisy confirmation is claimed at launch.
-The user requested broad prior-work review, temporarily reopened external aggregation,
-and authorized publication of a necessary long-run handoff on October31,2026.
-This package does not select a final architecture or certify a99% success probability.
+[한국어 결과 분석](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/ANALYSIS_KO.md) · [automatic analysis](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/RESULT_ANALYSIS.md) · [manifest](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/manifest.json) · [audit receipt](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/postrun_audit_receipt.json) · [raw/restore/replay](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/RAW.md).
 
-### Live execution checkpoint:2026-10-31 22:07 KST
+Executed13,503 unique joint producer attempts /40,509 paired policy outputs:
+72 initial benchmarks,59x32 pilot=1888,7 neighbor benchmarks,12SECx128=1536,
+and5SECx2000 heldout=10000. All918 chunks completed, no infrastructure failures,
+partials or duplicate replays. This does not mean every output passed quality.
+The16 single-thread workers finished within the original6h budget in4h40m26s;
+all sampling sources stayed frozen.203 standalone figures and editable CSVs are saved.
 
-Official validation PASS; all72 runtime benchmark producers completed. Pilot59x32
-=1888 joint attempts and refinement12x128=1536 completed with zero failed chunks;
-the7 new-neighbor benchmarks also completed. Refinement contains SEC only. Plane
-coding, input-population controls and secondary-p anchors remain benchmark n1;
-TEC has pilot n32 evidence but no n128 refinement.
+| Heldout functional profile | success at1/2/3%, each /2000 | pointwise99% evidence |
+|---|---:|---|
+|Wx balanced blocks/external merge, SECg8/L2,p1.7e-6|1994 /1998 /2000|all3cuts supported;1% lower=.99408745|
+|Wx balanced blocks/external merge, SECg16/L4,p2.6e-6|315 /1983 /1996|1% excluded;2% unresolved;3% supported|
+|integer-MV, SECg32/B128/L512, each primary p|0 /0 /0|all3cuts excluded at these profiles|
+|prefix feedback, SECg16/L16,p2.6e-6|0 /0 /0|all3cuts excluded at this profile|
 
-Fresh heldout confirmation is frozen at five SEC producers,2000 attempts each:
-Wx-tree g8/L2 at p1.7e-6; integer-MV g32/B128/L512 at each primary p;
-Wx-tree g16/L4 at p2.6e-6 (predeclared cost-saving2% nomination); and
-prefix-feedback g16/L16 at p2.6e-6. Three are negative-architecture confirmations.
-Both TEC nominees and the hierarchical nominee were explicitly not admitted on
-runtime grounds. High-p SEC1% and all TEC99% frontiers therefore remain unconfirmed.
-No completed discovery/refinement cell is a99% certificate. This checkpoint will
-be replaced by actual audited results after the fixed heldout batches finish.
+These are exact one-sided95% pointwise bounds for each frozen2000-trial producer.
+High-p2% observation1983/2000=99.15% has lower98.7277%, so it does not certify99%.
+Every heldout P0 has exact0/2000; the supported objective is final numerical quality.
+M0/M1 are0/2000 at1/2% throughout heldout; low-p Wx M0/M1 pass3%1592/2000.
+Do not pool policies, stages or heterogeneous profiles as independent samples.
 
-## What changed the decision
+**Scope gaps:** the promising high-p Wx SECg8/L2 refined128/128 at1% but was not
+held out: its quota was the predeclared cost-saving2% g16/L4 replacement. Both TEC
+nominees and hierarchy were not admitted by the frozen runtime gate. TEC remains
+pilot n32 only, with no n128 or n2000. High-p SEC1% and all TEC99% frontiers remain
+unconfirmed. Plane coding, population controls and secondary-p remain benchmark n1.
+Large-g TEC16/32/64 is UNAVAILABLE. All five architectures passed implementation
+and healthy/fault controls; the32-trial noisy pilot covers four architecture families.
+
+The result is a selected functional cost/quality frontier. Physical CS calibration,
+native cycles/throughput/allocation, area and real-model accuracy/PPL remain OPEN.
+The archived discovery below is historical and does not override these newer results.
+
+## Historical four-trial discovery
 
 An actual4K² candidate now exists: optimized complete signed products, faultable PuD
 tree reduction inside fresh L-term blocks, exact integer SEC, and healthy external
@@ -74,7 +86,7 @@ and [extraction script](literature/digitize_pe.py). The source PDF is not redist
 its SHA256 is recorded. A pooled BER does not determine input-pattern, column,
 direction, common-event or temporal correlations. No such distribution is invented.
 
-## Architectures to compare
+## Implemented architecture families
 
 [MVDRAM](https://arxiv.org/html/2503.23817v1), sectionsV–VII, combines input-controlled
 RowCopy, weight-bit decomposition, PuD chunk sums and processor aggregation; its
@@ -88,7 +100,7 @@ candidate, not a verified lowering of the complete native GEMV. The earlier seri
 comparison changed both topology and width schedule; the long task separates fixed-width
 serial, growing-width serial and growing-level-width tree.
 
-We will compare, with distinct identifiers:
+The implemented families have distinct identifiers:
 
 1. `wx_tree_blocks_external_merge`: the implemented pilot. Each L-term complete
    product tree is in PuD; corrected blocks merge externally.
@@ -187,6 +199,10 @@ leave requested cells untested; a stage cap never creates a statistical certific
 `./run.sh report --run ABS_RUN` rebuilds summaries from saved dense evidence;
 `python3 publish.py --run ABS_RUN` packages a quiescent audited run without
 duplicating sources or putting dense vectors into Git.
+Then `python3 publication_text_cleanup.py --run ABS_RUN` removes only generated
+RAW.md trailing whitespace and refreshes its verified derived checksums/storage.
+The publication manifest records this metadata-only step; original evidence and
+the frozen sampler/publisher remain unchanged.
 The objective is a cost/quality frontier, SEC preferred and TEC compared where
 useful; there may be several nondominated g,L choices rather than a single maximum.
 If M0 meets a target, record that result. Baseline failure is not an admission rule.
