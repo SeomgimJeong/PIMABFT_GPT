@@ -1,5 +1,22 @@
 # Experiment Queue
 
+## EXP-20261031-03 — fully-PUM tree quality, latency, repair frequency and corrector area
+
+**Status: PROPOSED / HANDOFF_READY / EXECUTION_NOT_STARTED.** Publication follows the existing explicit authorization to upload necessary long experiments for the4K² SEC/TEC frontier; this proposal does not launch a new server job or modify EXP31-02.
+
+- [Decision question, evidence gap and implemented analytical preflight](2026-10-31_pum_tree_latency_area/README.md)
+- [Concrete VSC implementation and bounded execution contract](2026-10-31_pum_tree_latency_area/VSC_TASK.md)
+- [Initial SEC/TEC points, resource/quality/timing/RTL configuration](2026-10-31_pum_tree_latency_area/config.json)
+- [Analytical result, NOT MC/native/synthesis](2026-10-31_pum_tree_latency_area/preflight_result.json)
+
+**Goal:** all signed products AND all reduction operations in PUM, trusted external T0 verifier/corrector, final relativeL2<=1/2/3% with99% probability. Optimize latency increment and P99, actual repair/feedback operations and total normal+alarm+buffer/control circuit area. g,L alone and capture bytes are not the primary costs.
+
+**Why separate:** EXP31-02's inspected22:07KST frozen selection omitted hierarchy and both TEC nominees due to runtime budget. Its hierarchy SECg8/L4,p2.6e-6 refinement1% rate is48/128, not the external-merge4/4 pilot. Its reporter leaves native cycles, area and finite service OPEN. Inspect current completion/audit before reuse; preserve the active predecessor's exact plan/seeds/budget.
+
+**Plan:** hierarchy-primary SEC/TEC pilot16/cell up to32 producers; refinement64 up to8; fresh frozen2000 up to4 producers with reserved strength/channel nomination coverage and runtime admission before heldout. Counterfactual M0/M1/P0 states remain distinct; all upper merges/root checked. Fixed normal DAG plus sparse alarms supports finite-queue scheduling; synthesize actual integer normal/solve/protocol/buffer logic with common constraints. Illustrative timing is MODEL; unavailable PDK/native fields are not fabricated.
+
+**Resources/output:** one explicit launch6h,8 default/16 maximum one-thread workers,reserve2 CPUs,20GiB; no automatic concurrent start with predecessor or cap extension. Preserve PARTIAL at limits. Outputs under `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/<unique-run-id>/`. No scheduler changes and no canonical architecture adoption.
+
 ## EXP-20261031-02 — SEC-first4K² architecture/g,L frontier
 
 **Status: RUNNING since2026-10-31 20:37:35 KST; bounded discovery remains DONE.** The user explicitly requested executing new proposals and pushing results on2026-10-31. All five functional backends, bounded launcher and independent validator are implemented; [Official execution](runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/manifest.json) uses16 workers and the predeclared6h total contract. No confirmation is claimed at launch.

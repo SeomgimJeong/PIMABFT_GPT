@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-10-31 — proposed fully-PUM tree latency/repair/area follow-up
+
+**Latest user priority:** judge cost primarily by added GEMV latency, actual correction invocations and correction circuit size, rather than capture bytes. Complete products and reduction in PUM are the primary proposed vehicle; verification/correction stays in separate trusted logic. No final architecture/configuration is promoted to a confirmed user decision.
+
+[EXP-20261031-03 README](../30_experiments/2026-10-31_pum_tree_latency_area/README.md), [VSC implementation/execution handoff](../30_experiments/2026-10-31_pum_tree_latency_area/VSC_TASK.md), and [configuration](../30_experiments/2026-10-31_pum_tree_latency_area/config.json) specify one dedicated hierarchy quality campaign, finite-service latency replay and common-constraint RTL synthesis. **PROPOSED / HANDOFF_READY / HEAVY EXECUTION NOT STARTED.** Analytical code-minor/count/width/bound preflight passed; this is not new MC, timing or synthesized area.
+
+At inspected source snapshot029daa6c, EXP31-02 had completed pilot59x32 and refinement12x128 and entered five-SEC fixed2000 confirmation. Its hierarchy nominee and both TEC nominees were NOT_ADMITTED_BUDGET. Fully-PUM hierarchy SECg8/L4 at p2.6e-6 is recorded48/128 at the1% cut in refinement, distinct from the earlier external-final-merge4/4 discovery. No claim about all SEC points or its2/3% cuts follows from that one rate. Existing execution/frozen plans/budgets remain unchanged.
+
+The new task reserves hierarchy SEC/TEC nomination capacity, preserves a canonical matched full-PUM no-check baseline, logs sparse actual alarm/repair events, models finite normal/alarm/feedback service, and includes queue/readiness/control area. It distinguishes verification calls, decoder actions, correct repairs and miscorrections. Native timing/physical CS calibration/real-model accuracy remain OPEN. No heavy run or scheduler is started by this publication.
+
 ## 2026-10-31 — 4K² SEC-first architecture frontier; external aggregation reopened
 
 **Latest explicit user instruction:** examine MVDRAM and other prior approaches, temporarily relax the earlier requirement that every Wx reduction stay in PuD, and find low-cost SEC/TEC configurations at large g,L with at least99% probability of final relative L2 (root energy-NMSE) <=1/2/3%. Compare true M0; do not assume that CS-1/CS-2 must fail without ECC. The user explicitly requests GitHub publication of necessary long experiments.
