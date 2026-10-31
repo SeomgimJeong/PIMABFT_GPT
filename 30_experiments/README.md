@@ -21,7 +21,9 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
-- [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution NOT STARTED.
+- [2026-10-31 fully-PUM tree latency, repair frequency and corrector area](2026-10-31_pum_tree_latency_area/README.md) — EXP31-03 PROPOSED/HANDOFF_READY, not executed. Dedicated hierarchical SEC/TEC quality confirmation, canonical no-check baseline, finite-service latency replay and common-constraint RTL area task; analytical preflight passed only.
+
+- [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution RUNNING per its actual manifest; native timing and RTL area remain OPEN.
 
 - [2026-10-30 independent ChatGPT TEC Monte Carlo replication](2026-10-30_chatgpt_tec_replication/README.md) — EXP30-04 DONE:49 profiles/8,960 complete attempts, fresh512-attempt256² and64-attempt1024² panels; actual MAJ producer/exact TEC/raw DUE passthrough, full integer-output audit plus98 independent NumPy gold checks. Records 1/2/3% probabilities and confidence separately from the concurrently completed EXP30-03 campaign; full raw vectors are preserved through the linked archive.
 
