@@ -1,6 +1,8 @@
 # 4K² SEC/TEC architecture and g,L frontier — EXP-20261031-02
 
-**Status: bounded SEC discovery DONE; long comparative engines implemented and validated; execution prepared on2026-10-31.**
+**Status: RUNNING since2026-10-31 20:37:35 KST; bounded SEC discovery remains DONE.**
+
+[Actual run manifest](../runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/manifest.json):16 workers, original6h total budget; no noisy confirmation is claimed at launch.
 The user requested broad prior-work review, temporarily reopened external aggregation,
 and authorized publication of a necessary long-run handoff on October31,2026.
 This package does not select a final architecture or certify a99% success probability.

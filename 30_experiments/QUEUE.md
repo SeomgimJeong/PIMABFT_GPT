@@ -2,7 +2,7 @@
 
 ## EXP-20261031-02 — SEC-first4K² architecture/g,L frontier
 
-**Status: BOUNDED_DISCOVERY_DONE / LONG_ENGINES_VALIDATED_READY_TO_RUN.** The user explicitly requested executing new proposals and pushing results on2026-10-31. All five functional backends, bounded launcher and independent validator are implemented; official execution follows the predeclared6h/16-worker maximum contract.
+**Status: RUNNING since2026-10-31 20:37:35 KST; bounded discovery remains DONE.** The user explicitly requested executing new proposals and pushing results on2026-10-31. All five functional backends, bounded launcher and independent validator are implemented; [Official execution](runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/manifest.json) uses16 workers and the predeclared6h total contract. No confirmation is claimed at launch.
 
 - [Research, measured pilot and source distinctions](2026-10-31_architecture_sec_tec_frontier/README.md)
 - [Concrete VSC implementation/execution contract](2026-10-31_architecture_sec_tec_frontier/VSC_TASK.md)
