@@ -65,7 +65,9 @@ PuDGhost specifies MAJ3, so those microprograms cannot simply be equated.
 
 [MIMDRAM](https://arxiv.org/pdf/2402.19080), section4.1, explicitly uses GB-MOV/LC-MOV
 and intra-mat adder trees for in-DRAM reduction. Our functional tree is a motivated
-candidate, not a verified lowering of the complete native GEMV.
+candidate, not a verified lowering of the complete native GEMV. The earlier serial/tree
+comparison changed both topology and width schedule; the long task separates fixed-width
+serial, growing-width serial and growing-level-width tree.
 
 We will compare, with distinct identifiers:
 

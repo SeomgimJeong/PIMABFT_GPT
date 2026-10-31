@@ -32,6 +32,10 @@ block accumulation. It is a starting point, not a universal campaign executable.
   for a changed K. Exact rational/integer arithmetic and checked overflow required.
   The old backend intentionally blocks g>8 for t>1; remove that gate only after
   implementing/validating a suitable decoder, not by suppressing the exception.
+- Separate reduction topology from execution width: include serial fixed-final-width,
+  serial growing-prefix-width, and balanced-tree growing-level-width controls.
+  Earlier serial/tree NMSE differences combine both changes; never attribute the
+  full gain to topology alone or claim native log-depth latency without mapping.
 - A sensed MAJ output flip consistently restores destructive operand cells.
   Reuse actual full-adder equations. Fault-free bypass and sparse event skipping
   must match scalar faulted evaluation. COPY/MOV/NOT remain healthy but charged.
