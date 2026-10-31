@@ -1,5 +1,19 @@
 # Current Working Handoff
 
+## 2026-10-31 — 4K² SEC-first architecture frontier; external aggregation reopened
+
+**Latest explicit user instruction:** examine MVDRAM and other prior approaches, temporarily relax the earlier requirement that every Wx reduction stay in PuD, and find low-cost SEC/TEC configurations at large g,L with at least99% probability of final relative L2 (root energy-NMSE) <=1/2/3%. Compare true M0; do not assume that CS-1/CS-2 must fail without ECC. The user explicitly requests GitHub publication of necessary long experiments.
+
+Read [EXP-20261031-02 research/results](../30_experiments/2026-10-31_architecture_sec_tec_frontier/README.md), [VSC task](../30_experiments/2026-10-31_architecture_sec_tec_frontier/VSC_TASK.md), and [config](../30_experiments/2026-10-31_architecture_sec_tec_frontier/config.json) first. This notice supersedes conflicting architecture/search preferences below; earlier completed evidence and unrelated approvals remain preserved.
+
+**Evidence:** bounded4K² SEC discovery DONE:32 noisy attempts across8 cells,4 per cell, plus3p0; saved-vector, code/primitive and independent NumPy-gold audits PASS. At complete-Wx tree blocks plus healthy external block merge, SEC g8/L4 has4/4 at each1/2/3% cut for graph-IID p1.7e-6 and2.6e-6; M0 has0/4 at every cut. These are four paired fixtures, NOT99% certification. At9.2e-5 the three tested SEC cells all fail the numerical cuts. Keep negative outcomes.
+
+**Screening correction:**9.2e-5 is Base random-MAJ post-screen, not CS-1. Fig20 MAJ circles approximate CS-1-01 1.1e-6 /CS-2-1 1.0e-6; Fig21 GEMV circles approximate CS-1 1.7e-6 /CS-2 2.6e-6. These are graph-derived geometric means and transferred IID proxies, not calibrated physical MIMDRAM error channels.
+
+**Long execution NOT STARTED.** MVDRAM integer reconstruction, complete prefix feedback, checked hierarchical merge and generalized TEC need implementation/validation under the VSC task. B (physical chunk) and L (logical terms per check) are separate. R=KW may be bit-decomposed only if complete role integers are reconstructed before decode; per-plane checks instead need R_h=K bit_h(W). All post-check PuD merges must be protected or labeled as an unprotected tail.
+
+SEC is preferred; g/L maxima alone are not cost optima. Return per-epsilon confidence and nondominated compute/storage/capture/normal+alarm-service candidates. Physical calibration/native timing/RTL area/model accuracy remain OPEN. No scheduler is changed.
+
 ## 2026-10-30 — user-approved small-g / large-L DEC–TEC 1% quality frontier
 
 **Latest user direction supersedes conflicting exact-only priorities below.** The user prefers smaller data groups g and longer checkpoints L, asks for DEC/TEC final-output error<=1% success boundaries (99%, with95%/90% useful), and explicitly requests a VSC execution handoff on GitHub. The follow-up requires no-correction results alongside corrected results. INT/T0, separate healthy corrector and no retry remain. Detected uncorrectable partials are now **returned raw** for this new campaign. Sum signed residuals within each final output before evaluating relative L2; do not cancel across outputs/runs.

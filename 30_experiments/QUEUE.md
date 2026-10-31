@@ -1,5 +1,25 @@
 # Experiment Queue
 
+## EXP-20261031-02 — SEC-first4K² architecture/g,L frontier
+
+**Status: BOUNDED_DISCOVERY_DONE / LONG_RUN_READY_NOT_STARTED.** User requested broad research, reopened external aggregation for comparison, and authorized upload of necessary long experiments on2026-10-31.
+
+- [Research, measured pilot and source distinctions](2026-10-31_architecture_sec_tec_frontier/README.md)
+- [Concrete VSC implementation/execution contract](2026-10-31_architecture_sec_tec_frontier/VSC_TASK.md)
+- [Search, p provenance and resource configuration](2026-10-31_architecture_sec_tec_frontier/config.json)
+- [Code/cost/sufficient-bound model](2026-10-31_architecture_sec_tec_frontier/design.py)
+- [Lossless pilot records](2026-10-31_architecture_sec_tec_frontier/pilot/all_trials.jsonl.gz)
+
+**Goal:**4K² signedINT8, SEC preferred and TEC fallback/comparison, find large-g/L low-cost configurations supporting final relativeL2<=1/2/3% with99% probability. M0 failure is measured, not assumed. INT/T0, no retry, DUE whole original tuple, healthy MOV/COPY and external corrector remain explicit assumptions. External aggregation and fully internal reduction are separate architecture arms.
+
+**Measured:**8 noisy profiles×4 attempts=32, plus3p0; all saved output/count audits and4 independent full4K² NumPy gold checks PASS. SEC g8/L4, complete products/PuD block trees/healthy external block merge, gives4/4 at all cuts for p1.7e-6 and2.6e-6 graph-IID proxies; M0 gives0/4 each. No99% confirmation.9.2e-5 remains Base; do not call it CS-1. Preserve all failures and wrong-accepted labels.
+
+**Implementation:** SEC pilot exists; long engines for MVDRAM reconstruction, live-prefix feedback, checked hierarchical merge and generalized TEC still require the listed gates. No automatic reuse of one policy's future state after correction; no unchecked final PuD merge. Distinguish B fromL and bit(KW) fromKbit(W). MAJ5 Pe cannot be borrowed from MAJ3 without an explicit assumption.
+
+**Bounded execution:** staged32-attempt pilot (cap72producers),128-attempt refinement (cap24), frozen independent2000-attempt confirmation (cap8 producers); benchmark first, default8/cap16 workers subject to affinity/memory,6h wall and20GiB outputs. Stop PARTIAL with preserved records. Multiple policy outputs or replay fragments are not independent samples. Use exact pointwise95% bounds, and predeclare a family for simultaneous claims.
+
+**Output:** `30_experiments/runs/EXP-20261031-02_architecture_sec_tec_frontier/<unique-run-id>/`. Publish implementation/config/validation, raw provenance, actual quality and cost frontiers after reconciliation. Native/physical/model claims stay OPEN. No existing scheduler or other campaign is modified.
+
 ## 2026-10-30 latest approved execution — EXP-20261030-03
 
 **DONE_BOUNDED — functional execution complete2026-10-30; full independent postrun audit PASS22:17:46 KST:** [Small-g / large-L DEC–TEC quality frontier](2026-10-30_dec_tec_quality_frontier/README.md) · [Original execution task](2026-10-30_dec_tec_quality_frontier/VSC_TASK.md) · [Configuration](2026-10-30_dec_tec_quality_frontier/config.json) · [actual manifest](runs/EXP-20261030-03_dec_tec_quality_frontier/campaign_20261030T180232_142053+0900/manifest.json) · [analysis](runs/EXP-20261030-03_dec_tec_quality_frontier/campaign_20261030T180232_142053+0900/RESULT_ANALYSIS.md).

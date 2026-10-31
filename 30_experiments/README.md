@@ -21,6 +21,8 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution NOT STARTED.
+
 - [2026-10-30 independent ChatGPT TEC Monte Carlo replication](2026-10-30_chatgpt_tec_replication/README.md) — EXP30-04 DONE:49 profiles/8,960 complete attempts, fresh512-attempt256² and64-attempt1024² panels; actual MAJ producer/exact TEC/raw DUE passthrough, full integer-output audit plus98 independent NumPy gold checks. Records 1/2/3% probabilities and confidence separately from the concurrently completed EXP30-03 campaign; full raw vectors are preserved through the linked archive.
 
 - [2026-10-30 small-g / large-L DEC–TEC quality frontier](2026-10-30_dec_tec_quality_frontier/README.md) — EXP30-03 DONE_BOUNDED;51,788 unique physical attempts/114,668 policy outputs, full postrun audit PASS. Includes A/B/C, M0/M1 and P0/P1, raw DUE passthrough,12 heldout producer configurations plus9 deduplicated M0 controls at2,000 attempts each. The three large shapes have64-attempt exploratory evidence, not heldout certification; native timing/physical calibration/real-model accuracy remain OPEN. Source history retains the strictly recorded postrun reporter-only cost-key repair. Combined-report/heatmap/archive commands and restore/replay instructions are linked in the campaign README.
