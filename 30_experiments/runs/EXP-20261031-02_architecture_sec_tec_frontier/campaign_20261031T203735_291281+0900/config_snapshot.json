@@ -1,0 +1,253 @@
+{
+  "architectures": [
+    {
+      "L_semantics": "complete Wx terms per fresh PuD tree block",
+      "final_merge": "healthy external integer",
+      "id": "wx_tree_blocks_external_merge",
+      "priority": 1,
+      "status": "SEC pilot implemented"
+    },
+    {
+      "B_semantics": "PuD physical inner-product chunk",
+      "L_semantics": "complete logical Wx terms reconstructed per decision; L multiple of B",
+      "checksum": "precompute R=KW, bit-decompose each complete integer role separately",
+      "final_merge": "healthy external weighted/chunk aggregation",
+      "id": "mvdram_integer_reconstruct_then_decode",
+      "priority": 1,
+      "status": "implementation required"
+    },
+    {
+      "L_semantics": "new complete Wx terms since last cumulative checkpoint",
+      "final_merge": "faultable PuD with checkpoints and complete tuple feedback",
+      "id": "wx_pud_prefix_feedback",
+      "priority": 2,
+      "status": "implementation required"
+    },
+    {
+      "L_semantics": "bottom checkpoint subtree size; upper merges also checked",
+      "final_merge": "faultable PuD; no unprotected root after final check",
+      "id": "wx_pud_hierarchical_checked_tree",
+      "priority": 2,
+      "status": "implementation required"
+    },
+    {
+      "checksum": "R_h=K bit_h(W), never bit_h(KW)",
+      "id": "mvdram_plane_encode_then_decode",
+      "priority": 3,
+      "status": "secondary implementation required"
+    }
+  ],
+  "authorization": "User requested broad research and GitHub upload of necessary long experiments on 2026-10-31; no scheduler changes.",
+  "baselines": [
+    "M0 true natural-width no-check",
+    "M1 same protected computation with correction off",
+    "P0 exact T0 decode and original raw tuple on DUE"
+  ],
+  "confidence": {
+    "accept_if_lower_at_least": 0.99,
+    "family_claim": "Only with predeclared family and adjusted alpha; paired policies are not independent samples.",
+    "method": "one-sided exact95% lower, pointwise per frozen cell"
+  },
+  "experiment_id": "EXP-20261031-02",
+  "fault_profiles": [
+    {
+      "id": "gemv_cs1_graph_iid_proxy",
+      "p": 1.7e-06,
+      "physical_calibration": false,
+      "source": "PuDGhost Fig21 geometric-mean circle, graph-derived approximation"
+    },
+    {
+      "id": "gemv_cs2_graph_iid_proxy",
+      "p": 2.6e-06,
+      "physical_calibration": false,
+      "source": "PuDGhost Fig21 geometric-mean circle, graph-derived approximation"
+    },
+    {
+      "id": "maj_cs1_graph_iid_anchor",
+      "p": 1.1e-06,
+      "physical_calibration": false,
+      "source": "PuDGhost Fig20(c) CS-1-01 circle approximation"
+    },
+    {
+      "id": "maj_cs2_graph_iid_anchor",
+      "p": 1e-06,
+      "physical_calibration": false,
+      "source": "PuDGhost Fig20(c) CS-2-1 circle approximation"
+    },
+    {
+      "id": "base_postscreen_iid_anchor",
+      "p": 9.2e-05,
+      "physical_calibration": false,
+      "source": "PuDGhost section10.1 Base reported average BER"
+    }
+  ],
+  "faultable_boundary": [
+    "all active data/check MAJ sense results",
+    "all declared PuD ADD/MUL/merge operations"
+  ],
+  "healthy_boundary": [
+    "W/x and control",
+    "COPY/MOV/NOT",
+    "capture",
+    "external arithmetic and corrector"
+  ],
+  "optional_policy": "candidate-range guard as a separately frozen ablation; no clipping or gold replacement",
+  "reduction_controls": {
+    "interpretation": "Earlier serial/tree comparison changed topology AND width schedule. Separate these effects; tree dependency depth is not native latency.",
+    "schedules": [
+      "serial_fixed_final_width",
+      "serial_growing_prefix_width",
+      "balanced_tree_growing_level_width"
+    ]
+  },
+  "resources": {
+    "default_workers": 8,
+    "max_output_GiB": 20,
+    "maximum_workers": 16,
+    "reserve_logical_cpus": 2,
+    "stop_status": "PARTIAL_WITH_PRESERVED_RESULTS",
+    "threads_per_worker": 1,
+    "wall_seconds": 21600
+  },
+  "search": {
+    "B_candidates": [
+      32,
+      64,
+      128
+    ],
+    "L_candidates": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "anchor_tuple_order": {
+      "mvdram": [
+        "g",
+        "B",
+        "L"
+      ],
+      "wx": [
+        "g",
+        "L"
+      ]
+    },
+    "codes": [
+      "SEC",
+      "TEC"
+    ],
+    "confirmation_attempts": 2000,
+    "do_not_assume_monotonicity": true,
+    "do_not_require_M0_failure": true,
+    "g_candidates": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "initial_mvdram_sec_anchors": [
+      [
+        4,
+        64,
+        64
+      ],
+      [
+        8,
+        128,
+        128
+      ],
+      [
+        16,
+        128,
+        128
+      ],
+      [
+        32,
+        128,
+        128
+      ],
+      [
+        16,
+        128,
+        256
+      ],
+      [
+        32,
+        128,
+        512
+      ]
+    ],
+    "initial_wx_sec_anchors": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        16
+      ]
+    ],
+    "large_g": "Extend only after code, signed arithmetic and runtime gates; unavailable cells remain UNAVAILABLE, never extrapolated.",
+    "max_confirmation_producers": 8,
+    "max_pilot_profiles": 72,
+    "max_refinement_profiles": 24,
+    "pilot_attempts": 32,
+    "refinement_attempts": 128
+  },
+  "status": "READY_FOR_VSC_LONG_RUN_NOT_STARTED",
+  "stop_rules": [
+    "Benchmark first; do not launch a stage whose estimated runtime exceeds remaining budget.",
+    "No outcome-dependent stopping inside frozen confirmation batches.",
+    "A failed 1K quality pilot does not exclude a 4K cell.",
+    "No RTL/native/GPU/physical calibration claim from this functional campaign."
+  ],
+  "target": {
+    "M": 4096,
+    "N": 4096,
+    "dtype": "signed_INT8",
+    "fallback_code": "TEC",
+    "preferred_code": "SEC",
+    "probability": 0.99,
+    "quality": [
+      0.01,
+      0.02,
+      0.03
+    ]
+  }
+}
