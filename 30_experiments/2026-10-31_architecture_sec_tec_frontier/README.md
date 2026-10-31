@@ -7,6 +7,23 @@ The user requested broad prior-work review, temporarily reopened external aggreg
 and authorized publication of a necessary long-run handoff on October31,2026.
 This package does not select a final architecture or certify a99% success probability.
 
+### Live execution checkpoint:2026-10-31 22:07 KST
+
+Official validation PASS; all72 runtime benchmark producers completed. Pilot59x32
+=1888 joint attempts and refinement12x128=1536 completed with zero failed chunks;
+the7 new-neighbor benchmarks also completed. Refinement contains SEC only. Plane
+coding, input-population controls and secondary-p anchors remain benchmark n1;
+TEC has pilot n32 evidence but no n128 refinement.
+
+Fresh heldout confirmation is frozen at five SEC producers,2000 attempts each:
+Wx-tree g8/L2 at p1.7e-6; integer-MV g32/B128/L512 at each primary p;
+Wx-tree g16/L4 at p2.6e-6 (predeclared cost-saving2% nomination); and
+prefix-feedback g16/L16 at p2.6e-6. Three are negative-architecture confirmations.
+Both TEC nominees and the hierarchical nominee were explicitly not admitted on
+runtime grounds. High-p SEC1% and all TEC99% frontiers therefore remain unconfirmed.
+No completed discovery/refinement cell is a99% certificate. This checkpoint will
+be replaced by actual audited results after the fixed heldout batches finish.
+
 ## What changed the decision
 
 An actual4K² candidate now exists: optimized complete signed products, faultable PuD

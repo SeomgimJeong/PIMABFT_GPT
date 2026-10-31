@@ -18,6 +18,8 @@
 
 **Bounded execution:** staged32-attempt pilot (cap72producers),128-attempt refinement (cap24), frozen independent2000-attempt confirmation (cap8 producers); benchmark first, default8/cap16 workers subject to affinity/memory,6h wall and20GiB outputs. Stop PARTIAL with preserved records. Multiple policy outputs or replay fragments are not independent samples. Use exact pointwise95% bounds, and predeclare a family for simultaneous claims.
 
+**Live checkpoint22:07KST:** pilot59x32 and refinement12SECx128 completed with zero failed chunks;72 initial+7 neighbor benchmarks completed. Confirmation froze5SECx2000 (two Wx, two integer-MV, one prefix); both TEC nominees and hierarchy were not admitted by the runtime gate. The high-p Wx point is a2% cost-saving nomination, so high-p SEC1% and all TEC99% frontiers remain unconfirmed. [Exact frozen selection](runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900/frozen_confirmation_selection.json). No heldout completion is claimed at this checkpoint.
+
 **Output:** `30_experiments/runs/EXP-20261031-02_architecture_sec_tec_frontier/<unique-run-id>/`. Publish implementation/config/validation, raw provenance, actual quality and cost frontiers after reconciliation. Native/physical/model claims stay OPEN. No existing scheduler or other campaign is modified.
 
 ## 2026-10-30 latest approved execution — EXP-20261030-03

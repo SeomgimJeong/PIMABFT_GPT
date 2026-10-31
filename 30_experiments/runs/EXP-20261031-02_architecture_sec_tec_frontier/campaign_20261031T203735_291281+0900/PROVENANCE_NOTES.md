@@ -41,6 +41,32 @@ The sampling kernel, decoder, seeds, candidate plans and source files were not
 changed in response to this review. Runtime admission never substitutes for a
 quality result or an independent postrun audit.
 
+Actual pilot execution completed1888/1888 attempts in3069.55s, below its3600s
+cap. Refinement completed12SECx128=1536; no TEC128-trial producer was admitted.
+An independent replay of confirmation admission found the true FIFO projection
+15178.65s including the1.35 factor, versus recorded LPT15133.73s. Original available
+sampling time was15289.24s, giving110.59s projected FIFO margin. This is a runtime
+estimate, not a guarantee; the original deadlines remain fixed.
+
+## Frozen confirmation scope
+
+The selection hash-binds nominations and admission and precedes every heldout
+chunk. Five admitted producers each use immutable IDs0..1999 and the fresh
+confirmation namespace; seed dictionaries were independently regenerated and
+checked against previous-stage identities. Paired M0/M1/P0 outputs are not extra
+samples. The plan is625 fixed16-ID chunks and10000 joint producer attempts.
+
+The five SEC profiles are Wx balanced-tree g8/L2 at p1.7e-6; integer-MV
+g32/B128/L512 at each primary p; Wx balanced-tree g16/L4 at p2.6e-6; and prefix
+g16/L16 at p2.6e-6. The high-p Wx point is the predeclared cost-saving2% replacement,
+not a high-p1% certificate. Both TEC nominees and the hierarchical nominee were
+not admitted by the frozen runtime gate. Two MV profiles and prefix had0/128 at
+all cuts in refinement, so they are negative-architecture confirmations.
+
+The promising high-p Wx SECg8/L2 refined128/128 at1% but is not held out here.
+High-p SEC1% and all TEC99% frontiers remain unconfirmed. Keep this evidence gap
+explicit even if another epsilon or another architecture later passes a target.
+
 ## Model and cost limits
 
 Primary p1.7e-6 and2.6e-6 are GEMV graph-IID transfer proxies. Base9.2e-5 is not
