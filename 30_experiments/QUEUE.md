@@ -2,7 +2,7 @@
 
 ## EXP-20261101-01 — CS-1 SEC/DEC/TEC 완전 PuD g/L 확장
 
-**APPROVED_IMPLEMENTATION — 최신 사용자 실행·push 요청 수신; 공식6h launch 전, 통합 gate 준비 중.** 2026-11-01 사용자 요청: 앞으로 CS-1 p1.7e-6 고정, VSC DEC 작업과 추가 g,L 탐색을 반영한다. [README](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [사전검사](2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json).
+**RUNNING — 2026-11-01 23:51:04KST 공식 단일6h launch 시작, 최대16개 단일 스레드 worker.** Run: `30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900`; source `b5868c0`; original deadline2026-11-02 05:51:04KST. 동결 source/config/계획/원본을 수정하거나 자동 재개하지 않는다. 완료/EOF 신호 대기, 반복 수동 상태 조회 없음. 아래 미실행 인계 문구는 역사적 등록이다. 2026-11-01 사용자 요청: 앞으로 CS-1 p1.7e-6 고정, VSC DEC 작업과 추가 g,L 탐색을 반영한다. [README](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [사전검사](2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json).
 
 4K² signed INT8 complete-product/full-PUM balanced tree, T0/no retry/whole raw DUE; SEC/DEC/TEC와 g2/4/8/16/32/64, L1..4096의2의 거듭제곱.234셀 중 SEC/작은TEC 재검증117, DEC 구현 gate78, 큰TEC 미지원39.93개 coarse 요청, n16→독립n128→독립fixedn2000. 실행 전 code/precision/stateful feedback/independent audit를 통과해야 하며 모든 셀의 실제 측정/미실행 상태를 보고한다. DEC 구조 사전검사는 MC 또는 통합 decoder 검증을 대신하지 않는다.
 

@@ -1,12 +1,16 @@
 # CS-1 기준 SEC·DEC·TEC의 완전 PuD GEMV 설정 탐색
 
-**EXP-20261101-01 — APPROVED_IMPLEMENTATION (최신 명시적 실행·push 요청). 공식 단일6h launch 전.**
+**EXP-20261101-01 — RUNNING. 2026-11-01 23:51:04KST 공식 단일6h launch 시작.**
 
 새 독립 패키지에 실제 DEC producer/decoder, 재현 가능한 `run.sh`, bounded-memory
 MODEL/RTL·독립 감사 경로를 구성했다. DEC 전체parent/tail 정밀도와 작은 입력·실제
-정정기 제어, 병렬 결과 수집을 검증 중이다. 대형4K gate와 본 실험은 아직 시작하지
-않았다. 아래의 계획/미통합 표기는 인계 시점의 역사적 상태이며 실제 상태는 이 절과
+정정기 제어와 병렬 결과 수집 검증이 통과했다. 공식 대형4K gate부터 순서대로 실행 중이다. 아래의 계획/미통합 표기는 인계 시점의 역사적 상태이며 실제 상태는 이 절과
 각 run의 manifest/검증 receipt를 따른다. 이전 소스·run·frozen seed는 보존한다.
+
+실행 경로: `30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900`. 구현 source commit: `b5868c0`.
+최대16개 단일 스레드 worker, 원래 deadline2026-11-02 05:51:04KST.
+이 패키지의 source/config와 실행계획은 동결했다. 후속 제안은 별도로 작성하고
+이 실행을 수정·재개하지 않는다. 완료/EOF 신호로 정리하며 반복 수동 조회는 하지 않는다.
 
 수동 새 batch: `./run.sh full --workers 16`. 기본8/최대16개의 단일 스레드 worker,
 CPU2개 reserve, 단일6h/RAM16GiB/output20GiB/후처리 reserve3000s를 적용한다.
