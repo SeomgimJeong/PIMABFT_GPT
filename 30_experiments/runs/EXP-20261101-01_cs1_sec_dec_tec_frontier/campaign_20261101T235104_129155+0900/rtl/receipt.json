@@ -1,0 +1,2583 @@
+{
+  "status": "DONE_GENERIC",
+  "results": [
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 4,
+        "t": 1,
+        "word_width": 40,
+        "int_width": 47,
+        "queue_entries": 16,
+        "style": "time_shared",
+        "cases": 123,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 12,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 5,
+            "max": 9
+          },
+          "1": {
+            "n": 25,
+            "min": 12,
+            "max": 154
+          },
+          "2": {
+            "n": 96,
+            "min": 95,
+            "max": 160
+          }
+        },
+        "source_sha256": "f022e5e2fd215a3077fb9361d553249c8636821c1814766ecb3b2757b38df9a0",
+        "elapsed_seconds": 0.08536674454808235,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 4,
+        "t": 1,
+        "word_width": 40,
+        "style": "time_shared",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 5.0,
+        "normal_observed_II_cycles": 4.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "f022e5e2fd215a3077fb9361d553249c8636821c1814766ecb3b2757b38df9a0",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 6
+          },
+          {
+            "status": 2,
+            "supports_tried": 6
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 61792,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 8532,
+          "$_SDFFE_PP0P_": 463,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 21,
+          "$_NOT_": 2255,
+          "$_AND_": 14618,
+          "$_OR_": 7070,
+          "$_XOR_": 7810,
+          "$_MUX_": 20459
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFFE_PP0P_": 401,
+            "$_DFFE_PP_": 276,
+            "$_DFF_P_": 5,
+            "$_NOT_": 2197,
+            "$_XOR_": 7705,
+            "$_AND_": 14211,
+            "$_OR_": 6866,
+            "$_MUX_": 4281
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 8256,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 58,
+            "$_AND_": 407,
+            "$_OR_": 204,
+            "$_XOR_": 105,
+            "$_MUX_": 16178
+          }
+        },
+        "register_cells": 9580,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "22345d572af0c81bfb4f05489a31dfb9044f6cf5a0d5fa1424bc93a5e32c2112",
+        "elapsed_seconds": 55.184314008802176,
+        "source_sha256": "f022e5e2fd215a3077fb9361d553249c8636821c1814766ecb3b2757b38df9a0",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 180,
+        "maximum_seconds": 180,
+        "reserve_remaining_variants_seconds": 270,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/service.sv",
+            "sha256": "f022e5e2fd215a3077fb9361d553249c8636821c1814766ecb3b2757b38df9a0"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/spec.json",
+            "sha256": "1ab90fe6d36939f768f4f0f4e91f6cf74486e630200c4b41e9b3c597fe972acd"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/validation.json",
+            "sha256": "bcfd8699ad542f988828bd82ce378a7415bc4c56100bed6ccd0b0a866ff9f0a1"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/calibration.json",
+            "sha256": "e2c3c4e486b11a0a2af2fb630f8352a705fbcd1417d685d0c5a61dddb4df4a2f"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/synthesis.json",
+            "sha256": "80f8e7f703704c41949b50336e8fae4e53fd093fdafed262732b8d5e4eebdd12"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/synthesis.log",
+          "sha256": "4a7f7fa970ae7902ac7b7bb34f2587f1d7ce93440b59da7c969ded5ebbae61ec"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g4_t1_shared",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 4,
+        "t": 1,
+        "word_width": 40,
+        "int_width": 47,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 123,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 12,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 25,
+            "min": 11,
+            "max": 156
+          },
+          "2": {
+            "n": 96,
+            "min": 89,
+            "max": 160
+          }
+        },
+        "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+        "elapsed_seconds": 0.08331107348203659,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 4,
+        "t": 1,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 6
+          },
+          {
+            "status": 2,
+            "supports_tried": 6
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 64082,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 8532,
+          "$_SDFFE_PP0P_": 463,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 21,
+          "$_NOT_": 2417,
+          "$_AND_": 15527,
+          "$_OR_": 7571,
+          "$_XOR_": 8525,
+          "$_MUX_": 20462
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFFE_PP0P_": 401,
+            "$_DFFE_PP_": 276,
+            "$_DFF_P_": 5,
+            "$_NOT_": 2197,
+            "$_XOR_": 7705,
+            "$_AND_": 14211,
+            "$_OR_": 6866,
+            "$_MUX_": 4281
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 8256,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 220,
+            "$_AND_": 1316,
+            "$_OR_": 705,
+            "$_XOR_": 820,
+            "$_MUX_": 16181
+          }
+        },
+        "register_cells": 9580,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "0b5c85912c767f334b9d0eb5f66e23d23d355053dafceda57577b5c5c3a5a83d",
+        "elapsed_seconds": 56.42384835332632,
+        "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 180,
+        "maximum_seconds": 180,
+        "reserve_remaining_variants_seconds": 240,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/service.sv",
+            "sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/spec.json",
+            "sha256": "d0278657c7dc06b63ae30058d06008c8aae5318b3014695322f920fc60db947d"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/validation.json",
+            "sha256": "77264e861045a9ea87d5c084742c8e8d940defd901586c4a6b87a056168e6110"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/calibration.json",
+            "sha256": "1a283909a0acb1cd208844c805c19a054ee4fe215edc21ed47fdac0d7c94ef51"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/synthesis.json",
+            "sha256": "313c01b62e3c82d4965fcc37d16b5bae38169c9ec60bb65b8fcbd49531b5c713"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/synthesis.log",
+          "sha256": "08758d9bf2d256fee73ce282f81f008f91f7f24885883c28bc6c3bb3904d3be7"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g4_t1_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 4,
+        "t": 3,
+        "word_width": 40,
+        "int_width": 51,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 469,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 20,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 371,
+            "min": 11,
+            "max": 2806
+          },
+          "2": {
+            "n": 96,
+            "min": 2810,
+            "max": 2865
+          }
+        },
+        "source_sha256": "6a9c98b6251362dfac2b3728486342c3e9be828ea7b4b6baaef273170ccc91a9",
+        "elapsed_seconds": 12.389680497348309,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 4,
+        "t": 3,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "6a9c98b6251362dfac2b3728486342c3e9be828ea7b4b6baaef273170ccc91a9",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 10
+          },
+          {
+            "status": 2,
+            "supports_tried": 175
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 242656,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 14220,
+          "$_SDFFE_PP0P_": 835,
+          "$_SDFF_PP0_": 14,
+          "$_DFF_P_": 71,
+          "$_NOT_": 6674,
+          "$_AND_": 83379,
+          "$_OR_": 38250,
+          "$_XOR_": 55935,
+          "$_MUX_": 42718
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFF_PP0_": 10,
+            "$_DFF_P_": 55,
+            "$_SDFFE_PP0P_": 773,
+            "$_DFFE_PP_": 460,
+            "$_NOT_": 6254,
+            "$_AND_": 79611,
+            "$_OR_": 36261,
+            "$_XOR_": 53067,
+            "$_MUX_": 16253
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 13760,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 420,
+            "$_AND_": 3768,
+            "$_OR_": 1989,
+            "$_XOR_": 2868,
+            "$_MUX_": 26465
+          }
+        },
+        "register_cells": 15700,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "b936f5dbbfb518da75d03c86c56a229a2ba95dcaa0244ee1cdca435fab76f282",
+        "elapsed_seconds": 351.01891868934035,
+        "source_sha256": "6a9c98b6251362dfac2b3728486342c3e9be828ea7b4b6baaef273170ccc91a9",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 210,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/service.sv",
+            "sha256": "6a9c98b6251362dfac2b3728486342c3e9be828ea7b4b6baaef273170ccc91a9"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/spec.json",
+            "sha256": "33952c65fe2bcbbfd89b19592e7f14e9695f3d26999d51e9ca55c78c636e07ab"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/validation.json",
+            "sha256": "5b640c2ca47b3661f7f3af01e005e3180443c1466a5cff135ebb803544a60746"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/calibration.json",
+            "sha256": "864b6e546a1abb977dd6cd0a02530496ffd51cafe4e1c1d1fb0b40271708b066"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/synthesis.json",
+            "sha256": "2fbca93106a08070ebf2317e37121d222b84425a2473b94934a55c2189fcd703"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/synthesis.log",
+          "sha256": "4374d25e8015446ae9d877f72455aafee043cd7ebb36d673861bca9d808aa034"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g4_t3_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 8,
+        "t": 1,
+        "word_width": 40,
+        "int_width": 50,
+        "queue_entries": 16,
+        "style": "time_shared",
+        "cases": 139,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 20,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 5,
+            "max": 9
+          },
+          "1": {
+            "n": 41,
+            "min": 12,
+            "max": 219
+          },
+          "2": {
+            "n": 96,
+            "min": 174,
+            "max": 223
+          }
+        },
+        "source_sha256": "e0ede5d4152b7b5ba057225a911684e685f8833e7a527f53c5826f03b229d8ff",
+        "elapsed_seconds": 0.1506105326116085,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 8,
+        "t": 1,
+        "word_width": 40,
+        "style": "time_shared",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 5.0,
+        "normal_observed_II_cycles": 4.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "e0ede5d4152b7b5ba057225a911684e685f8833e7a527f53c5826f03b229d8ff",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 10
+          },
+          {
+            "status": 2,
+            "supports_tried": 10
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 92122,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 14220,
+          "$_SDFFE_PP0P_": 629,
+          "$_SDFF_PP0_": 6,
+          "$_DFF_P_": 22,
+          "$_NOT_": 3065,
+          "$_AND_": 20343,
+          "$_OR_": 9416,
+          "$_XOR_": 11501,
+          "$_MUX_": 32357,
+          "$_SDFF_PN1_": 1,
+          "$_SDFF_PN0_": 2
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_DFFE_PP_": 460,
+            "$_SDFFE_PP0P_": 567,
+            "$_DFF_P_": 6,
+            "$_SDFF_PN1_": 1,
+            "$_SDFF_PN0_": 2,
+            "$_SDFF_PP0_": 2,
+            "$_NOT_": 3007,
+            "$_AND_": 19936,
+            "$_XOR_": 11396,
+            "$_OR_": 9212,
+            "$_MUX_": 5899
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 13760,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 58,
+            "$_AND_": 407,
+            "$_OR_": 204,
+            "$_XOR_": 105,
+            "$_MUX_": 26458
+          }
+        },
+        "register_cells": 15440,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "24b052bb8316dce1cd00ed7841387d8552c0a7d5454702724620ea84a38ebbd3",
+        "elapsed_seconds": 85.84515826776624,
+        "source_sha256": "e0ede5d4152b7b5ba057225a911684e685f8833e7a527f53c5826f03b229d8ff",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 180,
+        "maximum_seconds": 180,
+        "reserve_remaining_variants_seconds": 180,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/service.sv",
+            "sha256": "e0ede5d4152b7b5ba057225a911684e685f8833e7a527f53c5826f03b229d8ff"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/spec.json",
+            "sha256": "4eb9b64eef86cc654b0f722fbcbf6cd492057336da9b1aac6c35b13c8c825ff8"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/validation.json",
+            "sha256": "4756a34e66614d9b2246dfc01ca4d449eaf94e8dc43dd1e88d13c961a795e53b"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/calibration.json",
+            "sha256": "e34bcf99031929d4796c226499236a01c8058509eb3da47a9e76aa82a4646056"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/synthesis.json",
+            "sha256": "c1da8af1a34baec2a1ea1a718161fb72306a59a04a152e2a1478daa755b69133"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/synthesis.log",
+          "sha256": "b694a7bd21684a720c293b81a0a650f7fe46f7e3716a99e6565ece39c4a6d978"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g8_t1_shared",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 8,
+        "t": 1,
+        "word_width": 40,
+        "int_width": 50,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 139,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 20,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 41,
+            "min": 11,
+            "max": 215
+          },
+          "2": {
+            "n": 96,
+            "min": 171,
+            "max": 223
+          }
+        },
+        "source_sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064",
+        "elapsed_seconds": 0.15149326622486115,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 8,
+        "t": 1,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 10
+          },
+          {
+            "status": 2,
+            "supports_tried": 10
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 96962,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 14220,
+          "$_SDFFE_PP0P_": 629,
+          "$_SDFF_PP0_": 6,
+          "$_DFF_P_": 22,
+          "$_NOT_": 3307,
+          "$_AND_": 22280,
+          "$_OR_": 10364,
+          "$_XOR_": 13211,
+          "$_MUX_": 32360,
+          "$_SDFF_PN1_": 1,
+          "$_SDFF_PN0_": 2
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_DFFE_PP_": 460,
+            "$_SDFFE_PP0P_": 567,
+            "$_DFF_P_": 6,
+            "$_SDFF_PN1_": 1,
+            "$_SDFF_PN0_": 2,
+            "$_SDFF_PP0_": 2,
+            "$_NOT_": 3007,
+            "$_AND_": 19936,
+            "$_XOR_": 11396,
+            "$_OR_": 9212,
+            "$_MUX_": 5899
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 13760,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 300,
+            "$_AND_": 2344,
+            "$_OR_": 1152,
+            "$_XOR_": 1815,
+            "$_MUX_": 26461
+          }
+        },
+        "register_cells": 15440,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "55b350031e14edff193b74c7b0cd17c2fa480f55f7ef85887d46cae809e5663e",
+        "elapsed_seconds": 86.68953813239932,
+        "source_sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 180,
+        "maximum_seconds": 180,
+        "reserve_remaining_variants_seconds": 150,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/service.sv",
+            "sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/spec.json",
+            "sha256": "9448e27e7623941a0a11172f87e4f65196ed63d92608e9e6446ce75fe0043590"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/validation.json",
+            "sha256": "03cbff44dc045fb1e68d802bd36983590cbc3ac5337a2cb200f7c1141cf7a662"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/calibration.json",
+            "sha256": "f74cf29ad3b915344bdbbdde8e70b324d12f3a3e823c9711ade3d25d3472e4fa"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/synthesis.json",
+            "sha256": "674d4dd1ac942f2ade4ca93db6831e8184493825a5fad0da8fd4f8177418bb43"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/synthesis.log",
+          "sha256": "7e1e09b3255224bbdcb159f99007dc8d579e48b8a8e55615197ee19357dbc621"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g8_t1_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 8,
+        "t": 3,
+        "word_width": 40,
+        "int_width": 58,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 1065,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 28,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 967,
+            "min": 11,
+            "max": 7510
+          },
+          "2": {
+            "n": 96,
+            "min": 7514,
+            "max": 7569
+          }
+        },
+        "source_sha256": "ca61af3b10e4e62e676459793c3c9e821a3a02f0b0ee0f029ae84af6e3753e0d",
+        "elapsed_seconds": 103.26475181430578,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 8,
+        "t": 3,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "ca61af3b10e4e62e676459793c3c9e821a3a02f0b0ee0f029ae84af6e3753e0d",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 14
+          },
+          {
+            "status": 2,
+            "supports_tried": 469
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 358513,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 19908,
+          "$_SDFFE_PP0P_": 1037,
+          "$_SDFF_PP0_": 5,
+          "$_DFF_P_": 117,
+          "$_NOT_": 9165,
+          "$_AND_": 124658,
+          "$_OR_": 56135,
+          "$_XOR_": 86079,
+          "$_MUX_": 60849
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_DFF_P_": 101,
+            "$_SDFF_PP0_": 1,
+            "$_DFFE_PP_": 644,
+            "$_SDFFE_PP0P_": 975,
+            "$_NOT_": 8585,
+            "$_XOR_": 78664,
+            "$_AND_": 115923,
+            "$_OR_": 51913,
+            "$_MUX_": 24104
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 19264,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 580,
+            "$_AND_": 8735,
+            "$_OR_": 4222,
+            "$_XOR_": 7415,
+            "$_MUX_": 36745
+          }
+        },
+        "register_cells": 21627,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "bbff90e3da0f10621d7691a06d287787e15793d528ce1d8810dbb415cb11eb4c",
+        "elapsed_seconds": 559.5257214307785,
+        "source_sha256": "ca61af3b10e4e62e676459793c3c9e821a3a02f0b0ee0f029ae84af6e3753e0d",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 120,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/service.sv",
+            "sha256": "ca61af3b10e4e62e676459793c3c9e821a3a02f0b0ee0f029ae84af6e3753e0d"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/spec.json",
+            "sha256": "28818b2e4f6c91c5778cd107600074ab46b9c405daaa9ba0941a45aedf53cd13"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/validation.json",
+            "sha256": "441fc689dd23e99079aeef5787803165aeb4f229c10d9df1f76c119561808462"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/calibration.json",
+            "sha256": "a508de8a12d6a2d6e69882e4d1dcc67d541f0bc86f280cdee870261005ec3069"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/synthesis.json",
+            "sha256": "44cbc757645803f08b98a4e5b58b675cc006b196feef3b7d494156536a769764"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/synthesis.log",
+          "sha256": "93b33522bd624f65c0155189e2232ae300e553197bd24701ae06ba84c0cc0c41"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "path": "rtl/g8_t3_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 4,
+        "t": 2,
+        "word_width": 40,
+        "int_width": 49,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 187,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 16,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 89,
+            "min": 11,
+            "max": 606
+          },
+          "2": {
+            "n": 96,
+            "min": 588,
+            "max": 641
+          }
+        },
+        "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+        "elapsed_seconds": 0.6896087676286697,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 4,
+        "t": 2,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 8
+          },
+          {
+            "status": 2,
+            "supports_tried": 36
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "PASS_GENERIC",
+        "generic_one_bit_cells": 152334,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 11376,
+          "$_SDFFE_PP0P_": 645,
+          "$_SDFF_PP0_": 12,
+          "$_DFF_P_": 36,
+          "$_NOT_": 4692,
+          "$_AND_": 49523,
+          "$_OR_": 22866,
+          "$_XOR_": 30534,
+          "$_MUX_": 32089,
+          "$_SDFF_PP1_": 1
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFF_PP0_": 8,
+            "$_DFF_P_": 20,
+            "$_SDFF_PP1_": 1,
+            "$_SDFFE_PP0P_": 583,
+            "$_DFFE_PP_": 368,
+            "$_NOT_": 4352,
+            "$_AND_": 46930,
+            "$_XOR_": 28670,
+            "$_OR_": 21536,
+            "$_MUX_": 10766
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 11008,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 340,
+            "$_AND_": 2593,
+            "$_OR_": 1330,
+            "$_XOR_": 1864,
+            "$_MUX_": 21323
+          }
+        },
+        "register_cells": 12630,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "44be87d8cf573f0b31830eaa10150997443b6274e533cc4aef89160c2bcc1444",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "new_synthesis_performed": true,
+        "elapsed_seconds": 220.1448525749147,
+        "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 90,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false
+      },
+      "path": "rtl/g4_t2_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 8,
+        "t": 2,
+        "word_width": 40,
+        "int_width": 54,
+        "queue_entries": 16,
+        "style": "pipelined_normal_shared_alarm",
+        "cases": 279,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 24,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 3,
+            "max": 3
+          },
+          "1": {
+            "n": 181,
+            "min": 11,
+            "max": 1253
+          },
+          "2": {
+            "n": 96,
+            "min": 1258,
+            "max": 1313
+          }
+        },
+        "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+        "elapsed_seconds": 2.72975679859519,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 8,
+        "t": 2,
+        "word_width": 40,
+        "style": "pipelined_normal_shared_alarm",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 1.0,
+        "normal_observed_II_cycles": 1.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 12
+          },
+          {
+            "status": 2,
+            "supports_tried": 78
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "PASS_GENERIC",
+        "generic_one_bit_cells": 218764,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 17064,
+          "$_SDFFE_PP0P_": 825,
+          "$_SDFF_PP0_": 8,
+          "$_DFF_P_": 53,
+          "$_NOT_": 6235,
+          "$_AND_": 70423,
+          "$_OR_": 31975,
+          "$_XOR_": 45482,
+          "$_MUX_": 46139
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_DFF_P_": 37,
+            "$_SDFF_PP0_": 4,
+            "$_DFFE_PP_": 552,
+            "$_SDFFE_PP0P_": 763,
+            "$_NOT_": 5775,
+            "$_AND_": 64662,
+            "$_XOR_": 40781,
+            "$_OR_": 29260,
+            "$_MUX_": 14536
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 16512,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 460,
+            "$_AND_": 5761,
+            "$_OR_": 2715,
+            "$_XOR_": 4701,
+            "$_MUX_": 31603
+          }
+        },
+        "register_cells": 18510,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "88aec2de702c8627b26211fbccee83c3d85f1080556130f35ccd17f6052c1ef6",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "new_synthesis_performed": true,
+        "elapsed_seconds": 337.03831254318357,
+        "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 60,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false
+      },
+      "path": "rtl/g8_t2_pipelined",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 4,
+        "t": 2,
+        "word_width": 40,
+        "int_width": 49,
+        "queue_entries": 16,
+        "style": "time_shared",
+        "cases": 187,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 16,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 5,
+            "max": 9
+          },
+          "1": {
+            "n": 89,
+            "min": 12,
+            "max": 604
+          },
+          "2": {
+            "n": 96,
+            "min": 587,
+            "max": 641
+          }
+        },
+        "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+        "elapsed_seconds": 0.6924907118082047,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 4,
+        "t": 2,
+        "word_width": 40,
+        "style": "time_shared",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 5.0,
+        "normal_observed_II_cycles": 4.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 8
+          },
+          {
+            "status": 2,
+            "supports_tried": 36
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "PASS_GENERIC",
+        "generic_one_bit_cells": 146976,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 11376,
+          "$_SDFFE_PP0P_": 645,
+          "$_SDFF_PP0_": 12,
+          "$_DFF_P_": 36,
+          "$_NOT_": 4410,
+          "$_AND_": 47337,
+          "$_OR_": 21740,
+          "$_XOR_": 28775,
+          "$_MUX_": 32084,
+          "$_SDFF_PP1_": 1
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFF_PP0_": 8,
+            "$_DFF_P_": 20,
+            "$_SDFF_PP1_": 1,
+            "$_SDFFE_PP0P_": 583,
+            "$_DFFE_PP_": 368,
+            "$_NOT_": 4352,
+            "$_AND_": 46930,
+            "$_XOR_": 28670,
+            "$_OR_": 21536,
+            "$_MUX_": 10766
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 11008,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 58,
+            "$_AND_": 407,
+            "$_OR_": 204,
+            "$_XOR_": 105,
+            "$_MUX_": 21318
+          }
+        },
+        "register_cells": 12630,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "88a483323bb5c2967f569321a77b389d6e417891097c8ccdf4e45d6d77c58880",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "new_synthesis_performed": true,
+        "elapsed_seconds": 224.27118195965886,
+        "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 30,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false
+      },
+      "path": "rtl/g4_t2_shared",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    },
+    {
+      "validation": {
+        "status": "PASS",
+        "g": 8,
+        "t": 2,
+        "word_width": 40,
+        "int_width": 54,
+        "queue_entries": 16,
+        "style": "time_shared",
+        "cases": 279,
+        "every_correctable_support": true,
+        "arbitrary_received_words": 96,
+        "boundary_cases": 24,
+        "unmaterializable_cases": 1,
+        "DUE_cases": 96,
+        "out_of_radius_reference_semantics": true,
+        "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+        "observed_response_latency_cycles_including_queueing": {
+          "0": {
+            "n": 2,
+            "min": 5,
+            "max": 9
+          },
+          "1": {
+            "n": 181,
+            "min": 12,
+            "max": 1254
+          },
+          "2": {
+            "n": 96,
+            "min": 1262,
+            "max": 1313
+          }
+        },
+        "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+        "elapsed_seconds": 2.7479422837495804,
+        "simulator": "Icarus Verilog version 11.0 (stable) ()"
+      },
+      "calibration": {
+        "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+        "g": 8,
+        "t": 2,
+        "word_width": 40,
+        "style": "time_shared",
+        "normal_clean_requests": 64,
+        "normal_response_latency_first_cycles": 5.0,
+        "normal_observed_II_cycles": 4.0,
+        "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+        "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+        "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+        "core_isolated_calibration_cases": 4,
+        "core_isolated_cases": [
+          {
+            "status": 0,
+            "supports_tried": 0
+          },
+          {
+            "status": 1,
+            "supports_tried": 1
+          },
+          {
+            "status": 1,
+            "supports_tried": 12
+          },
+          {
+            "status": 2,
+            "supports_tried": 78
+          }
+        ],
+        "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+        "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+      },
+      "synthesis": {
+        "status": "PASS_GENERIC",
+        "generic_one_bit_cells": 205896,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 17064,
+          "$_SDFFE_PP0P_": 825,
+          "$_SDFF_PP0_": 8,
+          "$_DFF_P_": 53,
+          "$_NOT_": 5833,
+          "$_AND_": 65069,
+          "$_OR_": 29464,
+          "$_XOR_": 40886,
+          "$_MUX_": 46134
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_DFF_P_": 37,
+            "$_SDFF_PP0_": 4,
+            "$_DFFE_PP_": 552,
+            "$_SDFFE_PP0P_": 763,
+            "$_NOT_": 5775,
+            "$_AND_": 64662,
+            "$_XOR_": 40781,
+            "$_OR_": 29260,
+            "$_MUX_": 14536
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 16512,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 58,
+            "$_AND_": 407,
+            "$_OR_": 204,
+            "$_XOR_": 105,
+            "$_MUX_": 31598
+          }
+        },
+        "register_cells": 18510,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "106a2cd15c2a40a12785bab907375a719e666d3224936949a2ab221c2306174a",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "new_synthesis_performed": true,
+        "elapsed_seconds": 333.791443284601,
+        "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 600,
+        "maximum_seconds": 600,
+        "reserve_remaining_variants_seconds": 0,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793565664.1288788,
+        "single_attempt": true,
+        "automatic_retry": false
+      },
+      "path": "rtl/g8_t2_shared",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false
+    }
+  ],
+  "technology": "GENERIC_UNWEIGHTED_YOSYS_PRIMITIVES",
+  "silicon_area_um2": "UNAVAILABLE_NO_PDK",
+  "slack": "UNAVAILABLE_NO_PDK",
+  "source_producer_area": "PUM source/check mapping is reported separately in timing model; no DRAM-array area available",
+  "queue_control_included": true,
+  "physical_shape": "common WORD_W signed envelope; arbitrary input bound validated",
+  "requested_variants": [
+    {
+      "g": 4,
+      "t": 1,
+      "word_width": 40,
+      "pipelined": false
+    },
+    {
+      "g": 4,
+      "t": 1,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 4,
+      "t": 3,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 8,
+      "t": 1,
+      "word_width": 40,
+      "pipelined": false
+    },
+    {
+      "g": 8,
+      "t": 1,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 8,
+      "t": 3,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 4,
+      "t": 2,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 8,
+      "t": 2,
+      "word_width": 40,
+      "pipelined": true
+    },
+    {
+      "g": 4,
+      "t": 2,
+      "word_width": 40,
+      "pipelined": false
+    },
+    {
+      "g": 8,
+      "t": 2,
+      "word_width": 40,
+      "pipelined": false
+    }
+  ],
+  "completed_variants": 10,
+  "parameter_scaling": "replication must use actual frozen scenario lanes and queue_entries; bare core area is not total system area",
+  "area_rows": [
+    {
+      "profile_key": "0c9d787fd426cf75dc63216c0a0b81625a62aadb1a91a9cc53aad5bc200929e8",
+      "g": 4,
+      "t": 1,
+      "code": "SEC",
+      "scenario_id": "rtl_ring_shared_v1_q16",
+      "style": "time_shared",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 61792,
+      "register_cells": 9580,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_SDFFE_PP0P_": 401,
+          "$_DFFE_PP_": 276,
+          "$_DFF_P_": 5,
+          "$_NOT_": 2197,
+          "$_XOR_": 7705,
+          "$_AND_": 14211,
+          "$_OR_": 6866,
+          "$_MUX_": 4281
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 8256,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 58,
+          "$_AND_": 407,
+          "$_OR_": 204,
+          "$_XOR_": 105,
+          "$_MUX_": 16178
+        }
+      },
+      "synthesis_tool_cap_seconds": 180,
+      "normal_latency_first_cycles": 5.0,
+      "normal_II_cycles": 4.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_shared/netlist.json",
+      "netlist_sha256": "22345d572af0c81bfb4f05489a31dfb9044f6cf5a0d5fa1424bc93a5e32c2112",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "f022e5e2fd215a3077fb9361d553249c8636821c1814766ecb3b2757b38df9a0",
+      "path": "rtl/g4_t1_shared"
+    },
+    {
+      "profile_key": "0c9d787fd426cf75dc63216c0a0b81625a62aadb1a91a9cc53aad5bc200929e8",
+      "g": 4,
+      "t": 1,
+      "code": "SEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 64082,
+      "register_cells": 9580,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_SDFFE_PP0P_": 401,
+          "$_DFFE_PP_": 276,
+          "$_DFF_P_": 5,
+          "$_NOT_": 2197,
+          "$_XOR_": 7705,
+          "$_AND_": 14211,
+          "$_OR_": 6866,
+          "$_MUX_": 4281
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 8256,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 220,
+          "$_AND_": 1316,
+          "$_OR_": 705,
+          "$_XOR_": 820,
+          "$_MUX_": 16181
+        }
+      },
+      "synthesis_tool_cap_seconds": 180,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/netlist.json",
+      "netlist_sha256": "0b5c85912c767f334b9d0eb5f66e23d23d355053dafceda57577b5c5c3a5a83d",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+      "path": "rtl/g4_t1_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 4,
+      "t": 3,
+      "code": "TEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 242656,
+      "register_cells": 15700,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_SDFF_PP0_": 10,
+          "$_DFF_P_": 55,
+          "$_SDFFE_PP0P_": 773,
+          "$_DFFE_PP_": 460,
+          "$_NOT_": 6254,
+          "$_AND_": 79611,
+          "$_OR_": 36261,
+          "$_XOR_": 53067,
+          "$_MUX_": 16253
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 13760,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 420,
+          "$_AND_": 3768,
+          "$_OR_": 1989,
+          "$_XOR_": 2868,
+          "$_MUX_": 26465
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t3_pipelined/netlist.json",
+      "netlist_sha256": "b936f5dbbfb518da75d03c86c56a229a2ba95dcaa0244ee1cdca435fab76f282",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "6a9c98b6251362dfac2b3728486342c3e9be828ea7b4b6baaef273170ccc91a9",
+      "path": "rtl/g4_t3_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 8,
+      "t": 1,
+      "code": "SEC",
+      "scenario_id": "rtl_ring_shared_v1_q16",
+      "style": "time_shared",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 92122,
+      "register_cells": 15440,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_DFFE_PP_": 460,
+          "$_SDFFE_PP0P_": 567,
+          "$_DFF_P_": 6,
+          "$_SDFF_PN1_": 1,
+          "$_SDFF_PN0_": 2,
+          "$_SDFF_PP0_": 2,
+          "$_NOT_": 3007,
+          "$_AND_": 19936,
+          "$_XOR_": 11396,
+          "$_OR_": 9212,
+          "$_MUX_": 5899
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 13760,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 58,
+          "$_AND_": 407,
+          "$_OR_": 204,
+          "$_XOR_": 105,
+          "$_MUX_": 26458
+        }
+      },
+      "synthesis_tool_cap_seconds": 180,
+      "normal_latency_first_cycles": 5.0,
+      "normal_II_cycles": 4.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_shared/netlist.json",
+      "netlist_sha256": "24b052bb8316dce1cd00ed7841387d8552c0a7d5454702724620ea84a38ebbd3",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "e0ede5d4152b7b5ba057225a911684e685f8833e7a527f53c5826f03b229d8ff",
+      "path": "rtl/g8_t1_shared"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 8,
+      "t": 1,
+      "code": "SEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 96962,
+      "register_cells": 15440,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_DFFE_PP_": 460,
+          "$_SDFFE_PP0P_": 567,
+          "$_DFF_P_": 6,
+          "$_SDFF_PN1_": 1,
+          "$_SDFF_PN0_": 2,
+          "$_SDFF_PP0_": 2,
+          "$_NOT_": 3007,
+          "$_AND_": 19936,
+          "$_XOR_": 11396,
+          "$_OR_": 9212,
+          "$_MUX_": 5899
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 13760,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 300,
+          "$_AND_": 2344,
+          "$_OR_": 1152,
+          "$_XOR_": 1815,
+          "$_MUX_": 26461
+        }
+      },
+      "synthesis_tool_cap_seconds": 180,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t1_pipelined/netlist.json",
+      "netlist_sha256": "55b350031e14edff193b74c7b0cd17c2fa480f55f7ef85887d46cae809e5663e",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064",
+      "path": "rtl/g8_t1_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 8,
+      "t": 3,
+      "code": "TEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+      "reason": null,
+      "generic_one_bit_cells": 358513,
+      "register_cells": 21627,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_DFF_P_": 101,
+          "$_SDFF_PP0_": 1,
+          "$_DFFE_PP_": 644,
+          "$_SDFFE_PP0P_": 975,
+          "$_NOT_": 8585,
+          "$_XOR_": 78664,
+          "$_AND_": 115923,
+          "$_OR_": 51913,
+          "$_MUX_": 24104
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 19264,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 580,
+          "$_AND_": 8735,
+          "$_OR_": 4222,
+          "$_XOR_": 7415,
+          "$_MUX_": 36745
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": false,
+      "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+      "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g8_t3_pipelined/netlist.json",
+      "netlist_sha256": "bbff90e3da0f10621d7691a06d287787e15793d528ce1d8810dbb415cb11eb4c",
+      "historical_tool_binary_sha256": "UNRECORDED",
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "ca61af3b10e4e62e676459793c3c9e821a3a02f0b0ee0f029ae84af6e3753e0d",
+      "path": "rtl/g8_t3_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 4,
+      "t": 2,
+      "code": "DEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "PASS_GENERIC",
+      "reason": null,
+      "generic_one_bit_cells": 152334,
+      "register_cells": 12630,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_SDFF_PP0_": 8,
+          "$_DFF_P_": 20,
+          "$_SDFF_PP1_": 1,
+          "$_SDFFE_PP0P_": 583,
+          "$_DFFE_PP_": 368,
+          "$_NOT_": 4352,
+          "$_AND_": 46930,
+          "$_XOR_": 28670,
+          "$_OR_": 21536,
+          "$_MUX_": 10766
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 11008,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 340,
+          "$_AND_": 2593,
+          "$_OR_": 1330,
+          "$_XOR_": 1864,
+          "$_MUX_": 21323
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": true,
+      "reuse_basis": null,
+      "netlist_reference": null,
+      "netlist_sha256": "44be87d8cf573f0b31830eaa10150997443b6274e533cc4aef89160c2bcc1444",
+      "historical_tool_binary_sha256": null,
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+      "path": "rtl/g4_t2_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 8,
+      "t": 2,
+      "code": "DEC",
+      "scenario_id": "rtl_ring_pipelined_v1_q16",
+      "style": "pipelined_normal_shared_alarm",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "PASS_GENERIC",
+      "reason": null,
+      "generic_one_bit_cells": 218764,
+      "register_cells": 18510,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_DFF_P_": 37,
+          "$_SDFF_PP0_": 4,
+          "$_DFFE_PP_": 552,
+          "$_SDFFE_PP0P_": 763,
+          "$_NOT_": 5775,
+          "$_AND_": 64662,
+          "$_XOR_": 40781,
+          "$_OR_": 29260,
+          "$_MUX_": 14536
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 16512,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 460,
+          "$_AND_": 5761,
+          "$_OR_": 2715,
+          "$_XOR_": 4701,
+          "$_MUX_": 31603
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 1.0,
+      "normal_II_cycles": 1.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": true,
+      "reuse_basis": null,
+      "netlist_reference": null,
+      "netlist_sha256": "88aec2de702c8627b26211fbccee83c3d85f1080556130f35ccd17f6052c1ef6",
+      "historical_tool_binary_sha256": null,
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+      "path": "rtl/g8_t2_pipelined"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 4,
+      "t": 2,
+      "code": "DEC",
+      "scenario_id": "rtl_ring_shared_v1_q16",
+      "style": "time_shared",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "PASS_GENERIC",
+      "reason": null,
+      "generic_one_bit_cells": 146976,
+      "register_cells": 12630,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_SDFF_PP0_": 8,
+          "$_DFF_P_": 20,
+          "$_SDFF_PP1_": 1,
+          "$_SDFFE_PP0P_": 583,
+          "$_DFFE_PP_": 368,
+          "$_NOT_": 4352,
+          "$_AND_": 46930,
+          "$_XOR_": 28670,
+          "$_OR_": 21536,
+          "$_MUX_": 10766
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 11008,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 58,
+          "$_AND_": 407,
+          "$_OR_": 204,
+          "$_XOR_": 105,
+          "$_MUX_": 21318
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 5.0,
+      "normal_II_cycles": 4.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": true,
+      "reuse_basis": null,
+      "netlist_reference": null,
+      "netlist_sha256": "88a483323bb5c2967f569321a77b389d6e417891097c8ccdf4e45d6d77c58880",
+      "historical_tool_binary_sha256": null,
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+      "path": "rtl/g4_t2_shared"
+    },
+    {
+      "profile_key": "REFERENCE_ONLY",
+      "g": 8,
+      "t": 2,
+      "code": "DEC",
+      "scenario_id": "rtl_ring_shared_v1_q16",
+      "style": "time_shared",
+      "transport_word_width": 40,
+      "logical_width_policy": "per-request/per-role metadata; actual physical node fit",
+      "queue_entries": 16,
+      "instances": 1,
+      "status": "PASS_GENERIC",
+      "reason": null,
+      "generic_one_bit_cells": 205896,
+      "register_cells": 18510,
+      "component_cell_histograms": {
+        "exact_decoder": {
+          "$_DFF_P_": 37,
+          "$_SDFF_PP0_": 4,
+          "$_DFFE_PP_": 552,
+          "$_SDFFE_PP0P_": 763,
+          "$_NOT_": 5775,
+          "$_AND_": 64662,
+          "$_XOR_": 40781,
+          "$_OR_": 29260,
+          "$_MUX_": 14536
+        },
+        "service_top": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 16512,
+          "$_SDFFE_PP0P_": 62,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 16,
+          "$_NOT_": 58,
+          "$_AND_": 407,
+          "$_OR_": 204,
+          "$_XOR_": 105,
+          "$_MUX_": 31598
+        }
+      },
+      "synthesis_tool_cap_seconds": 600,
+      "normal_latency_first_cycles": 5.0,
+      "normal_II_cycles": 4.0,
+      "alarm_latency_rule": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+      "alarm_II_rule": "supports_tried+4 (nonpreemptive shared core)",
+      "service_calibration_status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+      "area_match_status": "MATCHED_RTL_RING_STYLE_AND_CAPACITY;EXTERNAL_PUM_INTERFACES_MODEL",
+      "joint_latency_area_certificate": false,
+      "matched_digital_service_only": true,
+      "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+      "technology_corner": "GENERIC_NO_PDK",
+      "cell_area_um2": "UNAVAILABLE",
+      "slack_ns": "UNAVAILABLE",
+      "achieved_clock_MHz": "UNAVAILABLE",
+      "external_PUM_capture_writeback_interface_area": "UNAVAILABLE",
+      "new_synthesis_performed": true,
+      "reuse_basis": null,
+      "netlist_reference": null,
+      "netlist_sha256": "106a2cd15c2a40a12785bab907375a719e666d3224936949a2ab221c2306174a",
+      "historical_tool_binary_sha256": null,
+      "current_tool": {
+        "status": "AVAILABLE",
+        "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+        "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+        "WASM_sha256": {
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+        },
+        "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-V"
+        ],
+        "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+      },
+      "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+      "path": "rtl/g8_t2_shared"
+    }
+  ]
+}

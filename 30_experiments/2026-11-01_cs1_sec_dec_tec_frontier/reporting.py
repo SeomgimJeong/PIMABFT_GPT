@@ -69,6 +69,10 @@ def final_tables(root):
     row['latency_reference']=str(latency_path.relative_to(root));row['area_reference']=str(area_path.relative_to(root))
     row['latency_quality_n_match']=bool(lv and int(float(lv.get('n') or 0))==int(r['n']))
     row['latency_scope']=lv.get('scope','CONFIRMATION_ACTUAL_N' if lv else 'UNAVAILABLE')
+    from codes import describe
+    row['producer_max_root_bits']=max(describe(pp['g'],pp['t'])['root_role_bits'])
+    row['profile_RTL_calibration_scope']=('NO_PROTECTED_SERVICE_M0_BASELINE' if r['policy']=='M0' else 'M1_DIAGNOSTIC_BYPASS_NOT_IMPLEMENTED_RTL_MODE' if r['policy']=='M1' else 'MEASURED_G4_G8_DIGITAL_SERVICE_ONLY' if av and av.get('status') in ('PASS_GENERIC','REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH') else 'REFERENCE_RING_RULE_MODEL_ONLY_NO_PROFILE_RTL_VALIDATION')
+    row['profile_RTL_scope_note']='Common ring-rule calibration is not a proof for an unsynthesized g/role-width profile; native timing/PDK/achieved frequency remain unavailable'
     if lv and r['policy']=='P0':
      peers={v['policy']:v for v in latency if v.get('profile_key')==key and v.get('scenario_id')==lv.get('scenario_id') and v.get('stage')==r['stage'] and v.get('job_id')==r['job_id'] and str(v.get('barrier','')).lower() in ('false','0','','group_subtree') and int(float(v.get('n') or 0))==int(float(lv.get('n') or 0))}
      for label in ('M0','M1'):

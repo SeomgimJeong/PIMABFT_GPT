@@ -2,7 +2,7 @@
 
 ## 2026-11-01 최신 사용자 지시 — CS-1 단일 p, DEC 및 g/L 확장
 
-**최신 실행 상태: RUNNING.** 사용자 실행·push 요청에 따라 EXP-20261101-01 단일6h launch가2026-11-01 23:51:04KST 시작됐다(최대16개 단일 스레드 worker, source `b5868c0`). Run: `30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900`; 원래 deadline2026-11-02 05:51:04KST. source/config/seed/실행계획은 동결했다. 다른 연구는 후속 제안으로 분리하고 이 실행을 수정·재개하지 않는다. 완료 신호/EOF로 종료를 받고 반복 수동 진행 조회를 하지 않는다. 아래의 기존 미실행 인계 상태는 역사적 등록이다.
+**최신 실행 상태: PARTIAL_WITH_PRESERVED_RESULTS, 독립 감사 PASS.** EXP-20261101-01 단일batch의5869회/17607출력과fresh2000×2(SECg4/L1,DECg64/L1)가완료됐다. SEC의99%목표는1/2%배제·3%미해결,DEC는1/2/3%모두배제다. TECg8/L8은ref128/128allcuts지만heldout미배정이며99%인증이아니다. DEC64MODEL8000records,새DEC g4/g8회로4종실합성+기존SEC/TEC6종해시검증재사용. DEC64root51bit에맞는RTL/area는없고generic40bit면적을전이하지않았다. 원래TIME_CAP을보존한동일frozen검증/같은3deep표본사후감사PASS(05:17KST/1014.78s),8150입력/95source불변. 원래6hdeadline이내,newMC/restart/extension0. [분석](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/RUN_ANALYSIS_KO.md) · [요약](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/EXPERIMENT_SUMMARY.json) · [TEC8/L8 fixed2000·작은DEC128 후속제안, 미실행](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/NEXT_EXPERIMENTS_PROPOSED.md). 아래기존인계는역사적등록이다.
 
 **신규 주 실험은 p=1.7e-6만 사용한다.** PuDGhost Fig21 CS-1 graph-IID proxy이며 물리 MIMDRAM p가 아니다. 기존 두-p 실험 결과는 역사적 증거로 유지한다. 이 절이 아래의 이전 두-p 신규 배정 요청보다 우선한다.
 

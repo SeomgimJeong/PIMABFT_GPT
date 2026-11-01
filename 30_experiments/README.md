@@ -21,11 +21,11 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
-- **2026-11-01 최신 요청:** [CS-1 단일 p의 SEC/DEC/TEC g,L 확장](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). p1.7e-6, g2..64/L1..4096,234개 후보/93개 coarse 요청. 계획·구조 검증만 완료, 새 MC0회, DEC 통합/서버 실행 전. 이전 run은 보존한다.
+- **2026-11-01 최신 요청:** [CS-1 단일 p의 SEC/DEC/TEC g,L 확장](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). p1.7e-6, g2..64/L1..4096,234개 후보/93개 coarse 요청. **PARTIAL, 독립 감사 PASS:**5869회/17607출력,SEC4/L1·DEC64/L1 fresh2000씩완료;99%지원점0,SEC3%미해결,TEC확인미배정. DEC64MODEL8000records와신규DEC4종합성/기존6종검증재사용. 실제결과/후속제안은위README,이전run보존.
 
-- [2026-10-31 fully-PUM tree latency, repair frequency and corrector area](2026-10-31_pum_tree_latency_area/README.md) — EXP31-03 PROPOSED/HANDOFF_READY, not executed. Dedicated hierarchical SEC/TEC quality confirmation, canonical no-check baseline, finite-service latency replay and common-constraint RTL area task; analytical preflight passed only.
+- [2026-10-31 fully-PUM tree latency, repair frequency and corrector area](2026-10-31_pum_tree_latency_area/README.md) — EXP31-03 PARTIAL with saved-evidence auditPASS:1325attempts,5300MODELrecords,6genericRTLvariants; heldout NOT_STARTED andStage0 3/16. See its linked actual results; predecessor sources/runs unchanged.
 
-- [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution RUNNING per its actual manifest; native timing and RTL area remain OPEN.
+- [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution DONE_BOUNDED with13503attempts andindependent auditPASS; native timing andphysicalarea remain OPEN.
 
 - [2026-10-30 independent ChatGPT TEC Monte Carlo replication](2026-10-30_chatgpt_tec_replication/README.md) — EXP30-04 DONE:49 profiles/8,960 complete attempts, fresh512-attempt256² and64-attempt1024² panels; actual MAJ producer/exact TEC/raw DUE passthrough, full integer-output audit plus98 independent NumPy gold checks. Records 1/2/3% probabilities and confidence separately from the concurrently completed EXP30-03 campaign; full raw vectors are preserved through the linked archive.
 

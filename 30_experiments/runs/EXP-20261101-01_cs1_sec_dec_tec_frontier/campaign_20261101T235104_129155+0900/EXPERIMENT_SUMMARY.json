@@ -1,0 +1,214 @@
+{
+  "status": "PARTIAL_WITH_PRESERVED_RESULTS",
+  "experiment_id": "EXP-20261101-01",
+  "source_commit": "b5868c0ce1bf67930bf1d90fbade46d63c0ec279",
+  "source_files_unchanged": 95,
+  "physical_attempts": 5869,
+  "paired_outputs": 17607,
+  "stage_attempts": {
+    "benchmark": 93,
+    "pilot": 880,
+    "refinement": 896,
+    "confirmation": 4000
+  },
+  "fresh_confirmation_producers": 2,
+  "fresh_TEC_confirmation": 0,
+  "quality_supported_points": 0,
+  "quality_scope": "pointwise exact95%Clopper-Pearson per frozen cell/epsilon; no pooled stages/policies/codes and no global optimality",
+  "heldout": [
+    {
+      "code": "SEC",
+      "variant": "sec_signed_slopes_v1",
+      "matrix_sha256": "457e9edf2439d423a40c8ada5c495cc4aa877c3b7a4770348e42f55cf3a181f7",
+      "g": 4,
+      "L": 1,
+      "p": 1.7e-06,
+      "n": 2000,
+      "exact": 0,
+      "E2_median": 0.0007683913415574637,
+      "E2_P99": 0.04640861008307113,
+      "quality": {
+        "1": {
+          "successes": 1939,
+          "n": 2000,
+          "lower_one_sided_95": 0.9623901026607641,
+          "upper_one_sided_95": 0.9755575527450551,
+          "evidence": "EXCLUDED_POINTWISE"
+        },
+        "2": {
+          "successes": 1962,
+          "n": 2000,
+          "lower_one_sided_95": 0.9751694752708308,
+          "upper_one_sided_95": 0.9857394678908359,
+          "evidence": "EXCLUDED_POINTWISE"
+        },
+        "3": {
+          "successes": 1976,
+          "n": 2000,
+          "lower_one_sided_95": 0.983164992779196,
+          "upper_one_sided_95": 0.9917120789603595,
+          "evidence": "UNRESOLVED_POINTWISE"
+        }
+      }
+    },
+    {
+      "code": "DEC",
+      "variant": "dec_positive_moments4_v1",
+      "matrix_sha256": "9563e73e1fba59a621e1ba1f02ec04c531cfae78869066a746c0b5e831e14187",
+      "g": 64,
+      "L": 1,
+      "p": 1.7e-06,
+      "n": 2000,
+      "exact": 574,
+      "E2_median": 5.136253978416572e-05,
+      "E2_P99": 0.09423513622111883,
+      "quality": {
+        "1": {
+          "successes": 1957,
+          "n": 2000,
+          "lower_one_sided_95": 0.9723620480736402,
+          "upper_one_sided_95": 0.9835562218994616,
+          "evidence": "EXCLUDED_POINTWISE"
+        },
+        "2": {
+          "successes": 1963,
+          "n": 2000,
+          "lower_one_sided_95": 0.9757334696228023,
+          "upper_one_sided_95": 0.9861735161391525,
+          "evidence": "EXCLUDED_POINTWISE"
+        },
+        "3": {
+          "successes": 1969,
+          "n": 2000,
+          "lower_one_sided_95": 0.9791379671774703,
+          "upper_one_sided_95": 0.9887564325969918,
+          "evidence": "EXCLUDED_POINTWISE"
+        }
+      }
+    }
+  ],
+  "refinement": [
+    {
+      "code": "SEC",
+      "g": 4,
+      "L": 2,
+      "n": 128,
+      "exact": 0,
+      "successes": {
+        "1": 123,
+        "2": 125,
+        "3": 126
+      }
+    },
+    {
+      "code": "DEC",
+      "g": 64,
+      "L": 1,
+      "n": 128,
+      "exact": 37,
+      "successes": {
+        "1": 127,
+        "2": 127,
+        "3": 127
+      }
+    },
+    {
+      "code": "TEC",
+      "g": 8,
+      "L": 16,
+      "n": 128,
+      "exact": 54,
+      "successes": {
+        "1": 127,
+        "2": 128,
+        "3": 128
+      }
+    },
+    {
+      "code": "TEC",
+      "g": 8,
+      "L": 32,
+      "n": 128,
+      "exact": 0,
+      "successes": {
+        "1": 121,
+        "2": 126,
+        "3": 127
+      }
+    },
+    {
+      "code": "SEC",
+      "g": 4,
+      "L": 1,
+      "n": 128,
+      "exact": 0,
+      "successes": {
+        "1": 125,
+        "2": 127,
+        "3": 127
+      }
+    },
+    {
+      "code": "DEC",
+      "g": 64,
+      "L": 2,
+      "n": 128,
+      "exact": 0,
+      "successes": {
+        "1": 119,
+        "2": 120,
+        "3": 120
+      }
+    },
+    {
+      "code": "TEC",
+      "g": 8,
+      "L": 8,
+      "n": 128,
+      "exact": 111,
+      "successes": {
+        "1": 128,
+        "2": 128,
+        "3": 128
+      }
+    }
+  ],
+  "coverage": {
+    "NOT_ADMITTED_BUDGET": 102,
+    "MEASURED_DISCOVERY": 53,
+    "MEASURED_HELDOUT": 2,
+    "BENCHMARK_ONLY": 38,
+    "UNAVAILABLE_DECODER": 39
+  },
+  "independent_audit_status": "PASS",
+  "original_audit": "TIME_CAP1380s during3predeclareddeep samples; originalnegativepreserved",
+  "latency": {
+    "status": "DONE_MODEL",
+    "source_attempts": 2000,
+    "records": 8000,
+    "profile": "DECg64/L1",
+    "calibration_scope": "REFERENCE_RING_RULE_MODEL_NOT_G64_51BIT_RTL_VALIDATED",
+    "primary_P0_mean_ms": 105.996124272,
+    "M0_mean_ms": 77.098038,
+    "M1_mean_ms": 105.9441,
+    "source_prefix_ms": 16.777216,
+    "P0_minus_M1_net_microseconds": 52.024272,
+    "model_clock_MHz": 500
+  },
+  "area": {
+    "status": "DONE_GENERIC",
+    "new_DEC_synthesis_variants": 4,
+    "reused_SEC_TEC_variants": 6,
+    "DECg64_area": "UNAVAILABLE_ROOT51_EXCEEDS_REFERENCE40; no extrapolation",
+    "area_unit": "UNWEIGHTED_YOSYS_GENERIC_ONE_BIT_PRIMITIVES",
+    "native_MIMDRAM_timing": "UNAVAILABLE",
+    "PDK_area_and_achieved_MHz": "UNAVAILABLE"
+  },
+  "independent_audit_receipt": "postrun_audit_receipt.json",
+  "audit_event_records": 590641264,
+  "audit_input_files_unchanged": 8150,
+  "audit_coordinate_vectors": 144746,
+  "audit_fixed_deep_samples": 3,
+  "audit_new_MC_samples": 0,
+  "source_files_unchanged_during_launch": 95
+}

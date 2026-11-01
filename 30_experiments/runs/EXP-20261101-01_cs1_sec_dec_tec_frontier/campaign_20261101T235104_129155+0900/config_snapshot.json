@@ -1,0 +1,249 @@
+{
+  "architecture": {
+    "checkpoint": "first check after L completed scalar products; every upper merge and root also checked",
+    "checksum": "integer R=KW before runtime; independent DATA/CHECK computations over matching intervals",
+    "graph_version": "canonical_full_tree_v1",
+    "inputs": "fresh joint uniform signed INT8 W/x in [-128,127]",
+    "primary": "wx_pud_hierarchical_checked_tree",
+    "products": "complete signed integer products inside PUM",
+    "reduction": "balanced tree, growing role-specific widths, all reduction inside PUM",
+    "schedule": "balanced_tree_growing_level_width",
+    "shape": [
+      4096,
+      4096
+    ],
+    "verification_granularity": "complete integer partial sums; no bitplane verification"
+  },
+  "dec": {
+    "checks": 4,
+    "correctable_integer_symbols": 2,
+    "gates": [
+      "H=[K|-I4] any <=4 columns independent",
+      "all one/two-symbol DATA/CHECK/mixed supports correct",
+      "exact independent Fraction reference",
+      "checked runtime intermediate bounds",
+      "physical full-tuple commit",
+      "stateful hierarchy and canonical M0 invariance",
+      "event/audit/timing/RTL t2 capability"
+    ],
+    "integration_status": "PENDING_PRODUCER_DECODER_PRECISION_AND_INDEPENDENT_AUDIT",
+    "large_code": "dec_positive_moments4_v1",
+    "large_g": [
+      16,
+      32,
+      64
+    ],
+    "small_code": "dec_compact_prefix4_v1",
+    "small_g": [
+      2,
+      4,
+      8
+    ],
+    "user_VSC_work": "Pull/reconcile any later DEC commit before implementation; retain its matrix hash as a distinct variant if different"
+  },
+  "experiment_id": "EXP-20261101-01",
+  "fault_profiles": [
+    {
+      "id": "gemv_cs1_graph_iid_proxy",
+      "p": 1.7e-06
+    }
+  ],
+  "fault_provenance": "PuDGhost Fig21 CS-1 approximate geometric-mean MAJ3 BER transferred to homogeneous IID bit-output flips; not a calibrated MIMDRAM physical channel",
+  "objective": {
+    "E2": "norm(output-gold,2)/norm(gold,2)",
+    "certification": "lower bound >=0.99 on fresh fixed-n confirmation; 16/16 or 128/128 is not certification",
+    "epsilon_percent": [
+      1,
+      2,
+      3
+    ],
+    "g_L_role": "explore larger values as cost-reduction candidates; no lexicographic max(g,L) claim",
+    "interval": "one-sided 95% exact Clopper-Pearson per frozen cell and epsilon",
+    "selection_objectives": [
+      "added end-to-end GEMV latency",
+      "actual correction invocations",
+      "normal+alarm+queue+readiness+control circuit area"
+    ],
+    "success_probability": 0.99
+  },
+  "other_p_policy": "Historical p2.6e-6/p1e-6/p9.2e-5 evidence remains immutable; no new other-p sampling in this task",
+  "policy": {
+    "clipping": false,
+    "commit": "atomic full-tuple corrected DATA+CHECK feedback; parent consumes committed children",
+    "due": "retain entire original raw DATA+CHECK tuple and continue",
+    "faulty": [
+      "all active DATA MAJ3 outputs",
+      "all active CHECK MAJ3 outputs"
+    ],
+    "gold_substitution": false,
+    "healthy": [
+      "MOV",
+      "COPY",
+      "NOT",
+      "input storage W/x",
+      "control",
+      "capture",
+      "external verifier/corrector",
+      "feedback transport"
+    ],
+    "paired_policies": [
+      "M0",
+      "M1",
+      "P0"
+    ],
+    "retry": false,
+    "threshold": 0
+  },
+  "reporting": {
+    "area": [
+      "same g/word widths/queues/resources across SEC/DEC/TEC",
+      "shared alarm solver and pipeline variants",
+      "generic cells separately from physical area",
+      "achieved frequency only if timed"
+    ],
+    "decoder": [
+      "verification calls",
+      "nonzero syndromes",
+      "CORRECTED actions",
+      "true subtree restorations",
+      "miscorrections",
+      "DUE",
+      "valid wrong PASS",
+      "feedback tuple/field counts",
+      "per-level inherited/new residuals"
+    ],
+    "latency": [
+      "M0",
+      "M1 diagnostic bypass",
+      "P0",
+      "P0-M0",
+      "P0-M1 net critical-path increment",
+      "queue/backpressure",
+      "source prefix separately",
+      "fixed-W reusable R amortization sensitivity"
+    ],
+    "missing": "UNAVAILABLE rather than invented native timing/PDK area or physical CS calibration",
+    "quality": [
+      "n",
+      "pass counts/rates at1/2/3%",
+      "one-sided95% lower/upper",
+      "E2 median/P90/P95/P99/max",
+      "exact output count",
+      "reference norm"
+    ]
+  },
+  "resources": {
+    "aggregate_RAM_bytes": 17179869184,
+    "allocation": "benchmark and freeze time/RAM/disk admission before each stage; preserve NOT_ADMITTED_BUDGET and PARTIAL; no cap extension",
+    "automatic_launch": false,
+    "automatic_resume": false,
+    "manual_server_launch_only": true,
+    "max_output_GiB": 20,
+    "max_single_thread_workers": 16,
+    "maximum_workers": 16,
+    "priority": "quality samples and compact saved vectors first; bounded streaming timing later; no expanded event dictionaries",
+    "publication_reserve_seconds": 3000,
+    "raw_output_cap_bytes": 21474836480,
+    "reserve_logical_cpus": 2,
+    "wall_seconds": 21600,
+    "wall_seconds_per_explicit_launch": 21600
+  },
+  "search": {
+    "L_candidates": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "all_cells_must_have_status": true,
+    "codes": {
+      "DEC": 2,
+      "SEC": 1,
+      "TEC": 3
+    },
+    "confirmation_n": 2000,
+    "confirmation_stopping": "fixed n; no outcome-dependent optional stopping",
+    "g1": "excluded",
+    "g2_role": "small-group reference",
+    "g_candidates": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "independent_namespaces_per_stage": true,
+    "initial_coarse": {
+      "extra_pairs": [
+        [
+          2,
+          2
+        ],
+        [
+          8,
+          512
+        ],
+        [
+          8,
+          4096
+        ]
+      ],
+      "large_g": [
+        16,
+        32,
+        64
+      ],
+      "large_g_L": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "small_g": [
+        4,
+        8
+      ],
+      "small_g_L": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    },
+    "larger_TEC": "g16/32/64 UNAVAILABLE_DECODER until separately qualified; no silent moment-code fallback",
+    "max_confirmation_producers": 9,
+    "max_pilot_producers": 96,
+    "max_refinement_producers": 18,
+    "monotonicity_assumed": false,
+    "pilot_n": 16,
+    "pool_exploration_with_confirmation": false,
+    "primary_practical_g_min": 4,
+    "refinement_n": 128,
+    "retained_reference": [
+      4,
+      2
+    ],
+    "seed_law": "SHA256(canonicalJSON([namespace,global_trial_id,field])) first8bytes big-endian uint64; fields W,x,data,check",
+    "seed_namespace": "EXP-20261101-01/<unique-run-id>/<stage>/v1",
+    "selection": "round-robin SEC/DEC/TEC; reserve g4/L2 and g8/L1,L2 anchors; then measured frontier and one-axis neighbors"
+  },
+  "source_base_commit": "1fb587bdddab172acb02e62150475838c30a5400",
+  "source_predecessor": "30_experiments/2026-10-31_pum_tree_latency_area",
+  "status": "USER_REQUESTED_HANDOFF_IMPLEMENTATION_GATES_PENDING_NOT_LAUNCHED"
+}

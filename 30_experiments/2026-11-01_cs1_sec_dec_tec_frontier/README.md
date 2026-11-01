@@ -1,23 +1,40 @@
 # CS-1 기준 SEC·DEC·TEC의 완전 PuD GEMV 설정 탐색
 
-**EXP-20261101-01 — RUNNING. 2026-11-01 23:51:04KST 공식 단일6h launch 시작.**
+**EXP-20261101-01 — PARTIAL_WITH_PRESERVED_RESULTS; 사후 독립 감사 PASS (2026-11-02).**
 
-새 독립 패키지에 실제 DEC producer/decoder, 재현 가능한 `run.sh`, bounded-memory
-MODEL/RTL·독립 감사 경로를 구성했다. DEC 전체parent/tail 정밀도와 작은 입력·실제
-정정기 제어와 병렬 결과 수집 검증이 통과했다. 공식 대형4K gate부터 순서대로 실행 중이다. 아래의 계획/미통합 표기는 인계 시점의 역사적 상태이며 실제 상태는 이 절과
-각 run의 manifest/검증 receipt를 따른다. 이전 소스·run·frozen seed는 보존한다.
+단일 batch의 배정된 모든 stage가DONE:5869회/17607개 출력,
+benchmark93 +pilot55×16 +refinement7×128 +fresh heldout2×2000.
+SECg4/L1의1/2%와 DECg64/L1의1/2/3%는99%목표가 pointwise 배제됐고,
+SEC3%는미해결이다. 지원점은0개이며 TECg8/L8의fresh2000은예산미배정이다.
+TEC8/L8의refinement128/128은99%인증이아니다.
 
-실행 경로: `30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900`. 구현 source commit: `b5868c0`.
-최대16개 단일 스레드 worker, 원래 deadline2026-11-02 05:51:04KST.
-이 패키지의 source/config와 실행계획은 동결했다. 후속 제안은 별도로 작성하고
-이 실행을 수정·재개하지 않는다. 완료/EOF 신호로 정리하며 반복 수동 조회는 하지 않는다.
+원래감사 TIME_CAP은보존했다. 같은frozen함수/같은3사전지정deep표본을
+겹쳐실행한raw-only감사는05:17KST/1014.78초에PASS했다.
+8150입력파일/95source불변,590641264event/144746innovation벡터를검증했다.
+새MC·자동재시작·원래6hdeadline연장은없다.
 
-수동 새 batch: `./run.sh full --workers 16`. 기본8/최대16개의 단일 스레드 worker,
-CPU2개 reserve, 단일6h/RAM16GiB/output20GiB/후처리 reserve3000s를 적용한다.
-`./run.sh quality --workers 16`은 sampling+감사만 실행하는 별도 수동 batch다.
-`./run.sh selftest`는 빠른 계획 제어, `./run.sh validate`는 별도 새 검증-only batch다.
-품질을 원자적으로 저장하고 audit/RTL/허용된 whole-producer MODEL replay를 분리한다.
-후처리 실패를 숨기지 않으며 자동재시작·자동추가실행은 없다.
+- [한국어 분석](../runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/RUN_ANALYSIS_KO.md)
+- [기계 요약](../runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/EXPERIMENT_SUMMARY.json)
+- [품질·MODEL·면적 결합](../runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/candidate_selection.csv)
+- [독립 감사](../runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/postrun_audit_receipt.json)
+- [후속 제안, 미실행](../runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/NEXT_EXPERIMENTS_PROPOSED.md)
+
+DEC64/L1 heldout만8000개MODEL timingrecord가완료됐다. 신규DEC g4/g8
+shared/pipeline4종은실합성, 기존SEC/TEC6종은exact source/netlist/recipe/
+tool-version검증재사용이다. DEC64는51bit root로40bit referenceRTL에미지원이며
+그에맞는면적은없다. Generic cell/parameterizedMODEL이며native MIMDRAM,
+PDKµm²/slack/달성MHz결과가아니다.
+
+실행source commit `b5868c0`, 시작2026-11-01 23:51:04KST,
+원래deadline2026-11-02 05:51:04KST. 완료/EOF신호로정리했고반복수동조회는하지않았다.
+수동새batch는 `./run.sh full --workers 16` 또는sampling+감사전용
+`./run.sh quality --workers 16`. 기본8/최대16개단일스레드worker,CPU2개reserve,
+6h/RAM16GiB/raw20GiB/reserve3000s이며fresh run디렉터리를쓴다.
+`./run.sh selftest`는작은계획제어, `./run.sh report --run ABSOLUTE_RUN_PATH`는
+품질CSV/그림만재생성하며resampling은없다. 닫힌원본대신새출력디렉터리를권한다.
+
+아래config/planning의미통합표기는인계시점등록이며실제qualification/status는
+build/검증receipt와위실제결과를따른다. 과거source/run/frozen seed는보존한다.
 
 2026-11-01 사용자 결정에 따라 앞으로 주 실험의 MAJ3 오류 확률은 **p=1.7×10^-6 하나**로 고정한다. PuDGhost Fig.21 CS-1의 그래프 기하평균 BER을 참고한 IID 출력 비트 오류 모델이다. 실제 MIMDRAM의 측정/보장 오류율로 표현하지 않는다. 기존 CS-2/다른 p의 결과와 완료된 실험 파일은 보존한다.
 
