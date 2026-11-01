@@ -1,5 +1,15 @@
 # Experiment Queue
 
+## EXP-20261101-01 — CS-1 SEC/DEC/TEC 완전 PuD g/L 확장
+
+**USER_REQUESTED_HANDOFF_IMPLEMENTATION_GATES_PENDING_NOT_LAUNCHED.** 2026-11-01 사용자 요청: 앞으로 CS-1 p1.7e-6 고정, VSC DEC 작업과 추가 g,L 탐색을 반영한다. [README](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [사전검사](2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json).
+
+4K² signed INT8 complete-product/full-PUM balanced tree, T0/no retry/whole raw DUE; SEC/DEC/TEC와 g2/4/8/16/32/64, L1..4096의2의 거듭제곱.234셀 중 SEC/작은TEC 재검증117, DEC 구현 gate78, 큰TEC 미지원39.93개 coarse 요청, n16→독립n128→독립fixedn2000. 실행 전 code/precision/stateful feedback/independent audit를 통과해야 하며 모든 셀의 실제 측정/미실행 상태를 보고한다. DEC 구조 사전검사는 MC 또는 통합 decoder 검증을 대신하지 않는다.
+
+최적화는 추가 지연·실제 정정/피드백 횟수·회로 크기, 판정은1/2/3% 상대L2의99% 확률(셀별 단측95% CP 하한). Canonical M0 invariance와 M1/P0 별도 상태 경로를 보존한다. 같은 W/x·중복 baseline을 독립 표본으로 합치지 않는다.
+
+서버 수동 실행1회 최대6h/worker16/RAM16GiB/raw20GiB, stage별 실제 benchmark 기반 admission. bounded streaming timing, 품질 결과 선저장; 제한에서 PARTIAL 보존. 이번 반영으로 새 MC/서버 프로세스/자동 재개/scheduler를 시작하지 않았다. 아래 EXP31-03 및 이전 두-p 계획/결과는 역사적 상태로 보존하며 신규 주 실험은 이 항목이 우선한다.
+
 ## EXP-20261031-03 — fully-PUM tree quality, latency, repair frequency and corrector area
 
 **Current status: PARTIAL_WITH_PRESERVED_RESULTS (2026-11-01); saved-evidence audit PASS.** One original6h launch is finished. Completed1,325 discovery attempts/3,975 outputs; heldout n2000 NOT_STARTED after timing-screen MemoryError; Stage0 original IDs3/16. Within the unchanged deadline, raw-only postprocessing completed5,300 MODEL records and6/6 actual generic RTL variants, all independently verified. No new MC/restart/budget extension. [Results](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/RUN_ANALYSIS_KO.md), [summary](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/EXPERIMENT_SUMMARY.json), [PROPOSED_NOT_LAUNCHED continuation](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/CONTINUATION_PROPOSAL.md). Earlier proposal wording below is historical; no99% quality/native/physical-area certificate. EXP31-02 remains unchanged.
@@ -2543,3 +2553,4 @@ Success means exact denominator/decision reconciliation AND either observed reta
 `30_experiments/runs/EXP-20261031-01_c_tec_l5_tail_audit/<unique-audit-id>/`
 
 Require README/approved-slice and commands; immutable source/plan/job/index hashes; record_availability_and_granularity.json; selected_existing_trial_ids.csv; final_residual_norm_quality.csv; paired_policy_comparison.csv; optional observed_plane_branch_energy.csv and cross_terms.csv only if lossless detail supports them; pointwise_and_fixed_family_scope.json; resources_missing_fields_and_limits.json; RESULT_ANALYSIS.md and reproducible analysis/figure scripts. Keep lossless large-vector references and hashes rather than duplicating all dense raw data. All requested outputs are future artifacts; status remains PROPOSED.
+

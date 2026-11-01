@@ -1,13 +1,23 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-10-30 (Asia/Seoul; 작은 g·긴 L의 DEC/TEC 1% 출력 품질 및 무정정 비교 VSC 실행 승인)
-- **Version:** 0.18
+- **Last updated:** 2026-11-01 (Asia/Seoul; CS-1 p 고정 및 완전 PuD SEC/DEC/TEC g,L 확장 인계)
+- **Version:** 0.19
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 2026-10-30 현재 사용자 요청
+## 0. Read First — 2026-11-01 현재 사용자 결정
+
+**CONFIRMED — D30:** 앞으로 주 실험의 MAJ3 오류 확률은 **CS-1 GEMV 그래프를 참고한 p=1.7×10^-6**으로 고정한다. 이는 PuDGhost Fig.21의 근사 기하평균 BER을 homogeneous IID bit-output 오류로 옮긴 모델이며 실제 MIMDRAM 측정/보장 p가 아니다. 기존 p2.6e-6/1e-6/9.2e-5 증거는 보존하고 이번 신규 실험에는 다른 p를 추가하지 않는다.
+
+사용자는 VSC의 DEC 작업 및 더 많은 g,L 평가를 GitHub에 반영하도록 요청했다. [EXP-20261101-01 인계](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md)와 [VSC_TASK](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md)를 우선 읽는다. SEC/DEC/TEC, g2/4/8/16/32/64, L1/2/4/8/16/32/64/128/256/512/1024/2048/4096 후보를 기록했다. g2는 reference, g≥4가 주 대상이며 g1은 제외한다. 큰-g TEC는 검증 전 UNAVAILABLE, DEC는 exact code 구조와 실제 producer/decoder 통합 검증을 구분한다. 다른 DEC 행렬은 hash별 variant로 보존한다.
+
+완성된 정수 곱과 모든 균형 트리 reduction이 PuD 내부에 있는 경로가 이번 주 실험이다. L항 subtree 검사 후 상위 모든 merge/root도 검사한다. 비트별 검증은 사용하지 않는다. T=0/별도 정상 정정기/no retry/전체 raw DUE 반환을 유지한다. 목표는 최종 상대 L2≤1%/2%/3%의 확률99%이고, 비용 우선순위는 추가 지연·실제 정정 횟수·회로 크기다. g/L가 큰 것 자체를 비용 최적이라고 간주하지 않는다.
+
+이 게시물은 **인계 및 코드 구조 사전검사이며 신규 MC0회, 서버 실행 전**이다. 기존 EXP31-03의 PARTIAL/confirmation0 상태와 그 결과는 보존한다. 후보234개/초기93개 요청은 측정 건수가 아니다. 탐색n16→새 refinement n128→새 fixed confirmation n2000, stage별 독립 표본과 단측95% 하한≥99%를 사용한다. 서버 수동 실행,1회6h/16worker/16GiB RAM/20GiB 출력 상한, 자동 실행·재개·scheduler 변경 없음.
+
+### 2026-10-30 사용자 요청 — 위 최신 결정과 양립하는 범위에서 유지
 
 **CONFIRMED — D29:** 가능한 작은 그룹 g와 긴 검사 간격 L에서 **DEC/TEC로 최종 GEMV 상대 L2 오차<=1%인 실행의 확률/비율** 경계를 찾는다. 성공률99%가 우선이고95%/90%도 유용한 비교다. 정정 불가는 원래 수신값을 그대로 출력하며 재시도하지 않는다. 동일 출력 내부의 양·음 잔차는 최종 합산 후 평가하므로 상쇄를 반영한다. 서로 다른 출력/시행의 signed 평균은 성공 기준이 아니다. 사용자는 이 실험을 VSC GPT가 돌리도록 여러 조건을 GitHub에 올리라고 명시했고, **correction이 없는 수치도 함께 표시**하도록 추가 요청했다.
 
@@ -637,3 +647,10 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - EXP-20261030-03의 VSC 구현·제한된 단계별 실행 인계를 사용자 요청으로 승인 등록했다. 실행 계획 생성기는 실제 시뮬레이터가 아니며 서버 실행은 아직 시작하지 않았다.
 - 재현 가능한 조건부 bitplane 수학 분석, 기존 작은 fixed-F 기록의 무정정 재분석, 설정/계획 검증을 추가했다. 이를 대형 전체-WX의 실측 경계로 표현하지 않는다.
 - 기존 실험과 승인 상태를 보존하고 scheduler를 변경하지 않았다.
+
+
+### 2026-11-01 — v0.19 CS-1 단일 p 및 SEC/DEC/TEC g,L 확장
+
+- D30: 신규 주 실험 p1.7e-6 고정, 물리 CS calibration과 IID 이전 가정 구분.
+- EXP-20261101-01에 DEC 통합 gate와 g2..64/L1..4096 후보, paired baseline/quality/latency/correction/area 지표를 인계.
+- 완료/부분 결과 보존, 신규 서버 MC 및 자동 실행 없음.

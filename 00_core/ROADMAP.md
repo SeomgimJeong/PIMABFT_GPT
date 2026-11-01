@@ -1,5 +1,9 @@
 # Research Roadmap
 
+## 최신 우선순위 — CS-1 SEC/DEC/TEC g,L, 2026-11-01
+
+사용자 확정: 신규 MAJ3 p=1.7e-6(CS-1 graph-IID proxy). [EXP-20261101-01](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md)의 완전 PUM SEC/DEC/TEC와 g2..64/L1..4096을 우선한다. DEC 통합 검증→n16 탐색→독립n128→독립fixedn2000 및 latency/repair/area frontier 순서다. 비트별 검증 없음, T0/no retry/raw DUE, 기존 결과 보존. 서버 실행 전이며 자동 실행/scheduler 변경 없음. 아래 이전 주 실험 지시는 이 절과 양립하는 범위에서 유지한다.
+
 ## Current approved campaign — small g, larger L, DEC/TEC, 2026-10-30
 
 [EXP-20261030-03](../30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) supersedes conflicting priorities or PROPOSED-only language below for this scoped campaign. Implement and run the bounded VSC plan to find final relative-L2<=1% success frontiers at99/95/90%, with raw output on DUE and both true unprotected M0 and matched-trace correction-off M1. Prioritize full-product checkpoints; identify external product-merge and bitplane checkpoint comparisons explicitly. Prefer g1/2/4 and test longer L without assuming monotone quality. Include2%/3% secondary thresholds, signed cancellation and complete compute/data/decoder cost.
@@ -107,4 +111,5 @@ See [the active discussion](../10_workspace/active/2026-10-08_static_threshold_r
 The later threshold study should evaluate actual weight tensors with representative activation conditions to choose shared versus tensor/operator-specific profiles. Include model/weight/quantization/configuration validity.
 
 The user discussed host-selected static T delivery. Compare fairly with host-generated/cached-weight V-ABFT where input availability permits it; separate host computation, transfer, DRAM verification and recovery. Protocol and measured benefit remain open. This extends deferred EXP-20261008-03 and does not approve a simulator run.
+
 

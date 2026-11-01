@@ -1,5 +1,11 @@
 # Claims and Evidence
 
+## 2026-11-01 — CS-1 단일 p 및 DEC 확장 상태
+
+- **사용자 결정:** 신규 주 실험 p1.7e-6, SEC/DEC/TEC의 추가 g,L 평가. [인계/증거 경계](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md).
+- **구조 검증:** 선언된15개 SEC/DEC/작은TEC 행렬의 정확 square minors 검사. [preflight](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json). 이는 코드 선형독립성만 확인하며 DEC producer/decoder 통합, MC 품질, RTL/native timing 증거가 아니다. 새 MC0회.
+- **OPEN:** fresh fixed-n2000에서 per-cell/epsilon 성공확률99%의 단측95% 하한, DEC latency/actual repair/area, 큰TEC 지원 및 물리 오류 분포 이전.
+
 Use this file to connect paper claims to evidence.
 
 | Claim ID | Candidate claim | Status | Required evidence | Current evidence | Gaps |
@@ -12,3 +18,4 @@ Use this file to connect paper claims to evidence.
 | Q29-04 | Small g/bit checkpoints provide lower-cost quality-preserving PuD | HYPOTHESIS | Actual decoder residuals, yield, model quality and complete external-corrector cost | Prior discussion analytical table only, [§10](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) | Width/trace reproduction, actual quality, finite resources OPEN |
 
 Status examples: HYPOTHESIS, PARTIAL, SUPPORTED, REJECTED.
+

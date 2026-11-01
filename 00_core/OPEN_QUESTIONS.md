@@ -1,5 +1,9 @@
 # Open Questions
 
+## 최신 판단 질문 — CS-1 DEC 포함, 2026-11-01
+
+p1.7e-6에서 완전 PUM SEC/DEC/TEC 중 어떤 g,L이1/2/3% 최종 상대L2에99% 성공확률을 만족하면서 추가 지연·정정 횟수·회로 크기를 줄이는가? [신규 인계](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). DEC의2심볼 정정·산술 폭·피드백 통합은 미검증, 큰TEC는 미지원이며 사전 minor 검사와 MC 결과를 구분한다. g/L 최대값 자체는 최적화 결론이 아니다. 물리 CS calibration/native timing/PDK area는 계속 OPEN이다.
+
 ## Current experiment boundary — user instruction, 2026-10-30
 
 [Approved bounded VSC task](../30_experiments/2026-10-30_dec_tec_quality_frontier/VSC_TASK.md): which largest tested L and smallest g achieve whole-GEMV final relative L2<=1% at99/95/90% success with DEC/TEC and raw DUE passthrough? Compare full-product checkpoints with separately named bitplane alternatives; show true unprotected M0 and matched-trace M1 alongside both codes. How much do same-output cancellation, width, input norms/populations, p and miscorrection change the boundary? Which candidate is Pareto-efficient in total arithmetic, storage, traffic and finite shared-corrector resources?
@@ -161,4 +165,5 @@ Each entry should include:
 - **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
 - **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
 - **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
+
 

@@ -21,6 +21,8 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- **2026-11-01 최신 요청:** [CS-1 단일 p의 SEC/DEC/TEC g,L 확장](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). p1.7e-6, g2..64/L1..4096,234개 후보/93개 coarse 요청. 계획·구조 검증만 완료, 새 MC0회, DEC 통합/서버 실행 전. 이전 run은 보존한다.
+
 - [2026-10-31 fully-PUM tree latency, repair frequency and corrector area](2026-10-31_pum_tree_latency_area/README.md) — EXP31-03 PROPOSED/HANDOFF_READY, not executed. Dedicated hierarchical SEC/TEC quality confirmation, canonical no-check baseline, finite-service latency replay and common-constraint RTL area task; analytical preflight passed only.
 
 - [2026-10-31 SEC-first4K² architecture frontier](2026-10-31_architecture_sec_tec_frontier/README.md) — EXP31-02 bounded discovery DONE (32 noisy attempts plus3p0;4 per cell, not99% confirmation). Includes primary-source/graph screening distinctions, MVDRAM/internal-reduction comparison, compact evidence and concrete VSC task. Long comparative execution RUNNING per its actual manifest; native timing and RTL area remain OPEN.
@@ -74,3 +76,4 @@ deleted-run provenance. Incomplete runs do not enter research-result denominator
 Never overwrite an earlier run. Large binaries/datasets need not be committed;
 record their local/external locations. Promote research decisions only after
 reviewing evidence with the user.
+

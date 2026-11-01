@@ -12,6 +12,8 @@ The [initial migration record](90_archive/2026-10-08_repository_migration.json) 
 
 ## Latest implementation discussion
 
+[2026-11-01: CS-1 p1.7e-6 SEC/DEC/TEC g,L 확장 VSC 인계](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md) — 완전 PuD GEMV, 추가 지연·실제 정정 횟수·회로 크기로 비교. 계획 및 행렬 구조 검증만 완료, DEC 통합/서버 실행 전.
+
 [2026-10-29: PuD output quality, model tolerance and experiment/implementation plan](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) — actual decoder residuals and yield first, followed by model sensitivity and group/checkpoint cost selection. Preserves T=0, separate correction and no PIEC retry; numerical targets and new mechanisms remain proposals.
 
 ## Core loop
@@ -40,3 +42,4 @@ GitHub uploads/updates require an explicit user saving request or affirmative ac
 The 2026-10-08 reports are present, but their original staged handoff was incomplete. See [the repository audit](10_workspace/active/2026-10-08_repository_audit.md) and `10_workspace/CURRENT.md` for recovery and automation-status limits.
 
 See `AGENT_WORKFLOW.md` for operating rules.
+

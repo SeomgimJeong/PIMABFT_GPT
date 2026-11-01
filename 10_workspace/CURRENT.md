@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-01 최신 사용자 지시 — CS-1 단일 p, DEC 및 g/L 확장
+
+**신규 주 실험은 p=1.7e-6만 사용한다.** PuDGhost Fig21 CS-1 graph-IID proxy이며 물리 MIMDRAM p가 아니다. 기존 두-p 실험 결과는 역사적 증거로 유지한다. 이 절이 아래의 이전 두-p 신규 배정 요청보다 우선한다.
+
+[EXP-20261101-01 README](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC 인계](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [전체234셀](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/planning/search_catalogue.csv).
+
+SEC/DEC/TEC 비교, g2/4/8/16/32/64와 L1..4096의2의 거듭제곱 후보. g4/L2와 g8/L1,L2를 각 code의 우선 비교로 유지한다. 기존 supported SEC/작은TEC117셀은 재검증, DEC78셀은 통합 검증 필요, 큰TEC39셀은 UNAVAILABLE_DECODER다.93개 coarse 요청을 세 강도 순환 순서로 작성했다. **계획/정확 행렬 구조 검증만 완료, 새 MC0회, DEC producer/RTL 통합 및 서버 실행 전.** VSC 시작 시 사용자가 추가한 DEC commit을 pull/reconcile하고 matrix hash별 variant를 보존한다.
+
+완성곱·전체 reduction은 PUM 내부, 첫 L항 이후 upper merge/root도 검사, 비트별 검증 없음, T0/no retry/raw whole-tuple DUE 유지. 비용은 추가 latency/correction count/circuit size 우선. 탐색n16→새n128→독립fixedn2000; per-cell/epsilon95% 하한≥99%로 판정. 시간/메모리 admission 및 bounded streaming으로 이전 event MemoryError 재발을 막고 품질 결과를 먼저 원자적으로 보존한다. 단일 수동 실행6h/worker16/RAM16GiB/출력20GiB, 자동 실행·재개·scheduler 변경 없음.
+
 ## 2026-11-01 — fully-PUM quality/MODEL latency/generic RTL results
 
 **2026-11-01 final execution status:** EXP31-03 is PARTIAL_WITH_PRESERVED_RESULTS with independent saved-evidence audit PASS. Completed1,325 discovery attempts/3,975 outputs; timing-screen MemoryError stopped the original controller before fresh n2000 admission. Stage0 is3/16. Raw-only deterministic postprocessing within the original6h deadline completed5,300 MODEL timing records and6/6 generic RTL variants; no restart/new MC/budget extension. [Research analysis](../30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/RUN_ANALYSIS_KO.md), [machine summary](../30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/EXPERIMENT_SUMMARY.json), [proposed continuation, not launched](../30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/CONTINUATION_PROPOSAL.md). No99% quality, native MIMDRAM timing, achieved MHz or PDK-area claim. Code/config/raw provenance and source44-file EOF proof are preserved; later bounded-memory/metadata repairs are separately hashed.
@@ -102,3 +112,4 @@ Do not rescan unrelated archives or old proposal chains. Consult older completed
 The user explicitly asked to redirect the existing nightly research; this repository handoff records that direction. Existing scoped writing/publication rules in AGENT_WORKFLOW apply. No new heavy/native/GPU campaign is authorized by this note; no completed result or existing execution approval is reset. Historical FP, erasure, PuD retry, arbitrary selector/control-fault work stays out of this primary task.
 
 The existing nightly workflow reads this file and AGENT_WORKFLOW. Saving these instructions does not prove that a future run has consumed them. No scheduler time, activation or replacement automation is changed by this handoff.
+
