@@ -1,19 +1,20 @@
 # Fully-PUM GEMV: quality, latency, repair frequency and corrector area — EXP-20261031-03
 
-**APPROVED / IMPLEMENTATION AND VALIDATION IN PROGRESS —2026-11-01.**
+**RUNNING —2026-11-01 16:39:15 KST; single original 6h launch.**
 
 The user explicitly requested pulling, executing this new experiment and pushing
-its results. Implementation and bounded controls are underway; the official
-six-hour launch has not started. Completion will be received from the controller
+its results. Implementation controls passed and the official launch is running
+with16 one-thread workers. Run: `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900`.
+Completion will be received from the controller
 output/exit signal, without repetitive manual progress queries. The original
 proposal status retained in config/preflight is historical registration provenance.
 The user prioritizes added GEMV latency, actual correction operations and correction
 circuit size over capture-byte volume. Complete signed multiplication and ALL
 reduction stay in PUM. A separate healthy verifier/corrector remains the baseline.
 
-This follow-up is inside the earlier explicit authorization to publish necessary
-long experiments for the 4K² SEC/TEC frontier. It does not start another server
-run, alter the predecessor's frozen confirmation or change a scheduler.
+This dedicated launch follows the explicit execution request. It preserves the
+predecessor's frozen confirmation and does not change a scheduler. The historical
+proposal below is registration provenance, superseded by this execution status.
 
 ## Why this follow-up is needed
 

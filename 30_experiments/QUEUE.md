@@ -2,7 +2,7 @@
 
 ## EXP-20261031-03 — fully-PUM tree quality, latency, repair frequency and corrector area
 
-**Current status: APPROVED_IMPLEMENTATION / GATES_IN_PROGRESS (2026-11-01 explicit user execution+push request).** Official6h launch not started; previous PROPOSED-only language below records the historical nightly handoff. No scheduler change. Publication follows the existing explicit authorization to upload necessary long experiments for the4K² SEC/TEC frontier; this proposal does not launch a new server job or modify EXP31-02.
+**Current status: RUNNING (2026-11-01 16:39:15 KST explicit execution+push request).** One original21600s launch,16 one-thread workers,20GiB cap; completion/EOF signaling only. Run: `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900`. Earlier PROPOSED-only wording below is historical registration; EXP31-02 remains unchanged.
 
 - [Decision question, evidence gap and implemented analytical preflight](2026-10-31_pum_tree_latency_area/README.md)
 - [Concrete VSC implementation and bounded execution contract](2026-10-31_pum_tree_latency_area/VSC_TASK.md)
