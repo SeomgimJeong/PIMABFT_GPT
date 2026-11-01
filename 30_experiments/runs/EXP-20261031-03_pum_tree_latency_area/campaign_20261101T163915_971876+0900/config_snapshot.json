@@ -1,0 +1,381 @@
+{
+  "RTL": {
+    "corners": "same library/PVT/clock constraints across compared variants; normalized generic area if no PDK; never relabel as silicon area",
+    "measure": [
+      "cell_area_and_technology",
+      "normal_latency_and_initiation_interval",
+      "alarm_latency_and_initiation_interval",
+      "critical_path_slack",
+      "pipeline_registers_queues_ready_state_and_writeback_control"
+    ],
+    "status": "IMPLEMENTATION_REQUIRED",
+    "strengths": [
+      "SEC",
+      "compact_integer_TEC"
+    ],
+    "styles": [
+      "time_shared",
+      "pipelined_normal_checker_shared_alarm_corrector"
+    ],
+    "word_width": "derive exact arbitrary-received-word syndrome and solver intermediate ranges; do not reuse 13-bit or fixed 32-bit assumption"
+  },
+  "architecture": {
+    "L": "bottom checked subtree terms; all upper merges including root checked",
+    "comparators": [
+      "fixed canonical full-tree natural M0 with no checks",
+      "M1 protected producer with correction disabled on a separate state path",
+      "wx_pud_prefix_feedback as limited comparator",
+      "external-merge/MVDRAM reuse from audited predecessor; never pooled as full-PUM evidence"
+    ],
+    "full_PUM": "complete signed products AND all reduction operations stay in PUM; trusted external verification/correction only",
+    "primary": "wx_pud_hierarchical_checked_tree",
+    "schedule": "balanced_tree_growing_level_width"
+  },
+  "confidence": {
+    "accept": "lower>=0.99",
+    "exclude": "upper<0.99",
+    "family": "predeclare alpha adjustment before simultaneous multi-cell claims",
+    "fixed_batch_no_outcome_stopping": true,
+    "method": "one-sided exact 95% Clopper-Pearson pointwise",
+    "otherwise": "UNRESOLVED"
+  },
+  "experiment_id": "EXP-20261031-03",
+  "fault_profiles": [
+    {
+      "id": "gemv_cs1_graph_iid_proxy",
+      "p": 1.7e-06
+    },
+    {
+      "id": "gemv_cs2_graph_iid_proxy",
+      "p": 2.6e-06
+    }
+  ],
+  "fault_provenance": "PuDGhost Fig21 approximate geometric-mean BERs transferred to homogeneous IID MAJ3 flips; not calibrated physical CS-1/CS-2",
+  "faultable": [
+    "all active data/check MAJ3 results",
+    "all PUM product/add/upper-merge operations"
+  ],
+  "healthy": [
+    "W/x/control",
+    "COPY/MOV/NOT",
+    "capture",
+    "external verifier/corrector",
+    "feedback transport"
+  ],
+  "latency": {
+    "backpressure": true,
+    "clock_scenarios_MHz": [
+      500,
+      1000
+    ],
+    "confirmation_replay": "all completed fixed-n attempts for frozen hardware points, not a cherry-picked trace subset",
+    "drops": false,
+    "max_frozen_hardware_scenarios": 4,
+    "queue_entries": [
+      16,
+      64,
+      256
+    ],
+    "repair_lanes": [
+      1,
+      2,
+      4
+    ],
+    "screen_attempts": 16,
+    "separate_baseline_replication": true,
+    "stall_scope": [
+      "group/subtree readiness",
+      "global barrier as negative comparator"
+    ],
+    "tier_1": "declared finite-service/DAG sensitivity MODEL",
+    "tier_2": "verified native command schedule; otherwise NATIVE_TIMING_UNAVAILABLE",
+    "timing_source": "RTL synthesis/verified lowering where available; illustrative values remain MODEL",
+    "trace": "implicit deterministic pass DAG plus sparse nonzero-syndrome/repair/DUE/solver-work events for every confirmation attempt",
+    "verification_lanes": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "objective": {
+    "dtype": "signed_INT8",
+    "epsilon": [
+      0.01,
+      0.02,
+      0.03
+    ],
+    "fallback": "TEC",
+    "g_L": "search coordinates, not primary optimization scores",
+    "population": "fresh joint uniform full-range W/x; exact integer gold",
+    "preferred_code": "SEC",
+    "primary_costs": [
+      "end_to_end_latency_increment_vs_matched_M0",
+      "latency_P50_P95_P99_and_max",
+      "correction_invocations_and_changed_fields",
+      "normal_checker_plus_corrector_plus_buffers_area"
+    ],
+    "shape": [
+      4096,
+      4096
+    ],
+    "success_probability": 0.99
+  },
+  "optional_ablation": {
+    "baseline_full_PUM_unchanged": true,
+    "id": "input_controlled_COPY_product_generation",
+    "note": "MOV healthy; compare against existing AND microprogram as a new validated fault graph; no transferred MC certificate"
+  },
+  "policies": {
+    "DUE": "retain entire original raw tuple and continue",
+    "T": 0,
+    "changed_field_feedback": "separate optional implementation; atomic commit and actual partial-write support required",
+    "clipping": false,
+    "correction": "complete data AND check state; baseline full-tuple physical feedback",
+    "gold_assisted_repair": false,
+    "retry": false
+  },
+  "publication_authorization": "Earlier explicit instruction to publish necessary long experiments for the 4K\u00b2 SEC/TEC quality/cost frontier; this handoff adds the user's latency/repair-count/area priorities. No new heavy execution or scheduler is started.",
+  "resources": {
+    "concurrency": "do not start alongside predecessor by default; never alter its frozen plan, process, budget or scheduler",
+    "default_workers": 8,
+    "max_output_GiB": 20,
+    "maximum_workers": 16,
+    "output_cap_GiB": 20,
+    "overflow": "preserve PARTIAL; no automatic continuation/extra launch",
+    "reserve_logical_CPUs": 2,
+    "reserve_logical_cpus": 2,
+    "threads_per_worker": 1,
+    "wall_seconds": 21600,
+    "wall_seconds_per_explicit_launch": 21600
+  },
+  "search": {
+    "L_candidates": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "SEC_anchors": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        8,
+        64
+      ],
+      [
+        32,
+        128
+      ],
+      [
+        64,
+        512
+      ]
+    ],
+    "TEC_anchors": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        32
+      ],
+      [
+        8,
+        128
+      ]
+    ],
+    "allocation": "Supported universe180 p-specific cells, conditional TEC universe60 unavailable cells. Coarse anchors60 cells across both p; cap64 pilot,12 refinement,8 heldout producers. Reserve g4/L2 and promising SEC/TEC channel slots; allocate remaining confirmation slots to distinct low-cost2/3% points. Benchmark/freeze admission before draws within unchanged6h budget. Publish per-cell coverage, NOT_ALLOCATED_BUDGET/PARTIAL separately from numerical exclusion.",
+    "axis_controls": "Include same-g/different-L and same-L/different-g neighbors; g and L must not be increased only together.",
+    "conditional_TEC_g": [
+      16,
+      32,
+      64
+    ],
+    "conditional_TEC_gate": "UNAVAILABLE_DECODER: exact code, solver, arbitrary-word/intermediate-width and full producer gates must pass first; no substitution/extrapolation from g<=8.",
+    "confirmation_priorities": [
+      "promising one-percent SEC and TEC references for each primary p (up to4 strength/channel slots)",
+      "distinct cost-saving two/three-percent configurations and competing g,L values (up to4 further slots)"
+    ],
+    "coverage_status_values": [
+      "NOT_RUN",
+      "COARSE_PILOT_REQUESTED",
+      "ADAPTIVE_POOL",
+      "MEASURED",
+      "NOT_ALLOCATED_BUDGET",
+      "PARTIAL",
+      "UNAVAILABLE_DECODER"
+    ],
+    "expansion_rule": "Run predeclared coarse anchors first; freeze additional axis-neighbor cells from discovery separately per epsilon/p/code before fresh refinement. No assumed monotonicity.",
+    "extended_L": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "extended_SEC_g": [
+      64
+    ],
+    "g1_policy": "Excluded; g2 is a small-group reference, g>=4 remains the main practical target.",
+    "g_candidates_by_code": {
+      "SEC": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "TEC": [
+        2,
+        4,
+        8
+      ]
+    },
+    "heldout_n": 2000,
+    "mandatory_reference_pairs": {
+      "SEC": [
+        [
+          4,
+          2
+        ]
+      ],
+      "TEC": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "max_heldout_producers": 8,
+    "max_pilot_producers": 64,
+    "max_refinement_producers": 12,
+    "pilot_n": 16,
+    "refinement_n": 64,
+    "reuse": "audited predecessor discovery may nominate; never pool reused draws with fresh heldout",
+    "revision": {
+      "date_KST": "2026-11-01",
+      "heavy_execution_started": false,
+      "reason": "User explicitly requested evaluation of additional g and L values.",
+      "samples_per_cell_unchanged": [
+        16,
+        64,
+        2000
+      ]
+    }
+  },
+  "secondary_anchors": [
+    1e-06,
+    9.2e-05
+  ],
+  "source_snapshot": {
+    "commit": "029daa6c68736308bbe15d96828fc71e9c295a1f",
+    "design_git_blob_sha": "08ad98c76b95bd4074ac4a0c59956fe71024a81d",
+    "design_path": "30_experiments/2026-10-31_architecture_sec_tec_frontier/design.py",
+    "predecessor_run": "30_experiments/runs/EXP-20261031-02_architecture_sec_tec_frontier/campaign_20261031T203735_291281+0900",
+    "predecessor_snapshot_status": "confirmation RUNNING; hierarchy and both TEC nominees not admitted to heldout due to original runtime budget"
+  },
+  "status": "PROPOSED_HANDOFF_READY_EXECUTION_NOT_STARTED"
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS_GENERIC",
+  "generic_one_bit_cells": 96962,
+  "generic_cell_histogram": {
+    "$_SDFFCE_PN0P_": 560,
+    "$_DFFE_PP_": 14220,
+    "$_SDFFE_PP0P_": 629,
+    "$_SDFF_PP0_": 6,
+    "$_DFF_P_": 22,
+    "$_NOT_": 3307,
+    "$_AND_": 22280,
+    "$_OR_": 10364,
+    "$_XOR_": 13211,
+    "$_MUX_": 32360,
+    "$_SDFF_PN1_": 1,
+    "$_SDFF_PN0_": 2
+  },
+  "component_cell_histograms": {
+    "exact_decoder": {
+      "$_DFFE_PP_": 460,
+      "$_SDFFE_PP0P_": 567,
+      "$_DFF_P_": 6,
+      "$_SDFF_PN1_": 1,
+      "$_SDFF_PN0_": 2,
+      "$_SDFF_PP0_": 2,
+      "$_NOT_": 3007,
+      "$_AND_": 19936,
+      "$_XOR_": 11396,
+      "$_OR_": 9212,
+      "$_MUX_": 5899
+    },
+    "service_top": {
+      "$_SDFFCE_PN0P_": 560,
+      "$_DFFE_PP_": 13760,
+      "$_SDFFE_PP0P_": 62,
+      "$_SDFF_PP0_": 4,
+      "$_DFF_P_": 16,
+      "$_NOT_": 300,
+      "$_AND_": 2344,
+      "$_OR_": 1152,
+      "$_XOR_": 1815,
+      "$_MUX_": 26461
+    }
+  },
+  "register_cells": 15440,
+  "unmapped_coarse_cells": [],
+  "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+  "cell_area_um2": "UNAVAILABLE_NO_PDK",
+  "slack": "UNAVAILABLE_NO_PDK",
+  "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+  "netlist_sha256": "55b350031e14edff193b74c7b0cd17c2fa480f55f7ef85887d46cae809e5663e",
+  "elapsed_seconds": 86.68953813239932,
+  "source_sha256": "ce4e27973606dcf51e7f180f0933c61936c9fc85a9b464559901afb04c72d064",
+  "tool_command": [
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+    "-p",
+    "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+  ],
+  "tool_cap_seconds": 180,
+  "maximum_seconds": 180,
+  "reserve_remaining_variants_seconds": 60,
+  "reserve_local_analysis_seconds": 30,
+  "original_absolute_deadline_epoch": 1793540355.9715881,
+  "single_attempt": true,
+  "automatic_retry": false
+}

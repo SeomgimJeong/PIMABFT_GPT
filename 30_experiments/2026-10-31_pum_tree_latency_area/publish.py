@@ -8,8 +8,11 @@ def module():
  source=OLD/'publish.py';assert hashlib.sha256(source.read_bytes()).hexdigest()==PIN
  name='_exp31_02_verified_publication';spec=importlib.util.spec_from_file_location(name,source);p=importlib.util.module_from_spec(spec);sys.modules[name]=p;spec.loader.exec_module(p)
  p.HERE=HERE
+ old_raw=p.under_raw;old_status=p.evidence_status
+ p.under_raw=lambda s:old_raw(s) or Path(s).parts[0]=='build'
+ p.evidence_status=lambda *a,**kw:dict(old_status(*a,**kw),experiment_id='EXP-20261031-03',publication_adapter_sha256=hashlib.sha256((HERE/'publish.py').read_bytes()).hexdigest(),legacy_archive_schema_reused=True)
  old_dense=p.dense;old_program=p.program;old_quiet=p.quiescence
- p.dense=lambda s:old_dense(s) or any(x in Path(s).name for x in ('events.jsonl','events.gz','state_stream','ancestry.jsonl'))
+ p.dense=lambda s:old_dense(s) or Path(s).name=='netlist.json' or any(x in Path(s).name for x in ('events.jsonl','events.gz','state_stream','ancestry.jsonl'))
  p.program=lambda path:old_program(path) or Path(path).suffix in {'.v','.sv','.vvp'}
  def quiet(root):
   root=Path(root).resolve();m=p.load(root/'manifest.json')
@@ -18,6 +21,8 @@ def module():
   if m.get('status') in p.ACTIVE or m.get('reporting_status')=='RUNNING' or m.get('postrun_audit_status')=='RUNNING' or active:
    raise RuntimeError('active manifest/stages: '+repr(active))
   if m.get('active_worker_seconds',0):raise RuntimeError('active worker accounting is not zero')
+  for started,finished in (('timing_postmortem/predeclaration.json','timing_postmortem/receipt.json'),('rtl_postmortem/guardian_start.json','rtl_postmortem/guardian_receipt.json')):
+   if (root/started).exists() and not (root/finished).exists():raise RuntimeError('postprocessing completion receipt missing: '+finished)
   recorded={}
   for path in {root/'pid.json',*root.glob('**/pid.json')}:
    if path.is_file():
@@ -25,7 +30,7 @@ def module():
     if type(v.get('pid')) is int:recorded[v['pid']]=v.get('start_tick',v.get('controller_start_tick'))
   if type(m.get('controller_pid')) is int:recorded[m['controller_pid']]=m.get('controller_start_tick')
   live=[]
-  actors={'service_replay','yosys','yowasp-yosys','iverilog','vvp','abc','run_campaign.py','replay.py','reporting.py','audit.py','publish.py','kernel','independent_probe'}
+  actors={'service_replay','scheduler','yosys','yowasp-yosys','iverilog','vvp','abc','run_campaign.py','replay.py','streaming.py','postmortem_parallel.py','reporting.py','audit.py','publish.py','kernel','independent_probe'}
   for entry in Path('/proc').iterdir():
    if not entry.name.isdigit() or int(entry.name)==os.getpid():continue
    row=p.proc_record(entry.name)
@@ -45,7 +50,8 @@ Audit: **{status['audit_receipt_status']}**.
 {status.get('partial_reason') or ''}
 
 The original {metadata_count} metadata files are losslessly archived and verified
-by byte/SHA/mode. The {dense_count} dense vector/event/state streams remain on the
+by byte/SHA/mode. The {dense_count} dense vector/event/state streams and generated
+RTL netlists remain on the
 server. No source tree or executable is duplicated per run; all original bytes,
 including failed/partial streams, stay at their original paths.
 
@@ -54,7 +60,15 @@ Server run root: `{root}`.
 paths. [Dense paths](publication/dense_paths.txt) drives the copy below. Exact
 publication size/verification is in [manifest](publication/manifest.json).
 
-Use the same Git source and source/build hashes. Set `CAMPAIGN` to
+Frozen sampling source commit: `{p.load(root/'manifest.json').get('base_commit')}`.
+`postmortem/frozen_source_verification_at_EOF.json` records the44 unchanged
+sampling sources before post-EOF maintenance. The final Git version also records
+the bounded-memory adapter and metadata repairs; their exact executed versions,
+hashes and patches accompany the derived receipts. For a strict historical
+source-freeze audit, use a separate checkout of the sampling commit plus the
+recorded postmortem wrapper. Never overwrite the shared current checkout.
+
+Use the recorded source/build hashes. Set `CAMPAIGN` to
 `30_experiments/2026-10-31_pum_tree_latency_area` and `RUN` to this checkout path.
 Restore metadata only into absent paths:
 

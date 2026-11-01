@@ -1,22 +1,41 @@
 # Fully-PUM GEMV: quality, latency, repair frequency and corrector area — EXP-20261031-03
 
-**RUNNING —2026-11-01 16:39:15 KST; single original 6h launch.**
+**PARTIAL_WITH_PRESERVED_RESULTS —2026-11-01; saved-evidence audit PASS.**
 
-The user explicitly requested pulling, executing this new experiment and pushing
-its results. Implementation controls passed and the official launch is running
-with16 one-thread workers. Run: `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900`.
-Completion will be received from the controller
-output/exit signal, without repetitive manual progress queries. The original
-proposal status retained in config/preflight is historical registration provenance.
-The user prioritizes added GEMV latency, actual correction operations and correction
-circuit size over capture-byte volume. Complete signed multiplication and ALL
-reduction stay in PUM. A separate healthy verifier/corrector remains the baseline.
+The authorized single launch completed1,325 discovery attempts /3,975 paired
+policy outputs: benchmark60, pilot55×16, refinement benchmark1, refinement6×64.
+The controller then hit MemoryError in the timing screen before heldout admission.
+Fresh n2000 confirmation was **NOT_STARTED**; Stage0 completed only3/16 old IDs.
+There is no99% quality certificate and no automatic restart or budget extension.
 
-This dedicated launch follows the explicit execution request. It preserves the
-predecessor's frozen confirmation and does not change a scheduler. The historical
-proposal below is registration provenance, superseded by this execution status.
+Within the original6h deadline, deterministic postprocessing of the same saved
+inputs completed5,300 MODEL timing records and actual generic RTL synthesis of all
+six requested g4/g8 SEC/TEC variants. Independent vector/CI/trace/deep-state and
+netlist reviews passed. This is MODEL latency and generic gate count, without
+native MIMDRAM timing, achieved frequency or PDK area.
 
-## Why this follow-up is needed
+- [Korean research analysis](../runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/RUN_ANALYSIS_KO.md)
+- [Machine-readable summary](../runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/EXPERIMENT_SUMMARY.json)
+- [Quality, actual-n latency and matched area](../runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/candidate_selection.csv)
+- [Independent audit](../runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/postrun_audit_receipt.json)
+- [Proposed continuation, NOT LAUNCHED](../runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/CONTINUATION_PROPOSAL.md)
+
+The post-EOF memory repair uses bounded packed/streamed service events. It passed
+codec/policy/barrier bit-exact controls and the same saved4K trial; sampling,
+scheduler and RTL arithmetic remained unchanged. The original source freeze,
+failed controller log and first900s audit TIME_CAP remain preserved.
+
+For a **new manually launched** batch: `./run.sh full --workers 16`.
+The default is8 one-thread workers, maximum16, reserve2 logical CPUs, original
+6h/20GiB cap, and a fresh output directory. `./run.sh selftest` runs small identity/
+allocation controls. `./run.sh report --run ABSOLUTE_RUN_PATH` rebuilds quality
+CSV/figures without resampling. Source is shared; only outputs are stored per run.
+Missing hardware, stage or runtime admission produces explicit PARTIAL output.
+
+The proposal/config/search catalogue below is historical registration. Its
+PROPOSED flags are not execution status. The current run above is authoritative.
+
+## Why this follow-up was proposed — historical snapshot
 
 Read [VSC_TASK.md](VSC_TASK.md) and [config.json](config.json).
 The predecessor at snapshot `029daa6c68736308bbe15d96828fc71e9c295a1f` has completed

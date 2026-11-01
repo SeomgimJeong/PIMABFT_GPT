@@ -2,7 +2,7 @@
 
 ## EXP-20261031-03 — fully-PUM tree quality, latency, repair frequency and corrector area
 
-**Current status: RUNNING (2026-11-01 16:39:15 KST explicit execution+push request).** One original21600s launch,16 one-thread workers,20GiB cap; completion/EOF signaling only. Run: `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900`. Earlier PROPOSED-only wording below is historical registration; EXP31-02 remains unchanged.
+**Current status: PARTIAL_WITH_PRESERVED_RESULTS (2026-11-01); saved-evidence audit PASS.** One original6h launch is finished. Completed1,325 discovery attempts/3,975 outputs; heldout n2000 NOT_STARTED after timing-screen MemoryError; Stage0 original IDs3/16. Within the unchanged deadline, raw-only postprocessing completed5,300 MODEL records and6/6 actual generic RTL variants, all independently verified. No new MC/restart/budget extension. [Results](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/RUN_ANALYSIS_KO.md), [summary](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/EXPERIMENT_SUMMARY.json), [PROPOSED_NOT_LAUNCHED continuation](runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/CONTINUATION_PROPOSAL.md). Earlier proposal wording below is historical; no99% quality/native/physical-area certificate. EXP31-02 remains unchanged.
 
 - [Decision question, evidence gap and implemented analytical preflight](2026-10-31_pum_tree_latency_area/README.md)
 - [Concrete VSC implementation and bounded execution contract](2026-10-31_pum_tree_latency_area/VSC_TASK.md)

@@ -1,0 +1,45 @@
+--- replay.before.py
++++ replay.after.py
+@@ -126,14 +126,16 @@
+         if state in ('PASS',0,None):continue
+         if policy=='P0':
+             due+=state in (2,'DUE');corrected+=state in (1,'CORRECTED');unmaterializable+=bool(e.get('unmaterializable'));commits+=bool(e.get('full_commit'))
+-            committed_changed+=len(e.get('committed_changed_fields',[]))
++            committed_changed+=int(e.get('committed_changed_fields_count',len(e.get('committed_changed_fields',[]))))
+         key=_node_key(e);steps=int(e.get('solver_steps',e.get('steps',e.get('decoder_steps',0))))
+         if steps<1 and policy=='P0':raise ValueError('alarm lacks positive actual solver steps')
+         committed=e.get('full_commit',e.get('full_feedback',False))
+         local=e.get('local_work',{});feedback=int(e.get('feedback_field_bytes',e.get('feedback_bytes',local.get('feedback_bytes',0)))) if committed else 0
+         fbits=int(e.get('feedback_bits',local.get('feedback_bits',0))) if committed else 0
+-        changed=int(e.get('changed_data_fields',0))+int(e.get('changed_check_fields',0))
+-        if not changed:changed=len(e.get('changed',e.get('changed_fields',[]))) if isinstance(e.get('changed',e.get('changed_fields',[])),list) else int(e.get('changed_fields',0))
++        if 'candidate_changed_fields_count' in e:changed=int(e['candidate_changed_fields_count'])
++        else:
++            changed=int(e.get('changed_data_fields',0))+int(e.get('changed_check_fields',0))
++            if not changed:changed=len(e.get('changed',e.get('changed_fields',[]))) if isinstance(e.get('changed',e.get('changed_fields',[])),list) else int(e.get('changed_fields',0))
+         if committed and (not feedback or not fbits):raise ValueError('full commit missing physical feedback counts')
+         selected.append((*key,steps,feedback,changed,fbits))
+     lines.append(str(len(selected)));lines.extend(' '.join(map(str,row)) for row in selected)
+@@ -156,7 +158,11 @@
+     return got
+ 
+ def benchmark_trial(profile,event_path=None,scenario=None,trial_id=0,build=None,policy='P0',**kwargs):
+-    e=_read_events(event_path,trial_id,policy);return replay_trial(profile,e,scenario,build,policy,**kwargs)
++    if event_path is not None and (Path(event_path).parent/'config.json').exists():
++        if trial_id is None:raise ValueError('bounded benchmark requires one fixed trial ID')
++        e=_load_events(event_path,[trial_id],profile)[int(trial_id)]
++    else:e=_read_events(event_path,trial_id,policy)
++    return replay_trial(profile,e,scenario,build,policy,**kwargs)
+ 
+ def literal(nodes,resources,barrier=False):
+     """Independent cycle-stepping reference for small hand/metadata DAGs."""
+@@ -317,6 +323,9 @@
+     return out
+ 
+ def _load_events(event,ids,profile=None):
++    if (Path(event).parent/'config.json').exists():
++        from timing.packed import load_events
++        return load_events(event,ids,profile)
+     wanted=set(map(int,ids));out={i:[] for i in wanted};header=None;footer=None;boundaries=set()
+     config_path=Path(event).parent/'config.json'
+     if config_path.exists():

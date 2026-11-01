@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 525, in _bounded
+    try:return fn()
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 586, in <lambda>
+    screen=self._bounded(900,lambda:timing.freeze_scenarios(self.out,screen_profiles,absolute_deadline=min(time.time()+880,self.started_unix+self.wall_cap),workers=self.workers))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/timing/replay.py", line 416, in freeze_scenarios
+    start=time.monotonic();got=_load_events(event,ids,profile);event_hash=sha(event);elapsed=(time.monotonic()-start)/len(ids)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/timing/replay.py", line 326, in _load_events
+    for row in iter_service_events(config,event):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/src/events.py", line 112, in iter_service_events
+    record=json.loads(line);kind=record.get('record_type')
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 586, in run
+    screen=self._bounded(900,lambda:timing.freeze_scenarios(self.out,screen_profiles,absolute_deadline=min(time.time()+880,self.started_unix+self.wall_cap),workers=self.workers))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 526, in _bounded
+    except BaseException:terminate_owned_descendants();raise
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 117, in terminate_owned_descendants
+    records=[record for pid,record in process_tree(os.getpid()).items() if pid!=os.getpid()]
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 102, in process_tree
+    for entry in Path("/proc").iterdir():
+  File "/usr/lib/python3.10/pathlib.py", line 1017, in iterdir
+    for name in self._accessor.listdir(self):
+OSError: [Errno 12] Cannot allocate memory: '/proc'

@@ -1,0 +1,57 @@
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900", "workers": 16, "status": "PREPARING"}
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900", "stage": "benchmark", "status": "DONE", "completed_attempts": 60}
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900", "stage": "pilot", "status": "DONE", "completed_attempts": 880}
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900", "stage": "refinement_benchmark", "status": "DONE", "completed_attempts": 1}
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900", "stage": "refinement", "status": "DONE", "completed_attempts": 384}
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 525, in _bounded
+    try:return fn()
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 586, in <lambda>
+    screen=self._bounded(900,lambda:timing.freeze_scenarios(self.out,screen_profiles,absolute_deadline=min(time.time()+880,self.started_unix+self.wall_cap),workers=self.workers))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/timing/replay.py", line 416, in freeze_scenarios
+    start=time.monotonic();got=_load_events(event,ids,profile);event_hash=sha(event);elapsed=(time.monotonic()-start)/len(ids)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/timing/replay.py", line 326, in _load_events
+    for row in iter_service_events(config,event):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/src/events.py", line 112, in iter_service_events
+    record=json.loads(line);kind=record.get('record_type')
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 586, in run
+    screen=self._bounded(900,lambda:timing.freeze_scenarios(self.out,screen_profiles,absolute_deadline=min(time.time()+880,self.started_unix+self.wall_cap),workers=self.workers))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 526, in _bounded
+    except BaseException:terminate_owned_descendants();raise
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 117, in terminate_owned_descendants
+    records=[record for pid,record in process_tree(os.getpid()).items() if pid!=os.getpid()]
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 102, in process_tree
+    for entry in Path("/proc").iterdir():
+  File "/usr/lib/python3.10/pathlib.py", line 1017, in iterdir
+    for name in self._accessor.listdir(self):
+OSError: [Errno 12] Cannot allocate memory: '/proc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 654, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 653, in main
+    return Campaign(a).run()
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 612, in run
+    self.cancelled=f'{type(exc).__name__}: {exc}';self.stop_workers();(self.out/'controller_failure.txt').write_text(traceback.format_exc());self.manifest.update(status='PARTIAL_WITH_PRESERVED_RESULTS',error=self.cancelled);self.persist()
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 327, in persist
+    peak_owned_RSS_bytes=self.memory_peak,current_output_bytes=output_bytes(self.out))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/run_campaign.py", line 138, in output_bytes
+    for path in Path(root).rglob("*"):
+  File "/usr/lib/python3.10/pathlib.py", line 1047, in rglob
+    for p in selector.select_from(self):
+  File "/usr/lib/python3.10/pathlib.py", line 493, in _select_from
+    for p in successor_select(starting_point, is_dir, exists, scandir):
+  File "/usr/lib/python3.10/pathlib.py", line 440, in _select_from
+    with scandir(parent_path) as scandir_it:
+OSError: [Errno 12] Cannot allocate memory: '/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900'

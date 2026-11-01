@@ -1,0 +1,70 @@
+--- streaming.executed.py
++++ streaming.future.py
+@@ -38,6 +38,15 @@
+     config=json.loads(config_path.read_text());profile=config['profile'];ids=list(map(int,config['trial_ids']));wanted=set(ids if trial_ids is None else map(int,trial_ids))
+     if not wanted<=set(ids):raise ValueError('requested ID outside immutable config')
+     result_path=event_path.parent/'result.json';result=json.loads(result_path.read_text()) if result_path.exists() else None
++    if result:
++        if result.get('profile')!=profile or result.get('seed_namespace')!=config['seed_namespace'] or list(result.get('trial_ids',[]))!=ids:raise ValueError('config/result profile, namespace or planned IDs differ')
++        if result.get('job_id')!=config['job_id'] or not set(map(int,result.get('completed_trial_ids',[])))<=set(ids):raise ValueError('config/result producer or completed IDs differ')
++    kernel_sha=result.get('kernel_input_sha256') if result else None;kernel_file=config_path.parent/'kernel_input.txt'
++    if kernel_file.exists():
++        actual_kernel_sha=digest(kernel_file)
++        if kernel_sha and kernel_sha!=actual_kernel_sha:raise ValueError('result/kernel input hash differs')
++        kernel_sha=actual_kernel_sha
++    if kernel_sha is None:raise ValueError('missing authoritative kernel input hash')
+     partial=bool(result and result.get('status')=='PARTIAL')
+     if result and not partial and result.get('event_trace_complete') is False:raise ValueError('completed result lacks a complete event trace')
+     allowed=set(map(int,result.get('complete_event_trial_ids',[]))) if partial else set(ids)
+@@ -58,12 +67,14 @@
+                     header=row
+                     if row.get('events_enabled') is False:raise ValueError('event capture was disabled; zero alarms cannot be inferred')
+                     if list(row['trial_ids'])!=ids or row.get('config_sha256')!=config_sha:raise ValueError('header fixed IDs/config hash mismatch')
++                    if row.get('graph_version')!=profile.get('graph_version','canonical_full_tree_v1') or row.get('kernel_input_sha256')!=kernel_sha:raise ValueError('header graph/kernel input binding differs')
+                     if result and row['build_source_signature']!=result['build']['source_signature']:raise ValueError('header/result build mismatch')
+                     if row.get('codec',profile.get('event_codec','full_v1')) not in ('full_v1','state_delta_v1'):raise ValueError('unsupported event codec')
+                     continue
+                 if header is None or footer is not None:raise ValueError('record outside event envelope')
+                 if kind=='trace_footer':footer=row;continue
+                 if kind=='trial_boundary':
++                    if row.get('all_native_events_precede_this_boundary') is not True:raise ValueError('unproven complete trial boundary')
+                     if active>=len(ids) or int(row['trial_id'])!=ids[active] or int(row['event_records'])!=count_this:raise ValueError('boundary order/count mismatch')
+                     boundaries.append(ids[active]);active+=1;count_this=0;last_order=None;continue
+                 if active>=len(ids):raise ValueError('event after all planned IDs')
+@@ -109,7 +120,7 @@
+         if header is None:raise ValueError('missing trace header')
+         if partial:
+             if not wanted<=set(boundaries):raise ValueError('closed partial lacks requested boundary')
+-        elif footer is None or boundaries!=ids or list(footer['completed_trial_ids'])!=ids or int(footer['event_records'])!=seen:raise ValueError('complete footer/count mismatch')
++        elif footer is None or footer.get('status')!='DONE' or boundaries!=ids or list(footer['completed_trial_ids'])!=ids or int(footer['event_records'])!=seen:raise ValueError('complete footer/count/status mismatch')
+         spools={}
+         for tid in sorted(wanted):
+             stream=streams.pop(tid,None)
+@@ -126,6 +137,8 @@
+         for stream in streams.values():stream.close()
+ 
+ def native_header(profile,scenario,policy='P0',barrier=False,expanded=False):
++    if profile.get('graph_version','canonical_full_tree_v1')!='canonical_full_tree_v1':raise ValueError('legacy graph timing transfer prohibited')
++    if profile.get('architecture')!='wx_pud_hierarchical_checked_tree' or profile.get('schedule')!='balanced_tree_growing_level_width':raise ValueError('unavailable MODEL architecture/schedule')
+     M,N,g,L=(int(profile[k]) for k in ('M','N','g','L'));t=int(profile.get('t',1));baseline=policy=='M0'
+     if baseline:g=M;L=1;t=0
+     r=2*t;K=event_reference.code_K(dict(profile,g=g,t=t)) if r else []
+@@ -283,7 +296,8 @@
+           mean_alarm_invocations=group['sum_alarm']/n,mean_decoder_CORRECTED=group['sum_repair']/n,mean_DUE=group['sum_DUE']/n,mean_full_tuple_commits=group['sum_commits']/n,mean_candidate_changed_fields=group['sum_changed']/n,
+           mean_sum_queue_wait_cycles=group['sum_queue_wait']/n,mean_sum_backpressure_hold_cycles=group['sum_backpressure']/n,max_queue_outstanding=group['max_queue'],mean_PUM_shared_issue_utilization=group['sum_PUMutil']/n,
+           tier='MODEL',scope='POSTMORTEM_DISCOVERY_ACTUAL_N',quantile_scope='EMPIRICAL_EXPLORATORY_ACTUAL_N_NO_STABLE_P99_CLAIM',joint_latency_area_certificate=False,joint_confirmation_certificate=False,
+-          service_calibration_status=scenario['service_calibration_status'],area_match_status=scenario['area_match_status'],source_trial_ids=sorted(group['source_trial_ids'])))
++          service_calibration_status=scenario['service_calibration_status'] if policy=='P0' else 'MODEL_M1_CORRECTION_DISABLED_BYPASS_NOT_IMPLEMENTED_RTL_MODE' if policy=='M1' else 'CANONICAL_NO_CHECKER_MODEL_NOT_AN_RTL_VERIFIER',
++          area_match_status=scenario['area_match_status'] if policy=='P0' else 'UNMATCHED_M1_MODE_NO_TRANSFER_FROM_P0_RTL' if policy=='M1' else 'NO_ECC_DIGITAL_SERVICE_NOT_APPLICABLE',source_trial_ids=sorted(group['source_trial_ids'])))
+     frozen.write_csv(out/'latency_summary.csv',summaries)
+     source_hashes_unchanged=True
+     for item in inventory:
+@@ -291,7 +305,7 @@
+         for field,hash_field in (('config_path','config_sha256'),('event_path','event_sha256'),('result_path','result_sha256')):
+             if digest(item[field])!=item[hash_field]:source_hashes_unchanged=False;break
+         if source_hashes_unchanged is False:break
+-    result=dict(status='DONE_DISCOVERY_MODEL' if complete==expected and not errors else 'PARTIAL_DISCOVERY_MODEL',expected_unique_source_attempts=expected,completed_unique_source_attempts=complete,records=records,expected_records=expected*4,
++    result=dict(status='DONE_DISCOVERY_MODEL' if complete==expected and not errors and source_hashes_unchanged is True else 'PARTIAL_DISCOVERY_MODEL',expected_unique_source_attempts=expected,completed_unique_source_attempts=complete,records=records,expected_records=expected*4,
+       errors=errors,coverage=summaries,new_MC_attempts=0,new_heldout_attempts=0,controller_restarted=False,automatic_resume=False,scope=declaration['scope'],joint_confirmation_certificate=False,
+       original_deadline_unix=deadline,elapsed_seconds=time.monotonic()-started,workers=workers,total_AS_cap_bytes=memory_budget_bytes,build=build,predeclaration_sha256=digest(out/'predeclaration.json'),
+       source_evidence_unchanged=source_hashes_unchanged,source_mutations=0,original_timing_namespace_unchanged=True,adapter_sha256=digest(Path(__file__)),peak_self_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)

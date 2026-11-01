@@ -508,7 +508,12 @@ class Campaign(BaseCampaign):
     def _bounded(self,seconds,fn):
         # Internal resource guard; user-facing supervision waits only for completion.
         stopped=threading.Event();violation=[]
+        # Released before error reporting so an AS-limit failure can still
+        # terminate owned children and persist the actual PARTIAL status.
+        emergency_headroom=bytearray(16*1024**2)
         def interrupt(sig,frame):
+            nonlocal emergency_headroom
+            emergency_headroom=None
             stopped.set();signal.setitimer(signal.ITIMER_REAL,0)
             terminate_owned_descendants()
             if violation:raise RuntimeError(violation[0])
@@ -523,7 +528,9 @@ class Campaign(BaseCampaign):
         signal.setitimer(signal.ITIMER_REAL,max(.001,min(seconds,self.deadline-time.monotonic())))
         watcher=threading.Thread(target=watch,daemon=True);watcher.start()
         try:return fn()
-        except BaseException:terminate_owned_descendants();raise
+        except BaseException:
+            emergency_headroom=None
+            terminate_owned_descendants();raise
         finally:
             stopped.set();watcher.join(timeout=3);signal.setitimer(signal.ITIMER_REAL,0)
             signal.signal(signal.SIGALRM,old);signal.signal(signal.SIGUSR1,old_resource)
