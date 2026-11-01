@@ -66,26 +66,57 @@ The no-ECC graph must include every reduction node in PUM.
 ## Stage1 — dedicated hierarchy quality frontier
 
 Primary4096² fullrange signedINT8 W/x; p1.7e-6 and2.6e-6 graph-IID proxies.
-Primary SEC anchors and compact TEC anchors are in config. Pilot16/profile,
-maximum32 producer profiles total, then refinement64 for at most8 frozen profiles.
+The user expanded the g,L evaluation on2026-11-01. Use these canonical candidate
+sets from config, with g1 excluded:
+- SEC g={2,4,8,16,32,64};
+- supported compact TEC g={2,4,8};
+- L={1,2,4,8,16,32,64,128,256,512} for either strength.
+Conditional TEC g={16,32,64} is UNAVAILABLE_DECODER until the exact code/solver/
+width/full-producer gates pass. A mathematical matrix alone is not an implementation.
+
+The supported universe is180 p-specific cells (90 code/g/L combinations x2 p).
+The60 larger-g TEC cells are a separately labeled unavailable catalogue.
+Nineteen SEC plus eleven TEC coarse anchor pairs give60 primary-p pilot requests.
+g4/L2 for BOTH SEC and TEC at BOTH primary p is the retained reference.
+Pilot16/profile, maximum64 producers total, then refinement64 for at most12 frozen
+profiles. Exact initial pairs and coverage labels are in config/search_plan.json.
+These are requested cells, not already sampled or guaranteed runtime admission.
 Use existing audited discovery to avoid duplicate sampling where hashes agree.
 1K diagnostics are useful for implementation, not4K quality pruning.
-Do not launch a blind full Cartesian grid.
+Do not launch the full Cartesian grid blindly. Check both axes independently:
+at fixed g vary L, and at fixed L vary g; do not compare only diagonally larger
+g,L. The extra four pilot slots may serve newly frozen axis neighbors. Use discovery
+to freeze any further/refinement list before its fresh draws, separately per p,
+code and epsilon. Do not assume monotonic quality or automatically infer a full
+frontier from one passing/failing neighbor.
+
+Return per-epsilon tested boundary tables/heatmaps and latency/repair/area Pareto
+points. The largest supported tested g or L is not a proven global maximum.
+A1%-passing point also covers2/3%, while larger low-cost2/3% points need their own
+evidence. Every universe cell must appear with actual n/stage and one of MEASURED,
+NOT_RUN/ADAPTIVE_POOL, NOT_ALLOCATED_BUDGET, PARTIAL or UNAVAILABLE_DECODER.
+Never turn missing allocation or slow simulation into a quality failure.
 
 Reserve nomination and runtime capacity for hierarchy SEC AND TEC. The predecessor
 spent its confirmation capacity on other architectures; do not silently repeat that
 allocation. At least one promising SEC and one TEC fallback per primary p should be
-considered for the four heldout slots. This is a coverage reservation, not a demand
+considered for the first four strength/channel heldout slots. Up to four additional
+slots may compare distinct cost-saving2/3% points or competing g,L at the measured
+boundary. Do not fill a reserved slot with an obviously failing cell just to meet
+a count. This is a coverage reservation, not a demand
 to confirm clearly failing points. Use fixed-sample discovery confidence to exclude
 a named4K cell, never infer monotonicity or physical impossibility from a bad bound.
 
 Benchmark each prospective stage at actual4K. Freeze supported profile/population/
 p/widths/K/fault graph/policy and n2000 before independent heldout sampling.
-Use fresh namespaces. Cap four heldout producers. Declare each nomination's target
+Use fresh namespaces. Cap eight heldout producers. Declare each nomination's target
 epsilon; a2/3%-cost point is not a1% nominee. If all intended fixed batches cannot fit
-the6h budget, freeze fewer by the reserved priorities BEFORE drawing heldout,
+theUNCHANGED6h budget, freeze fewer by the reserved priorities BEFORE drawing heldout,
 or mark missing class/channel PARTIAL and save a concrete continuation proposal.
 Never quietly reduce n, drop a strength because it is slow, or stop on outcomes.
+The larger producer caps do not authorize extending6h, adding workers or creating
+automatic continuation runs. Save the admission projection and unallocated cells;
+a partial grid is reported as PARTIAL coverage, not as an evaluated180-cell grid.
 
 Evaluate exact E=sum((yhat-y)^2), Q=sum(y^2):
 1%10000E<=Q;2%2500E<=Q;3%10000E<=9Q;Q0 requires E0.

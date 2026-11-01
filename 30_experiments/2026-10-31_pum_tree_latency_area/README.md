@@ -50,9 +50,36 @@ transfer proxies**, not measured MIMDRAM CS channels. Keep p1e-6 and9.2e-5 as
 secondary anchors. No retry, T=0, raw whole-tuple DUE fallback, no clipping/gold
 replacement; data/check MAJ are faulty, MOV/COPY/NOT/capture/corrector healthy.
 
+## 2026-11-01 user-requested g,L expansion
+
+| code | supported g candidates | L candidates |
+|---|---|---|
+|SEC|2,4,8,16,32,64|1,2,4,8,16,32,64,128,256,512|
+|compact TEC|2,4,8|1,2,4,8,16,32,64,128,256,512|
+|larger-g TEC|16,32,64: conditional, currently UNAVAILABLE_DECODER|same L catalogue; no extrapolated results|
+
+g4/L2 remains the reference for both codes. Preserve the main practical g>=4
+target; g2 is a small-group reference and g1 is excluded. L remains the bottom
+checked subtree size; every upper merge/root is still checked in PUM. Larger L
+does not move final accumulation externally.
+
+The supported candidate universe has180 p-specific cells; the separate conditional
+TEC catalogue has60 unavailable cells. Nineteen SEC and eleven TEC anchor pairs
+request60 coarse pilot cells across the two p. A staged plan caps producers at
+64 pilot /12 refinement /8 heldout, keeping n16/64/2000 per admitted cell.
+The existing6h/16-worker/20GiB maximum remains; requested or unallocated points
+are not measured points. [search_plan.json](search_plan.json) lists the exact
+candidate identities, anchor requests and unavailable cells, all initially NOT_RUN.
+
+Compare same-g/different-L and same-L/different-g neighbors, then freeze fresh
+refinement/confirmation per1/2/3% frontier. Reserve strength/channel confirmation
+coverage before using extra slots for larger low-cost g,L points. Return actual
+coverage, confidence, latency/repair/area Pareto choices and unresolved cells.
+Do not infer monotonicity or a universal maximum from the bounded grid.
+
 ## Small implemented part
 
-`python3 preflight.py` is runnable now. It verifies the pinned analytical source,
+`python3 preflight.py --output preflight_result.json --plan-output search_plan.json` is runnable now. It verifies the pinned analytical source,
 validates the compact code minors, and reproduces structural checks/depth,
 full-tree MAJ, word widths, candidate-support counts and conditional TEC exact-event
 bounds. [preflight_result.json](preflight_result.json) is **analytical preflight

@@ -128,6 +128,34 @@
       [
         32,
         16
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        8,
+        64
+      ],
+      [
+        32,
+        128
+      ],
+      [
+        64,
+        512
       ]
     ],
     "TEC_anchors": [
@@ -146,6 +174,34 @@
       [
         8,
         4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        32
+      ],
+      [
+        8,
+        128
       ]
     ],
     "extended_SEC_g": [
@@ -154,16 +210,91 @@
     "extended_L": [
       32,
       64,
-      128
+      128,
+      256,
+      512
     ],
     "pilot_n": 16,
-    "max_pilot_producers": 32,
+    "max_pilot_producers": 64,
     "refinement_n": 64,
-    "max_refinement_producers": 8,
+    "max_refinement_producers": 12,
     "heldout_n": 2000,
-    "max_heldout_producers": 4,
-    "allocation": "dedicated hierarchy budget; reserve SEC and TEC nomination capacity for each primary p where candidates exist; do not fill quotas with already clearly excluded cells; runtime gate before freeze; missing evidence is PARTIAL",
-    "reuse": "audited predecessor discovery may nominate; never pool reused draws with fresh heldout"
+    "max_heldout_producers": 8,
+    "allocation": "Supported universe180 p-specific cells, conditional TEC universe60 unavailable cells. Coarse anchors60 cells across both p; cap64 pilot,12 refinement,8 heldout producers. Reserve g4/L2 and promising SEC/TEC channel slots; allocate remaining confirmation slots to distinct low-cost2/3% points. Benchmark/freeze admission before draws within unchanged6h budget. Publish per-cell coverage, NOT_ALLOCATED_BUDGET/PARTIAL separately from numerical exclusion.",
+    "reuse": "audited predecessor discovery may nominate; never pool reused draws with fresh heldout",
+    "g_candidates_by_code": {
+      "SEC": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "TEC": [
+        2,
+        4,
+        8
+      ]
+    },
+    "L_candidates": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "conditional_TEC_g": [
+      16,
+      32,
+      64
+    ],
+    "conditional_TEC_gate": "UNAVAILABLE_DECODER: exact code, solver, arbitrary-word/intermediate-width and full producer gates must pass first; no substitution/extrapolation from g<=8.",
+    "mandatory_reference_pairs": {
+      "SEC": [
+        [
+          4,
+          2
+        ]
+      ],
+      "TEC": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "axis_controls": "Include same-g/different-L and same-L/different-g neighbors; g and L must not be increased only together.",
+    "expansion_rule": "Run predeclared coarse anchors first; freeze additional axis-neighbor cells from discovery separately per epsilon/p/code before fresh refinement. No assumed monotonicity.",
+    "confirmation_priorities": [
+      "promising one-percent SEC and TEC references for each primary p (up to4 strength/channel slots)",
+      "distinct cost-saving two/three-percent configurations and competing g,L values (up to4 further slots)"
+    ],
+    "coverage_status_values": [
+      "NOT_RUN",
+      "COARSE_PILOT_REQUESTED",
+      "ADAPTIVE_POOL",
+      "MEASURED",
+      "NOT_ALLOCATED_BUDGET",
+      "PARTIAL",
+      "UNAVAILABLE_DECODER"
+    ],
+    "g1_policy": "Excluded; g2 is a small-group reference, g>=4 remains the main practical target.",
+    "revision": {
+      "date_KST": "2026-11-01",
+      "reason": "User explicitly requested evaluation of additional g and L values.",
+      "samples_per_cell_unchanged": [
+        16,
+        64,
+        2000
+      ],
+      "heavy_execution_started": false
+    }
   },
   "confidence": {
     "method": "one-sided exact 95% Clopper-Pearson pointwise",

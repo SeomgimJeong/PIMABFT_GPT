@@ -13,9 +13,16 @@
 
 **Why separate:** EXP31-02's inspected22:07KST frozen selection omitted hierarchy and both TEC nominees due to runtime budget. Its hierarchy SECg8/L4,p2.6e-6 refinement1% rate is48/128, not the external-merge4/4 pilot. Its reporter leaves native cycles, area and finite service OPEN. Inspect current completion/audit before reuse; preserve the active predecessor's exact plan/seeds/budget.
 
-**Plan:** hierarchy-primary SEC/TEC pilot16/cell up to32 producers; refinement64 up to8; fresh frozen2000 up to4 producers with reserved strength/channel nomination coverage and runtime admission before heldout. Counterfactual M0/M1/P0 states remain distinct; all upper merges/root checked. Fixed normal DAG plus sparse alarms supports finite-queue scheduling; synthesize actual integer normal/solve/protocol/buffer logic with common constraints. Illustrative timing is MODEL; unavailable PDK/native fields are not fabricated.
+**Plan:** hierarchy-primary expanded g,L search; pilot16/cell up to64 producers; refinement64 up to12; fresh frozen2000 up to8 producers with reserved strength/channel nomination coverage plus distinct2/3% cost points and runtime admission before heldout. Counterfactual M0/M1/P0 states remain distinct; all upper merges/root checked. Fixed normal DAG plus sparse alarms supports finite-queue scheduling; synthesize actual integer normal/solve/protocol/buffer logic with common constraints. Illustrative timing is MODEL; unavailable PDK/native fields are not fabricated.
 
 **Resources/output:** one explicit launch6h,8 default/16 maximum one-thread workers,reserve2 CPUs,20GiB; no automatic concurrent start with predecessor or cap extension. Preserve PARTIAL at limits. Outputs under `30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/<unique-run-id>/`. No scheduler changes and no canonical architecture adoption.
+
+
+### 2026-11-01 user-requested g,L expansion
+
+**2026-11-01 user-requested search expansion:** retain g4/L2 as a reference, and compare other g,L independently. SEC candidates g2/4/8/16/32/64; supported compact TEC g2/4/8; L1/2/4/8/16/32/64/128/256/512 for both. Larger-gTEC16/32/64 is conditional UNAVAILABLE_DECODER pending exact implementation gates. The new machine-readable search catalogue contains180 supported p-specific candidates and60 unavailable conditional cells;60 coarse pilot requests are selected. Producer caps are now64 pilot/12 refinement/8 heldout, while per-cell n16/64/2000 and the6h/16-worker/20GiB maximum remain unchanged. Actual allocation depends on runtime admission; report unrun cells rather than treating them as failures. This updates the proposed EXP31-03 plan only, not any result or completed EXP31-02 run.
+
+[Full candidate catalogue](2026-10-31_pum_tree_latency_area/search_plan.json) records requested versus adaptive/unavailable cells. All catalogue MC counts are zero until execution. Compare both axes and return per1/2/3% confidence and latency/repair/area frontiers; g1 remains excluded. No automatic run or budget extension follows from this update.
 
 
 ### 2026-11-01 Synthesis refinement — inherited-state audit within EXP-20261031-03
@@ -26,7 +33,7 @@
 
 **Dependencies and exact configurations:** immutable EXP31-02 source/build/K/fault-graph/profile/seed records, existing hierarchy refinement case M=N4096, signed INT8 fresh joint fullrange W/x, balanced growing-level-width complete-Wx tree, SEC g8/r2/t1/L4, p2.6e-6, every upper merge/root checked, T0/no retry/original whole-tuple raw DUE. Preserve actual DATA AND CHECK feedback and committed-child readiness. Use source-model `design.py` blob `08ad98c76b95bd4074ac4a0c59956fe71024a81d` only after matching the actual producer's code matrix:
 K=[ones8; -4,-3,-2,-1,1,2,3,4], H=[K|-I2].
-Do NOT substitute the reports' illustrative positive-node g8 matrix. The existing full campaign's TEC g4/r6/t3/L2,p2.6e-6 remains a separately qualified fallback with the pinned compact K, not a stronger root magically supplied with pristine checks. Original SEC/TEC pilot16/refinement64/heldout2000 quotas, reserved strength/channel slots and all other EXP31-03 limits remain unchanged.
+Do NOT substitute the reports' illustrative positive-node g8 matrix. The existing full campaign's TEC g4/r6/t3/L2,p2.6e-6 remains a separately qualified fallback with the pinned compact K, not a stronger root magically supplied with pristine checks. Per-cell SEC/TEC sample sizes remain pilot16/refinement64/heldout2000; producer-allocation caps follow the user's expanded g,L grid above. This Stage0 diagnostic does not change those allocations or the6h/20GiB limits.
 
 **Precision:** preserve saved execution/capture/publication widths and every growing parent field; exact reference syndromes/support/ranges and offline squared norms use BigInt/Python int or independently proved bounds. With the stated signed28-bit DATA and31/33-bit CHECK interface, the pinned SEC K gives syndrome ranges[-2147483647,2147483640] and[-6979321845,6979321846], requiring32/34 signed bits. This is not a universal solver/feedback-width bound. The report's35-bit example assumes another positive-locator K and is not a production bug. Derive locator/TEC/intermediate and arbitrary CHILD-word additions independently; never silently truncate a host-valid candidate at commit.
 
