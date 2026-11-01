@@ -2,7 +2,7 @@
 
 ## EXP-20261101-01 — CS-1 SEC/DEC/TEC 완전 PuD g/L 확장
 
-**USER_REQUESTED_HANDOFF_IMPLEMENTATION_GATES_PENDING_NOT_LAUNCHED.** 2026-11-01 사용자 요청: 앞으로 CS-1 p1.7e-6 고정, VSC DEC 작업과 추가 g,L 탐색을 반영한다. [README](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [사전검사](2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json).
+**APPROVED_IMPLEMENTATION — 최신 사용자 실행·push 요청 수신; 공식6h launch 전, 통합 gate 준비 중.** 2026-11-01 사용자 요청: 앞으로 CS-1 p1.7e-6 고정, VSC DEC 작업과 추가 g,L 탐색을 반영한다. [README](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [사전검사](2026-11-01_cs1_sec_dec_tec_frontier/planning/preflight.json).
 
 4K² signed INT8 complete-product/full-PUM balanced tree, T0/no retry/whole raw DUE; SEC/DEC/TEC와 g2/4/8/16/32/64, L1..4096의2의 거듭제곱.234셀 중 SEC/작은TEC 재검증117, DEC 구현 gate78, 큰TEC 미지원39.93개 coarse 요청, n16→독립n128→독립fixedn2000. 실행 전 code/precision/stateful feedback/independent audit를 통과해야 하며 모든 셀의 실제 측정/미실행 상태를 보고한다. DEC 구조 사전검사는 MC 또는 통합 decoder 검증을 대신하지 않는다.
 

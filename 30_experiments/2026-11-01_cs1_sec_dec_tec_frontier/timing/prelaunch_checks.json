@@ -1,0 +1,463 @@
+{
+  "status": "PASS",
+  "scope": "deterministic tiny controls and read-only prior-netlist binding; no private4K experiment or synthesis",
+  "new_MC_samples": 0,
+  "checks": {
+    "native_selftest.json": {
+      "status": "PASS",
+      "independent_cycle_reference_cases": 160,
+      "matched_whole_RTL_Icarus_DAG_cases": 8,
+      "matched_M0_3strengths_2g_2L_latency_and_ID_invariant": true,
+      "queue_saturation": true,
+      "same_cycle_ordering": true,
+      "barrier": true,
+      "zero_alarm_policy_controls_for_strengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    "codec_controls.json": {
+      "status": "PASS",
+      "zero_new_research_MC": true,
+      "deterministic_native_endpoint_controls": 6,
+      "codec_policy_barrier_exact_comparisons": 24,
+      "negative_bound_or_envelope_controls": 18,
+      "new_MC_samples": 0,
+      "elapsed_seconds": 0.7921512275934219,
+      "source_hashes": {
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/timing/replay.py": "d8fa5b4a5d68f788a85aac58cdd57b15911320400275e24573f23d238300851d",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/timing/packed.py": "03a4c1084b9d8829d7045ef58f6eb573521fc96232fb4c33c93350096ffd2e4e",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/timing/streaming.py": "5435edbe21d52bfb785d2d23a286466a7f101a2bd271ae4a25da87afac083f1b",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/timing/scheduler.cpp": "dcf0d677d0926472cbd71ee45eb7dfdfef93cd42f88b28dd2caf9b38304ead16"
+      }
+    },
+    "dec40_rtl_controls.json": {
+      "status": "PASS",
+      "scope": "deterministic actual Icarus DEC40 functional controls; no synthesis/MC",
+      "results": [
+        {
+          "status": "PASS",
+          "g": 4,
+          "t": 2,
+          "word_width": 40,
+          "int_width": 49,
+          "queue_entries": 16,
+          "style": "time_shared",
+          "cases": 187,
+          "every_correctable_support": true,
+          "arbitrary_received_words": 96,
+          "boundary_cases": 16,
+          "unmaterializable_cases": 1,
+          "DUE_cases": 96,
+          "out_of_radius_reference_semantics": true,
+          "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+          "observed_response_latency_cycles_including_queueing": {
+            "0": {
+              "n": 2,
+              "min": 5,
+              "max": 9
+            },
+            "1": {
+              "n": 89,
+              "min": 12,
+              "max": 604
+            },
+            "2": {
+              "n": 96,
+              "min": 587,
+              "max": 641
+            }
+          },
+          "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+          "elapsed_seconds": 0.6836007945239544,
+          "simulator": "Icarus Verilog version 11.0 (stable) ()",
+          "calibration": {
+            "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+            "g": 4,
+            "t": 2,
+            "word_width": 40,
+            "style": "time_shared",
+            "normal_clean_requests": 64,
+            "normal_response_latency_first_cycles": 5.0,
+            "normal_observed_II_cycles": 4.0,
+            "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+            "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+            "source_sha256": "cced7a94115aee4a8d59157f4ff601a94c4443d9b996148c1bfe08768c0ec807",
+            "core_isolated_calibration_cases": 4,
+            "core_isolated_cases": [
+              {
+                "status": 0,
+                "supports_tried": 0
+              },
+              {
+                "status": 1,
+                "supports_tried": 1
+              },
+              {
+                "status": 1,
+                "supports_tried": 8
+              },
+              {
+                "status": 2,
+                "supports_tried": 36
+              }
+            ],
+            "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+            "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+          }
+        },
+        {
+          "status": "PASS",
+          "g": 4,
+          "t": 2,
+          "word_width": 40,
+          "int_width": 49,
+          "queue_entries": 16,
+          "style": "pipelined_normal_shared_alarm",
+          "cases": 187,
+          "every_correctable_support": true,
+          "arbitrary_received_words": 96,
+          "boundary_cases": 16,
+          "unmaterializable_cases": 1,
+          "DUE_cases": 96,
+          "out_of_radius_reference_semantics": true,
+          "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+          "observed_response_latency_cycles_including_queueing": {
+            "0": {
+              "n": 2,
+              "min": 3,
+              "max": 3
+            },
+            "1": {
+              "n": 89,
+              "min": 11,
+              "max": 606
+            },
+            "2": {
+              "n": 96,
+              "min": 588,
+              "max": 641
+            }
+          },
+          "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+          "elapsed_seconds": 0.6984832510352135,
+          "simulator": "Icarus Verilog version 11.0 (stable) ()",
+          "calibration": {
+            "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+            "g": 4,
+            "t": 2,
+            "word_width": 40,
+            "style": "pipelined_normal_shared_alarm",
+            "normal_clean_requests": 64,
+            "normal_response_latency_first_cycles": 1.0,
+            "normal_observed_II_cycles": 1.0,
+            "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+            "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+            "source_sha256": "d87de2baccf1dda6967665c78891e43ad61450e5455cd7f80caa75f072acf924",
+            "core_isolated_calibration_cases": 4,
+            "core_isolated_cases": [
+              {
+                "status": 0,
+                "supports_tried": 0
+              },
+              {
+                "status": 1,
+                "supports_tried": 1
+              },
+              {
+                "status": 1,
+                "supports_tried": 8
+              },
+              {
+                "status": 2,
+                "supports_tried": 36
+              }
+            ],
+            "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+            "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+          }
+        },
+        {
+          "status": "PASS",
+          "g": 8,
+          "t": 2,
+          "word_width": 40,
+          "int_width": 54,
+          "queue_entries": 16,
+          "style": "time_shared",
+          "cases": 279,
+          "every_correctable_support": true,
+          "arbitrary_received_words": 96,
+          "boundary_cases": 24,
+          "unmaterializable_cases": 1,
+          "DUE_cases": 96,
+          "out_of_radius_reference_semantics": true,
+          "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+          "observed_response_latency_cycles_including_queueing": {
+            "0": {
+              "n": 2,
+              "min": 5,
+              "max": 9
+            },
+            "1": {
+              "n": 181,
+              "min": 12,
+              "max": 1254
+            },
+            "2": {
+              "n": 96,
+              "min": 1262,
+              "max": 1313
+            }
+          },
+          "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+          "elapsed_seconds": 2.8084120266139507,
+          "simulator": "Icarus Verilog version 11.0 (stable) ()",
+          "calibration": {
+            "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+            "g": 8,
+            "t": 2,
+            "word_width": 40,
+            "style": "time_shared",
+            "normal_clean_requests": 64,
+            "normal_response_latency_first_cycles": 5.0,
+            "normal_observed_II_cycles": 4.0,
+            "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+            "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+            "source_sha256": "6cdf443351750dc20cf0098ba0e4578d3314e843f4173405ab24f9e6d1f969a6",
+            "core_isolated_calibration_cases": 4,
+            "core_isolated_cases": [
+              {
+                "status": 0,
+                "supports_tried": 0
+              },
+              {
+                "status": 1,
+                "supports_tried": 1
+              },
+              {
+                "status": 1,
+                "supports_tried": 12
+              },
+              {
+                "status": 2,
+                "supports_tried": 78
+              }
+            ],
+            "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+            "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+          }
+        },
+        {
+          "status": "PASS",
+          "g": 8,
+          "t": 2,
+          "word_width": 40,
+          "int_width": 54,
+          "queue_entries": 16,
+          "style": "pipelined_normal_shared_alarm",
+          "cases": 279,
+          "every_correctable_support": true,
+          "arbitrary_received_words": 96,
+          "boundary_cases": 24,
+          "unmaterializable_cases": 1,
+          "DUE_cases": 96,
+          "out_of_radius_reference_semantics": true,
+          "backpressure": "periodic2cycleslowper7;finite ring;ordered full tuple responses; every output compared",
+          "observed_response_latency_cycles_including_queueing": {
+            "0": {
+              "n": 2,
+              "min": 3,
+              "max": 3
+            },
+            "1": {
+              "n": 181,
+              "min": 11,
+              "max": 1253
+            },
+            "2": {
+              "n": 96,
+              "min": 1258,
+              "max": 1313
+            }
+          },
+          "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+          "elapsed_seconds": 2.6747175939381123,
+          "simulator": "Icarus Verilog version 11.0 (stable) ()",
+          "calibration": {
+            "status": "PASS_FUNCTIONAL_CYCLE_CALIBRATION",
+            "g": 8,
+            "t": 2,
+            "word_width": 40,
+            "style": "pipelined_normal_shared_alarm",
+            "normal_clean_requests": 64,
+            "normal_response_latency_first_cycles": 1.0,
+            "normal_observed_II_cycles": 1.0,
+            "alarm_core_response_rule_cycles": "supports_tried+3 (same generated FSM; individual mixed trace responses separately validated)",
+            "alarm_core_initiation_rule_cycles": "supports_tried+4 (nonpreemptive shared core)",
+            "source_sha256": "da94b32f88426f170d8efb8f10bc7cf9b5a1a67b081a85a5fdc9c836ba007256",
+            "core_isolated_calibration_cases": 4,
+            "core_isolated_cases": [
+              {
+                "status": 0,
+                "supports_tried": 0
+              },
+              {
+                "status": 1,
+                "supports_tried": 1
+              },
+              {
+                "status": 1,
+                "supports_tried": 12
+              },
+              {
+                "status": 2,
+                "supports_tried": 78
+              }
+            ],
+            "achieved_frequency": "UNAVAILABLE_NO_PDK_TIMING",
+            "system_queue_match": "MATCHED_RING_BY_TIMING_RTL_EQUIVALENCE;OTHER_MULTI_STAGE_SCENARIOS_UNMATCHED"
+          }
+        }
+      ],
+      "new_MC_samples": 0
+    },
+    "reuse_control.json": {
+      "status": "PASS",
+      "scope": "read-only prior-netlist exactsource/version/recipe/count binding; no new synthesis/MC",
+      "result": {
+        "status": "REUSED_SOURCE_NETLIST_HASH_AND_TOOL_VERSION_MATCH",
+        "generic_one_bit_cells": 64082,
+        "generic_cell_histogram": {
+          "$_SDFFCE_PN0P_": 560,
+          "$_DFFE_PP_": 8532,
+          "$_SDFFE_PP0P_": 463,
+          "$_SDFF_PP0_": 4,
+          "$_DFF_P_": 21,
+          "$_NOT_": 2417,
+          "$_AND_": 15527,
+          "$_OR_": 7571,
+          "$_XOR_": 8525,
+          "$_MUX_": 20462
+        },
+        "component_cell_histograms": {
+          "exact_decoder": {
+            "$_SDFFE_PP0P_": 401,
+            "$_DFFE_PP_": 276,
+            "$_DFF_P_": 5,
+            "$_NOT_": 2197,
+            "$_XOR_": 7705,
+            "$_AND_": 14211,
+            "$_OR_": 6866,
+            "$_MUX_": 4281
+          },
+          "service_top": {
+            "$_SDFFCE_PN0P_": 560,
+            "$_DFFE_PP_": 8256,
+            "$_SDFFE_PP0P_": 62,
+            "$_SDFF_PP0_": 4,
+            "$_DFF_P_": 16,
+            "$_NOT_": 220,
+            "$_AND_": 1316,
+            "$_OR_": 705,
+            "$_XOR_": 820,
+            "$_MUX_": 16181
+          }
+        },
+        "register_cells": 9580,
+        "unmapped_coarse_cells": [],
+        "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+        "cell_area_um2": "UNAVAILABLE_NO_PDK",
+        "slack": "UNAVAILABLE_NO_PDK",
+        "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+        "netlist_sha256": "0b5c85912c767f334b9d0eb5f66e23d23d355053dafceda57577b5c5c3a5a83d",
+        "elapsed_seconds": 56.42384835332632,
+        "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+        "tool_command": [
+          "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "-p",
+          "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        ],
+        "tool_cap_seconds": 180,
+        "maximum_seconds": 180,
+        "reserve_remaining_variants_seconds": 120,
+        "reserve_local_analysis_seconds": 30,
+        "original_absolute_deadline_epoch": 1793540355.9715881,
+        "single_attempt": true,
+        "automatic_retry": false,
+        "original_synthesis_status": "PASS_GENERIC",
+        "new_synthesis_performed": false,
+        "netlist_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/netlist.json",
+        "historical_tool_binary_sha256": "UNRECORDED",
+        "current_tool": {
+          "status": "AVAILABLE",
+          "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+          "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+          "WASM_sha256": {
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+          },
+          "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+          "command": [
+            "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+            "-V"
+          ],
+          "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+        },
+        "reuse_basis": "exact regenerated SV/K/spec/width/queue/style; exact recipe/full logged tool version; existing netlist SHA and recursive primitive recount",
+        "historical_receipts": {
+          "service.sv": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/service.sv",
+            "sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381"
+          },
+          "spec.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/spec.json",
+            "sha256": "d0278657c7dc06b63ae30058d06008c8aae5318b3014695322f920fc60db947d"
+          },
+          "validation.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/validation.json",
+            "sha256": "77264e861045a9ea87d5c084742c8e8d940defd901586c4a6b87a056168e6110"
+          },
+          "calibration.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/calibration.json",
+            "sha256": "1a283909a0acb1cd208844c805c19a054ee4fe215edc21ed47fdac0d7c94ef51"
+          },
+          "synthesis.json": {
+            "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/synthesis.json",
+            "sha256": "313c01b62e3c82d4965fcc37d16b5bae38169c9ec60bb65b8fcbd49531b5c713"
+          }
+        },
+        "historical_synthesis_log": {
+          "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261031-03_pum_tree_latency_area/campaign_20261101T163915_971876+0900/rtl_postmortem/rtl/g4_t1_pipelined/synthesis.log",
+          "sha256": "08758d9bf2d256fee73ce282f81f008f91f7f24885883c28bc6c3bb3904d3be7"
+        },
+        "netlist_duplicated": false,
+        "new_MC_samples": 0
+      },
+      "new_MC_samples": 0
+    },
+    "api_control.json": {
+      "status": "PASS",
+      "scope": "16 deterministic p1 repeated-input tiny API controls; no researchMC; 4K mapping intentionally not run privately",
+      "new_MC_samples": 0,
+      "screen_profiles": 1,
+      "screen_n": 16,
+      "timing_records": 64,
+      "final_rows": 4,
+      "sourceprep_and_net_M1_increment": true
+    }
+  },
+  "source_hashes": {
+    "timing/selftest.py": "77c6390397a83a275dbffdb64f4ee65fab490e0f413e804fb9e64e983feae0ab",
+    "timing/__init__.py": "1423b5666c07b97d093241ab361e43bb15e7cfadb692097e40a31f042066a88c",
+    "timing/rtl_equivalence.py": "f7a384b74caf3fe9173fc1ef4f9f75a91683e5bcedb424139cd8af4b88709827",
+    "timing/streaming.py": "5435edbe21d52bfb785d2d23a286466a7f101a2bd271ae4a25da87afac083f1b",
+    "timing/packed.py": "03a4c1084b9d8829d7045ef58f6eb573521fc96232fb4c33c93350096ffd2e4e",
+    "timing/replay.py": "d8fa5b4a5d68f788a85aac58cdd57b15911320400275e24573f23d238300851d",
+    "timing/scheduler.cpp": "dcf0d677d0926472cbd71ee45eb7dfdfef93cd42f88b28dd2caf9b38304ead16",
+    "rtl/guard.py": "5bfba23b7e3615bb5fecce45d7c958f07991a899c4ec7a3cea59b647249c4b22",
+    "rtl/run.py": "5d2da52658eaf435c399f677de0cfe6297cd534c64ec1ebf2c1af5d4ab5dc0ec",
+    "rtl/generate.py": "68c080ead7171edd7fdf12ebfea42cb8b0ad3c2e95e304cc4b4f6b1b576b2c29",
+    "rtl/__init__.py": "66281a1817495356b6ff7387a12da1b9bb72780814c359daa4f2a0d32658e8e1"
+  }
+}

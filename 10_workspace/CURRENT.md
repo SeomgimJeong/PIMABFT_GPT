@@ -2,6 +2,8 @@
 
 ## 2026-11-01 최신 사용자 지시 — CS-1 단일 p, DEC 및 g/L 확장
 
+**최신 실행 상태:** 사용자가 새 실험 실행·push를 명시적으로 요청했다. EXP-20261101-01의 별도 DEC 통합/runner/독립 검증·bounded MODEL/RTL을 구현 중이며 공식 단일6h launch 전이다. 완료 신호/EOF로 종료를 받고 반복 수동 진행 조회를 하지 않는다. 아래의 기존 미실행 인계 상태는 역사적 등록으로 보존한다.
+
 **신규 주 실험은 p=1.7e-6만 사용한다.** PuDGhost Fig21 CS-1 graph-IID proxy이며 물리 MIMDRAM p가 아니다. 기존 두-p 실험 결과는 역사적 증거로 유지한다. 이 절이 아래의 이전 두-p 신규 배정 요청보다 우선한다.
 
 [EXP-20261101-01 README](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC 인계](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md) · [config](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/config.json) · [전체234셀](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/planning/search_catalogue.csv).

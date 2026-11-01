@@ -1,6 +1,19 @@
 # CS-1 기준 SEC·DEC·TEC의 완전 PuD GEMV 설정 탐색
 
-**EXP-20261101-01 — 사용자 요청을 반영한 VSC 구현/실험 인계. 서버 실행 전이며 DEC 통합 검증은 미완료다.**
+**EXP-20261101-01 — APPROVED_IMPLEMENTATION (최신 명시적 실행·push 요청). 공식 단일6h launch 전.**
+
+새 독립 패키지에 실제 DEC producer/decoder, 재현 가능한 `run.sh`, bounded-memory
+MODEL/RTL·독립 감사 경로를 구성했다. DEC 전체parent/tail 정밀도와 작은 입력·실제
+정정기 제어, 병렬 결과 수집을 검증 중이다. 대형4K gate와 본 실험은 아직 시작하지
+않았다. 아래의 계획/미통합 표기는 인계 시점의 역사적 상태이며 실제 상태는 이 절과
+각 run의 manifest/검증 receipt를 따른다. 이전 소스·run·frozen seed는 보존한다.
+
+수동 새 batch: `./run.sh full --workers 16`. 기본8/최대16개의 단일 스레드 worker,
+CPU2개 reserve, 단일6h/RAM16GiB/output20GiB/후처리 reserve3000s를 적용한다.
+`./run.sh quality --workers 16`은 sampling+감사만 실행하는 별도 수동 batch다.
+`./run.sh selftest`는 빠른 계획 제어, `./run.sh validate`는 별도 새 검증-only batch다.
+품질을 원자적으로 저장하고 audit/RTL/허용된 whole-producer MODEL replay를 분리한다.
+후처리 실패를 숨기지 않으며 자동재시작·자동추가실행은 없다.
 
 2026-11-01 사용자 결정에 따라 앞으로 주 실험의 MAJ3 오류 확률은 **p=1.7×10^-6 하나**로 고정한다. PuDGhost Fig.21 CS-1의 그래프 기하평균 BER을 참고한 IID 출력 비트 오류 모델이다. 실제 MIMDRAM의 측정/보장 오류율로 표현하지 않는다. 기존 CS-2/다른 p의 결과와 완료된 실험 파일은 보존한다.
 
