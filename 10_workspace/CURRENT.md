@@ -2,6 +2,8 @@
 
 ## 2026-10-31 — proposed fully-PUM tree latency/repair/area follow-up
 
+**2026-11-01 execution authorization:** user requested executing the new proposal and pushing results. Implementation/gates are in progress under EXP31-03; official6h launch is not started. Existing predecessor evidence stays immutable. Use completion signaling rather than repeated manual status queries.
+
 **Latest user priority:** judge cost primarily by added GEMV latency, actual correction invocations and correction circuit size, rather than capture bytes. Complete products and reduction in PUM are the primary proposed vehicle; verification/correction stays in separate trusted logic. No final architecture/configuration is promoted to a confirmed user decision.
 
 **2026-11-01 user-requested search expansion:** retain g4/L2 as a reference, and compare other g,L independently. SEC candidates g2/4/8/16/32/64; supported compact TEC g2/4/8; L1/2/4/8/16/32/64/128/256/512 for both. Larger-gTEC16/32/64 is conditional UNAVAILABLE_DECODER pending exact implementation gates. The new machine-readable search catalogue contains180 supported p-specific candidates and60 unavailable conditional cells;60 coarse pilot requests are selected. Producer caps are now64 pilot/12 refinement/8 heldout, while per-cell n16/64/2000 and the6h/16-worker/20GiB maximum remain unchanged. Actual allocation depends on runtime admission; report unrun cells rather than treating them as failures. This updates the proposed EXP31-03 plan only, not any result or completed EXP31-02 run.

@@ -1,6 +1,12 @@
 # Fully-PUM GEMV: quality, latency, repair frequency and corrector area — EXP-20261031-03
 
-**PROPOSED / HANDOFF READY / HEAVY EXECUTION NOT STARTED.**
+**APPROVED / IMPLEMENTATION AND VALIDATION IN PROGRESS —2026-11-01.**
+
+The user explicitly requested pulling, executing this new experiment and pushing
+its results. Implementation and bounded controls are underway; the official
+six-hour launch has not started. Completion will be received from the controller
+output/exit signal, without repetitive manual progress queries. The original
+proposal status retained in config/preflight is historical registration provenance.
 The user prioritizes added GEMV latency, actual correction operations and correction
 circuit size over capture-byte volume. Complete signed multiplication and ALL
 reduction stay in PUM. A separate healthy verifier/corrector remains the baseline.
