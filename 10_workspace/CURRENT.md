@@ -10,6 +10,12 @@
 
 준비 검증은 SEC 기능/표본/CI/trace/MODEL/RTL/queue gate7개+종료알림/취소정리2개 PASS,실제 공유lock 차단 확인 PASS,드라이버독립18230 decoder controls/18 event-on-off/45 M0 panels PASS다. **SEC 본 MC는 아직0회**이며 DEC 이후에 시작한다. 준비 검증은 별도 validation-only run으로 보존한다. 실제 전체 결과는 completion receipt 확인 후 정리/게시한다.
 
+## 2026-11-02 기술문서 개정과 여러 그룹 병렬 검사 정정 분석
+
+사용자 요청으로 [Word 기술문서](../기타/PIEC_Design_Verification_20261102.docx)와 [읽기용 Markdown](../기타/PIEC_Design_Verification_20261102.md)을 `기타/`에 게시했다. 정상 검사와 alarm 수요, 현재 II1/공유 core1/Q16 ordered ring, 다중 그룹 동시 처리·HOL·노드별 ready·원자적 feedback 및 처리율 조건을 구분했다. 기존 DEC g4/g8 benchmark 각1회의 카운터에서 작은 g의 검사 수 증가가 정정 core 합산 점유 증가와 같지 않음을 확인했다. 세부 증거 범위는 [문서 안내](../기타/README.md)를 따른다.
+
+다중 검사 lane과 alarm engine 1/2/4개는 후속 trace 비교 제안이며 새 복제 RTL 합성·MC·성능 재생을 실행한 결과가 아니다. 이 문서 게시는 아래 실행 중인 별도 실험의 설정·프로세스·결과와 scheduler를 변경하지 않는다. 특정 병렬도나 config를 최종 결정으로 승격하지 않았다.
+
 ## 2026-11-02 최신 자원 변경 — 63 workers / RAM 상한 해제 / 완료 표본 유지
 
 사용자가 실행 중인 EXP-20261102-02를63 workers로 늘리고 RAM 제한을 해제하며 완료분을 제외하고 이어가도록 요청했다. 기존 controller PID2318637/start_tick1936053149는 새 배정만 멈추도록 SIGSTOP했고,그 시점 confirmation1152개와 benchmark1개가 완료됐다. 이미 진행 중인16chunk는 끝까지 계산하게 두며 원본·namespace·seed·고정n2000을 보존한다.
