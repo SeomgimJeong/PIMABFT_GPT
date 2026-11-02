@@ -2627,3 +2627,70 @@ Success is an identity-correct comparison ledger plus explicit compatibility/mis
 `30_experiments/runs/EXP-20261102-01_g8_anchor_ledger/<unique-audit-id>/`
 
 manifest/approved-slice and source/profile/matrix/graph/seed identities; artifact_availability_and_binding.json; selected_existing_ids.csv; stage_separate_quality_and_pairs.csv; actual_commit_vs_candidate.csv where observable; cost_and_generic_area_compatibility.csv; local_policy_controls.json; moment_solver_applicability.md; missing_fields_resources.json; RESULT_ANALYSIS.md and reproduction/figure scripts with lossless original references. Status remains PROPOSED; all prior partial/negative results and proposals remain intact.
+
+---
+
+### EXP-20261103-01 — One saved DEC trace: ordered, sharded and node-ready commit
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — one smallest task shared by all2026-11-03 passes, with a2×8 sharded comparator added to the same audit, not a new sweep.
+- **Decision question:** At identical hardware resources, how much last-root latency is attributable to avoidable global retirement order, versus alarm work, ports, live-result capacity or the true dependency path? Can all complete internal publications and consumer identities remain equal under changed retirement?
+- **Related:** [2026-11-03 synthesis](../10_workspace/nightly/2026-11-03_04_summary_node_ready_commit_and_owned_state.md), CURRENT-linked [technical Markdown](../기타/PIEC_Design_Verification_20261102.md) and [evidence guide](../기타/README.md). The guide's cfc67a1705060da20bbb585d13db487bc9c60e8e is a source-review anchor, not a new sampling commit.
+- **Executor/approval:** user's VS Code Codex/Linux after daytime approval, in a new read-only audit output. No new MC, producer launch/replay, active-run polling/control, resource transition, SEC queue change, automatic scheduler, RTL synthesis, native/GPU/model run or engine-count sweep. Never modify live DEC/queued SEC source, locks, frozen samples, scenarios or outputs. This is not authorization to start a competing background job.
+- **Host policy:** overall/stage/tool wall-time caps=null, per latest November2 user instruction; runtime estimates are informational, not admission/truncation rules. Use one single-thread worker and reserve a logical CPU; host worker count is not hardware engine count. No fixed RAM/AS cap is introduced; use streaming/implicit DAG and report actual RSS (working-set estimate initially OPEN). Keep output<=1GiB/free disk>=20GiB safeguards and original evidence read-only. Resource/validation/user-cancel failures preserve PARTIAL; no automatic retry/resume. Runtime UNKNOWN until reconstruction benchmark; record actual wall time without dropping approved work because it is slow.
+
+#### Exact one-trace configuration, fault identity and precision
+
+Select the already COMPLETE n1 benchmark DEC g4/L1 in the closed run:
+`30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/`.
+It is the technical document's record with V8387584 normal requests,A19088 alarms,isolated workW168261cycles. Identify its unique frozen benchmark/job/trial0 and source/record hashes before replay. Original sampling source b5868c0 remains provenance; do not use a new/live binary implicitly. If the documented record cannot be uniquely located/hash-qualified, report NOT_IDENTIFIED and stop; do not choose a convenient or low-alarm replacement.
+
+M=N4096, fresh signed fullrange INT8 W/x, DEC t2/r4,g4,L1, `wx_pud_hierarchical_checked_tree/canonical_full_tree_v1`, complete products and ALL balanced growing-width PUM reductions, all upper/root checks,T0,no retry/clipping/gold substitution, whole ORIGINAL raw DATA+CHECK on DUE/unmaterializable replacement, atomic accepted whole-tuple commit.
+
+Expected compact-prefix4 K:
+[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]],
+H=[K|-I4],R=KW. Bind to the actual frozen matrix hash and preserve source role bits DATA8/check10,11,11,11; root DATA28/check30,31,31,31. Logical root235bits differs from8fields×40=320bit transport plus metadata. Preserve all actual intermediate/captured/committed widths, legal replacements and signed exact decoder arithmetic; no narrowing, wrap or new threshold. BigInt/Python int reference handles arbitrary received-word and norm tests independently of transport width.
+
+Original fault law: homogeneous IID p1.7e-6 per active-bitline MAJ3 sense result; one flip restores consistently to all3 destructive operand cells and persists until overwrite. All DATA/CHECK product/add/upper-merge MAJs are faultable; W/x/R/control,COPY/MOV/NOT,capture,external corrector/feedback are healthy but costed. Audit reuses EXACT original source/input/code/graph/local-operation/semantic role-bitline fault samples. Preserve saved integer seeds/namespaces/offsets losslessly, but equal seed alone is insufficient. No new fault draws or copied numeric eta. A global scheduler-order RNG cursor needs a verified mapping to original semantic opportunities before paired value equivalence can be claimed.
+
+Only one existing producer trace is used. Three timing policies are NOT three independent quality samples. No existing n16/n128/n2000 is pooled, no P99/population or99% certification from n1.
+
+#### A. Reconstructability, value and progress gate
+
+Require the original implicit DAG, all normal PASS requests, arithmetic node/group/interval/depth/K/width/version IDs, raw/candidate/committed whole tuples or lossless reconstruction, intrinsic searched-candidate m and complete capture/response/commit/ACK conventions. If only V/A/W totals or root vectors exist, report HOL/value equivalence UNIDENTIFIABLE; do not invent arrival order, service times, missing PASS values or perform new producer replay to fill it.
+
+Verify on tiny protocol controls before the large timing audit:
+- Compact g4 DATA2 columnh=(-1,2,-2,2): intended E(10)+E(10)=E(20). Deliberately recycling A's live payload asE(11) givesE(21), syndrome0 and5% DATA error. Correct ownership/version binding must prevent that mutation.
+- Individually correctable child CHECK residuals(-1,2,0,0) and(0,0,-2,0) must be repaired and fully ACKed before parent release. Premature DATA-only ready makes parent syndrome(1,-2,2,0), then DATA2 error estimate-1/CHECK3-2 yields wrongE(21); proper full ACK yieldsE(20). Test all1/2/3% integer comparisons.
+- Preserve original whole raw tuple after tentative failure/fit rejection; no partial CHECK patch leaks. Late/stale responses cannot hit a reused slot generation or a changed epoch.
+- Two occupied child-result slots plus a distinct-parent-destination allocation can deadlock even with free descriptor credits; validate a resource-legal destination plan or report the gap. Descriptor ACK is not last-use of a child payload.
+- Three independent jobs A(group0),B(group1),C(group0), ready40/2/3,one-cycle commit: global ACK41/42/43,2-shard41/3/42,node-ready41/3/4. All same-shard negative control exposes8/4 usable credits in2×8/4×4; a one-empty-slot8-ring must not be silently counted as8usable.
+- Complete seven-node two-alarm/one-alarm DAG controls from the reports: recompute parent readiness; earlier internal ACK need not reduce final root time. These are deterministic MODEL/protocol controls, not injected control-fault classes or observed source defects.
+
+For the actual trace, compare every complete publication and parent consumption keyed by epoch/group/node/interval/code/format/version, plus final roots/exact/1/2/3% norm decisions. A root hash alone cannot excuse compensating internal mismatches. Gold remains offline scoring, never scheduling or decoder input.
+
+#### B. Three fixed-resource timing policies
+
+All use1 normal lane (latency1,II1),1 shared exact alarm core (isolated response m+3,next-accept spacing m+4),16 USABLE request descriptors and the SAME original capture/feedback/ACK/PUM/MAT/port resources and baseline event convention. Include any engine output hold separately. No hypothetical extra bandwidth, dropped requests, hidden retry, unchecked merge, skipped arithmetic or free feedback.
+
+1. **Global ordered baseline:** issue-order retirement/reclaim as the qualified original ring, with declared same-cycle ACK/credit convention.
+2. **Two ordered shards:**2×8 usable credits, group-affine route group_id mod2, same shared services, each shard FIFO; commit round-robin among currently completed eligible heads. No within-shard bypass, no future service/status knowledge. Count fragmented/stranded credits.
+3. **Tagged node-ready:** pooled16 credits with safe free-list/tag generations; commit oldest-issued CURRENTLY completed resource-eligible request. Do not use future m/PASS labels/gold. Every parent waits for both exact coherent child versions through full feedback ACK.
+
+Regenerate producer offers/admission/normal/alarm starts/commit/ACKs/PARENT readiness for each policy; do not freeze baseline arrival timestamps. Offline engine may use saved m only to determine when a started operation will complete; arbitration cannot see future results. Preserve deterministic tie-breaking, nonpreemptive service and fairness.
+
+Live payload, requests, pending alarms/responses and destinations are DIFFERENT capacities/lifetimes. Use the SAME measured/declared storage budget for all three policies and charge versions/tags/extra state. If original live-result allocation cannot be reconstructed, restrict conclusions to a clearly named conditional model; no fixed-resource performance claim. The proposed depth-first H+2 arena is a separate capacity/reference control, not a fourth implementation or a free replacement for the baseline.
+
+#### C. Metrics, success and decision changes
+
+Report one paired last-root commit/makespan and delta%, per-node progress, blocked-completed/HOL cycles, offered-ready versus admitted rates, descriptor occupancy/release/peak, live-child bytes/lifetimes/peak, stranded shard credits, alarm idle/busy/holds, capture/feedback port stalls, destination waits, final drain and critical path. Keep normal/solve/commit work separate from net latency. One trace provides no stable P99 or population mean; do not multiply generic cell anchors into a new area/clock result.
+
+Pass requires exact trace/node/fault identities and full publication/consumption equality, unchanged final quality, complete resource accounting, exactly-once processing, no stale/partial DUE publication, no loss/deadlock and true usable-credit counts. A mismatch/deadlock/insufficient handshake evidence is FAIL/PARTIAL/UNVERIFIED, not a speedup result. Keep original trace/sample count unchanged.
+
+If sharding/node-ready reduces the LAST ROOT under matched resources, ordering is a concrete later RTL/control candidate; charge new tag/arbiter/storage area before selection. If only internal nodes advance, retain the same last-root conclusion. If core/ports/critical ancestry or live storage dominate, address the observed bottleneck rather than infer more engines from request count. Credit fragmentation may make sharding worse; retain that negative result. Proven same-output scheduling cannot improve a quality-excluded cell or invent new99% evidence. Changed arithmetic/mapping/width/fault law/guard becomes a separate qualified experiment.
+
+#### Required future output path
+
+`30_experiments/runs/EXP-20261103-01_node_ready_trace_audit/<unique-audit-id>/`
+
+approved-slice/config and original source/profile/record/semantic-fault hashes; trace_identity_and_reconstructability.json; protocol_controls.json; complete publication/consumer equality receipt or exact missing granularity; three_policy_timeline_metrics.csv; credit_payload_destination_accounting.csv; critical_path_and_last_root.json; resources_and_missing_fields.json; RESULT_ANALYSIS.md and reproducible scheduler/figure scripts with lossless references. Do not duplicate dense raw source data. All requested artifacts are future outputs; status remains PROPOSED.
