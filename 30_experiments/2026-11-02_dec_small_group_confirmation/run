@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1
+mode="${1:-full}"
+if (($#)); then shift; fi
+case "$mode" in
+  full|validate|plan) exec python3 dec_campaign.py --mode "$mode" "$@" ;;
+  selftest) exec python3 test_launcher.py "$@" ;;
+  report) exec python3 dec_report.py "$@" ;;
+  *) echo 'Usage: ./run [full|validate|plan|selftest|report] [--workers 16] [--output NEW_PATH]' >&2; exit 2 ;;
+esac

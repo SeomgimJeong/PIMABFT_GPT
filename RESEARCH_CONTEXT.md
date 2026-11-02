@@ -9,6 +9,8 @@
 
 ## 0. Read First — 2026-11-01 현재 사용자 결정
 
+**2026-11-02 실행 정책 갱신:** 사용자가 앞으로 **1회 최대 시간 한도를 제거**했다. 새 실행의 전체/stage 시간 상한은 없음(`null`), 시간 예측만으로 승인된 구성 제외 또는 조기 중단 없음. CPU/RAM/디스크 제한은 유지한다. 아래 이전6h/admission 및 완료된 bounded 실행 기록은 역사적 조건이다. [운영 정책](AGENT_WORKFLOW.md)과 [작은 DEC fixed2000 수동 실행기](30_experiments/2026-11-02_dec_small_group_confirmation/README.md)를 적용한다. 본 MC 실행 전 상태이며 연구상의 확률·성능 결론은 추가하지 않는다.
+
 **CONFIRMED — D30:** 앞으로 주 실험의 MAJ3 오류 확률은 **CS-1 GEMV 그래프를 참고한 p=1.7×10^-6**으로 고정한다. 이는 PuDGhost Fig.21의 근사 기하평균 BER을 homogeneous IID bit-output 오류로 옮긴 모델이며 실제 MIMDRAM 측정/보장 p가 아니다. 기존 p2.6e-6/1e-6/9.2e-5 증거는 보존하고 이번 신규 실험에는 다른 p를 추가하지 않는다.
 
 사용자는 VSC의 DEC 작업 및 더 많은 g,L 평가를 GitHub에 반영하도록 요청했다. [EXP-20261101-01 인계](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md)와 [VSC_TASK](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md)를 우선 읽는다. SEC/DEC/TEC, g2/4/8/16/32/64, L1/2/4/8/16/32/64/128/256/512/1024/2048/4096 후보를 기록했다. g2는 reference, g≥4가 주 대상이며 g1은 제외한다. 큰-g TEC는 검증 전 UNAVAILABLE, DEC는 exact code 구조와 실제 producer/decoder 통합 검증을 구분한다. 다른 DEC 행렬은 hash별 variant로 보존한다.

@@ -1,5 +1,15 @@
 # Experiment Queue
 
+## EXP-20261102-02 — 작은 DEC g/L의 fresh fixed2000 확인
+
+**APPROVED / IMPLEMENTED_FOR_MANUAL_LAUNCH — 본 MC NOT_STARTED.** 사용자가 DEC64/L1에서 수행한 비교를 작은 g/L에서도 요청했고, 이후 앞으로1회 최대 실행 시간 상한을 폐지했다. [코드/실행 안내](2026-11-02_dec_small_group_confirmation/README.md), [설정](2026-11-02_dec_small_group_confirmation/config.json). EXP-20261102-01은 별도 read-only ledger 제안으로 유지한다.
+
+기본12셀 g2/4/8 × L1/2/4/8,모두 결과와 무관하게 사전고정하고 각 independent fresh fixed2000을 수행한다. 4096² fresh uniform signed INT8 W/x, CS-1 graph-IID proxy p1.7e-6,완성곱/전체reduction PuM,exact T0/별도정정기/no retry/whole raw DUE/원자적DATA+CHECK feedback. M0 natural no-check, M1 correction-off diagnostic, P0 DEC를 분리한다. 작은 g는 compact-prefix4 행렬이며 g64 moment4와 같은 행렬이 아니다. 셀끼리 공유한 fresh W/x를 독립 표본으로 합치지 않고 기존n16/128도 합치지 않는다.
+
+각 셀 quality1/2/3%와 단측95% exact CP/n2000,root/innovation 및 모든 event envelope 감사,사전고정 benchmark0 한 건의 full-node reconstruction,확인표본2000개 전체의 M0/M1/P0group/global MODEL8000records를 저장한다. g2/4/8 shared/pipeline40bit queue16 circuit의 실제 검증/정확hash binding 재사용 또는 합성을 수행한다. generic primitive/MODEL과 native/PDK/물리BER/achieved frequency는 구분한다. 코드/matrix/seed/hash/실행상태/CI가 맞지 않으면 FAIL/PARTIAL이다.
+
+**전체/stage/tool wall-clock 상한 없음, 시간 기반 admission 없음.** 최대16 one-thread workers,논리CPU2개예약,aggregate RAM16GiB,각셀output20GiB/전체240GiB/free disk20GiB를 유지한다. 기존n1 크기상 약40–60GiB 전체 출력 예상이나 보장은 아니다. 소스/build는 공유하며 run마다 복제하지 않는다. 자원/사용자취소/검증실패는 원본과 완료부분을 보존하고 중단하며 자동재시도/재개하지 않는다. 사용자가 `./run`으로 본 실험을 시작한다. 이번 작업은 구현·빌드·경량 검증과 코드 게시이며 본 MC 시작/새 scheduler 변경은 하지 않는다.
+
 ## EXP-20261101-01 — CS-1 SEC/DEC/TEC 완전 PuD g/L 확장
 
 **PARTIAL_WITH_PRESERVED_RESULTS — 원래 batch 종료, 독립 사후 감사 PASS (2026-11-02 05:17KST).** 5869회/17607개출력; freshheldout SECg4/L1·DECg64/L1 각2000완료. SEC1/2%·DEC1/2/3%의99%목표pointwise배제,SEC3%미해결;TECheldout미배정. DEC64MODEL8000records,DEC g4/g8 신규4합성+SEC/TEC6해시검증재사용. DEC64/51bit의matchedRTL/area는없다. 원래auditTIME_CAP/95frozen source/raw8150불변을보존하고동일3deep표본을포함한사후감사PASS;newMC/restart/deadlineextension0. [분석](runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/RUN_ANALYSIS_KO.md) · [요약](runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/EXPERIMENT_SUMMARY.json) · [후속미실행제안](runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/NEXT_EXPERIMENTS_PROPOSED.md). 아래미실행인계문구는역사적등록이다.

@@ -21,6 +21,8 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- **2026-11-02 사용자 승인 후속 준비:** [작은 DEC fixed2000](2026-11-02_dec_small_group_confirmation/README.md), EXP-20261102-02. g2/4/8 × L1/2/4/8, 각2000회, 총24000회 본 MC는 **미실행**. `./run` 수동 실행; 새 전체/stage 시간 상한 없음. 소스 공유/셀별 결과·감사·MODEL/정확한 generic RTL binding 및 자동 요약. 최대16worker/RAM16GiB/CPU2개예약. 앞으로 시간 예상은 정보이며6h deadline 또는 시간 기반 admission을 재도입하지 않는다. 이전 bounded 소스와 결과는 보존한다.
+
 - **2026-11-01 최신 요청:** [CS-1 단일 p의 SEC/DEC/TEC g,L 확장](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). p1.7e-6, g2..64/L1..4096,234개 후보/93개 coarse 요청. **PARTIAL, 독립 감사 PASS:**5869회/17607출력,SEC4/L1·DEC64/L1 fresh2000씩완료;99%지원점0,SEC3%미해결,TEC확인미배정. DEC64MODEL8000records와신규DEC4종합성/기존6종검증재사용. 실제결과/후속제안은위README,이전run보존.
 
 - [2026-10-31 fully-PUM tree latency, repair frequency and corrector area](2026-10-31_pum_tree_latency_area/README.md) — EXP31-03 PARTIAL with saved-evidence auditPASS:1325attempts,5300MODELrecords,6genericRTLvariants; heldout NOT_STARTED andStage0 3/16. See its linked actual results; predecessor sources/runs unchanged.

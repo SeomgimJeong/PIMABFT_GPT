@@ -2,6 +2,13 @@
 
 This repository separates confirmed state, high-churn exploration, evidence, meeting/feedback material, and heavy server experiments.
 
+## Experiment wall-time policy — user instruction, 2026-11-02
+
+- The user removed the maximum duration per experiment launch, for this task and future experiments. Default overall and stage wall-time caps are **none** (`null`), including validation, saved-event auditing, MODEL replay and RTL synthesis. Do not invent a six-hour budget, reserve a publication window by truncating sampling, or skip approved configurations based on predicted runtime.
+- Keep applicable CPU, RAM, output-size and free-disk safeguards. A resource failure, user cancellation or validation failure must preserve completed evidence and report PARTIAL/FAILED accurately. Unlimited duration does not authorize extra experiments, automatic retries/resumes, or scheduler changes.
+- Keep frozen historical sources/configurations and completed bounded results intact. New work must use an unlimited-duration launcher rather than a legacy bounded controller. The approved small-DEC continuation uses [the November 2 launcher](30_experiments/2026-11-02_dec_small_group_confirmation/README.md).
+- Runtime estimates are informational. A later explicit user time limit can override this default for that particular task.
+
 ## GitHub write authorization — user instruction, 2026-10-08
 
 - Upload or update ideas, analyses, research notes, proposals, handoffs, or experiment plans on GitHub only when the user explicitly requests that saving operation, or explicitly accepts a concrete saving proposal after the necessary discussion.

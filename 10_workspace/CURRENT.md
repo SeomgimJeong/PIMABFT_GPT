@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-02 사용자 지시 — 실행 시간 상한 폐지, 작은 DEC fixed2000 수동 실행 준비
+
+**앞으로 1회 최대 실행 시간 및 stage 시간 상한 없음.** 기존6h는 GPT 고유 제한이 아니라 이전 제안/config/runner 정책이었다. 시간 예상으로 승인된 구성을 제외하거나 sampling/audit/replay/synthesis를 중단하지 않는다. CPU/RAM/디스크 보호는 유지한다. 이 사용자 지시가 아래 역사적6h/admission 문구보다 우선한다. 완료된 원래 소스/config/raw와 bounded 결과는 수정하지 않는다.
+
+**EXP-20261102-02: IMPLEMENTED_FOR_MANUAL_LAUNCH, 본 실험 미실행.** [실행 안내](../30_experiments/2026-11-02_dec_small_group_confirmation/README.md). DEC g2/4/8 × L1/2/4/8,12셀 각 fresh fixed2000,4K² INT8/p1.7e-6/T0/no retry/raw whole-tuple fallback, M0/M1/P0. 이전 검증된 native 소스/행렬을 재사용하고 각 셀의 vectors/CI/event envelope 및 사전고정 benchmark0 full-state 감사,2000-ID MODEL replay를 수행한다. g2/4/8 shared/pipeline generic RTL은 정확 호환성 검증 재사용 또는 신규 합성하며 물리/native 측정과 구분한다. 최대16개 single-thread worker/논리CPU2개예약/aggregate RAM16GiB,셀별출력20GiB/전체240GiB/free20GiB유지. 예상출력은 historical n1 기준 약40–60GiB로 확정치가 아니다. 소스 복제 없이 output만 저장한다.
+
+사용자는 준비 후 직접 `./run`을 시작하고 완료 후 정리/push를 요청하는 흐름을 제시했다. 이번 변경은 코드·실행 준비·경량 검증만 수행하며24,000회 본 MC는 시작하지 않는다. 자동 재개/스케줄 변경 없음. EXP-20261102-01 g8 기존증거 read-only ledger 제안은 별개이며 승인/수행으로 간주하지 않는다.
+
 ## 2026-11-01 최신 사용자 지시 — CS-1 단일 p, DEC 및 g/L 확장
 
 **최신 실행 상태: PARTIAL_WITH_PRESERVED_RESULTS, 독립 감사 PASS.** EXP-20261101-01 단일batch의5869회/17607출력과fresh2000×2(SECg4/L1,DECg64/L1)가완료됐다. SEC의99%목표는1/2%배제·3%미해결,DEC는1/2/3%모두배제다. TECg8/L8은ref128/128allcuts지만heldout미배정이며99%인증이아니다. DEC64MODEL8000records,새DEC g4/g8회로4종실합성+기존SEC/TEC6종해시검증재사용. DEC64root51bit에맞는RTL/area는없고generic40bit면적을전이하지않았다. 원래TIME_CAP을보존한동일frozen검증/같은3deep표본사후감사PASS(05:17KST/1014.78s),8150입력/95source불변. 원래6hdeadline이내,newMC/restart/extension0. [분석](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/RUN_ANALYSIS_KO.md) · [요약](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/EXPERIMENT_SUMMARY.json) · [TEC8/L8 fixed2000·작은DEC128 후속제안, 미실행](../30_experiments/runs/EXP-20261101-01_cs1_sec_dec_tec_frontier/campaign_20261101T235104_129155+0900/NEXT_EXPERIMENTS_PROPOSED.md). 아래기존인계는역사적등록이다.
