@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-02 최신 사용자 지시 — DEC 다음에 작은 SEC fixed2000 실행
+
+사용자가 SEC도 더 낮은 g/L에서 구성하고 현재 DEC 다음에 연결해 실행하도록 명시적으로 승인했다. **EXP-20261102-03: g2/4 × L1/2,4셀 각 fresh fixed2000,총8000 확인 표본**을 사전고정한다. 현재 qualified 엔진은 g1을 지원하지 않으며 g2/L1이 최소다. 과거 SECg4/L1은1% cut1939/2000,g4/L2는ref123/128이어서 작은 범위와 reference를 함께 고정했으며 단조 개선을 가정하지 않는다.
+
+[실행/재현 안내](../30_experiments/2026-11-02_sec_small_group_confirmation/README.md). 현재 DEC 전체12셀의 품질·독립감사·MODEL·RTL·요약 및 controller 종료를 확인한 뒤 SEC를 시작한다. 공유 lock으로 DEC/SEC full-run 중복을 막는다. 최대63worker/CPU1개예약/RAM·AS·시간상한없음,기존T0/p1.7e-6/full-PuM/raw whole-tuple/no retry/M0·M1·P0 유지. 새로운 SEC namespace이며 DEC나 이전SEC 표본과 합치지 않는다. 소스와 native/table은 기존검증본을 재사용하고 진행 중인DEC 파일은 수정하지 않았다.
+
+후속 대기 기록은 `30_experiments/runs/EXP-20261102-03_sec_small_group_confirmation/queue_20261102T220029_407651+0900/`의 frozen_request/queue_state이며,예정 출력은 같은 상위폴더의 `campaign_after_dec_20261102T220029_407651+0900/`다. 대기 프로세스는 nohup+Linux pidfd 종료 알림을 사용해 대화를 열어둘 필요가 없고 반복 연구 scheduler는 만들지 않는다. DEC가 정상 완료되면 SEC가 시작되며 실패/무결성 불일치는 queue 상태에 남긴다.
+
+준비 검증은 SEC 기능/표본/CI/trace/MODEL/RTL/queue gate7개+종료알림/취소정리2개 PASS,실제 공유lock 차단 확인 PASS,드라이버독립18230 decoder controls/18 event-on-off/45 M0 panels PASS다. **SEC 본 MC는 아직0회**이며 DEC 이후에 시작한다. 준비 검증은 별도 validation-only run으로 보존한다. 실제 전체 결과는 completion receipt 확인 후 정리/게시한다.
+
 ## 2026-11-02 최신 자원 변경 — 63 workers / RAM 상한 해제 / 완료 표본 유지
 
 사용자가 실행 중인 EXP-20261102-02를63 workers로 늘리고 RAM 제한을 해제하며 완료분을 제외하고 이어가도록 요청했다. 기존 controller PID2318637/start_tick1936053149는 새 배정만 멈추도록 SIGSTOP했고,그 시점 confirmation1152개와 benchmark1개가 완료됐다. 이미 진행 중인16chunk는 끝까지 계산하게 두며 원본·namespace·seed·고정n2000을 보존한다.

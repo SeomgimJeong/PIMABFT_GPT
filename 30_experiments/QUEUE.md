@@ -1,5 +1,15 @@
 # Experiment Queue
 
+## EXP-20261102-03 — DEC 다음 작은 SEC g/L fresh fixed2000
+
+**USER_APPROVED / QUEUED_AFTER_DEC — SEC 본 MC NOT_STARTED.** 사용자가 SEC를 현재 DEC 다음에 구성·실행하도록 요청했다. [실행/코드](2026-11-02_sec_small_group_confirmation/README.md),[설정](2026-11-02_sec_small_group_confirmation/config.json). 기본 g2/4 × L1/2,4셀×2000=8000회,benchmark4회는 별도다. g1은qualified code/table/engine에서 미지원이며 g2/L1이 최소다. 과거SECg4/L1의1%1939/2000,g4/L2의ref123/128은 범위 선정 참고이며 신규 표본에 합치지 않는다.
+
+4096² fresh signedINT8 W/x,CS-1 p1.7e-6 graph-IID,PuM 내 완성곱/전체reduction,SEC t1/2checks/signedslopes,T0/별도정정기/no retry/whole raw DUE/원자적 full-tuple feedback. M0/M1/P0 구분,1/2/3% 정수 품질 cut·셀별95% 단측 exact CP·99%목표,각셀 전벡터/CI/event envelope 감사+사전고정 benchmark0 full-node reconstruction,확인2000개 전체MODEL8000records/셀 및 g2/g4 shared/pipeline genericRTL4종을 수행한다. native timing/물리BER/PDK/실제clock/modelaccuracy는 별개 OPEN이다.
+
+최대63 one-thread workers,CPU1개예약,RAM/AS/전체·단계시간상한없음. MODEL 동시 수는 가용 물리메모리로 정하며 고정16GiB 예산은 없다. 각셀output20GiB/전체80GiB/free20GiB 보호. 진행 중인 DEC의 소스·표본은 유지하고 DEC 전체 DONE/독립검증/요약해시/controller 종료 및 공유lock 해제를 확인해 SEC를 시작한다. Linux pidfd로 종료 알림을 기다리며 새로운 반복 scheduler나 암묵적 재시도는 없다.
+
+대기 기록: `runs/EXP-20261102-03_sec_small_group_confirmation/queue_20261102T220029_407651+0900/`;예정 출력: 같은 상위폴더 `campaign_after_dec_20261102T220029_407651+0900/`. 준비검증9개+실제공유lock제어 및 validation-only 기능검증 PASS,본 MC0. 실패/미완료를 DONE으로 바꾸지 않는다. 사용자 후속 수동 확인 시 실제 결과를 분석·게시한다.
+
 ## EXP-20261102-02 — 작은 DEC g/L의 fresh fixed2000 확인
 
 **최신 사용자 승인 자원 전환: DRAINING → 최대63 workers / RAM·AS 상한 없음.** 기존 완료confirmation1152개+benchmark1개를 보존하고 진행 중16chunk를 마무리한 후 같은 run의 미완료ID만 이어간다. [전환 코드/검증](2026-11-02_dec_resource_resume/README.md). 기존 native 소스107개,행렬,고정12셀×2000,seed/namespace 불변;재개 검증5개 PASS. CPU1개예약/디스크보호 유지,전체·단계시간상한없음. 실제 전환 상태는 run/resource_changes/20261102_63_workers_unlimited_RAM의 drained/continuation/transition_failure receipt를 따른다. 아래16worker/RAM16GiB 시작 기록은 역사적 조건이다.
