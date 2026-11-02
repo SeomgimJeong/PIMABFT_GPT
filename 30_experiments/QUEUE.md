@@ -2,6 +2,8 @@
 
 ## EXP-20261102-02 — 작은 DEC g/L의 fresh fixed2000 확인
 
+**2026-11-02 최신 승인: AGENT_EXECUTION_REQUESTED.** 사용자가 에이전트에게 직접 전체 실행하고 종료 후 정리·push하도록 지시했다. 아래 수동 실행 대기 문구를 대체하며 고정12셀/각2000회/시간 상한 없음/기존 자원 보호 조건은 유지한다. 실제 상태와 경로는 실행 기록으로 갱신한다.
+
 **APPROVED / IMPLEMENTED_FOR_MANUAL_LAUNCH — 본 MC NOT_STARTED.** 사용자가 DEC64/L1에서 수행한 비교를 작은 g/L에서도 요청했고, 이후 앞으로1회 최대 실행 시간 상한을 폐지했다. [코드/실행 안내](2026-11-02_dec_small_group_confirmation/README.md), [설정](2026-11-02_dec_small_group_confirmation/config.json). EXP-20261102-01은 별도 read-only ledger 제안으로 유지한다.
 
 기본12셀 g2/4/8 × L1/2/4/8,모두 결과와 무관하게 사전고정하고 각 independent fresh fixed2000을 수행한다. 4096² fresh uniform signed INT8 W/x, CS-1 graph-IID proxy p1.7e-6,완성곱/전체reduction PuM,exact T0/별도정정기/no retry/whole raw DUE/원자적DATA+CHECK feedback. M0 natural no-check, M1 correction-off diagnostic, P0 DEC를 분리한다. 작은 g는 compact-prefix4 행렬이며 g64 moment4와 같은 행렬이 아니다. 셀끼리 공유한 fresh W/x를 독립 표본으로 합치지 않고 기존n16/128도 합치지 않는다.

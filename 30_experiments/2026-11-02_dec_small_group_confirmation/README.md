@@ -1,7 +1,8 @@
 # 작은 DEC 그룹의 fixed2000 확인 — EXP-20261102-02
 
-실행 코드 준비. **24,000회 본 Monte Carlo는 아직 시작하지 않았다.**
-`./run`을 직접 실행하면 빌드·독립 검증 후 모든 셀을 수행하고 결과를 정리한다.
+**2026-11-02 사용자 직접 실행 승인:** 에이전트가 전체 실험을 실행하고 완료 후 검증·분석·commit/push한다.
+실제 진행/완료 상태는 [CURRENT](../../10_workspace/CURRENT.md)와 각 run의 manifest/completion receipt를 따른다.
+`./run`은 빌드·독립 검증 후 24,000회 본 Monte Carlo의 모든 셀을 수행하고 결과를 정리한다.
 
 ```bash
 cd /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-02_dec_small_group_confirmation
@@ -96,5 +97,5 @@ source signature와 matrix table hash를 고정하고 실행 전·후 파일 및
 품질 보고서는 셀 종료마다,전체 비교표는 모든 셀과 RTL 종료 후 자동 생성한다.
 기존 결과만 다시 전체 요약하려면 `./run report --run /absolute/path/to/campaign`.
 이 명령은 sampling/retry/replay/synthesis를 새로 수행하지 않는다.
-코드는 준비 시 commit/push하고,사용자가 본 실행 완료를 알리면 실제 결과를 검토해 분석·commit/push한다.
+코드는 준비 시 commit/push했다. 최신 사용자 요청에 따라 에이전트가 본 실행 완료까지 기다리고 실제 결과를 검토해 분석·commit/push한다.
 런처 자체가 Git을 변경하거나 push하지 않는다.
