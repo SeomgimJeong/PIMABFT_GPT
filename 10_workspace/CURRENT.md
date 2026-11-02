@@ -1,6 +1,18 @@
 # Current Working Handoff
 
+## 2026-11-02 최신 자원 변경 — 63 workers / RAM 상한 해제 / 완료 표본 유지
+
+사용자가 실행 중인 EXP-20261102-02를63 workers로 늘리고 RAM 제한을 해제하며 완료분을 제외하고 이어가도록 요청했다. 기존 controller PID2318637/start_tick1936053149는 새 배정만 멈추도록 SIGSTOP했고,그 시점 confirmation1152개와 benchmark1개가 완료됐다. 이미 진행 중인16chunk는 끝까지 계산하게 두며 원본·namespace·seed·고정n2000을 보존한다.
+
+[자원 변경 런처](../30_experiments/2026-11-02_dec_resource_resume/README.md)의 nohup transition manager PID2331568/start_tick은 현재 run의 `resource_changes/20261102_63_workers_unlimited_RAM/transition_manager.json`에 기록됐다. 기존16chunk 종료 후 기존 controller를 정상 정리하고 같은 run에서 미완료 ID만 최대63개 one-thread worker/CPU1개예약으로 이어간다. aggregate RAM/개별 AS/audit·RTL phase RAM 상한 및 시간 상한을 두지 않는다. MODEL 재생은 고정16GiB 예산을 제거하고 가용 물리 메모리로 병렬 수를 정하며 감사 프로세스4개는 유지한다. 디스크 보호도 유지한다.
+
+107개 기존 source 해시 불변,재개 경로 검증5개 PASS. 새 adapter 소스와 자원 변경 이력은 같은 run의 resource_changes에 별도 해시로 남긴다. `drained.json`은 기존 작업 마무리,`continuation.json`은63-worker 시작 증거이며 `transition_failure.json`이 있으면 실패를 확인한다. 이전 전체 수동 실행 대기·16worker/RAM16GiB 문구는 역사적 상태다. 사용자 요청대로 대화가 끝나도 background 전환/실험은 계속하며,후속 수동 요청 때 실제 completion과 결과를 확인·정리·push한다.
+
 ## 2026-11-02 최신 실행 지시 — 작은 DEC 전체 실행 및 완료 후 게시
+
+**사용자 후속 지시: 실행을 유지하고 대화/상시 대기는 종료한다.** 마지막 확인에서 PID2318637/start_tick1936053149가 살아 있고 DEC_g2_L1 confirmation이 실행 중이다. 사용자가 나중에 수동으로 요청하면 completion/manifest와 결과를 확인하고 검증·분석·commit/push를 이어간다. 에이전트의 자동 후속 호출이나 스케줄은 만들지 않는다. source 기록용 로컬commit569a4c2는 아직push하지 않았으며,현재 CURRENT/QUEUE의 진행 기록 변경도 결과 게시 때 함께 정리한다.
+
+**RUNNING, 2026-11-02 16:54:49 KST 시작.** [현재 run](../30_experiments/runs/EXP-20261102-02_dec_small_group_confirmation/campaign_20261102T165449_993381+0900/manifest.json), controller PID2318637/start_tick1936053149,16workers/CPU0–15/RAM16GiB/시간상한없음. 독립 기능·4K healthy gate 후 고정12셀×2000,각셀 감사·MODEL,공유RTL 및 최종 요약을 수행한다. 종료 상태 확인·분석·게시까지 에이전트가 계속 수행한다.
 
 사용자가 에이전트의 직접 실행·완료 후 정리/push를 명시적으로 승인했다. EXP-20261102-02 g2/4/8 × L1/2/4/8 각 fresh2000의 기존 고정 계획을 그대로 실행한다. 전체/stage 시간 상한 없음, 기존 CPU/RAM/디스크 보호 유지. 이 지시는 아래 수동 실행 대기 상태를 대체한다. 실제 run 경로와 완료/부분/실패 상태는 실행 후 이 절에 기록한다. 새 연구 범위나 다른 제안은 포함하지 않는다.
 

@@ -2,6 +2,10 @@
 
 ## EXP-20261102-02 — 작은 DEC g/L의 fresh fixed2000 확인
 
+**최신 사용자 승인 자원 전환: DRAINING → 최대63 workers / RAM·AS 상한 없음.** 기존 완료confirmation1152개+benchmark1개를 보존하고 진행 중16chunk를 마무리한 후 같은 run의 미완료ID만 이어간다. [전환 코드/검증](2026-11-02_dec_resource_resume/README.md). 기존 native 소스107개,행렬,고정12셀×2000,seed/namespace 불변;재개 검증5개 PASS. CPU1개예약/디스크보호 유지,전체·단계시간상한없음. 실제 전환 상태는 run/resource_changes/20261102_63_workers_unlimited_RAM의 drained/continuation/transition_failure receipt를 따른다. 아래16worker/RAM16GiB 시작 기록은 역사적 조건이다.
+
+**RUNNING — 2026-11-02 16:54:49 KST.** [실행 manifest](runs/EXP-20261102-02_dec_small_group_confirmation/campaign_20261102T165449_993381+0900/manifest.json), PID2318637/start_tick1936053149,16workers/RAM16GiB/전체·단계시간상한없음. 검증 후 고정12셀×2000을 실행하며 완료·부분·실패는 실제 receipt로 판정한다. 종료 후 결과 검증/분석/게시 예정.
+
 **2026-11-02 최신 승인: AGENT_EXECUTION_REQUESTED.** 사용자가 에이전트에게 직접 전체 실행하고 종료 후 정리·push하도록 지시했다. 아래 수동 실행 대기 문구를 대체하며 고정12셀/각2000회/시간 상한 없음/기존 자원 보호 조건은 유지한다. 실제 상태와 경로는 실행 기록으로 갱신한다.
 
 **APPROVED / IMPLEMENTED_FOR_MANUAL_LAUNCH — 본 MC NOT_STARTED.** 사용자가 DEC64/L1에서 수행한 비교를 작은 g/L에서도 요청했고, 이후 앞으로1회 최대 실행 시간 상한을 폐지했다. [코드/실행 안내](2026-11-02_dec_small_group_confirmation/README.md), [설정](2026-11-02_dec_small_group_confirmation/config.json). EXP-20261102-01은 별도 read-only ledger 제안으로 유지한다.
