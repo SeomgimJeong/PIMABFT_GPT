@@ -2710,3 +2710,86 @@ If sharding/node-ready reduces the LAST ROOT under matched resources, ordering i
 
 approved-slice/config and original source/profile/record/semantic-fault hashes; trace_identity_and_reconstructability.json; protocol_controls.json; complete publication/consumer equality receipt or exact missing granularity; three_policy_timeline_metrics.csv; credit_payload_destination_accounting.csv; critical_path_and_last_root.json; resources_and_missing_fields.json; RESULT_ANALYSIS.md and reproducible scheduler/figure scripts with lossless references. Do not duplicate dense raw source data. All requested artifacts are future outputs; status remains PROPOSED.
 
+
+
+---
+
+### EXP-20261104-01 — Emitted L12 arithmetic/feedback contract audit
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — the single next task shared by the 2026-11-04 Explore, Stress and Alternatives passes.
+- **Decision question:** Does the actual saved MAT16 L12 program implement the same faulted-state integer/projection and full-tuple return semantics as its reliability reference? Should the next qualified design retain a documented finite-word variant, use strict closed widths, or investigate the 96/192 layout to avoid a 33-bit stored result?
+- **Related:** [nightly synthesis](../10_workspace/nightly/2026-11-04_04_summary_l12_arithmetic_contract_gate.md); CURRENT-linked [native VSC specification](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [native README](2026-11-03_gem5_cimd_mat16_gemv/README.md), [MAT16 handoff](../10_workspace/active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md), [user-selected family](../기타/DEC_g4_L4_L8_L12_기본평가설정_20261103.md).
+- **Executor / approval:** user's VS Code Codex on Linux after daytime approval. Read frozen, already saved graph/layout/lowering/reference/return artifacts; perform static joins and small exact controls only. No native run, rebuild, MC, synthesis, live polling, new trace production, automatic retry/resume or scheduler action. Do not modify the active EXP-20261103-02 build, previous EXP-20261103-01 results, DEC/SEC sources/samples/locks/queues or resource policies.
+- **Dependencies:** an immutable artifact export from the actual EXP-20261103-02 run identifying source/patch/compiler/config and emitted guest arithmetic graph, field/row layout, ADD and capture/decoder-fit/feedback code. Bind the export to its actual source inventory and graph/layout hashes. The published launch implementation commit4cd4293 and gem5-CIMD pin f430790813eaefdd092335f1a03c632cb6c53a85 are provenance anchors, not proof of the emitted arithmetic. No simulator completion is required merely to inspect saved static artifacts. If the export or contract granularity is absent, preserve PARTIAL / NOT_AVAILABLE with exact missing fields; do not build, rerun, infer behavior from p0 or inspect mutable cache/live state to fill it.
+
+#### Fixed configuration, fault scope and precision
+
+M=N4096, signed INT8 W/x, g4, DEC t2/r4, exact T0, healthy exact host R=KW, complete products and all reduction in PuD, every constructed parent after the first check checked, no retry. DUE or unmaterializable correction returns the whole ORIGINAL raw DATA+CHECK tuple; full coherent physical feedback precedes parent use.
+
+Use the source compact matrix:
+K=[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]], H=[K|-I4].
+Match the actual matrix hash (VSC expected SHA256 72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083), symbol order, exact integer decoder and fit policy; no matrix substitution or modular decoder.
+
+Primary target is the actual emitted version of proposed_mat120_tile240_firstL12_online_temporal_v1:
+120 terms/MAT,240/tile,17 full tiles+16 tail; each12 leaf is8+4; ten12 leaves/half paired adjacently with odd carry; tile-count temporal carries and final k-order left fold. Tail16 is12+4, both checked, with charged even-to-odd movement and valid masks. Require exact interval/child/role/version IDs. If the emitted graph differs, describe and hash that actual variant before applying any count oracle.
+
+Source role bits=[8,8,8,8,10,11,11,11], full-product bits b0=[16,16,16,16,18,19,19,19]. Nominal stored node width b_nom(q)=b0+ceil(log2(q)). Strict unrestricted merge closure is b_v=1+max(b_left,b_right) per role after sign extension; fit every raw/corrected publication to its assigned format. Decoder arithmetic and norm comparisons use Python int/BigInt or independently proved exact bounds; do not conflate them with 40-bit transport.
+
+Reliability model remains homogeneous IID p1.7e-6 per active-bitline MAJ3 sense result, destructive restore consistently into all3 cells, effect retained until overwrite. DATA/CHECK product/add/upper-merge MAJs are faultable. W/x/R/control,COPY/MOV/NOT,capture,separate corrector and feedback are healthy but costed. This audit draws **zero** MAJ faults and proves no physical p or reachability. Width/padding/graph changes can change opportunities, projection and decoder decisions.
+
+Typed-state controls deliberately replace the received child tuples at the two checked nodes [0,96) and [96,120), BEFORE their DEC decision. Raw-DUE persistence then carries those complete values to the120-term merge and later ancestors; all later arithmetic/control is healthy with no additional injected event. These are algebraic over-radius interface controls, not new empirical fault classes, new seeds or realizations of the IID law.
+
+#### A. Static contract table
+
+For every emitted arithmetic edge/role, join child IDs/intervals and physical values with:
+operand sign extension; effective ADD/operator/padded width; intermediate carry/high bits; each truncation/wrap/projection point; stored raw width; capture serialization; decoder input/fit; complete physical feedback width; and the exact values the parent consumes. Distinguish stored field, operator, scratch, transport and fault-active width. A 32-bit ADD or 40-bit packet alone does not identify the publication contract.
+
+Compute exact signed child-range sum extrema and parent representable range. Classify CLOSED, EXPLICIT_WRAP, REACHABLE_RANGE_PROVED or UNKNOWN, with evidence for each. A clean-range/p0 argument is not a faulted returned-state proof. Explicit finite-word behavior is a named variant, not automatically a bug. Undocumented narrowing or implementation-versus-declared mismatch is a failed contract gate.
+
+Use the small shared DAG (4096 products/4095 additions per group), then verify mapping/role/version coverage for all1024 groups/256 output bundles without generating a full simulator trace. Report missing group-specific mapping as UNKNOWN. Include L4/L8 specified 128/256 balanced trees as static controls.
+
+Only for the matching original L12 graph, expected oracles are:
+342 checked leaves,683 checked nodes/group,699392/GEMV; height14/root3840+256;37 immediate nominal gaps (34×96+24,12+4,240+16,3840+256);69 recursively widened nodes (67 gain1bit/role,2 gain2). Strict root DATA30×4,CHECK32/33/33/33=251 useful bits, versus nominal235 and fixed8×40=320 transport bits.
+
+Add ONE static counter-layout column, not another implementation/run:
+96 terms/MAT,192/tile,21 full tiles+64; full halves eight12 leaves; tail64=48+16,48=four12 leaves,16=12+4. Pair adjacent tile roots by rounds / fold final smaller suffix first. Expected height13/root3072+1024,5 widened joins (spans16/64/256/1024/4096),root DATA29×4,CHECK31/32/32/32=243bits; same342/683 checked counts,127 different checked interval/child keys.22 versus18 tile iterations and75% versus93.75% full-MAT useful columns. Recount source/valid-mask/MOV/frontier/allocation requirements statically; no native latency or area estimate from payload alone.
+
+#### B. Mandatory exact controls and sample contract
+
+No MC, statistical trials or new RNG namespace. Enumerate all target graph edges/roles; run each deterministic control once and preserve exact input/output/decision receipts. Never select a favorable saved producer or count controls/policies as independent quality samples.
+
+1. Explore boundary pair, tuple order4 DATA then4 CHECK:
+A=(4194303,0,0,0;1,1,0,0),
+B=(1,0,0,0;1,0,1,0).
+Both children, strict parent and nominal23-bit wrapped parent are DUE under exact DEC. Check full original raw return and different syndromes/values.
+2. Strong Stress control: D=2^22,n=(0,1,1,1),v=K*n=(-3,1,1,-2).
+A96=((D-1)*n;-D*v), B24=(n;0).
+Both fit nominal child words and have no <=2-symbol exact solution. Strict parent=(D*n;-D*v) is DUE, syndrome2D*v. Explicit independent signed23 DATA projection gives(-D*n;-D*v), syndrome0/PASS. CHECK fields already fit. Verify all one/two-support candidates with exact divisibility and all4 equations; zero syndrome is PASS.
+3. Legal nonzero downstream fixture, stored sparsely as a descriptor rather than allocating a dense GEMV: x=-128 everywhere; affected first-group W row0=0,rows1..3=-128 on first64 terms and0 otherwise; rows4..403=-64 throughout; all other W=0; healthy R=KW. Gold c=2^20 on the3 affected outputs and32c on400 background outputs. Later affected-group sibling tuples are valid0. Whole raw continuation yields strict +D*n versus wrapped -D*n. Gold norm2=409603*c^2; errors2=27*c^2 versus75*c^2. Exact test10000*error2<=k^2*goldNorm2 for k=1,2,3: strict passes all, wrap fails1% only. Store root tuples and nonzero norm. This is a contract witness, not a probability or physical-fault trace.
+4. Clean signed/cancellation/extrema/unequal-width addition and <=2-symbol DEC correction controls; raw snapshot remains immutable after failed fit; complete DATA+CHECK/high parts, owner/epoch and neighboring CHECK group survive serialization/return. Prove no host candidate is silently narrowed at feedback.
+5. Exact low/high reference only, X=rho+2^w*h,0<=rho<2^w,w23: +2^21+2^21 has unsigned carry0/high0 but signed low interpretation is negative; -2^22-1 reconstructs -4194305; adding two extended -2^23 values needs high=-2. A carry/sticky-overflow flag alone is insufficient. Any split high parts are existing symbol information, not healthy extra parity; no new microprogram is built.
+6. Negative modular shortcut: at w23, top-bit singleton errors in DATA1 and CHECK0 have equal H syndromes mod2^w. Do not reuse the exact integer DEC proof for ordinary wrapping.
+
+#### Metrics, success/failure and decision criteria
+
+Required metrics: graph/interval coverage and hashes; gap count by edge type; emitted closed/wrapped/proved/unknown boundaries; role-specific operand/operator/raw/candidate/feedback widths; exact control decisions/full publications/root indicators; logical summed traffic versus physical packet fields; static max live rows/high-plane/carry/movement obligations or explicit UNKNOWN; and a compatibility checklist for input,K,DAG,primitive/fault opportunities,local order,decoder/fit/full feedback and scoring.
+
+PASS_STATIC_CONTRACT requires complete mapping/evidence, reproduction of the actual declared arithmetic/return semantics and all controls consistent with that contract. Confirming intentional wrap can pass the audit while fault-reference transfer remains OPEN. Record FAIL_CONTRACT for an implementation/declaration disagreement; PARTIAL/UNKNOWN for unavailable artifacts or unresolved boundaries. Do not rewrite either as native success.
+
+Decision changes:
+- If actual wider operators and publication already retain all required high bits, record that result; no width patch merely because the typed wrap counterexample exists.
+- If nominal wrap is intentional and mirrored end to end, keep that labeled finite-word variant and require its own qualified reliability graph. p0, count equality and upper checks do not transfer old outcomes.
+- If strict integer behavior is intended but lost, propose a separately approved width/full-return correction; neither silently patch the running build nor discard raw DUE.
+- If33-bit support is the actual binding interface/row cost,96/192 becomes a conditional layout candidate;22 tiles/movement/barriers may outweigh its narrower root. No latency/quality winner is declared by this audit.
+- Exact split carry is a backend option only if actual operation/row/return costs justify it; a changed carry microprogram has a changed fault graph.
+- Missing old-to-native fault coupling remains OPEN even after a width PASS. Native p0 work may progress independently with its existing MODEL/PROXY labels.
+
+#### Resources and required output
+
+Static CPU task: one single-thread worker, reserve one logical CPU; no fixed RAM/AS cap, streaming shared DAG. Expected computation for the small reconstructed graphs/BigInt controls is seconds to minutes and modest memory; actual artifact parsing/export cost and peak RSS are UNKNOWN until measured. Estimates are informational. Overall/stage/tool wall-time caps=null. Output<=1GiB and free disk>=20GiB guards; preserve completed evidence on resource/validation/cancel failure, no automatic retry/resume.
+
+Required future directory:
+`30_experiments/runs/EXP-20261104-01_l12_arithmetic_contract_audit/<unique-audit-id>/`
+
+Include config/approval slice,source_graph_layout_manifest.json,edge_width_contract.csv,contract_classification.json,typed_controls.json,root_quality_witness.json,counterlayout_96_192.json,return_fit_and_fault_compatibility.json,resource_and_missing_evidence.json,RESULT_ANALYSIS.md,reproduction command and compact exact audit scripts. Reference immutable originals by hash; no build/cache/raw trace duplication. All these are future artifacts. No99% quality, native speedup, hardware area or physical reachability claim is granted by the proposal.
