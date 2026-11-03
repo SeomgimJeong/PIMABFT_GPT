@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-03 사용자 승인 실행 — trace audit 및 MAT16 native gem5
+
+새 GitHub 지시를 pull한 뒤 [재현 가능한 batch](../30_experiments/2026-11-03_research_batch/README.md)를23:27KST에 시작했다. [시작 receipt](../30_experiments/2026-11-03_research_batch/LAUNCH_20261103.json), batch PID2555210/native controller2555215. 초기 gem5 pristine 빌드는 외부cache에서2threads로 진행 중이며 native pipeline은 같은 build lock에서 기다린다. 완료를 기다리지 않고 사용자의 수동 후속 호출을 받는다.
+
+- EXP-20261103-01: 저장 trace 감사 완료, PARTIAL_RECONSTRUCTABILITY_GATE. 실제 세 정책 timing에 필요한 물리 저장/handshake 기록이 없어 UNIDENTIFIABLE이며 새 producer/MC는0이다.
+- EXP-20261103-02: RUNNING_NATIVE_BUILD. AP/AAP signed8×8 전수65536쌍, guest schedule96, DEC148+protocol11, movement37+negative5, source compile 및 독립 reference를 검증했다. 이는 실제 gem5 실행 완료 증거와 다르다. 빌드 뒤 실제 controls·smoke를 통과해야4096² L4/8/12 네 모드를 실행한다. MAT mask/직렬 DDR 이동/500MHz 정정 barrier MODEL과 미해결 saved-fault graph 호환성은 별도 표시한다.
+
+CPU63예약/gem51/build2, 전체·단계시간 및 고정RAM/AS 상한없음. 기존 DEC/SEC source·완료결과를 변경하지 않는다. run마다 source/build 복제 없이 고유 output·config·명령·SHA·receipt를 저장한다. 구체 상태는 각 run manifest가 기준이다. 아래 이전 실행 상태는 역사적 기록이다.
+
+
 ## 2026-11-03 최신 인계 — MAT16 GEMV를 gem5-CIMD에서 실행하고 correction overhead 연결
 
 사용자가 지금까지의 MAT16·4K² GEMV 논의 및 VSC용 상세 구현·실행 지시를 main에 저장하도록 요청했다. [실험 안내](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md) · **[VSC 전체 지시](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md)** · [논의 기록](active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md). **EXP-20261103-02: HANDOFF_READY / GEM5_NOT_STARTED.** 이번에는 공개 소스 감사와 정적 매핑/폭/DAG/검사 수 검증을 수행했으며 gem5 빌드·native GEMV·새 MC·새 합성·서버 실행은 시작하지 않았다.

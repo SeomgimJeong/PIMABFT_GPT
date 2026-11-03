@@ -2,7 +2,9 @@
 
 ## EXP-20261103-02 — gem5-CIMD MAT16 4K² GEMV 및 correction-overhead 연동 인계
 
-**USER_REQUESTED_IMPLEMENTATION_HANDOFF / HANDOFF_READY / GEM5_NOT_STARTED.** 사용자 요청으로 [상세 VSC 지시](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [소스 감사](2026-11-03_gem5_cimd_mat16_gemv/SOURCE_AUDIT.md), [correction 계약](2026-11-03_gem5_cimd_mat16_gemv/CORRECTION_CONTRACT.md), 설정과 독립 정적 검증기를 게시한다. 실제 gem5 build/run·새 MC·RTL·서버 프로세스는 이번 기록에서 시작하지 않았다.
+**RUNNING_NATIVE_BUILD — 2026-11-03 23:27KST 사용자 승인 실행.** [실행 안내](2026-11-03_gem5_cimd_mat16_gemv/README.md), [batch 시작 기록](2026-11-03_research_batch/LAUNCH_20261103.json). 구현 commit4cd4293, source 동결 후 native pipeline PID2555215가 실행 중이다. 출력은 `runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/`. 독립 reference/allocator256 negative gate 완료, 외부 cache의 pristine gem52-thread 빌드와 lock을 공유하며 이후 확장 빌드→실제 native controls→smoke→4096² L4/8/12×4모드로 진행한다. gem51개/CPU63예약/시간·고정RAM·AS 상한없음. 기존 trace와 AP graph가 다르므로 saved-fault 확률·trace timing은 OPEN이며 MODEL 경계를 명시한다. 실제 GEMV 완료는 아직 아니다. 사용자가 완료 후 수동 호출하여 분석·결과 게시한다.
+
+아래는 원래 인계의 범위 기록이다. 당시 사용자 요청으로 [상세 VSC 지시](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [소스 감사](2026-11-03_gem5_cimd_mat16_gemv/SOURCE_AUDIT.md), [correction 계약](2026-11-03_gem5_cimd_mat16_gemv/CORRECTION_CONTRACT.md), 설정과 독립 정적 검증기를 게시한다. 실제 gem5 build/run·새 MC·RTL·서버 프로세스는 이번 기록에서 시작하지 않았다.
 
 의사결정 질문: 잠정16MAT에서4096² signed INT8 DATA/CHECK 완성곱·전체 reduction을 실행할 때 LC/GB-MOV, source staging, capture/feedback, normal II1/shared alarm1/Q16 ordered commit 중 무엇이 GEMV critical path인가? g4/L4·L8·L12의 추가 latency·검사/정정 수·MAT stall을 구별한다. 최종 config/매핑의 채택이나99% 품질을 뜻하지 않는다.
 
@@ -2641,6 +2643,9 @@ manifest/approved-slice and source/profile/matrix/graph/seed identities; artifac
 ---
 
 ### EXP-20261103-01 — One saved DEC trace: ordered, sharded and node-ready commit
+
+**실제 read-only audit 완료 / PARTIAL_RECONSTRUCTABILITY_GATE — 2026-11-03 23:27KST.** [실행 코드](2026-11-03_node_ready_trace_audit/README.md), [감사 결과](runs/EXP-20261103-01_node_ready_trace_audit/audit_20261103T232733_782496+0900/RESULT_ANALYSIS.md). 원본183296개 sparse event와 V/A/W, DEC support·feedback·저장 root를 검증했다. finite physical payload/destination/handshake 근거가 없어 세 정책 실제 timing 비교는 UNIDENTIFIABLE로 보존한다. 새 MC/producer/RTL0이며 아래 제안은 역사적 범위다.
+
 
 - **Status:** PROPOSED
 - **Priority:** HIGH — one smallest task shared by all2026-11-03 passes, with a2×8 sharded comparator added to the same audit, not a new sweep.
