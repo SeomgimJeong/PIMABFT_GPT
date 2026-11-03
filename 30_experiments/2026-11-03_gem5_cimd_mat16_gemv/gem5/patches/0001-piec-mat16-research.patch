@@ -1,0 +1,1335 @@
+diff --git a/src/mem/abstract_mem.cc b/src/mem/abstract_mem.cc
+index 5ddc683f..93bd3cd9 100755
+--- a/src/mem/abstract_mem.cc
++++ b/src/mem/abstract_mem.cc
+@@ -39,6 +39,9 @@
+  */
+ 
+ #include "mem/abstract_mem.hh"
++#include "mem/piec_rowop.hh"
++#include "mem/piec_movement.hh"
++#include "mem/piec_checkpoint_state.hh"
+ 
+ #include <cstdlib>
+ #include <vector>
+@@ -434,6 +437,31 @@ AbstractMemory::access(PacketPtr pkt)
+         const Request::RowOpPayload* addrs =
+             pkt->getConstPtr<Request::RowOpPayload>();
+ 
++        if (addrs->n & piec_native::Flag) {
++            panic_if(addrs->op != Request::ROWADD && addrs->op != Request::ROWMULT,
++                     "PIEC descriptor requires ROWADD or ROWMULT carrier");
++            try {
++                if(piec_checkpoint::isCheckpoint(addrs->n) && addrs->size==1) {
++                    panic_if(addrs->n!=piec_checkpoint::tag(),"invalid PIEC drain descriptor");
++                } else if(piec_checkpoint::isCheckpoint(addrs->n)) {
++                    auto*state=pkt->findNextSenderState<PiecCheckpointState>();
++                    panic_if(!state || pkt->senderState!=state,"PIEC checkpoint lacks completed native plan");
++                    piec_checkpoint::execute(pmemAddr,range.start(),range.size(),
++                        addrs->dest,addrs->src1,addrs->src2,addrs->n,addrs->size,state->result);
++                    pkt->popSenderState();delete state;
++                } else if(piec_movement::isMovement(addrs->n))
++                    piec_movement::execute(pmemAddr,range.start(),range.size(),
++                        addrs->dest,addrs->src1,addrs->n,addrs->size);
++                else piec_native::execute(pmemAddr, range.start(), range.size(),
++                    addrs->dest, addrs->src1, addrs->src2, addrs->n,
++                    addrs->size, addrs->op == Request::ROWMULT);
++            } catch (const std::exception &error) {
++                panic("PIEC functional bitplane failure: %s", error.what());
++            }
++            if (pkt->needsResponse()) pkt->makeResponse();
++            return;
++        }
++
+ 		// address of data inside gem5 simulator is different from the one used in the simulated program
+         uint64_t *dest = (uint64_t*)(pmemAddr + addrs->dest - range.start());
+         uint64_t *src1 = (uint64_t*)(pmemAddr + addrs->src1 - range.start());
+diff --git a/src/mem/dram_interface.cc b/src/mem/dram_interface.cc
+index 08acbbd0..75ca8a95 100755
+--- a/src/mem/dram_interface.cc
++++ b/src/mem/dram_interface.cc
+@@ -39,6 +39,9 @@
+  */
+ 
+ #include "mem/dram_interface.hh"
++#include "mem/piec_rowop.hh"
++#include "mem/piec_movement.hh"
++#include "mem/piec_checkpoint_state.hh"
+ 
+ #include "base/bitfield.hh"
+ #include "base/cprintf.hh"
+@@ -413,7 +416,7 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
+ 		// - this code corresponds to the translation into μPrograms
+ 		// (done by a *Control Unit*) described in Chap4.1 of the MIMDRAM Paper
+ 
+-		int nr_spanned_rows = size/colsPerSubarray + 1; //
++		int nr_spanned_rows = (n & piec_native::Flag) ? 1 : (size ? (size + colsPerSubarray - 1)/colsPerSubarray : 0);
+         DPRINTF(RowOp, "DRAMCtrl recieved RowOp=%d Packet to rank=%d, bank=%d, size=%lu, n=%lu (spanning %d rows) \n",
+                 *mem_pkt->row_op, mem_pkt->rank, mem_pkt->bank, size, n, nr_spanned_rows);
+ 		while(nr_spanned_rows--) {
+@@ -441,8 +444,11 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
+ 				{
+ 					// Read AP/AAP microprogram from the corresponding text file
+ 					// in src/mem/ambit_microprograms/
+-					executeAmbitMicroprogram(rank_ref, bank_ref, cmd_at,
+-											 *mem_pkt->row_op, n);
++                    if (n & piec_native::Flag)
++                        executePiecMicroprogram(rank_ref, bank_ref, cmd_at, mem_pkt);
++                    else
++                        executeAmbitMicroprogram(rank_ref, bank_ref, cmd_at,
++                                               *mem_pkt->row_op, n);
+ 					break;
+ 				}
+ 				case Request::ROWTRSP_INIT:
+@@ -797,7 +803,7 @@ DRAMInterface::DRAMInterface(const DRAMInterfaceParams &_p)
+             rowBufferSize, burstsPerRowBuffer);
+ 
+     rowsPerBank = capacity / (rowBufferSize * banksPerRank * ranksPerChannel);
+-	subarraysPerBank = capacity / (rowsPerSubarray*colsPerSubarray/8);
++	subarraysPerBank = capacity / (banksPerRank*ranksPerChannel*rowsPerSubarray*colsPerSubarray/8);
+ 
+     // some basic sanity checks
+     if (tREFI <= tRP || tREFI <= tRFC) {
+@@ -1557,6 +1563,167 @@ DRAMInterface::executeRefreshDuringMicroprogram(
+     return ref_done_at;
+ }
+ 
++void
++DRAMInterface::executePiecMicroprogram(Rank& rank_ref, Bank& bank_ref,
++                                     Tick& cmd_at, const MemPacket* packet)
++{
++    panic_if(*packet->row_op != Request::ROWADD && *packet->row_op != Request::ROWMULT,
++             "PIEC arithmetic carrier must be ADD or MULT");
++    if(piec_checkpoint::isCheckpoint(packet->elem_bitwidth)) {
++        const auto*payload=packet->pkt->getConstPtr<Request::RowOpPayload>();
++        if(payload->size==1) {
++            panic_if(payload->n!=piec_checkpoint::tag(),"invalid PIEC drain carrier");
++            ++stats.piecDrainCommands;return;
++        }
++        ++stats.piecCheckpointBatches;
++        auto requests=piec_checkpoint::read_descriptor(pmemAddr,range.start(),range.size(),payload->src1,payload->src2);
++        if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
++        Tick since_refresh=cmd_at;
++        std::vector<MemPacketQueue> empty_queue(ctrl->numPriorities());
++        auto burst_at = [&](uint64_t address,bool write,Tick earliest) {
++            cmd_at=std::max(cmd_at,earliest);
++            if(cmd_at-since_refresh>=tREFI) {
++                cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
++                since_refresh=cmd_at;
++            }
++            auto*burst=decodePacket(packet->pkt,address,64,!write);
++            setupRank(burst->rank,!write);
++            doBurstAccess(burst,cmd_at,empty_queue);
++            cmd_at=burst->readyTime;
++            if(!write) {
++                auto done=new EventFunctionWrapper([this,rank=burst->rank](){respondEvent(rank);},name()+".piec_capture_read",true);
++                schedule(done,burst->readyTime);
++            }
++            delete burst;return cmd_at;
++        };
++        // Metadata is resident in ordinary guest-owned DRAM. Charge explicit
++        // reads before admitting descriptors; do not infer them free in host.
++        uint64_t descriptorBytes=sizeof(piec_checkpoint::Header)+requests.size()*sizeof(piec_checkpoint::Offer);
++        for(uint64_t a=payload->src2-payload->src2%64,end=payload->src2+descriptorBytes;a<end;a+=64)burst_at(a,false,cmd_at);
++        piec_checkpoint::Hooks hooks;
++        hooks.capture=[&](const piec_checkpoint::Request&r,Tick earliest) {
++            cmd_at=std::max(cmd_at,earliest);
++            for(const auto&t:piec_checkpoint::transactions_for_offer(range.start(),range.size(),payload->src1,r.offer,false)) {
++                ++stats.piecCheckpointCaptureBursts;burst_at(t.address,t.write,cmd_at);
++            }
++            return cmd_at;
++        };
++        hooks.feedback=[&](const piec_checkpoint::Request&r,const piec_checkpoint::Tuple&,Tick earliest) {
++            cmd_at=std::max(cmd_at,earliest);
++            for(const auto&t:piec_checkpoint::transactions_for_offer(range.start(),range.size(),payload->src1,r.offer,true)) {
++                ++stats.piecCheckpointFeedbackBursts;burst_at(t.address,t.write,cmd_at);
++            }
++            return cmd_at;
++        };
++        piec_checkpoint::Config config;config.startTick=cmd_at;
++        config.periodTicks=sim_clock::as_int::s/500000000;
++        auto result=piec_checkpoint::plan(pmemAddr,range.start(),range.size(),payload->dest,payload->src1,payload->src2,
++            payload->n,payload->size,hooks,config);
++        stats.piecCheckpointOffers+=requests.size();
++        stats.piecCheckpointCorrected+=result.corrected;stats.piecCheckpointDue+=result.due;
++        stats.piecCheckpointUnmaterializable+=result.unmaterializable;stats.piecCheckpointSolverSupports+=result.solverSupports;
++        stats.piecCheckpointHOLTicks+=result.holTicks;stats.piecCheckpointRingFullTicks+=result.ringFullTicks;
++        stats.piecCheckpointAlarmBusyTicks+=result.alarmBusyTicks;
++        if(result.peakRing>stats.piecCheckpointMaxRing.value())stats.piecCheckpointMaxRing=result.peakRing;
++        result.nativeCapture=true; // actual DDR burst backend; controller/queue stays MODEL
++        cmd_at=std::max(cmd_at,Tick(result.latestAck));
++        // Receipt publication uses full DDR burst RMW and finishes before the
++        // single conservative batch barrier acknowledges the guest.
++        uint64_t receiptBytes=sizeof(piec_checkpoint::ReceiptHeader)+requests.size()*sizeof(piec_checkpoint::Receipt);
++        for(uint64_t a=payload->dest-payload->dest%64,end=payload->dest+receiptBytes;a<end;a+=64) {
++            burst_at(a,false,cmd_at);burst_at(a,true,cmd_at);
++        }
++        DPRINTF(RowOp,"PIEC CHECKPOINT_MODEL offers=%u pass=%u corrected=%u due=%u unmaterializable=%u peakQ=%u finish=%llu\n",
++            requests.size(),result.passes,result.corrected,result.due,result.unmaterializable,result.peakRing,cmd_at);
++        packet->pkt->pushSenderState(new PiecCheckpointState(std::move(result)));
++        rank_ref.schedule(rank_ref.refreshEvent,std::max(rank_ref.getRefreshDueAt()-tRP,cmd_at));
++        return;
++    }
++    if(piec_movement::isMovement(packet->elem_bitwidth)) {
++        // Explicit serialized DDR transaction MODEL for LC/GB carriers. Each
++        // source and destination-RMW read/write is a real DDR burst using the
++        // configured backend timing, bank state, bus and DRAMPower commands.
++        // One outer command occupies the host write queue: per-burst queue
++        // contention/physical LC circuits are not claimed by this model.
++        const auto*payload=packet->pkt->getConstPtr<Request::RowOpPayload>();
++        if(((payload->n>>52)&3)==1)++stats.piecLCCommands;else ++stats.piecGBCommands;
++        const auto plan=piec_movement::transactions(range.start(),range.size(),
++            payload->dest,payload->src1,payload->n,payload->size);
++        if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
++        Tick since_refresh=cmd_at;
++        std::vector<MemPacketQueue> empty_queue(ctrl->numPriorities());
++        for(const auto&transaction:plan) {
++            if(transaction.write)++stats.piecMoveWriteBursts;else ++stats.piecMoveReadBursts;
++            if(cmd_at-since_refresh>=tREFI) {
++                cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
++                since_refresh=cmd_at;
++            }
++            auto*burst=decodePacket(packet->pkt,transaction.address,transaction.bytes,!transaction.write);
++            setupRank(burst->rank,!transaction.write);
++            doBurstAccess(burst,cmd_at,empty_queue);
++            cmd_at=burst->readyTime;
++            if(!transaction.write) {
++                auto done=new EventFunctionWrapper([this,rank=burst->rank](){respondEvent(rank);},
++                    name()+".piec_move_read",true);
++                schedule(done,burst->readyTime);
++            }
++            delete burst;
++        }
++        rank_ref.schedule(rank_ref.refreshEvent,std::max(rank_ref.getRefreshDueAt()-tRP,cmd_at));
++        DPRINTF(RowOp,"PIEC SERIAL_TRANSACTION_MODEL move kind=%u burst_count=%u finish=%llu\n",
++            unsigned((payload->n>>52)&3),plan.size(),cmd_at);
++        return;
++    }
++    if(*packet->row_op==Request::ROWMULT)++stats.piecSignedMultiplies;else ++stats.piecSignedAdds;
++    piec_native::Spec spec(packet->elem_bitwidth, packet->num_elements);
++    const auto program = piec_native::program(*packet->row_op == Request::ROWMULT, spec);
++    panic_if(packet->src1_row + spec.a > piec_native::T0 ||
++             packet->src2_row + spec.b > piec_native::T0 ||
++             packet->row + spec.out > piec_native::T0,
++             "PIEC operand plane span reaches reserved rows");
++    auto bound = [&](unsigned id) -> uint32_t {
++        unsigned row = piec_native::native_row(program,spec,id);
++        if(row==piec_native::T0) return Bank::B_T0;
++        if(row==piec_native::T1) return Bank::B_T1;
++        if(row==piec_native::T2) return Bank::B_T2;
++        return row;
++    };
++    Tick since_refresh = cmd_at;
++    if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
++    auto refresh = [&]() {
++        if(cmd_at-since_refresh>=tREFI) {
++            cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
++            since_refresh=cmd_at;
++        }
++    };
++    auto copy = [&](uint32_t source,uint32_t destination) {
++        aapBank(rank_ref,bank_ref,cmd_at,source,destination,true);
++        cmd_at=bank_ref.actAllowedAt;refresh();
++    };
++    for(unsigned i=0;i<spec.a;++i)copy(packet->src1_row+i,bound(program.a[i]));
++    for(unsigned i=0;i<spec.b;++i)copy(packet->src2_row+i,bound(program.b[i]));
++    for(auto instruction:program.instructions) {
++        switch(instruction.op) {
++          case piec::Primitive::Init0:copy(Bank::C_0,bound(instruction.a));break;
++          case piec::Primitive::Init1:copy(Bank::C_1,bound(instruction.a));break;
++          case piec::Primitive::AAP:copy(bound(instruction.a),bound(instruction.b));break;
++          case piec::Primitive::DCC_NOT:
++            copy(bound(instruction.a),Bank::B_DCC0);
++            copy(Bank::B_DCC0N,bound(instruction.b));break;
++          case piec::Primitive::AP:
++            panic_if(bound(instruction.a)!=Bank::B_T0 || bound(instruction.b)!=Bank::B_T1 || bound(instruction.c)!=Bank::B_T2,
++                     "PIEC lowerer emitted unsupported triple-row decoder combination");
++            apBank(rank_ref,bank_ref,cmd_at,Bank::B_T0_T1_T2);
++            cmd_at=bank_ref.actAllowedAt;refresh();break;
++        }
++    }
++    for(unsigned i=0;i<spec.out;++i)copy(bound(program.out[i]),packet->row+i);
++    Tick next_refresh=rank_ref.getRefreshDueAt()-tRP;
++    rank_ref.schedule(rank_ref.refreshEvent,std::max(next_refresh,cmd_at));
++    DPRINTF(RowOp,"PIEC arithmetic: a=%u b=%u out=%u scratch=%u mats=%#x chips=%#x columns=%u first=%u finish=%llu\n",
++            spec.a,spec.b,spec.out,spec.scratch,spec.mats,spec.chips,spec.columns,spec.start,cmd_at);
++}
++
+ void
+ DRAMInterface::executeAmbitMicroprogram(
+     Rank& rank_ref, Bank& bank_ref, Tick& cmd_at,
+@@ -2453,6 +2620,45 @@ DRAMInterface::DRAMStats::DRAMStats(DRAMInterface &_dram)
+     ADD_STAT(writeBursts, statistics::units::Count::get(),
+              "Number of DRAM write bursts"),
+ 
++    ADD_STAT(piecDrainCommands, statistics::units::Count::get(),
++             "PIEC older-write completion barriers"),
++    ADD_STAT(piecSignedMultiplies, statistics::units::Count::get(),
++             "Signed full-product bitplane commands"),
++    ADD_STAT(piecSignedAdds, statistics::units::Count::get(),
++             "Signed bitplane addition commands"),
++    ADD_STAT(piecLCCommands, statistics::units::Count::get(),
++             "LC commands with serial DDR transaction MODEL"),
++    ADD_STAT(piecGBCommands, statistics::units::Count::get(),
++             "GB commands with serial DDR transaction MODEL"),
++    ADD_STAT(piecMoveReadBursts, statistics::units::Count::get(),
++             "LC/GB source and RMW DDR reads"),
++    ADD_STAT(piecMoveWriteBursts, statistics::units::Count::get(),
++             "LC/GB destination DDR writes"),
++    ADD_STAT(piecCheckpointBatches, statistics::units::Count::get(),
++             "Native controller MODEL batch barriers"),
++    ADD_STAT(piecCheckpointOffers, statistics::units::Count::get(),
++             "Offered eight-role tuples"),
++    ADD_STAT(piecCheckpointCorrected, statistics::units::Count::get(),
++             "Materializable corrected tuples"),
++    ADD_STAT(piecCheckpointDue, statistics::units::Count::get(),
++             "DUE tuples retaining whole raw state"),
++    ADD_STAT(piecCheckpointUnmaterializable, statistics::units::Count::get(),
++             "Unmaterializable candidates retaining whole raw state"),
++    ADD_STAT(piecCheckpointSolverSupports, statistics::units::Count::get(),
++             "Exact decoder supports tried"),
++    ADD_STAT(piecCheckpointCaptureBursts, statistics::units::Count::get(),
++             "Tuple capture DDR read bursts"),
++    ADD_STAT(piecCheckpointFeedbackBursts, statistics::units::Count::get(),
++             "Corrected fulltuple DDR RMW read plus write bursts"),
++    ADD_STAT(piecCheckpointMaxRing, statistics::units::Count::get(),
++             "Peak capture-in-ring Q16 reservations"),
++    ADD_STAT(piecCheckpointHOLTicks, statistics::units::Tick::get(),
++             "Controller MODEL ordered-retirement HOL ticks"),
++    ADD_STAT(piecCheckpointRingFullTicks, statistics::units::Tick::get(),
++             "Controller MODEL Q16 full wait ticks"),
++    ADD_STAT(piecCheckpointAlarmBusyTicks, statistics::units::Tick::get(),
++             "Controller MODEL alarm initiation occupancy ticks"),
++
+     ADD_STAT(perBankRdBursts, statistics::units::Count::get(),
+              "Per bank write bursts"),
+     ADD_STAT(perBankWrBursts, statistics::units::Count::get(),
+diff --git a/src/mem/dram_interface.hh b/src/mem/dram_interface.hh
+index f88ee470..4ee77c16 100755
+--- a/src/mem/dram_interface.hh
++++ b/src/mem/dram_interface.hh
+@@ -618,6 +618,26 @@ class DRAMInterface : public MemInterface
+         /** total number of DRAM bursts serviced */
+         statistics::Scalar readBursts;
+         statistics::Scalar writeBursts;
++        statistics::Scalar piecDrainCommands;
++        statistics::Scalar piecSignedMultiplies;
++        statistics::Scalar piecSignedAdds;
++        statistics::Scalar piecLCCommands;
++        statistics::Scalar piecGBCommands;
++        statistics::Scalar piecMoveReadBursts;
++        statistics::Scalar piecMoveWriteBursts;
++        statistics::Scalar piecCheckpointBatches;
++        statistics::Scalar piecCheckpointOffers;
++        statistics::Scalar piecCheckpointCorrected;
++        statistics::Scalar piecCheckpointDue;
++        statistics::Scalar piecCheckpointUnmaterializable;
++        statistics::Scalar piecCheckpointSolverSupports;
++        statistics::Scalar piecCheckpointCaptureBursts;
++        statistics::Scalar piecCheckpointFeedbackBursts;
++        statistics::Scalar piecCheckpointMaxRing;
++        statistics::Scalar piecCheckpointHOLTicks;
++        statistics::Scalar piecCheckpointRingFullTicks;
++        statistics::Scalar piecCheckpointAlarmBusyTicks;
++
+ 
+         /** DRAM per bank stats */
+         statistics::Vector perBankRdBursts;
+@@ -724,6 +744,8 @@ class DRAMInterface : public MemInterface
+      * @param op        The RowOp type determining which microprogram file
+      * @param n         Element bitwidth (e.g. 4, 8, 16, 32, 64)
+      */
++    void executePiecMicroprogram(Rank& rank_ref, Bank& bank_ref, Tick& cmd_at, const MemPacket* packet);
++
+     void executeAmbitMicroprogram(
+         Rank& rank_ref, Bank& bank_ref, Tick& cmd_at,
+         Request::RowOp op, size_t n);
+diff --git a/src/mem/mem_ctrl.cc b/src/mem/mem_ctrl.cc
+index 6684dcca..9a88cc22 100755
+--- a/src/mem/mem_ctrl.cc
++++ b/src/mem/mem_ctrl.cc
+@@ -53,6 +53,7 @@
+ #include "mem/mimdram_control_unit.hh"
+ #include "mem/nvm_interface.hh"
+ #include "mem/request.hh"
++#include "mem/piec_rowop.hh"
+ #include "sim/system.hh"
+ 
+ namespace gem5
+@@ -324,7 +325,8 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
+                 false);
+         MemPacket* mem_pkt2 = mem_intr->decodePacket(pkt, addrs->src2, 0,
+                 false);
+-        MemPacket* mem_pkt3 = mem_intr->decodePacket(pkt, addrs->mask, 0,
++        MemPacket* mem_pkt3 = mem_intr->decodePacket(pkt,
++                (addrs->n & piec_native::Flag) ? addrs->dest : addrs->mask, 0,
+                 false);
+         mem_pkt->is_row_op = true;
+         mem_pkt->row_op = addrs->op;
+@@ -460,7 +462,14 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
+     // snoop the write queue for any upcoming reads
+     // @todo, if a pkt size is larger than burst size, we might need a
+     // different front end latency
+-    accessAndRespond(pkt, frontendLatency, mem_intr);
++    if (pkt->isRowOp() &&
++        (pkt->getConstPtr<Request::RowOpPayload>()->n & piec_native::Flag)) {
++        // Unlike ordinary early-ack writes, a PIEC command publishes state and
++        // acknowledges its parent only after the full AP/AAP program completes.
++        ++pendingPiecResponses;
++    } else {
++        accessAndRespond(pkt, frontendLatency, mem_intr);
++    }
+ }
+ 
+ void
+@@ -649,6 +658,28 @@ MemPacketQueue::iterator
+ MemCtrl::chooseNext(MemPacketQueue& queue, Tick extra_col_delay,
+                                                 MemInterface* mem_intr)
+ {
++    // PIEC commands are explicit backing-to-array ordering barriers. A CPU
++    // mfence can retire ordinary early-ack DRAM writes before their actual
++    // bursts finish; do not let an in-DRAM program overtake those writes.
++    auto barrier=std::find_if(queue.begin(),queue.end(),[](const MemPacket*p) {
++        return p->isRowOp() && (p->elem_bitwidth & piec_native::Flag);
++    });
++    if(barrier!=queue.end()) {
++        MemPacketQueue prefix(queue.begin(),barrier);
++        if(!prefix.empty()) {
++            MemPacket*chosen=nullptr;
++            if(memSchedPolicy==enums::fcfs) {
++                for(auto*p:prefix)if(packetReady(p,mem_intr)){chosen=p;break;}
++            } else {
++                auto selected=chooseNextFRFCFS(prefix,extra_col_delay,mem_intr).first;
++                if(selected!=prefix.end())chosen=*selected;
++            }
++            return chosen?std::find(queue.begin(),queue.end(),chosen):queue.end();
++        }
++        for(const auto&other:writeQueue)for(auto*p:other)
++            if(p!=*barrier && p->entryTime<=(*barrier)->entryTime)return queue.end();
++        return packetReady(*barrier,mem_intr)?barrier:queue.end();
++    }
+     // This method does the arbitration between requests.
+ 
+     MemPacketQueue::iterator ret = queue.end();
+@@ -897,8 +928,11 @@ MemCtrl::doBurstAccess(MemPacket* mem_pkt, MemInterface* mem_intr)
+     // Issue the next burst and update bus state to reflect
+     // when previous command was issued
+     std::vector<MemPacketQueue>& queue = selQueue(mem_pkt->isRead());
++    if(mem_pkt->isRowOp() && (mem_pkt->elem_bitwidth & piec_native::Flag))
++        mem_intr->nextBurstAt=std::max(mem_intr->nextBurstAt,piecPriorWriteReady);
+     std::tie(cmd_at, mem_intr->nextBurstAt) =
+             mem_intr->doBurstAccess(mem_pkt, mem_intr->nextBurstAt, queue);
++    if(mem_pkt->isWrite())piecPriorWriteReady=std::max(piecPriorWriteReady,mem_pkt->readyTime);
+ 
+     DPRINTF(MemCtrl, "Access to %#x, ready at %lld next burst at %lld.\n",
+             mem_pkt->addr, mem_pkt->readyTime, mem_intr->nextBurstAt);
+@@ -1234,6 +1268,18 @@ MemCtrl::processNextReqEvent(MemInterface* mem_intr,
+         // remove the request from the queue - the iterator is no longer valid
+         writeQueue[mem_pkt->qosValue()].erase(to_write);
+ 
++        if (mem_pkt->isRowOp() && (mem_pkt->elem_bitwidth & piec_native::Flag)) {
++            PacketPtr packet = mem_pkt->pkt;
++            auto complete = [this, packet, mem_intr]() {
++                accessAndRespond(packet, frontendLatency + backendLatency, mem_intr);
++                assert(pendingPiecResponses > 0); --pendingPiecResponses;
++                if (drainState() == DrainState::Draining && !totalWriteQueueSize &&
++                    !totalReadQueueSize && respQEmpty() && allIntfDrained())
++                    signalDrainDone();
++            };
++            auto event = new EventFunctionWrapper(complete,name()+".piec_complete",true);
++            schedule(event,mem_pkt->readyTime);
++        }
+         delete mem_pkt;
+ 
+         // If we emptied the write queue, or got sufficiently below the
+@@ -1547,7 +1593,7 @@ MemCtrl::allIntfDrained() const
+    // DRAM: ensure dram is in power down and refresh IDLE states
+    // NVM: No outstanding NVM writes
+    // NVM: All other queues verified as needed with calling logic
+-   return dram->allRanksDrained();
++   return pendingPiecResponses == 0 && dram->allRanksDrained();
+ }
+ 
+ DrainState
+diff --git a/src/mem/mem_ctrl.hh b/src/mem/mem_ctrl.hh
+index 46930db7..fd6cde73 100755
+--- a/src/mem/mem_ctrl.hh
++++ b/src/mem/mem_ctrl.hh
+@@ -347,6 +347,8 @@ class MemCtrl : public qos::MemCtrl
+      * TODO: move into `CtlrStats`
+      */
+     int pendingRowOps;
++    unsigned pendingPiecResponses = 0;
++    Tick piecPriorWriteReady = 0;
+ 	MIMDRAMControlUnit mimdram_control_unit;
+ 
+     /**
+diff --git a/src/mem/piec_checkpoint.hh b/src/mem/piec_checkpoint.hh
+new file mode 100644
+index 00000000..fda71376
+--- /dev/null
++++ b/src/mem/piec_checkpoint.hh
+@@ -0,0 +1,284 @@
++#pragma once
++// Research controller-side MODEL at an explicit MAT-cohort barrier. The
++// arithmetic decoder is exact; clock, transport and arbitration are declared
++// sensitivities, not RTL cycle equivalence or measured physical placement.
++// Only the 16 slots below retain captured raw tuples. Waiting offers retain
++// descriptors only: their payload stays pinned in physical MAT bitplanes.
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <cstring>
++#include <deque>
++#include <functional>
++#include <limits>
++#include <set>
++#include <stdexcept>
++#include <vector>
++
++namespace piec_checkpoint {
++using Tick=uint64_t;using Wide=__int128_t;
++using Tuple=std::array<int64_t,8>;using Widths=std::array<uint8_t,8>;
++constexpr uint64_t Magic=0x314b484343454950ULL; // PIE CCHK1, fixed ABI marker
++constexpr uint64_t RowBytes=8192,Rows=1024,DataRows=1016,BurstBytes=64;
++constexpr unsigned QueueEntries=16;
++constexpr int K[4][4]={{1,-1,-1,-1},{1,2,-2,1},{3,-2,1,2},{2,2,-3,-1}};
++constexpr const char *MatrixSha256="72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083";
++struct Header {uint64_t magic=Magic;uint32_t version=1,count=0;};
++struct Location {uint16_t row=0,column=0;uint8_t mat=0,chip=0;uint16_t reserved=0;};
++// epoch is an opaque allocation-and-value-version token, compared unchanged
++// before feedback and ACK. Guest must change it on either kind of reuse.
++struct Offer {uint64_t id=0,epoch=0;Widths widths{};std::array<Location,8> locations{};};
++static_assert(sizeof(Header)==16&&sizeof(Location)==8&&sizeof(Offer)==88,"descriptor ABI");
++enum class Outcome:uint8_t {Pass=0,Corrected=1,Due=2};
++struct Decision {
++    Outcome outcome=Outcome::Pass;bool physicalFit=true;uint8_t supports=0,count=0;
++    std::array<uint8_t,2> roles{};std::array<Wide,2> errors{};
++};
++inline Tick add(Tick a,Tick b){if(b>std::numeric_limits<Tick>::max()-a)throw std::runtime_error("checkpoint tick overflow");return a+b;}
++inline Tick mul(Tick a,Tick b){if(a&&b>std::numeric_limits<Tick>::max()/a)throw std::runtime_error("checkpoint tick product overflow");return a*b;}
++inline Tick edge(Tick t,Tick period){if(!period)throw std::runtime_error("zero corrector period");return add(t,(period-t%period)%period);}
++inline int h(unsigned column,unsigned check){return column<4?K[check][column]:-int(column==4+check);}
++inline std::array<Wide,4> syndrome(const Tuple&raw){
++    std::array<Wide,4>s{};for(unsigned a=0;a<4;++a){s[a]=-Wide(raw[4+a]);for(unsigned i=0;i<4;++i)s[a]+=Wide(K[a][i])*raw[i];}return s;
++}
++inline bool zero(const std::array<Wide,4>&s){return std::all_of(s.begin(),s.end(),[](Wide v){return v==0;});}
++inline bool fits(Wide v,unsigned b){return b>=2&&b<=40&&v>=-(Wide(1)<<(b-1))&&v<(Wide(1)<<(b-1));}
++inline Tuple candidate(const Tuple&raw,const Decision&d){
++    Tuple out=raw;if(d.outcome!=Outcome::Corrected||!d.physicalFit)return out;
++    for(unsigned i=0;i<d.count;++i)out[d.roles[i]]=int64_t(Wide(raw[d.roles[i]])-d.errors[i]);
++    if(!zero(syndrome(out)))throw std::runtime_error("candidate full four-check recheck");
++    return out;
++}
++inline Decision decode(const Tuple&raw,const Widths&widths){
++    for(unsigned i=0;i<8;++i)if(!fits(raw[i],widths[i]))throw std::runtime_error("raw outside physical signed width");
++    const auto s=syndrome(raw);Decision d;if(zero(s))return d;
++    // Exactly the old CORE order: 8 lexicographic singletons, then 28
++    // lexicographic pairs, first nonsingular lexicographic check-row pivot.
++    auto test=[&](unsigned u,unsigned v,unsigned count)->bool{
++        ++d.supports;Wide e=0,f=0;
++        if(count==1){unsigned p=0;while(p<4&&!h(u,p))++p;if(p==4)throw std::runtime_error("zero code column");
++            if(s[p]%h(u,p))return false;
++            e=s[p]/h(u,p);if(!e)return false;
++        }else{unsigned a=0,b=1;Wide det=0;bool found=false;
++            for(a=0;a<4&&!found;++a)for(b=a+1;b<4;++b){det=Wide(h(u,a))*h(v,b)-Wide(h(v,a))*h(u,b);if(det){found=true;break;}}
++            if(!found)throw std::runtime_error("dependent DEC pair");
++            --a;
++            Wide en=s[a]*h(v,b)-s[b]*h(v,a),fn=Wide(h(u,a))*s[b]-Wide(h(u,b))*s[a];
++            if(en%det||fn%det)return false;
++            e=en/det;f=fn/det;if(!e||!f)return false;
++        }
++        for(unsigned a=0;a<4;++a)if(Wide(h(u,a))*e+(count==2?Wide(h(v,a))*f:0)!=s[a])return false;
++        d.outcome=Outcome::Corrected;d.count=count;d.roles={uint8_t(u),uint8_t(v)};d.errors={e,f};
++        std::array<Wide,8> proposed{};for(unsigned i=0;i<8;++i)proposed[i]=raw[i];proposed[u]-=e;if(count==2)proposed[v]-=f;
++        for(unsigned a=0;a<4;++a){Wide check=-proposed[4+a];for(unsigned i=0;i<4;++i)check+=Wide(K[a][i])*proposed[i];if(check)throw std::runtime_error("exact decoder recheck");}
++        for(unsigned i=0;i<8;++i)if(!fits(proposed[i],widths[i]))d.physicalFit=false;
++        return true;
++    };
++    for(unsigned u=0;u<8;++u)if(test(u,0,1))return d;
++    for(unsigned u=0;u<8;++u)for(unsigned v=u+1;v<8;++v)if(test(u,v,2))return d;
++    d.outcome=Outcome::Due;return d;
++}
++struct Request {Offer offer;Tick ready=0;uint32_t index=0;};
++struct Record {
++    uint64_t id=0,epoch=0;uint32_t index=0;Decision decision;Offer pinnedOffer;
++    Tick ready=0,captureStart=0,captureBusDone=0,captureDone=0,normalAccept=0,normalDone=0;
++    Tick alarmAccept=0,alarmDone=0,retireEligible=0,feedbackStart=0,feedbackAck=0,committed=0;
++    uint64_t rawFingerprint=0;
++};
++struct Config {
++    Tick periodTicks=2000;unsigned transportCycles=40;Tick startTick=0;
++    // At 1 ps gem5 resolution, default is the explicitly assumed 500 MHz.
++};
++inline uint64_t fingerprint(const Tuple&raw){
++    uint64_t value=1469598103934665603ULL;for(auto word:raw)for(unsigned b=0;b<8;++b){value^=uint8_t(uint64_t(word)>>(8*b));value*=1099511628211ULL;}return value;
++}
++struct Hooks {
++    std::function<Tick(const Request&,Tick)> capture;
++    std::function<Tuple(const Request&)> readRaw;
++    std::function<Tick(const Request&,const Tuple&,Tick)> feedback;
++    std::function<uint64_t(const Request&)> owner;
++    std::function<void(const Request&,const Record&)> retired;
++};
++struct BatchResult {
++    std::vector<Record> records;Tick latestAck=0,holTicks=0,ringFullTicks=0,alarmBusyTicks=0;
++    unsigned peakRing=0,peakCapturedRaw=0,peakCapture=0,peakReadyBacklog=0;
++    uint64_t passes=0,alarms=0,corrected=0,due=0,unmaterializable=0,solverSupports=0;
++    bool nativeCapture=false,wholeTopRtlEquivalent=false;
++};
++inline BatchResult run_batch(const std::vector<Request>&requests,const Hooks&hooks,const Config&cfg={}){
++    if(!cfg.periodTicks||!hooks.capture||!hooks.readRaw||!hooks.feedback)throw std::runtime_error("checkpoint callbacks/clock missing");
++    std::set<uint64_t>ids;Tick previous=0;for(size_t i=0;i<requests.size();++i){const auto&r=requests[i];
++        if(!ids.insert(r.offer.id).second||(i&&r.ready<previous))throw std::runtime_error("duplicate node or unordered ready offers");
++        previous=r.ready;}
++    enum class Phase {Free,Capture,Normal,PendingAlarm,Alarm,Ready,Retiring};
++    struct Slot {Phase phase=Phase::Free;size_t request=0;Tuple raw{};Tick event=0;};
++    std::array<Slot,QueueEntries>slots{};std::deque<unsigned>ring,pending;
++    BatchResult out;out.records.resize(requests.size());size_t offered=0,retired=0;
++    int capturing=-1;Tick now=requests.empty()?0:edge(requests.front().ready,cfg.periodTicks),normalNext=0,alarmNext=0;
++    auto owner=[&](const Request&r){return hooks.owner?hooks.owner(r):r.offer.epoch;};
++    auto fresh=[&](const Request&r){if(owner(r)!=r.offer.epoch)throw std::runtime_error("stale allocation epoch/value version");};
++    while(retired<requests.size()){
++        // ACK/pop is first on an edge; freed credit may be reused on this edge.
++        if(!ring.empty()){auto&s=slots[ring.front()];if(s.phase==Phase::Retiring&&s.event<=now){
++            const auto&r=requests[s.request];fresh(r);auto&rec=out.records[s.request];rec.committed=now;
++            if(hooks.retired)hooks.retired(r,rec);
++            s.phase=Phase::Free;ring.pop_front();++retired;out.latestAck=now;}}
++        for(unsigned si:ring){auto&s=slots[si];auto&rec=out.records[s.request];
++            if(s.phase==Phase::Normal&&s.event<=now){if(rec.decision.outcome==Outcome::Pass)s.phase=Phase::Ready;else{s.phase=Phase::PendingAlarm;pending.push_back(si);}}
++            if(s.phase==Phase::Alarm&&s.event<=now)s.phase=Phase::Ready;
++        }
++        if(!pending.empty()&&now>=alarmNext){unsigned si=pending.front();pending.pop_front();auto&s=slots[si];auto&rec=out.records[s.request];
++            rec.alarmAccept=now;rec.alarmDone=add(now,mul(rec.decision.supports+3,cfg.periodTicks));
++            s.phase=Phase::Alarm;s.event=rec.alarmDone;alarmNext=add(now,mul(rec.decision.supports+4,cfg.periodTicks));
++            out.alarmBusyTicks=add(out.alarmBusyTicks,mul(rec.decision.supports+4,cfg.periodTicks));}
++        if(!ring.empty()){auto&s=slots[ring.front()];auto&rec=out.records[s.request];const auto&r=requests[s.request];
++            if(s.phase==Phase::Ready){fresh(r);rec.retireEligible=now;s.phase=Phase::Retiring;
++                if(rec.decision.outcome==Outcome::Corrected&&rec.decision.physicalFit){
++                    // One ephemeral finite output register, never a batch of candidates.
++                    const Tuple result=candidate(s.raw,rec.decision);
++                    rec.feedbackStart=add(now,mul(cfg.transportCycles,cfg.periodTicks));
++                    rec.feedbackAck=hooks.feedback(r,result,rec.feedbackStart);
++                    if(rec.feedbackAck<rec.feedbackStart)throw std::runtime_error("feedback ACK before complete tuple write");
++                    s.event=edge(rec.feedbackAck,cfg.periodTicks);
++                    // Even zero-time mock backends require a retirement edge.
++                    s.event=std::max(s.event,add(now,cfg.periodTicks));
++                }else s.event=add(now,cfg.periodTicks);
++            }}
++        if(capturing>=0){auto&s=slots[unsigned(capturing)];if(s.event<=now&&now>=normalNext){
++            const auto&r=requests[s.request];fresh(r);s.raw=hooks.readRaw(r);auto&rec=out.records[s.request];rec.rawFingerprint=fingerprint(s.raw);rec.decision=decode(s.raw,r.offer.widths);
++            rec.normalAccept=now;rec.normalDone=add(now,cfg.periodTicks);normalNext=rec.normalDone;s.event=rec.normalDone;s.phase=Phase::Normal;capturing=-1;
++            const auto&d=rec.decision;out.solverSupports+=d.supports;
++            if(d.outcome==Outcome::Pass)++out.passes;else{++out.alarms;if(d.outcome==Outcome::Due)++out.due;
++                else if(!d.physicalFit)++out.unmaterializable;else ++out.corrected;}
++        }}
++        if(capturing<0&&ring.size()<QueueEntries&&offered<requests.size()&&requests[offered].ready<=now){
++            unsigned si=0;while(si<QueueEntries&&slots[si].phase!=Phase::Free)++si;if(si==QueueEntries)throw std::runtime_error("ring credit corruption");
++            auto&s=slots[si];s.phase=Phase::Capture;s.request=offered;const auto&r=requests[offered];fresh(r);
++            auto&rec=out.records[offered];rec.id=r.offer.id;rec.epoch=r.offer.epoch;rec.index=r.index;rec.pinnedOffer=r.offer;rec.ready=r.ready;rec.captureStart=now;
++            rec.captureBusDone=hooks.capture(r,now);if(rec.captureBusDone<now)throw std::runtime_error("capture before request");
++            rec.captureDone=edge(add(rec.captureBusDone,mul(cfg.transportCycles,cfg.periodTicks)),cfg.periodTicks);
++            s.event=rec.captureDone;capturing=int(si);ring.push_back(si);++offered;out.peakCapture=1;
++        }
++        out.peakRing=std::max(out.peakRing,unsigned(ring.size()));unsigned payloads=0;
++        for(auto si:ring)if(slots[si].phase!=Phase::Capture)++payloads;
++        out.peakCapturedRaw=std::max(out.peakCapturedRaw,payloads);
++        unsigned readyBacklog=0;for(size_t i=offered;i<requests.size()&&requests[i].ready<=now;++i)++readyBacklog;
++        out.peakReadyBacklog=std::max(out.peakReadyBacklog,readyBacklog);
++        if(retired==requests.size())break;
++        Tick next=std::numeric_limits<Tick>::max();
++        for(auto si:ring){const auto&s=slots[si];if(s.phase==Phase::Capture||s.phase==Phase::Normal||s.phase==Phase::Alarm||s.phase==Phase::Retiring)
++            if(s.event>now)next=std::min(next,s.event);}
++        if(!pending.empty()&&alarmNext>now)next=std::min(next,alarmNext);
++        if(capturing<0&&ring.size()<QueueEntries&&offered<requests.size()&&requests[offered].ready>now)next=std::min(next,edge(requests[offered].ready,cfg.periodTicks));
++        // The head may have become Ready through this edge's capture handling;
++        // another pass at the same edge processes it without fictitious cycles.
++        if(!ring.empty()&&slots[ring.front()].phase==Phase::Ready)next=now;
++        if(capturing>=0&&slots[unsigned(capturing)].event<=now)next=std::min(next,std::max(now,normalNext));
++        if(next==std::numeric_limits<Tick>::max())throw std::runtime_error("checkpoint structural deadlock");
++        if(next>now){
++            bool youngerReady=false;for(size_t j=1;j<ring.size();++j)if(slots[ring[j]].phase==Phase::Ready)youngerReady=true;
++            if(!ring.empty()&&slots[ring.front()].phase!=Phase::Ready&&youngerReady)out.holTicks=add(out.holTicks,next-now);
++            if(ring.size()==QueueEntries&&offered<requests.size()&&requests[offered].ready<=now)out.ringFullTicks=add(out.ringFullTicks,next-now);
++        }now=next;
++    }
++    return out;
++}
++struct Transaction {uint64_t address;uint32_t bytes;bool write;};
++inline bool isCheckpoint(uint64_t n){return (n>>63)&&((n>>52)&3)==3;}
++inline uint64_t tag(){return (uint64_t(1)<<63)|(uint64_t(3)<<52);}
++inline uint64_t bit(const Location&l){return uint64_t(l.chip)*8192+uint64_t(l.mat)*512+l.column;}
++inline void range(uint64_t start,uint64_t bytes,uint64_t address,uint64_t count){
++    if(address<start||address-start>bytes||count>bytes-(address-start))throw std::runtime_error("checkpoint physical range");
++}
++inline void location(uint64_t start,uint64_t bytes,uint64_t workspace,const Location&l,unsigned width){
++    if(workspace%(Rows*RowBytes)||width<2||width>40||l.row+width>DataRows||l.mat>=16||l.chip>=8||l.column>=512||l.reserved)
++        throw std::runtime_error("checkpoint physical owner/location");
++    range(start,bytes,workspace+uint64_t(l.row)*RowBytes,uint64_t(width)*RowBytes);
++}
++inline Tuple read_raw(const uint8_t*memory,uint64_t start,uint64_t bytes,uint64_t workspace,const Offer&o){
++    Tuple out{};for(unsigned r=0;r<8;++r){const auto&l=o.locations[r];unsigned w=o.widths[r];location(start,bytes,workspace,l,w);uint64_t v=0;
++        for(unsigned p=0;p<w;++p){uint64_t a=workspace-start+uint64_t(l.row+p)*RowBytes+bit(l)/8;v|=uint64_t((memory[a]>>(bit(l)%8))&1)<<p;}
++        out[r]=int64_t(v)-((v>>(w-1))?(int64_t(1)<<w):0);}
++    return out;
++}
++inline void write_tuple(uint8_t*memory,uint64_t start,uint64_t bytes,uint64_t workspace,const Offer&o,const Tuple&value){
++    // Validate the ENTIRE candidate before touching any bit; byte RMW keeps all
++    // other CHECK groups/columns and every neighboring byte unchanged.
++    for(unsigned r=0;r<8;++r){location(start,bytes,workspace,o.locations[r],o.widths[r]);if(!fits(value[r],o.widths[r]))throw std::runtime_error("feedback full tuple fit");}
++    for(unsigned r=0;r<8;++r){const auto&l=o.locations[r];uint64_t v=uint64_t(value[r]);
++        for(unsigned p=0;p<o.widths[r];++p){uint64_t a=workspace-start+uint64_t(l.row+p)*RowBytes+bit(l)/8;uint8_t mask=uint8_t(1u<<(bit(l)%8));
++            memory[a]=(v&(uint64_t(1)<<p))?uint8_t(memory[a]|mask):uint8_t(memory[a]&uint8_t(~mask));}}
++}
++inline std::vector<Transaction> transactions_for_offer(uint64_t start,uint64_t bytes,uint64_t workspace,const Offer&o,bool feedback){
++    std::set<uint64_t>addresses;for(unsigned r=0;r<8;++r){const auto&l=o.locations[r];location(start,bytes,workspace,l,o.widths[r]);
++        for(unsigned p=0;p<o.widths[r];++p){uint64_t a=workspace+uint64_t(l.row+p)*RowBytes+bit(l)/8;addresses.insert(a-a%BurstBytes);}}
++    std::vector<Transaction>out;for(auto a:addresses)out.push_back({a,uint32_t(BurstBytes),false});
++    // Full-tuple conservative RMW, including the destination read. Corrected
++    // writes may share a burst only within THIS offer, never across ACKs.
++    if(feedback)for(auto a:addresses)out.push_back({a,uint32_t(BurstBytes),true});
++    return out;
++}
++inline std::vector<Request> read_descriptor(const uint8_t*memory,uint64_t start,uint64_t bytes,uint64_t workspace,uint64_t descriptor){
++    range(start,bytes,descriptor,sizeof(Header));Header header;std::memcpy(&header,memory+descriptor-start,sizeof(header));
++    if(header.magic!=Magic||header.version!=1||!header.count||header.count>256)throw std::runtime_error("checkpoint descriptor header");
++    const uint64_t count=sizeof(Header)+uint64_t(header.count)*sizeof(Offer);range(start,bytes,descriptor,count);
++    if(descriptor<workspace||descriptor-workspace+count>DataRows*RowBytes)throw std::runtime_error("descriptor outside allocated data rows");
++    std::vector<Request>out(header.count);std::set<std::pair<uint64_t,uint64_t>>cells;
++    for(unsigned i=0;i<header.count;++i){auto&r=out[i];r.index=i;std::memcpy(&r.offer,memory+descriptor-start+sizeof(Header)+uint64_t(i)*sizeof(Offer),sizeof(Offer));
++        for(unsigned j=0;j<8;++j){const auto&l=r.offer.locations[j];location(start,bytes,workspace,l,r.offer.widths[j]);
++            for(unsigned p=0;p<r.offer.widths[j];++p){uint64_t row=workspace+uint64_t(l.row+p)*RowBytes;
++                if(row<descriptor+count&&row+RowBytes>descriptor)throw std::runtime_error("payload overlaps descriptor storage");
++                if(!cells.insert({row,bit(l)}).second)throw std::runtime_error("overlapping checkpoint payload owners");}}}
++    return out;
++}
++struct ReceiptHeader {uint64_t magic=Magic;uint32_t version=1,count=0;uint64_t committedTick=0;};
++struct Receipt {uint64_t id=0,epoch=0,committedTick=0;uint8_t outcome=0,supports=0,physicalFit=0,reserved=0;uint32_t padding=0;};
++static_assert(sizeof(Receipt)==32&&sizeof(ReceiptHeader)==24,"receipt ABI");
++inline BatchResult plan(const uint8_t*memory,uint64_t start,uint64_t bytes,uint64_t dst,uint64_t workspace,uint64_t descriptor,
++                        uint64_t n,uint64_t size,Hooks hooks,const Config&cfg={}){
++    if(!isCheckpoint(n)||n!=tag()||size)throw std::runtime_error("checkpoint tag/reserved bits");
++    auto requests=read_descriptor(memory,start,bytes,workspace,descriptor);
++    for(auto&r:requests)r.ready=cfg.startTick;
++    const uint64_t receiptBytes=sizeof(ReceiptHeader)+requests.size()*sizeof(Receipt);
++    const uint64_t descriptorBytes=sizeof(Header)+requests.size()*sizeof(Offer);
++    range(start,bytes,dst,receiptBytes);
++    if(dst<workspace||dst-workspace+receiptBytes>DataRows*RowBytes||
++       (dst<descriptor+descriptorBytes&&dst+receiptBytes>descriptor))throw std::runtime_error("receipt outside data rows or overlaps descriptor");
++    for(const auto&r:requests)for(unsigned j=0;j<8;++j){uint64_t a=workspace+uint64_t(r.offer.locations[j].row)*RowBytes,b=a+uint64_t(r.offer.widths[j])*RowBytes;
++        if(a<dst+receiptBytes&&b>dst)throw std::runtime_error("receipt overlaps live payload");}
++    if(!hooks.readRaw)hooks.readRaw=[=](const Request&r){return read_raw(memory,start,bytes,workspace,r.offer);};
++    if(!hooks.owner)hooks.owner=[=](const Request&r){Offer current;std::memcpy(&current,memory+descriptor-start+sizeof(Header)+uint64_t(r.index)*sizeof(Offer),sizeof(current));
++        if(current.id!=r.offer.id)throw std::runtime_error("stale node identity");
++        return current.epoch;};
++    return run_batch(requests,hooks,cfg);
++}
++inline void execute(uint8_t*memory,uint64_t start,uint64_t bytes,uint64_t dst,uint64_t workspace,uint64_t descriptor,
++                    uint64_t n,uint64_t size,const BatchResult&result){
++    if(!isCheckpoint(n)||n!=tag()||size)throw std::runtime_error("checkpoint execute tag");
++    auto requests=read_descriptor(memory,start,bytes,workspace,descriptor);
++    if(result.records.size()!=requests.size())throw std::runtime_error("checkpoint plan identity count");
++    const uint64_t receiptBytes=sizeof(ReceiptHeader)+requests.size()*sizeof(Receipt);range(start,bytes,dst,receiptBytes);
++    const uint64_t descriptorBytes=sizeof(Header)+requests.size()*sizeof(Offer);
++    if(dst<workspace||dst-workspace+receiptBytes>DataRows*RowBytes||
++       (dst<descriptor+descriptorBytes&&dst+receiptBytes>descriptor))throw std::runtime_error("receipt physical storage collision");
++    // Whole batch remains locked until ROWOP ACK. State publication is staged
++    // at that barrier, explicitly a MODEL; no intermediate consumer sees it.
++    for(size_t i=0;i<requests.size();++i){const auto&r=requests[i];const auto&rec=result.records[i];
++        if(rec.id!=r.offer.id||rec.epoch!=r.offer.epoch||std::memcmp(&rec.pinnedOffer,&r.offer,sizeof(Offer)))throw std::runtime_error("stale checkpoint plan/mapping/width");
++        for(unsigned j=0;j<8;++j){uint64_t a=workspace+uint64_t(r.offer.locations[j].row)*RowBytes,b=a+uint64_t(r.offer.widths[j])*RowBytes;
++            if(a<dst+receiptBytes&&b>dst)throw std::runtime_error("receipt overlaps live payload");}
++        const Tuple raw=read_raw(memory,start,bytes,workspace,r.offer);const auto d=decode(raw,r.offer.widths);
++        if(fingerprint(raw)!=rec.rawFingerprint)throw std::runtime_error("raw changed after capture fingerprint");
++        if(d.outcome!=rec.decision.outcome||d.supports!=rec.decision.supports||d.physicalFit!=rec.decision.physicalFit||d.count!=rec.decision.count||d.roles!=rec.decision.roles||d.errors!=rec.decision.errors)
++            throw std::runtime_error("raw changed after capture/plan");
++    }
++    // Recheck all owners and decisions before the first write. No partial
++    // batch publication on a later stale/fit failure.
++    for(size_t i=0;i<requests.size();++i){const auto&r=requests[i];const auto&rec=result.records[i];
++        if(rec.decision.outcome==Outcome::Corrected&&rec.decision.physicalFit){Tuple raw=read_raw(memory,start,bytes,workspace,r.offer);write_tuple(memory,start,bytes,workspace,r.offer,candidate(raw,rec.decision));}}
++    ReceiptHeader rh;rh.count=uint32_t(requests.size());rh.committedTick=result.latestAck;std::memcpy(memory+dst-start,&rh,sizeof(rh));
++    for(size_t i=0;i<requests.size();++i){const auto&rec=result.records[i];Receipt r;r.id=rec.id;r.epoch=rec.epoch;r.committedTick=rec.committed;
++        r.outcome=uint8_t(rec.decision.outcome);r.supports=rec.decision.supports;r.physicalFit=rec.decision.physicalFit;
++        std::memcpy(memory+dst-start+sizeof(rh)+i*sizeof(r),&r,sizeof(r));}
++}
++} // namespace piec_checkpoint
+diff --git a/src/mem/piec_checkpoint_state.hh b/src/mem/piec_checkpoint_state.hh
+new file mode 100644
+index 00000000..1aa5b78e
+--- /dev/null
++++ b/src/mem/piec_checkpoint_state.hh
+@@ -0,0 +1,12 @@
++#pragma once
++// Private memory-backend metadata. The existing packet routing sender state is
++// restored before the response is sent; no captured tuple backlog lives here.
++#include <utility>
++#include "mem/packet.hh"
++#include "mem/piec_checkpoint.hh"
++namespace gem5 { namespace memory {
++struct PiecCheckpointState : public Packet::SenderState {
++    piec_checkpoint::BatchResult result;
++    explicit PiecCheckpointState(piec_checkpoint::BatchResult value):result(std::move(value)){}
++};
++}}
+diff --git a/src/mem/piec_movement.hh b/src/mem/piec_movement.hh
+new file mode 100644
+index 00000000..d5f69f4a
+--- /dev/null
++++ b/src/mem/piec_movement.hh
+@@ -0,0 +1,92 @@
++#pragma once
++// Physical bitplane state and exact DDR burst addresses for the explicit
++// PIEC LC/GB movement extension. Timing is provided by gem5's memory backend.
++// This header contains no invented LC/GB latency or host arithmetic shortcut.
++#include <algorithm>
++#include <cstdint>
++#include <set>
++#include <stdexcept>
++#include <vector>
++
++namespace piec_movement {
++constexpr uint64_t RowBytes=8192,Rows=1024,DataRows=1016,BurstBytes=64;
++struct Transaction {uint64_t address;uint32_t bytes;bool write;};
++struct Spec {
++    unsigned kind,width,sourceMat,destinationMat,sourceColumn,destinationColumn,count;
++    uint16_t mats;uint8_t chips;
++};
++inline bool isMovement(uint64_t n){return (n>>63)&&(((n>>52)&3)==1||((n>>52)&3)==2);}
++inline Spec decode(uint64_t n,uint64_t size){
++    if(!isMovement(n)||(n&(uint64_t(1)<<62))||(size>>34))throw std::runtime_error("PIEC movement tag/reserved bits");
++    Spec s{unsigned((n>>52)&3),unsigned((n>>12)&63),unsigned((n>>54)&15),
++        unsigned((n>>58)&15),unsigned((size>>25)&511),unsigned((size>>16)&511),
++        unsigned(size&65535),uint16_t((n>>28)&65535),uint8_t((n>>44)&255)};
++    if(!s.width||s.width>63||!s.count||s.count>4||s.sourceColumn+s.count>512||
++       s.destinationColumn+s.count>512||!s.mats||!s.chips)
++        throw std::runtime_error("PIEC movement width/mask/4-column HFF bounds");
++    if(s.kind==2&&(s.sourceMat%2||s.destinationMat!=s.sourceMat+1||s.mats!=(1u<<s.destinationMat)))
++        throw std::runtime_error("PIEC GB requires one explicit even-to-odd MAT pair");
++    return s;
++}
++inline void bounds(uint64_t memoryStart,uint64_t memoryBytes,uint64_t dst,uint64_t src,const Spec&s){
++    for(uint64_t address:{dst,src}){
++        if(address%RowBytes||address<memoryStart||address-memoryStart>memoryBytes||
++           uint64_t(s.width)*RowBytes>memoryBytes-(address-memoryStart))
++            throw std::runtime_error("PIEC movement physical row range");
++        if((address/RowBytes)%Rows+s.width>DataRows)
++            throw std::runtime_error("PIEC movement crosses reserved special rows");
++    }
++    if(src/(RowBytes*Rows)!=dst/(RowBytes*Rows))
++        throw std::runtime_error("PIEC movement must stay inside one physical subarray");
++}
++inline uint64_t bit(unsigned chip,unsigned mat,unsigned column){return chip*8192+mat*512+column;}
++inline bool read(const uint8_t*memory,uint64_t relative,uint64_t bitIndex){
++    return (memory[relative+bitIndex/8]>>(bitIndex%8))&1;
++}
++inline void write(uint8_t*memory,uint64_t relative,uint64_t bitIndex,bool value){
++    const auto mask=uint8_t(1u<<(bitIndex%8));auto&cell=memory[relative+bitIndex/8];
++    cell=value?uint8_t(cell|mask):uint8_t(cell&uint8_t(~mask));
++}
++inline void execute(uint8_t*memory,uint64_t memoryStart,uint64_t memoryBytes,
++                    uint64_t dst,uint64_t src,uint64_t n,uint64_t size){
++    const auto s=decode(n,size);bounds(memoryStart,memoryBytes,dst,src,s);
++    struct Cell{uint64_t relative,index;bool value;};std::vector<Cell>pending;
++    pending.reserve(uint64_t(s.width)*8*16*s.count);
++    // Snapshot all planes before publishing: overlapping source/destination
++    // ranges cannot consume newly written bits. Lifetime legality is a separate
++    // allocator/owner invariant, not an excuse for changing an operand.
++    for(unsigned p=0;p<s.width;++p)for(unsigned chip=0;chip<8;++chip)if(s.chips&(1u<<chip))
++      for(unsigned mat=0;mat<16;++mat)if(s.mats&(1u<<mat))for(unsigned col=0;col<s.count;++col){
++        unsigned from=s.kind==1?mat:s.sourceMat;
++        pending.push_back({dst-memoryStart+p*RowBytes,bit(chip,mat,s.destinationColumn+col),
++            read(memory,src-memoryStart+p*RowBytes,bit(chip,from,s.sourceColumn+col))});
++      }
++    for(const auto&cell:pending)write(memory,cell.relative,cell.index,cell.value);
++}
++inline std::vector<Transaction> transactions(uint64_t memoryStart,uint64_t memoryBytes,
++                    uint64_t dst,uint64_t src,uint64_t n,uint64_t size){
++    const auto s=decode(n,size);bounds(memoryStart,memoryBytes,dst,src,s);
++    std::set<uint64_t>reads,writes;
++    for(unsigned p=0;p<s.width;++p)for(unsigned chip=0;chip<8;++chip)if(s.chips&(1u<<chip))
++      for(unsigned mat=0;mat<16;++mat)if(s.mats&(1u<<mat))for(unsigned col=0;col<s.count;++col){
++        unsigned from=s.kind==1?mat:s.sourceMat;
++        uint64_t a=src+p*RowBytes+bit(chip,from,s.sourceColumn+col)/8;
++        uint64_t b=dst+p*RowBytes+bit(chip,mat,s.destinationColumn+col)/8;
++        reads.insert(a-a%BurstBytes);reads.insert(b-b%BurstBytes);writes.insert(b-b%BurstBytes);
++      }
++    std::vector<Transaction>out;out.reserve(reads.size()+writes.size());
++    // Destination RMW is charged even when only four of512 columns change.
++    for(auto a:reads)out.push_back({a,uint32_t(BurstBytes),false});
++    for(auto a:writes)out.push_back({a,uint32_t(BurstBytes),true});
++    return out;
++}
++inline uint64_t tag(unsigned width,unsigned kind,uint16_t mats,uint8_t chips=1,
++                    unsigned sourceMat=0,unsigned destinationMat=0){
++    return (uint64_t(1)<<63)|uint64_t(width)|(uint64_t(width)<<6)|(uint64_t(width)<<12)|
++       (uint64_t(mats)<<28)|(uint64_t(chips)<<44)|(uint64_t(kind)<<52)|
++       (uint64_t(sourceMat)<<54)|(uint64_t(destinationMat)<<58);
++}
++inline uint64_t size(unsigned sourceColumn,unsigned destinationColumn,unsigned count=4){
++    return uint64_t(count)|(uint64_t(destinationColumn)<<16)|(uint64_t(sourceColumn)<<25);
++}
++} // namespace piec_movement
+diff --git a/src/mem/piec_primitive.hh b/src/mem/piec_primitive.hh
+new file mode 100644
+index 00000000..4951488d
+--- /dev/null
++++ b/src/mem/piec_primitive.hh
+@@ -0,0 +1,122 @@
++#pragma once
++// Independent executable AP/AAP/DCC arithmetic reference. Not gem5 timing.
++#include <algorithm>
++#include <cstdint>
++#include <map>
++#include <stdexcept>
++#include <string>
++#include <vector>
++
++namespace piec {
++enum class Primitive { Init0, Init1, AAP, AP, DCC_NOT };
++struct Instruction { Primitive op; unsigned a=0,b=0,c=0; };
++struct Program {
++    unsigned a_bits=0,b_bits=0,out_bits=0,rows=0;
++    std::vector<unsigned> a,b,out;
++    std::vector<Instruction> instructions;
++    std::map<std::string,uint64_t> counts() const {
++        std::map<std::string,uint64_t> result;
++        for(auto i:instructions)++result[i.op==Primitive::AP?"AP":i.op==Primitive::AAP?"AAP":i.op==Primitive::DCC_NOT?"DCC_NOT":i.op==Primitive::Init0?"INIT0":"INIT1"];
++        return result;
++    }
++    void execute(std::vector<uint64_t>& cells,uint64_t valid_mask=~uint64_t(0)) const {
++        if(cells.size()!=rows)throw std::runtime_error("row count differs");
++        auto write=[&](unsigned row,uint64_t value){cells[row]=(cells[row]&~valid_mask)|(value&valid_mask);};
++        for(auto i:instructions){
++            switch(i.op){
++              case Primitive::Init0:write(i.a,0);break;
++              case Primitive::Init1:write(i.a,~uint64_t(0));break;
++              case Primitive::AAP:write(i.b,cells[i.a]);break;
++              case Primitive::DCC_NOT:write(i.b,~cells[i.a]);break;
++              case Primitive::AP:{
++                const uint64_t a=cells[i.a],b=cells[i.b],c=cells[i.c];
++                const uint64_t majority=(a&b)|(a&c)|(b&c);
++                write(i.a,majority);write(i.b,majority);write(i.c,majority);
++                break;
++              }
++            }
++        }
++    }
++};
++
++class Lowerer {
++    Program p;
++    unsigned zero,one,g0,g1,g2,x_or,x_and,x_not,ab_xor,carry[2];
++    unsigned row(){return p.rows++;}
++    std::vector<unsigned> bank(unsigned n){std::vector<unsigned> v;while(n--)v.push_back(row());return v;}
++    void emit(Primitive op,unsigned a,unsigned b=0,unsigned c=0){p.instructions.push_back({op,a,b,c});}
++    void init(unsigned a,bool value=false){emit(value?Primitive::Init1:Primitive::Init0,a);}
++    void copy(unsigned a,unsigned b){emit(Primitive::AAP,a,b);}
++    void inv(unsigned a,unsigned b){emit(Primitive::DCC_NOT,a,b);}
++    void maj(unsigned a,unsigned b,unsigned c,unsigned dst){
++        copy(a,g0);copy(b,g1);copy(c,g2);emit(Primitive::AP,g0,g1,g2);copy(g0,dst);
++    }
++    void bit_and(unsigned a,unsigned b,unsigned dst){maj(a,b,zero,dst);}
++    void bit_or(unsigned a,unsigned b,unsigned dst){maj(a,b,one,dst);}
++    void bit_xor(unsigned a,unsigned b,unsigned dst){
++        bit_or(a,b,x_or);bit_and(a,b,x_and);inv(x_and,x_not);bit_and(x_or,x_not,dst);
++    }
++    void full_add(unsigned a,unsigned b,unsigned c,unsigned sum,unsigned cout){
++        bit_xor(a,b,ab_xor);bit_xor(ab_xor,c,sum);maj(a,b,c,cout);
++    }
++    void infrastructure(){
++        zero=row();one=row();g0=row();g1=row();g2=row();x_or=row();x_and=row();x_not=row();ab_xor=row();carry[0]=row();carry[1]=row();
++        init(zero);init(one,true);
++    }
++public:
++    Program multiply(unsigned wa,unsigned wb){
++        if(wa<2||wb<2||wa+wb>63)throw std::runtime_error("unsupported signed multiply widths");
++        p.a_bits=wa;p.b_bits=wb;p.out_bits=wa+wb;
++        p.a=bank(wa);p.b=bank(wb);p.out=bank(p.out_bits);infrastructure();
++        auto accum=bank(p.out_bits),next=bank(p.out_bits),partial=bank(p.out_bits);
++        for(auto r:accum)init(r);
++        for(unsigned j=0;j<wb;++j){
++            for(unsigned k=0;k<p.out_bits;++k){
++                if(k<j)init(partial[k]);
++                else bit_and(p.a[std::min(k-j,wa-1)],p.b[j],partial[k]);
++                // The signed sign-bit contributes minus A*2^(wb-1). Two's
++                // complement subtraction is lowered, not host-multiplied.
++                if(j==wb-1)inv(partial[k],partial[k]);
++            }
++            init(carry[0],j==wb-1);
++            for(unsigned k=0;k<p.out_bits;++k)
++                full_add(accum[k],partial[k],carry[k%2],next[k],carry[(k+1)%2]);
++            std::swap(accum,next);
++        }
++        for(unsigned k=0;k<p.out_bits;++k)copy(accum[k],p.out[k]);
++        return p;
++    }
++    Program add(unsigned wa,unsigned wb,unsigned wo){
++        if(wa<2||wb<2||wo<std::max(wa,wb)||wo>63)throw std::runtime_error("unsupported signed ADD widths");
++        p.a_bits=wa;p.b_bits=wb;p.out_bits=wo;
++        p.a=bank(wa);p.b=bank(wb);p.out=bank(wo);infrastructure();
++        init(carry[0]);
++        for(unsigned k=0;k<wo;++k)
++            full_add(p.a[std::min(k,wa-1)],p.b[std::min(k,wb-1)],carry[k%2],p.out[k],carry[(k+1)%2]);
++        return p;
++    }
++};
++
++inline std::vector<int64_t> execute_cases(const Program& p,const std::vector<std::pair<int64_t,int64_t>>& cases){
++    std::vector<int64_t> answer(cases.size());
++    for(size_t first=0;first<cases.size();first+=64){
++        const size_t active=std::min(size_t(64),cases.size()-first);
++        std::vector<uint64_t> cells(p.rows,0);
++        for(size_t lane=0;lane<active;++lane){
++            for(unsigned b=0;b<p.a_bits;++b)cells[p.a[b]]|=((uint64_t(cases[first+lane].first)>>b)&1)<<lane;
++            for(unsigned b=0;b<p.b_bits;++b)cells[p.b[b]]|=((uint64_t(cases[first+lane].second)>>b)&1)<<lane;
++        }
++        const auto original_a=cells;
++        p.execute(cells);
++        for(auto r:p.a)if(cells[r]!=original_a[r])throw std::runtime_error("destructive source A modification");
++        for(auto r:p.b)if(cells[r]!=original_a[r])throw std::runtime_error("destructive source B modification");
++        for(size_t lane=0;lane<active;++lane){
++            uint64_t word=0;
++            for(unsigned b=0;b<p.out_bits;++b)word|=((cells[p.out[b]]>>lane)&1)<<b;
++            if(word&(uint64_t(1)<<(p.out_bits-1)))word|=~((uint64_t(1)<<p.out_bits)-1);
++            answer[first+lane]=int64_t(word);
++        }
++    }
++    return answer;
++}
++} // namespace piec
+diff --git a/src/mem/piec_rowop.hh b/src/mem/piec_rowop.hh
+new file mode 100644
+index 00000000..82b748a4
+--- /dev/null
++++ b/src/mem/piec_rowop.hh
+@@ -0,0 +1,95 @@
++#pragma once
++// PIEC mixed-width bitplane extension. The high-bit tag leaves upstream
++// packed ROWADD/ROWMULT semantics unchanged when absent.
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++#include <stdexcept>
++#include <vector>
++#include "piec_primitive.hh"
++
++namespace piec_native {
++constexpr uint64_t Flag=uint64_t(1)<<63;
++constexpr uint64_t RowBytes=8192,Rows=1024,SubarrayBytes=RowBytes*Rows;
++constexpr unsigned T0=1016,T1=1017,T2=1018,T3=1019,DCC0=1020,DCC1=1021,C0=1022,C1=1023;
++struct Spec {
++    unsigned a,b,out,scratch,mats,chips,columns,start;
++    explicit Spec(uint64_t n,uint64_t size):
++      a(n&63),b((n>>6)&63),out((n>>12)&63),scratch((n>>18)&1023),
++      mats((n>>28)&65535),chips((n>>44)&255),columns(size&65535),start((size>>16)&511) {
++        constexpr uint64_t valid=Flag|((uint64_t(1)<<52)-1);
++        if(!(n&Flag)||(n&~valid)||size>>25||a<2||b<2||out<2||!mats||!chips||
++           columns<1||columns>512||start+columns>512)
++            throw std::runtime_error("invalid PIEC bitplane descriptor");
++    }
++};
++inline piec::Program program(bool multiply,const Spec&s) {
++    if(multiply&&s.out!=s.a+s.b)throw std::runtime_error("full signed multiply must retain a+b bits");
++    if(!multiply&&s.out<std::max(s.a,s.b))throw std::runtime_error("signed ADD must retain widest operand; equal-width sums require proven term bounds");
++    auto p=multiply?piec::Lowerer().multiply(s.a,s.b):piec::Lowerer().add(s.a,s.b,s.out);
++    if(s.scratch+p.rows>T0)throw std::runtime_error("scratch aliases reserved special rows");
++    return p;
++}
++inline uint64_t lowmask(unsigned bits){return bits==64?~uint64_t(0):(uint64_t(1)<<bits)-1;}
++inline unsigned native_row(const piec::Program&p,const Spec&s,unsigned logical){
++    const unsigned infrastructure=p.a_bits+p.b_bits+p.out_bits;
++    if(logical>=infrastructure+2&&logical<=infrastructure+4)return T0+logical-infrastructure-2;
++    return s.scratch+logical;
++}
++inline bool overlap(unsigned a,unsigned n,unsigned b,unsigned m){return a<b+m&&b<a+n;}
++inline void layout(const piec::Program&p,const Spec&s,uint64_t dst,uint64_t a,uint64_t b){
++    if((dst|a|b)%RowBytes||dst/SubarrayBytes!=a/SubarrayBytes||a/SubarrayBytes!=b/SubarrayBytes)
++        throw std::runtime_error("PIEC operands must be row-aligned in one physical subarray");
++    const unsigned ra=(a%SubarrayBytes)/RowBytes,rb=(b%SubarrayBytes)/RowBytes,rd=(dst%SubarrayBytes)/RowBytes;
++    if(ra+s.a>T0||rb+s.b>T0||rd+s.out>T0||
++       overlap(ra,s.a,s.scratch,p.rows)||overlap(rb,s.b,s.scratch,p.rows)||overlap(rd,s.out,s.scratch,p.rows))
++        throw std::runtime_error("PIEC source/output aliases scratch or reserved rows");
++}
++
++// This executes the actual AP/AAP/DCC program on stored DRAM bitplane words.
++// No integer multiply/add is used by this functional DUT. Original input
++// planes are cloned to held rows; all unselected chip/MAT/column bits survive.
++inline void execute(uint8_t*memory,uint64_t memory_start,uint64_t memory_bytes,
++                    uint64_t dst,uint64_t a,uint64_t b,uint64_t n,uint64_t size,bool multiply){
++    Spec s(n,size);auto p=program(multiply,s);layout(p,s,dst,a,b);
++    const uint64_t subarray=dst-dst%SubarrayBytes;
++    if(subarray<memory_start||subarray+SubarrayBytes>memory_start+memory_bytes)
++        throw std::runtime_error("PIEC physical subarray outside backing memory");
++    auto address=[&](uint64_t base,unsigned plane,unsigned word){return memory+(base-memory_start)+uint64_t(plane)*RowBytes+word*8;};
++    auto get=[&](uint64_t base,unsigned plane,unsigned word){uint64_t v;std::memcpy(&v,address(base,plane,word),8);return v;};
++    auto put=[&](uint64_t base,unsigned plane,unsigned word,uint64_t v){std::memcpy(address(base,plane,word),&v,8);};
++    for(unsigned chip=0;chip<8;++chip)if(s.chips&(1u<<chip))
++      for(unsigned mat=0;mat<16;++mat)if(s.mats&(1u<<mat))
++       for(unsigned block=0;block<8;++block){
++        unsigned lo=std::max(s.start,block*64),hi=std::min(s.start+s.columns,(block+1)*64);
++        if(lo>=hi)continue;
++        uint64_t mask=lowmask(hi-block*64)&~lowmask(lo-block*64);
++        unsigned word=chip*128+mat*8+block;
++        if((get(subarray,C0,word)&mask)!=0||(get(subarray,C1,word)&mask)!=mask)
++            throw std::runtime_error("PIEC C0/C1 rows must be initialized before ROI");
++        std::vector<uint64_t> cells(p.rows);
++        for(unsigned r=0;r<p.rows;++r)cells[r]=get(subarray,native_row(p,s,r),word);
++        for(unsigned i=0;i<s.a;++i)cells[p.a[i]]=(cells[p.a[i]]&~mask)|(get(a,i,word)&mask);
++        for(unsigned i=0;i<s.b;++i)cells[p.b[i]]=(cells[p.b[i]]&~mask)|(get(b,i,word)&mask);
++        uint64_t dcc=get(subarray,DCC0,word);
++        for(auto ins:p.instructions){
++            auto write=[&](unsigned r,uint64_t value){cells[r]=(cells[r]&~mask)|(value&mask);};
++            switch(ins.op){
++              case piec::Primitive::Init0:write(ins.a,0);break;
++              case piec::Primitive::Init1:write(ins.a,~uint64_t(0));break;
++              case piec::Primitive::AAP:write(ins.b,cells[ins.a]);break;
++              case piec::Primitive::DCC_NOT:dcc=(dcc&~mask)|(cells[ins.a]&mask);write(ins.b,~cells[ins.a]);break;
++              case piec::Primitive::AP:{
++                uint64_t x=cells[ins.a],y=cells[ins.b],z=cells[ins.c],v=(x&y)|(x&z)|(y&z);
++                write(ins.a,v);write(ins.b,v);write(ins.c,v);break;
++              }
++            }
++        }
++        for(unsigned r=0;r<p.rows;++r)put(subarray,native_row(p,s,r),word,cells[r]);
++        put(subarray,DCC0,word,dcc);
++        for(unsigned i=0;i<s.out;++i){
++            uint64_t old=get(dst,i,word);put(dst,i,word,(old&~mask)|(cells[p.out[i]]&mask));
++        }
++       }
++}
++} // namespace piec_native
+diff --git a/src/sim/system.cc b/src/sim/system.cc
+index 176d4ecd..44525455 100755
+--- a/src/sim/system.cc
++++ b/src/sim/system.cc
+@@ -187,7 +187,7 @@ System::System(const Params &p)
+                  RangeSize(p.m5ops_base, 0x10000) :
+                  AddrRange(1, 0)), // Create an empty range if disabled
+ 	  _hugePageSize(p.huge_page_size),
+-	  _hugePagePoolRange(RangeSize(p.huge_page_pool_base, p.huge_page_pool_base + p.huge_pages_nr * p.huge_page_size)),
++	  _hugePagePoolRange(RangeSize(p.huge_page_pool_base, p.huge_pages_nr * p.huge_page_size)),
+       redirectPaths(p.redirect_paths)
+ {
+     panic_if(!workload, "No workload set for system %s "
+diff --git a/tests/test-progs/cim/src/cim_core.cpp b/tests/test-progs/cim/src/cim_core.cpp
+index f6cbc5ba..0aa715aa 100644
+--- a/tests/test-progs/cim/src/cim_core.cpp
++++ b/tests/test-progs/cim/src/cim_core.cpp
+@@ -10,6 +10,8 @@
+ #include <unistd.h>
+ #include <unordered_map>
+ #include <vector>
++#include <cstring>
++#include <limits>
+ 
+ using namespace std;
+ 
+@@ -21,14 +23,18 @@ namespace {
+ struct SubarrayMeta {
+     // Virtual address that maps to this DRAM subarray
+     char* virt_addr;
++    size_t index;
++    bool claimed = false;
++    bool constants_initialized = false;
+     // Contiguous runs of free rows: start address -> number of rows.
+     // Sorted by address, so a freed run can be merged with its neighbours.
+     map<char*, size_t> free_runs;
+ 
+     // newly created subarrays are considered to be fully free
+-    explicit SubarrayMeta(char* virt_addr):
++    explicit SubarrayMeta(char* virt_addr, size_t index):
+         virt_addr(virt_addr),
+-        free_runs{{virt_addr, NR_ROWS_IN_SUBARRAY}}
++        index(index),
++        free_runs{{virt_addr, FIRST_RESERVED_ROW}}
+     {}
+ };
+ 
+@@ -36,6 +42,7 @@ struct SubarrayMeta {
+ struct AllocationHeader {
+     size_t num_rows;        // Number of rows allocated
+     SubarrayMeta* subarray; // Which subarray this belongs to
++    size_t label;
+ };
+ 
+ // track available subarrays; heap-allocated so that the pointers below stay
+@@ -48,6 +55,11 @@ unordered_map<SubarrayLabel, SubarrayMeta*> subarray_label_to_subarray;
+ 
+ // CPU-side allocation tracking - no CIM memory wasted
+ unordered_map<void*, AllocationHeader> alloc_headers;
++#ifdef PIEC_MAT16_R1024
++bool reserve_labels = true;
++#else
++bool reserve_labels = false;
++#endif
+ 
+ size_t rows_for(const size_t size)
+ {
+@@ -94,7 +106,13 @@ void give_back_rows(SubarrayMeta& subarray, char* addr, size_t num_rows)
+ 
+ void* mmapCIM(void* addr, size_t length)
+ {
++#ifdef PIEC_ALLOCATOR_HOST_TEST
++    // Allocator-only host control. Never selected in a gem5 guest workload.
++    void* ret = mmap(addr, length, PROT_READ | PROT_WRITE,
++        MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
++#else
+     void* ret = (void*) syscall(__NR_mmapCIM, addr, length);
++#endif
+ 
+     if (ret == MAP_FAILED)
+         perror("mmapCIM syscall failed");
+@@ -104,7 +122,7 @@ void* mmapCIM(void* addr, size_t length)
+ /// Performs allocation of operands in the region reserved for CIM
+ void* cim_malloc(const size_t size, const size_t subarray_label) {
+     // sanity check
+-    if (size == 0 || size > SUBARRAY_SIZE_BYTES) {
++    if (size == 0 || size > FIRST_RESERVED_ROW * BYTES_PER_SUBARRAY_ROW) {
+         return nullptr;
+     }
+ 
+@@ -112,7 +130,11 @@ void* cim_malloc(const size_t size, const size_t subarray_label) {
+     if (subarray_label_to_subarray.size() >= NR_SUBARRAYS && it == subarray_label_to_subarray.end()) {
+         cerr << "ERROR: out of subarrays (have " << subarray_label_to_subarray.size()
+             << " labels, max is " << NR_SUBARRAYS << ")" << endl;
++#ifdef PIEC_MAT16_R1024
++        return nullptr;
++#else
+         abort();
++#endif
+     }
+ 
+     const size_t num_rows = rows_for(size);
+@@ -123,7 +145,8 @@ void* cim_malloc(const size_t size, const size_t subarray_label) {
+         if (!vaddr) return nullptr;
+ 
+         subarray_label_to_subarray[subarray_label] = subarray;
+-        alloc_headers[vaddr] = AllocationHeader{ num_rows, subarray };
++        subarray->claimed = true;
++        alloc_headers[vaddr] = AllocationHeader{ num_rows, subarray, subarray_label };
+         return vaddr;
+     };
+ 
+@@ -139,24 +162,25 @@ void* cim_malloc(const size_t size, const size_t subarray_label) {
+ 
+     // 2. Check if there is some space in already allocated CIM subarrays
+     for (auto& subarray : subarrays) {
++        if (reserve_labels && subarray->claimed) continue;
+         auto* ptr = allocate_from_subarray(subarray.get());
+         if (ptr) return ptr;
+     }
+ 
+     // 3. Allocate new huge page
+-    if (hugepages_allocated >= NR_HUGEPAGES) {
++    if (hugepages_allocated + HUGEPAGES_PER_MAPPING > NR_HUGEPAGES) {
+         cerr << "ERROR: huge page pool exhausted (" << NR_HUGEPAGES << " huge pages)" << endl;
+         return nullptr;
+     }
+     char* next_hugepage_start = (char*) CIM_BASE_ADDR + hugepages_allocated * HUGE_PAGE_SIZE;
+-    if (mmapCIM(next_hugepage_start, HUGE_PAGE_SIZE) == MAP_FAILED) {
++    if (mmapCIM(next_hugepage_start, MMAP_BLOCK_BYTES) == MAP_FAILED) {
+         std::fprintf(stderr, "cim_malloc: failed to allocate %zu bytes\n", size);
+         return nullptr;
+     }
+-    hugepages_allocated++;
++    hugepages_allocated += HUGEPAGES_PER_MAPPING;
+ 
+-    for (size_t i = 0; i < SUBARRAYS_PER_HUGE_PAGE; ++i) {
+-        subarrays.push_back(make_unique<SubarrayMeta>(next_hugepage_start + SUBARRAY_SIZE_BYTES * i));
++    for (size_t i = 0; i < SUBARRAYS_PER_MAPPING; ++i) {
++        subarrays.push_back(make_unique<SubarrayMeta>(next_hugepage_start + SUBARRAY_SIZE_BYTES * i, subarrays.size()));
+     }
+ 
+     return allocate_from_subarray(subarrays.back().get());
+@@ -177,4 +201,42 @@ void cim_free(void* ptr) {
+     alloc_headers.erase(it);
+ }
+ 
++void cim_set_label_reservation(bool enabled)
++{
++    // A policy switch after allocation would invalidate label ownership proof.
++    if (!alloc_headers.empty() && enabled != reserve_labels) {
++        std::fprintf(stderr, "cim_set_label_reservation: cannot change policy with live allocations\n");
++        return;
++    }
++    reserve_labels = enabled;
++}
++
++bool cim_allocation_info(const void* pointer, AllocationInfo* info)
++{
++    const auto it = alloc_headers.find(const_cast<void*>(pointer));
++    if (it == alloc_headers.end() || !info) return false;
++    const auto& a = it->second;
++    *info = AllocationInfo{reinterpret_cast<uintptr_t>(pointer),
++        reinterpret_cast<uintptr_t>(a.subarray->virt_addr), a.subarray->index,
++        size_t(static_cast<const char*>(pointer) - a.subarray->virt_addr) / BYTES_PER_SUBARRAY_ROW,
++        a.num_rows, a.label, reserve_labels, a.subarray->constants_initialized};
++    return true;
++}
++
++bool cim_init_constants(void* allocation)
++{
++#ifdef PIEC_MAT16_R1024
++    const auto it = alloc_headers.find(allocation);
++    if (it == alloc_headers.end()) return false;
++    auto* subarray = it->second.subarray;
++    std::memset(subarray->virt_addr + C0_ROW * BYTES_PER_SUBARRAY_ROW, 0, BYTES_PER_SUBARRAY_ROW);
++    std::memset(subarray->virt_addr + C1_ROW * BYTES_PER_SUBARRAY_ROW, 0xff, BYTES_PER_SUBARRAY_ROW);
++    asm volatile("mfence" ::: "memory");
++    subarray->constants_initialized = true;
++    return true;
++#else
++    return false;
++#endif
++}
++
+ } // namespace cim_core
+diff --git a/tests/test-progs/cim/src/cim_core.h b/tests/test-progs/cim/src/cim_core.h
+index 9764629c..53c77144 100644
+--- a/tests/test-progs/cim/src/cim_core.h
++++ b/tests/test-progs/cim/src/cim_core.h
+@@ -14,12 +14,40 @@ static const size_t HUGE_PAGE_SIZE = 2 * 1024 * 1024; 	// 2 MiB
+ // see /gem5-CIM/src/mem/DRAMInterface.py for config
+ static const size_t NR_COLS_IN_SUBARRAY = 65'536;
+ static const size_t BYTES_PER_SUBARRAY_ROW = NR_COLS_IN_SUBARRAY / 8;
++#ifdef PIEC_MAT16_R1024
++static const size_t NR_ROWS_IN_SUBARRAY = 1024;
++static const size_t NR_HUGEPAGES = 64; // 128MiB research pool, matching piec_gemv.py
++static const size_t FIRST_RESERVED_ROW = 1016;
++static const size_t T0_ROW = 1016, T1_ROW = 1017, T2_ROW = 1018, T3_ROW = 1019;
++static const size_t DCC0_ROW = 1020, DCC1_ROW = 1021, C0_ROW = 1022, C1_ROW = 1023;
++#else
+ static const size_t NR_ROWS_IN_SUBARRAY = 256;
++static const size_t NR_HUGEPAGES = 20;
++static const size_t FIRST_RESERVED_ROW = NR_ROWS_IN_SUBARRAY;
++#endif
+ static const size_t SUBARRAY_SIZE_BYTES = NR_COLS_IN_SUBARRAY * NR_ROWS_IN_SUBARRAY / 8; // subarray size in bytes
+ static const size_t SUBARRAYS_PER_HUGE_PAGE = HUGE_PAGE_SIZE / SUBARRAY_SIZE_BYTES;
+-// must match `system.huge_pages_nr` in configs/cim/cim.py
+-static const size_t NR_HUGEPAGES = 20;
+-static const size_t NR_SUBARRAYS = NR_HUGEPAGES * SUBARRAYS_PER_HUGE_PAGE;
++// One mapping owns whole subarrays. For1024 rows this requests one contiguous
++// run of4 huge pages through ONE mmapCIM call, not4 independent allocations.
++static const size_t MMAP_BLOCK_BYTES = SUBARRAY_SIZE_BYTES > HUGE_PAGE_SIZE ? SUBARRAY_SIZE_BYTES : HUGE_PAGE_SIZE;
++static const size_t HUGEPAGES_PER_MAPPING = MMAP_BLOCK_BYTES / HUGE_PAGE_SIZE;
++static const size_t SUBARRAYS_PER_MAPPING = MMAP_BLOCK_BYTES / SUBARRAY_SIZE_BYTES;
++static const size_t NR_SUBARRAYS = NR_HUGEPAGES * HUGE_PAGE_SIZE / SUBARRAY_SIZE_BYTES;
++static_assert(MMAP_BLOCK_BYTES % HUGE_PAGE_SIZE == 0 && MMAP_BLOCK_BYTES % SUBARRAY_SIZE_BYTES == 0);
++static_assert(NR_SUBARRAYS > 0 && FIRST_RESERVED_ROW <= NR_ROWS_IN_SUBARRAY);
++
++struct AllocationInfo {
++    uintptr_t virtual_address;
++    uintptr_t subarray_virtual_base;
++    size_t subarray_index, first_row, rows, label;
++    bool label_reservation, constants_initialized;
++};
++// Research mode defaults to distinct labels owning distinct subarrays. The
++// default upstream build retains its existing shared first-fit policy.
++void cim_set_label_reservation(bool enabled);
++bool cim_allocation_info(const void* pointer, AllocationInfo* info);
++// Actual guest memory writes; call before ROI and fence/drain at the workload.
++bool cim_init_constants(void* allocation);
+ 
+ /**
+  * Maps `length` bytes (rounded up to whole huge pages) of the huge page pool at `addr`.

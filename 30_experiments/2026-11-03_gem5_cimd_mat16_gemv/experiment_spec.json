@@ -1,10 +1,10 @@
 {
   "schema": "piec_gem5_mat16_handoff_v1",
-  "status": "HANDOFF_READY_GEM5_NOT_STARTED",
+  "status": "IMPLEMENTED_NATIVE_QUALIFICATION_PENDING",
   "experiment_id": "EXP-20261103-02_gem5_cimd_mat16_gemv",
   "date": "2026-11-03",
   "timezone": "Asia/Seoul",
-  "execution_scope": "VS Code implementation and manual gem5 execution handoff; no server process started by this publication",
+  "execution_scope": "User-authorized implementation and one gated native launch; actual state in per-run manifest and receipts",
   "simulator": {
     "url": "https://github.com/tud-ccc/gem5-CIMD",
     "branch_observed": "stable",
@@ -14,7 +14,7 @@
     "cache_policy": "cacheless_upstream_bringup",
     "memory": "DDR4_2400_8x8_upstream_bringup",
     "extension_patch_sha256": null,
-    "extension_status": "NOT_IMPLEMENTED"
+    "extension_status": "IMPLEMENTED_NATIVE_QUALIFICATION_PENDING"
   },
   "workload": {
     "M": 4096,
@@ -105,7 +105,7 @@
     "upstream_allocator_rows": 256,
     "upstream_controller_rows": 1024,
     "upstream_rank_columns": 65536,
-    "physical_layout_status": "NOT_IMPLEMENTED_OR_NATIVE_QUALIFIED",
+    "physical_layout_status": "IMPLEMENTED_NATIVE_QUALIFICATION_PENDING",
     "special_compute_rows_accounting": "REQUIRES_LIFETIME_VALIDATED_ALLOCATOR",
     "data_mats": [
       0,
@@ -182,7 +182,7 @@
     }
   ],
   "correction": {
-    "integration_status": "INTERFACE_CONTRACT_ONLY",
+    "integration_status": "IMPLEMENTED_FINITE_Q16_MODEL_NATIVE_QUALIFICATION_PENDING",
     "location": "controller_MODEL_sensitivity_not_final_physical_choice",
     "normal_lanes": 1,
     "normal_latency_cycles": 1,
@@ -241,5 +241,6 @@
     "OPEN",
     "BLOCKED"
   ],
-  "experiment_id_note": "Publication review resolved collision with existing EXP-20261103-01_node_ready_trace_audit; that prior proposal is unchanged."
+  "experiment_id_note": "Publication review resolved collision with existing EXP-20261103-01_node_ready_trace_audit; that prior proposal is unchanged.",
+  "execution_state_authority": "Per-run manifest.json and native_*/artifacts/receipt.json; no completed timing or quality claim in this specification"
 }

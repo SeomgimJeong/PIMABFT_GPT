@@ -1,0 +1,363 @@
+{
+  "HOL": {
+    "HOL_cycles": 201,
+    "alarm_accept_spacing_cycles": "m+4",
+    "alarm_engines": 1,
+    "alarm_intervals_cycles": [
+      [
+        3,
+        207,
+        "a000"
+      ]
+    ],
+    "alarm_response_cycles": "m+3",
+    "capture_buffer_entries": 1,
+    "clock": {
+      "frequency_source": "ASSUMED_SENSITIVITY",
+      "tick_period": 2000
+    },
+    "cohort_barrier": true,
+    "convention": "ACK/pop then normal/alarm completions then alarm issue then head retire then accept/capture; one-cycle commit",
+    "makespan_ticks": 1374000,
+    "native_capture": false,
+    "native_gem5": false,
+    "normal_II_cycles": 1,
+    "normal_lanes": 1,
+    "normal_latency_cycles": 1,
+    "peak_capture": 1,
+    "peak_ready_backlog": 256,
+    "peak_ring": 16,
+    "physical_read_bytes": 16384,
+    "physical_write_bytes": 0,
+    "ring_entries": 16,
+    "ring_full_cycles": 176,
+    "status": "PASS_PROTOCOL_REFERENCE",
+    "timing_scope": "INDEPENDENT_DETERMINISTIC_PROTOCOL_MODEL_NOT_NATIVE_MEASUREMENT",
+    "whole_top_RTL_cycle_equivalence_qualified": false
+  },
+  "all_PASS": {
+    "HOL_cycles": 0,
+    "alarm_accept_spacing_cycles": "m+4",
+    "alarm_engines": 1,
+    "alarm_intervals_cycles": [],
+    "alarm_response_cycles": "m+3",
+    "capture_buffer_entries": 1,
+    "clock": {
+      "frequency_source": "ASSUMED_SENSITIVITY",
+      "tick_period": 2000
+    },
+    "cohort_barrier": true,
+    "convention": "ACK/pop then normal/alarm completions then alarm issue then head retire then accept/capture; one-cycle commit",
+    "makespan_ticks": 1028000,
+    "native_capture": false,
+    "native_gem5": false,
+    "normal_II_cycles": 1,
+    "normal_lanes": 1,
+    "normal_latency_cycles": 1,
+    "peak_capture": 1,
+    "peak_ready_backlog": 256,
+    "peak_ring": 1,
+    "physical_read_bytes": 16384,
+    "physical_write_bytes": 0,
+    "ring_entries": 16,
+    "ring_full_cycles": 0,
+    "status": "PASS_PROTOCOL_REFERENCE",
+    "timing_scope": "INDEPENDENT_DETERMINISTIC_PROTOCOL_MODEL_NOT_NATIVE_MEASUREMENT",
+    "whole_top_RTL_cycle_equivalence_qualified": false
+  },
+  "controls": [
+    "256 simultaneousPASS and finitecapture",
+    "ordered HOL andQ16full",
+    "one serializedalarmcore m+3/m+4",
+    "both fulltupleACKs beforeparent",
+    "DUE exactraw no partialpatch",
+    "unmaterializable exactraw",
+    "staleepoch rejection",
+    "CHECKgroup RMW preservation",
+    "sameedgeACK beforecreditreuse"
+  ],
+  "native_gem5": false,
+  "parent_feedback_control": {
+    "HOL_cycles": 0,
+    "alarm_accept_spacing_cycles": "m+4",
+    "alarm_engines": 1,
+    "alarm_intervals_cycles": [
+      [
+        3,
+        15,
+        "A"
+      ],
+      [
+        15,
+        55,
+        "B"
+      ]
+    ],
+    "alarm_response_cycles": "m+3",
+    "capture_buffer_entries": 1,
+    "clock": {
+      "frequency_source": "ASSUMED_SENSITIVITY",
+      "tick_period": 2000
+    },
+    "cohort_barrier": true,
+    "committed": {
+      "A": {
+        "epoch": 0,
+        "tick": 44000,
+        "value": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "version": 1
+      },
+      "B": {
+        "epoch": 0,
+        "tick": 124000,
+        "value": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "version": 1
+      },
+      "P": {
+        "epoch": 0,
+        "tick": 134000,
+        "value": [
+          20,
+          0,
+          0,
+          0,
+          20,
+          20,
+          60,
+          40
+        ],
+        "version": 0
+      }
+    },
+    "convention": "ACK/pop then normal/alarm completions then alarm issue then head retire then accept/capture; one-cycle commit",
+    "makespan_ticks": 134000,
+    "native_capture": false,
+    "native_gem5": false,
+    "normal_II_cycles": 1,
+    "normal_lanes": 1,
+    "normal_latency_cycles": 1,
+    "peak_capture": 1,
+    "peak_ready_backlog": 2,
+    "peak_ring": 2,
+    "physical_read_bytes": 192,
+    "physical_write_bytes": 128,
+    "records": [
+      {
+        "alarm_accept_tick": 6000,
+        "alarm_done_cycle": 14,
+        "alarm_done_tick": 28000,
+        "candidate": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "candidate_tuple_hash": "f1a10165396049c9149bb099dffa266405690ab35a8aff49e117aa81981517dd",
+        "capture_done_tick": 4000,
+        "capture_start_tick": 0,
+        "children": [],
+        "committed_tick": 44000,
+        "committed_tuple": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "committed_tuple_hash": "f1a10165396049c9149bb099dffa266405690ab35a8aff49e117aa81981517dd",
+        "consumed_child_versions": {},
+        "feedback_ack_tick": 44000,
+        "feedback_start_tick": 28000,
+        "logical_payload_bits": 320,
+        "node_id": "A",
+        "normal_accept_tick": 4000,
+        "normal_done_cycle": 3,
+        "normal_done_tick": 6000,
+        "outcome": "CORRECTED",
+        "physical_fit": true,
+        "physical_read_bytes": 64,
+        "physical_write_bytes": 64,
+        "pinned_owner": [
+          0,
+          0
+        ],
+        "raw": [
+          11,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "raw_tuple_hash": "4866182643fb75ca7d794abf17a2f767e5b5646473edcf4d7a37d9bb9cebee27",
+        "ready_tick": 0,
+        "retire_eligible_tick": 28000,
+        "service_complete_cycle": 14,
+        "solver_supports_tried": 8,
+        "traffic_backend": "REFERENCE_IDEAL_PACKED_ABLATION_MODEL"
+      },
+      {
+        "alarm_accept_tick": 30000,
+        "alarm_done_cycle": 54,
+        "alarm_done_tick": 108000,
+        "candidate": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "candidate_tuple_hash": "f1a10165396049c9149bb099dffa266405690ab35a8aff49e117aa81981517dd",
+        "capture_done_tick": 8000,
+        "capture_start_tick": 4000,
+        "children": [],
+        "committed_tick": 124000,
+        "committed_tuple": [
+          10,
+          0,
+          0,
+          0,
+          10,
+          10,
+          30,
+          20
+        ],
+        "committed_tuple_hash": "f1a10165396049c9149bb099dffa266405690ab35a8aff49e117aa81981517dd",
+        "consumed_child_versions": {},
+        "feedback_ack_tick": 124000,
+        "feedback_start_tick": 108000,
+        "logical_payload_bits": 320,
+        "node_id": "B",
+        "normal_accept_tick": 8000,
+        "normal_done_cycle": 5,
+        "normal_done_tick": 10000,
+        "outcome": "CORRECTED",
+        "physical_fit": true,
+        "physical_read_bytes": 64,
+        "physical_write_bytes": 64,
+        "pinned_owner": [
+          0,
+          0
+        ],
+        "raw": [
+          10,
+          0,
+          0,
+          0,
+          11,
+          10,
+          30,
+          20
+        ],
+        "raw_tuple_hash": "881ea496016018470db6f10fbf2c6439b94526bd240c84d04fbcfe235d217605",
+        "ready_tick": 0,
+        "retire_eligible_tick": 108000,
+        "service_complete_cycle": 54,
+        "solver_supports_tried": 36,
+        "traffic_backend": "REFERENCE_IDEAL_PACKED_ABLATION_MODEL"
+      },
+      {
+        "candidate": [
+          20,
+          0,
+          0,
+          0,
+          20,
+          20,
+          60,
+          40
+        ],
+        "candidate_tuple_hash": "9ff184a1155cf4de50c76441a05bfca20169c966c97870133ec83bc88250c745",
+        "capture_done_tick": 130000,
+        "capture_start_tick": 126000,
+        "children": [
+          "A",
+          "B"
+        ],
+        "committed_tick": 134000,
+        "committed_tuple": [
+          20,
+          0,
+          0,
+          0,
+          20,
+          20,
+          60,
+          40
+        ],
+        "committed_tuple_hash": "9ff184a1155cf4de50c76441a05bfca20169c966c97870133ec83bc88250c745",
+        "consumed_child_versions": {
+          "A": 1,
+          "B": 1
+        },
+        "feedback_ack_tick": null,
+        "logical_payload_bits": 320,
+        "node_id": "P",
+        "normal_accept_tick": 130000,
+        "normal_done_cycle": 66,
+        "normal_done_tick": 132000,
+        "outcome": "PASS",
+        "physical_fit": true,
+        "physical_read_bytes": 64,
+        "physical_write_bytes": 0,
+        "pinned_owner": [
+          0,
+          0
+        ],
+        "raw": [
+          20,
+          0,
+          0,
+          0,
+          20,
+          20,
+          60,
+          40
+        ],
+        "raw_tuple_hash": "9ff184a1155cf4de50c76441a05bfca20169c966c97870133ec83bc88250c745",
+        "ready_tick": 124100,
+        "retire_eligible_tick": 132000,
+        "service_complete_cycle": 66,
+        "solver_supports_tried": 0,
+        "traffic_backend": "REFERENCE_IDEAL_PACKED_ABLATION_MODEL"
+      }
+    ],
+    "ring_entries": 16,
+    "ring_full_cycles": 0,
+    "status": "PASS_PROTOCOL_REFERENCE",
+    "timing_scope": "INDEPENDENT_DETERMINISTIC_PROTOCOL_MODEL_NOT_NATIVE_MEASUREMENT",
+    "whole_top_RTL_cycle_equivalence_qualified": false
+  },
+  "status": "PASS_REFERENCE_PROTOCOL_CONTROLS",
+  "whole_top_RTL_cycle_equivalence_qualified": false
+}
