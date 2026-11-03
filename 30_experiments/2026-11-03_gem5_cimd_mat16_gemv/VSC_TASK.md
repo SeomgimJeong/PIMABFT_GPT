@@ -30,7 +30,7 @@
 
 기존 서버 working directory 참고값은 `/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT`다. 실제 경로와 origin을 확인하며 특정 사용자 홈을 새 환경에 하드코딩하지 않는다. git status/remote/head를 기록하고 dirty/진행 중인 MC 파일을 보존한다. `git reset --hard`, `git clean`, 강제 push, 진행 중 DEC/SEC 중단·설정 변경, scheduler 생성/변경을 하지 않는다. 기존 lock·CPU affinity·`30_experiments/core_config.txt`와 현재 process 부하를 확인한다.
 
-이 인계의 root namespace는 `EXP-20261103-01_gem5_cimd_mat16_gemv`다. 기존 EXP ID와 충돌하면 사용 가능한 새 ID로 일관되게 변경하고 이유를 남긴다. 결과는 `30_experiments/runs/<EXP-ID>/<unique-run-id>/`에 넣는다. 이전 run을 덮어쓰지 않는다.
+이 인계의 root namespace는 `EXP-20261103-02_gem5_cimd_mat16_gemv`다. 기존 `EXP-20261103-01_node_ready_trace_audit` 제안과 번호가 겹쳐 게시 검토에서02로 정리했다. 기존 EXP ID와 충돌하면 사용 가능한 새 ID로 일관되게 변경하고 이유를 남긴다. 결과는 `30_experiments/runs/<EXP-ID>/<unique-run-id>/`에 넣는다. 이전 run을 덮어쓰지 않는다.
 
 현재 정책상 **전체/stage wall-time cap은 null**이다. 시간 예측만으로4K² 또는 L12를 생략하지 않는다. 기본 gem5 실행1개, 빌드 thread2개부터 시작하고 현재 affinity에서 CPU1개를 예약한다(가용CPU1개면1개 사용). 전역 설정과 실행 중 작업을 포함한 총량을 지킨다. MC의63worker 허용을 gem563개 실행으로 해석하지 않는다. 현재 RAM 가용량과 free disk를 감시하되 기존 작업의 자원 정책을 바꾸지 않는다. 자원 고갈·취소·검증 실패에서는 완료 부분·로그를 보존한다. 자동 재개나 새 예약 작업은 만들지 않는다.
 
@@ -171,9 +171,12 @@ L4는 곱→2항→4항부터 검사하고8/16/32/64/128/256 및 시간타일 �
 ```bash
 python3 30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py
 python3 30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py --rows-per-mat 256
+python3 30_experiments/2026-11-03_gem5_cimd_mat16_gemv/tools/reference_contract.py --selftest
 ```
 
 첫 명령은 정적1024행 예시 검증이고 gem5를 실행하지 않는다. 두 번째는 요청 budget이256행에 들어가지 않는다는 negative control이므로 **exit2가 기대값**이다. 실행 시 실제 row allocator와 command count를 이 결과와 독립적으로 대조한다.
+
+세 번째는 별도 구현한 완전 산술 트리와 checkpoint edge hash, 정수 W/R 수치·폭·정답을 검사한다. 65,536곱 검사는 Python 정수 곱의16비트 범위 검사이며 signed µProgram 또는 gem5 경로의 전수 검증이 아니다. `validation/reference_contract.json`에 이 범위가 표시되어 있다.
 
 ## 7. L12는 별도 graph로 구현한다
 
@@ -186,6 +189,8 @@ python3 30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py --rows-per-m
 3. 두120항 half를 합쳐240항 tile root를 만든다. 마지막16항은첫MAT에12+4로 배치하고 두 leaf 및16항 root를 검사한다. 비유효열은0 padding·valid mask로 구별한다.
 4. 시간tile은 preflight처럼 **동일 tile 개수 order**로 carry한다. 마지막240항과16항은 같은1-tile order에서256항으로 합쳐질 수 있다. 남은 frontier는 k순서로 왼쪽부터 fold한다. L4/8의 '동일 항 수 병합'과 구별하며 각각의 `[start,terms]`를 보존한다.
 5.341개12항+4항 tail=342leaf,683checked nodes/group,전체699,392검사다. 하지만 노드 수가 같은 global adjacent-leaf tree와 부모 DAG는 다르다. count가 같아도 hash가 다르면 동일 품질 trace가 아니다.
+
+마지막16항이 짝수 MAT에서만 계산되면 그 root는 홀수 MAT에 있는 시간 frontier의 소유자와 다르다. tail16을 합치기 전에 검증된 짝수→홀수 GB-MOV를 발행하고 bitplane 폭·특수행·버스 점유를 센다. 빈 반쪽을 채우는 가짜 ADD나 반대 방향 이동을 공짜로 삽입하지 않는다.
 
 L12 source18tile·저장범위·sign extension·특수행·frontier·MOV·burst padding을 새로 할당한다. L4/8 행 예산을 전이하지 않는다. L12 p0 기능·traffic·latency를 실행하되 기존 L8/16 alarm trace를 L12 결과에 덮어씌우지 않는다. L12 품질 확률은 이 handoff로 새로 입증하지 않는다.
 
@@ -310,3 +315,4 @@ ANALYSIS_KO.md / RESULT.json / reproduction.sh / artifacts_manifest.json
 원인 분석은 `무엇이 critical path인가 → 어떤 trace가 이를 증명하는가 → 다음 최소 변경은 무엇인가` 순서로 쓴다. 모델 clock과 달성 clock, source-backed timing과 상정값, host runtime과 simulated latency, quality pilot과 새 timing run을 구분한다. 기존 generic 152,334 primitives를 새 물리 면적이나 복제 core의 면적으로 전이하지 않는다.
 
 완료 또는 실패 후 이 사용자 요청 범위의 코드, config, compact 결과, 분석을 같은 `SeomgimJeong/PIMABFT_GPT`의 main에 저장한다. 최신 main을 read/fetch하여 타인의 변경을 보존하고 force 없이 게시한다. CURRENT/QUEUE/실험 index의 해당 항목만 갱신하고, 실제 remote commit과 파일을 read-back 검증한다. 논문/보장 claim을 결과 범위 이상으로 승격하지 않는다.
+

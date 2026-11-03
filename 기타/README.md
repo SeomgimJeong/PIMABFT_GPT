@@ -1,5 +1,9 @@
 # PIEC 기술문서
 
+## MAT16 GEMV 논의와 실행 인계 — 2026-11-03
+
+[지금까지의 MAT16·MOV·트리·정정기 논의](../10_workspace/active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md)와 [gem5-CIMD에서 실제 구현·실행할 VSC 상세 지시](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md)를 추가했습니다. DEC g4/L4·L8·L12 기본 평가군을 유지하며 구체적인 MAT 매핑은 잠정안입니다. 정적 검증을 완료했으며 gem5 빌드·실행은 후속 VSC 작업입니다.
+
 ## 최신 사용자 결정 — 2026-11-03
 
 앞으로 DEC의 기본 평가군은 **g=4, L=4/8/12**로 둡니다. [기본 평가 설정과 L12 검증 메모](DEC_g4_L4_L8_L12_기본평가설정_20261103.md)에 사용자 결정, 기존 근거, L12의 미측정 상태와 구현 시 고정할 사항을 기록했습니다. 이 별도 결정 기록은 아래 11월 2일 Word/Markdown 개정본을 재생성하거나 실행 중인 실험을 변경한 결과가 아닙니다.
@@ -35,3 +39,4 @@ Word SHA-256: `788dcc8b14ab0df4e99b60877cd7987f8372d0d5d556b3144155d484dc565b18`
 - [유한 자원 scheduler](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/timing/scheduler.cpp)
 
 최신 실험 실행 상태는 [CURRENT](../10_workspace/CURRENT.md)와 해당 run의 실제 receipt를 확인합니다. 이 기술문서의 분석 제안을 새 실험 승인으로 취급하지 않습니다.
+

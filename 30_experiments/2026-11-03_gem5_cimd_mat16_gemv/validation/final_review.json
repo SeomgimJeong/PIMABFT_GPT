@@ -1,0 +1,105 @@
+{
+  "schema": "piec_final_handoff_review_v1",
+  "date": "2026-11-03",
+  "status": "PASS_STATIC_REFERENCE_AND_DOCUMENT_REVIEW_ONLY",
+  "base_commit": "6abe6c547fbcbd1b438fdd102f64b128550dc03b",
+  "experiment_id": "EXP-20261103-02_gem5_cimd_mat16_gemv",
+  "gem5_build_started": false,
+  "gem5_GEMV_executed": false,
+  "new_MC_executed": false,
+  "new_RTL_synthesized": false,
+  "checks": [
+    {
+      "check": "static_preflight",
+      "returncode": 0
+    },
+    {
+      "check": "allocator256_negative_control",
+      "returncode": 2,
+      "expected": 2
+    },
+    {
+      "check": "independent_full_arithmetic_tree_reference",
+      "returncode": 0,
+      "checkpoint_edges_match": true,
+      "L": [
+        4,
+        8,
+        12
+      ]
+    },
+    {
+      "check": "python_AST_and_JSON_parse",
+      "status": "PASS"
+    },
+    {
+      "check": "changed_markdown_fences_and_relative_link_review",
+      "status": "PASS",
+      "external_existing_targets": 2
+    },
+    {
+      "check": "preserved_previous_trace_audit_ID_and_allocated_unique_native_ID",
+      "status": "PASS"
+    },
+    {
+      "control": "altered_K",
+      "status": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "altered_check_count",
+      "status": "EXPECTED_REJECTION"
+    }
+  ],
+  "original_receipt": "validation/publication_validation.json",
+  "scope_notes": [
+    "65536 products are Python integer range controls; not native or signed microprogram exhaustive execution.",
+    "Checkpoint edge hash equality covers checked-node DAG; internal arithmetic lowering/physical allocation still require VSC validation.",
+    "The original source-audit and unsigned interpreter receipt is preserved; no new claim of native gem5 execution."
+  ],
+  "files": [
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md",
+      "sha256": "937b49ae54e850239ee1b48f0c0c2829405bc73d22799c3ac4b9da2505885687"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md",
+      "sha256": "a437e1d3a917899bc3ee5a999354a367cf6bef55cce111af407d2e419a813b9d"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/experiment_spec.json",
+      "sha256": "f872e3c7db4b78a157d3bd527dbc6f2648d12ef3f220bc230565ada29b90d397"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py",
+      "sha256": "94e6a5efb2770e733a6d960f925b2132c28e300ac298b85ad04dd82e877debe7"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/tools/reference_contract.py",
+      "sha256": "51aa4eefb8474ed70473fd529fe13556750475578ec53c0afed79495a7957a45"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/static_preflight.json",
+      "sha256": "793f2fd74b154615e0ff61364180191475999c67ffcdab37f70e09b014b7e71e"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/allocator256_rejection.json",
+      "sha256": "f8228643a045177388e8d8fdd0b21af95a723261714971c5b351bb72e0b4d83b"
+    },
+    {
+      "path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/reference_contract.json",
+      "sha256": "b20bb2591e32b6fca9619f221a941f1d989aa07a4b423f7fb6d2e2ea55a8f571"
+    },
+    {
+      "path": "10_workspace/CURRENT.md",
+      "sha256": "95df1e2dc54bafd1d4fba77a845e603641a016841dcdf9bd5447913fa5380db0"
+    },
+    {
+      "path": "30_experiments/QUEUE.md",
+      "sha256": "62065b27f88f244d69fbbe8eb3bc96456cd956817a16e669d99c550ad53c0076"
+    },
+    {
+      "path": "기타/README.md",
+      "sha256": "6a042ad9c145cf35510ce5c17bbcd0e15bdaa864d6b0034970134417f2924475"
+    }
+  ]
+}

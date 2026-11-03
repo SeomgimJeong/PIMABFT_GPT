@@ -2,7 +2,7 @@
 
 ## 2026-11-03 최신 인계 — MAT16 GEMV를 gem5-CIMD에서 실행하고 correction overhead 연결
 
-사용자가 지금까지의 MAT16·4K² GEMV 논의 및 VSC용 상세 구현·실행 지시를 main에 저장하도록 요청했다. [실험 안내](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md) · **[VSC 전체 지시](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md)** · [논의 기록](active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md). **EXP-20261103-01: HANDOFF_READY / GEM5_NOT_STARTED.** 이번에는 공개 소스 감사와 정적 매핑/폭/DAG/검사 수 검증을 수행했으며 gem5 빌드·native GEMV·새 MC·새 합성·서버 실행은 시작하지 않았다.
+사용자가 지금까지의 MAT16·4K² GEMV 논의 및 VSC용 상세 구현·실행 지시를 main에 저장하도록 요청했다. [실험 안내](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md) · **[VSC 전체 지시](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md)** · [논의 기록](active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md). **EXP-20261103-02: HANDOFF_READY / GEM5_NOT_STARTED.** 이번에는 공개 소스 감사와 정적 매핑/폭/DAG/검사 수 검증을 수행했으며 gem5 빌드·native GEMV·새 MC·새 합성·서버 실행은 시작하지 않았다.
 
 기억하던 새 시뮬레이터는 `tud-ccc/gem5-CIMD`, stable pin `f430790813eaefdd092335f1a03c632cb6c53a85`다. allocator256/controller1024행 불일치, rowmult8의8비트 결과 truncation, CHECK10/11 및 부분합 폭, MAT/LC·GB 이동·행 생존·capture/feedback 확장이 필요하다. 이미 지원되는 기능으로 가정하지 않는다. 목표1024행 geometry는 allocator/hugepage/controller를 함께 검증하는 명시적 연구 변형이다.
 
@@ -170,4 +170,5 @@ Do not rescan unrelated archives or old proposal chains. Consult older completed
 The user explicitly asked to redirect the existing nightly research; this repository handoff records that direction. Existing scoped writing/publication rules in AGENT_WORKFLOW apply. No new heavy/native/GPU campaign is authorized by this note; no completed result or existing execution approval is reset. Historical FP, erasure, PuD retry, arbitrary selector/control-fault work stays out of this primary task.
 
 The existing nightly workflow reads this file and AGENT_WORKFLOW. Saving these instructions does not prove that a future run has consumed them. No scheduler time, activation or replacement automation is changed by this handoff.
+
 

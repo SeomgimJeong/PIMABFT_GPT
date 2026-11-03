@@ -193,8 +193,10 @@ def graph_audit(L: int, terms_per_mat: int, widths):
     if "capture_bits" in EXPECTED[L]:
         check(capture_bits == EXPECTED[L]["capture_bits"], "whole GEMV payload mismatch")
     serialized = [nodes[key] for key in sorted(nodes)]
+    shape = [{k: node[k] for k in ("start", "terms", "children")} for node in serialized]
     return {"graph_id": f"proposed_mat{terms_per_mat}_tile{tile_terms}_firstL{L}_online_temporal_v1",
             "graph_sha256": digest(serialized),
+            "graph_shape_sha256": digest(shape),
             "graph_status": "PROPOSED_LOGICAL_DAG; native command/row mapping not validated",
             "first_leaves_per_group": len(first_leaves), "last_first_leaf_terms": sorted_leaves[-1][1],
             "checkpoint_nodes_per_group": len(nodes), "checkpoint_nodes_per_GEMV": checks,
@@ -257,3 +259,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
