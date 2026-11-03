@@ -1,5 +1,15 @@
 # Experiment Queue
 
+## EXP-20261103-01 — gem5-CIMD MAT16 4K² GEMV 및 correction-overhead 연동 인계
+
+**USER_REQUESTED_IMPLEMENTATION_HANDOFF / HANDOFF_READY / GEM5_NOT_STARTED.** 사용자 요청으로 [상세 VSC 지시](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [소스 감사](2026-11-03_gem5_cimd_mat16_gemv/SOURCE_AUDIT.md), [correction 계약](2026-11-03_gem5_cimd_mat16_gemv/CORRECTION_CONTRACT.md), 설정과 독립 정적 검증기를 게시한다. 실제 gem5 build/run·새 MC·RTL·서버 프로세스는 이번 기록에서 시작하지 않았다.
+
+의사결정 질문: 잠정16MAT에서4096² signed INT8 DATA/CHECK 완성곱·전체 reduction을 실행할 때 LC/GB-MOV, source staging, capture/feedback, normal II1/shared alarm1/Q16 ordered commit 중 무엇이 GEMV critical path인가? g4/L4·L8·L12의 추가 latency·검사/정정 수·MAT stall을 구별한다. 최종 config/매핑의 채택이나99% 품질을 뜻하지 않는다.
+
+대상은 gem5-CIMD stable `f430790813eaefdd092335f1a03c632cb6c53a85`. allocator256/controller1024행과 hugepage mapping, signed full-product, 실제폭, MAT 선택/LC·GB 이동, row 생존과 closed-loop correction을 확장·검증해야 한다. 순서는 upstream smoke→산술·이동 gate→M1 p0 작은fixture/4K²→clean finite service→protocol alarm/호환 저장 trace→L12 별도 graph다. source와 기능/timing 차이를 확인한 뒤 실제로 구현하며 host GEMV/fixed-delay replay를 native 성공으로 바꾸지 않는다.
+
+출력은 `runs/EXP-20261103-01_gem5_cimd_mat16_gemv/<unique-run>/`의 version/config/command/row/DAG/trace/검증/stats/분석이다. 전체/stage시간상한null. gem5 1개·build2thread부터 현재CPU affinity/예약1개·전역설정/현재RAM·디스크를 확인해 진행한다. 기존 DEC/SEC campaign·scheduler·frozen sample은 변경하지 않는다. 결과와 무관하게 완료/부분/실패를 보존하고 task-scoped code/config/results를 main에 게시·read-back한다. 새 nightly job·자동 실행·재시작을 만들지 않는다.
+
 ## EXP-20261102-03 — DEC 다음 작은 SEC g/L fresh fixed2000
 
 **USER_APPROVED / QUEUED_AFTER_DEC — SEC 본 MC NOT_STARTED.** 사용자가 SEC를 현재 DEC 다음에 구성·실행하도록 요청했다. [실행/코드](2026-11-02_sec_small_group_confirmation/README.md),[설정](2026-11-02_sec_small_group_confirmation/config.json). 기본 g2/4 × L1/2,4셀×2000=8000회,benchmark4회는 별도다. g1은qualified code/table/engine에서 미지원이며 g2/L1이 최소다. 과거SECg4/L1의1%1939/2000,g4/L2의ref123/128은 범위 선정 참고이며 신규 표본에 합치지 않는다.

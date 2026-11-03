@@ -1,5 +1,7 @@
 # Experiments
 
+- [2026-11-03 gem5-CIMD MAT16 4K² GEMV와 correction-overhead 연동](2026-11-03_gem5_cimd_mat16_gemv/README.md) — 사용자 요청 VSC 인계, source/정적 검증만 완료. gem5 빌드·native GEMV 미실행.
+
 Keep each experiment campaign in a dated directory:
 
 ```text

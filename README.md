@@ -12,6 +12,8 @@ The [initial migration record](90_archive/2026-10-08_repository_migration.json) 
 
 ## Latest implementation discussion
 
+[2026-11-03: gem5-CIMD MAT16 4K² GEMV 및 correction overhead VSC 인계](30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md) — 현재 논의·매핑과 상세 실행 지시. Simulator source/정적 검증 완료, gem5 build/run 및 새 MC 미실행.
+
 [2026-11-01: CS-1 p1.7e-6 SEC/DEC/TEC g,L 확장 VSC 인계](30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md) — 완전 PuD GEMV, 추가 지연·실제 정정 횟수·회로 크기로 비교. 5869회·fresh2000×2완료,독립감사PASS;99%지원점0/TEC확인미배정의PARTIAL결과. 신규DEC4회로실합성과MODEL결과/한계는링크된분석참조.
 
 [2026-10-29: PuD output quality, model tolerance and experiment/implementation plan](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) — actual decoder residuals and yield first, followed by model sensitivity and group/checkpoint cost selection. Preserves T=0, separate correction and no PIEC retry; numerical targets and new mechanisms remain proposals.

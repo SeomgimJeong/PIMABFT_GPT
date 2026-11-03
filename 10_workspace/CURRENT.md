@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-03 최신 인계 — MAT16 GEMV를 gem5-CIMD에서 실행하고 correction overhead 연결
+
+사용자가 지금까지의 MAT16·4K² GEMV 논의 및 VSC용 상세 구현·실행 지시를 main에 저장하도록 요청했다. [실험 안내](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/README.md) · **[VSC 전체 지시](../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md)** · [논의 기록](active/2026-11-03_mat16_gemv_gem5_cimd_handoff.md). **EXP-20261103-01: HANDOFF_READY / GEM5_NOT_STARTED.** 이번에는 공개 소스 감사와 정적 매핑/폭/DAG/검사 수 검증을 수행했으며 gem5 빌드·native GEMV·새 MC·새 합성·서버 실행은 시작하지 않았다.
+
+기억하던 새 시뮬레이터는 `tud-ccc/gem5-CIMD`, stable pin `f430790813eaefdd092335f1a03c632cb6c53a85`다. allocator256/controller1024행 불일치, rowmult8의8비트 결과 truncation, CHECK10/11 및 부분합 폭, MAT/LC·GB 이동·행 생존·capture/feedback 확장이 필요하다. 이미 지원되는 기능으로 가정하지 않는다. 목표1024행 geometry는 allocator/hugepage/controller를 함께 검증하는 명시적 연구 변형이다.
+
+평가군 g4/L4·L8·L12는 아래 사용자 결정을 유지한다. 잠정16MAT 배치는 출력16개씩/128항·MAT/256항타일16회이며 L12는120항·MAT/240항타일18회의 별도 DAG 제안이다. 첫 구현은 normal1/II1·alarm1·Q16 ordered ring과16MAT barrier. 실제 finite capture/feedback/backpressure를 이후 연동하고 원인별 MAT stall을 측정한다. 기존 DEC/SEC의 실행·표본·소스·자원 변경 기록과 scheduler는 보존한다. 현행 시간상한 없음 정책을 유지하며 무단 대규모 MC나128MAT 확장을 추가하지 않는다.
+
 ## 2026-11-03 사용자 확정 — DEC 기본 평가군 g4/L4·L8·L12
 
 앞으로 DEC의 기본 평가군은 **g=4, L∈{4,8,12}**다. 사용자 요청으로 [기타 공간의 결정 기록](../기타/DEC_g4_L4_L8_L12_기본평가설정_20261103.md)에 저장했다. 세 설정을 품질 확률·추가 GEMV 지연·검사/정정 동작 수·회로 비용으로 비교한다. 이는 평가군 확정이며 99% 품질 입증이나 유일한 최종 config 선택이 아니다.

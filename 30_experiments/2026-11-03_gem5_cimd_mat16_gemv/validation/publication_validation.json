@@ -1,0 +1,79 @@
+{
+  "schema": "piec_handoff_publication_validation_v1",
+  "date": "2026-11-03",
+  "timezone": "Asia/Seoul",
+  "status": "PASS_STATIC_AND_SOURCE_INTERPRETER_ONLY",
+  "gem5_built": false,
+  "gem5_GEMV_executed": false,
+  "new_MC_executed": false,
+  "new_RTL_synthesized": false,
+  "checks": [
+    {
+      "check": "static_preflight.json",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "allocator256_rejection.json",
+      "returncode": 2,
+      "expected_returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "check": "spec_vs_independent_preflight",
+      "status": "PASS"
+    },
+    {
+      "check": "live_repo_compact_K_and_source_widths",
+      "source_commit": "d4c06481d482a8006029b35efe2f8666f3e3f0ce",
+      "status": "PASS"
+    },
+    {
+      "check": "mutated_K_negative_control",
+      "status": "PASS"
+    },
+    {
+      "check": "python_syntax",
+      "status": "PASS"
+    },
+    {
+      "check": "upstream_unsigned_microprogram_interpreter",
+      "seed": 20261103,
+      "rounds_per_program": 4,
+      "parallel_lanes": 512,
+      "results": [
+        {
+          "op": "mul",
+          "n": 8,
+          "result": "OK (940 instr)",
+          "counts": {
+            "AP": 87,
+            "AAP": 853
+          },
+          "program_sha256": "89e145641d3fdd3ad9c30926129b4baea60e1ce8cedb1e9f38f1c833befb7790"
+        },
+        {
+          "op": "add",
+          "n": 8,
+          "result": "OK (78 instr)",
+          "counts": {
+            "AP": 11,
+            "AAP": 67
+          },
+          "program_sha256": "8961993622ea08a715d4cbef3b1e30cd3bdb5307d8e597a09671b65141548576"
+        }
+      ],
+      "scope": "unsigned microprogram interpreter only; not signed fullproduct or native gem5",
+      "status": "PASS"
+    },
+    {
+      "check": "markdown_local_links_fences_and_JSON_parse",
+      "local_links_checked": 22,
+      "missing_links": [],
+      "status": "PASS"
+    }
+  ],
+  "native_blockers": "SOURCE_AUDIT.md",
+  "logical_DAG_hash_scope": "checkpoint-node intervals only; actual internal arithmetic graph and physical lowering must be hashed during VSC implementation"
+}
