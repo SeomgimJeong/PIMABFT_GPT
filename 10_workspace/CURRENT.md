@@ -8,6 +8,14 @@ L은 첫 검사까지 합치는 완성곱 항 수이며 이후 모든 상위 병
 
 이는 설계·평가 기준의 저장이며 새 실행·설정 변경을 시작하지 않는다. **아래 진행 중인 gem5 재검증·full 실행의 상태와 source/config/표본은 그대로 보존**하며 실제 완료 여부는 해당 manifest/receipt를 따른다.
 
+## 2026-11-04 실제 모델 W/X 수집 완료 — decode 단일 토큰 GEMV
+
+사용자 요청으로 전용 GPU 컨테이너에서 공개 SmoothQuant W8A8 OPT-6.7B의 실제 decode operand를 확보했다. **COMPLETE_REAL_W8A8_DECODE / full INT64 검증 두 차례 PASS.** 블록0/15/31의 q_proj/out_proj 여섯 W[4096,4096]에 각각 X[1000,4096] INT8, Y_ref INT64를 저장했다. WikiText-2 raw test의32개 prompt로 prefill cache를 만들고, 실제 greedy 생성 token을 한 개씩 입력한1000decode step이다. 실제 projection hook은[1,1,4096], canonical32-layer KV는 매번+1이며 prefill/warmup은 제외했다.
+
+[실행·재현 방법](../30_experiments/real_int8_wx_capture/DECODE_README.md) · [분석](../30_experiments/real_int8_wx_capture/RESULTS_DECODE_20261104.md) · [검증 메타데이터·NPY 복원](../30_experiments/real_int8_wx_capture/evidence/README.md). 완료 run은 `capture_decode_full_20261104T105323_489142Z`이며, 원본은 GPU 서버 `tera.skku.edu:1394`의 `/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/data/`에 있다. 로컬 관리 폴더의 `server/`로 연결한다. 모델 cache·원본 배열은 서버에 보존하고 코드·설정·검증 기록·분석은 사용자 게시 요청에 따라 저장한다.
+
+모든24,576,000 raw integer outputs를 검증했고, 별도 audit에서45file records/18arrays/6000hook rows와48fresh scalar dots를 확인했다. 선택한4decode 단계×6모듈의98,304INT8값은 full-prefix reference와 일치했다. 구형 decoder의 pad16 wrapper는 runtime adapter로 우회하고, attention 임시 alignment만0으로 확장했다. 공식 source/Linear/weight는 변경하지 않았다. 실제 decode 수집이며 기존 prefill 결과도 보존한다. 이 데이터로 새 ABFT/MC/gem5 실험이나 정확도/성능 평가는 아직 수행하지 않았다. 기존 진행 중 gem5 실행은 변경하지 않는다.
+
 ## 2026-11-04 이벤트 관리 수정 및 승인된 재실행
 
 사용자가카운터/lifecycle전체수정·실제재검증·본실험재실행을승인했다. 수정commit0123611,patch ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81. [재검증](../30_experiments/2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[시작receipt](../30_experiments/2026-11-04_mat16_event_repair/LAUNCH_20261104.json).

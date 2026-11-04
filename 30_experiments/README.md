@@ -23,6 +23,8 @@ executions within one campaign get their own timestamped run directories.
 
 ## Current campaign
 
+- **2026-11-04 실제 모델 입력 확보 완료:** [OPT-6.7B 실제 decode W/X](real_int8_wx_capture/DECODE_README.md), `COMPLETE_REAL_W8A8_DECODE`. 블록0/15/31 q_proj/out_proj,6개4096²INT8 W와각1000개 실제 single-token decode X,전체 INT64 재검증 두 차례 PASS. [분석](real_int8_wx_capture/RESULTS_DECODE_20261104.md)·[검증 기록/복원](real_int8_wx_capture/evidence/README.md). 기존 prefill은 별도 보존, 새 ABFT/MC/gem5 실행은 하지 않았다.
+
 - **2026-11-02 사용자 승인 SEC 후속:** [작은 SEC fixed2000](2026-11-02_sec_small_group_confirmation/README.md),EXP-20261102-03. g2/4 × L1/2,4셀 각2000회. 현재 DEC 전체 종료/검증 뒤 자동 시작하도록 one-time queue로 연결한다. 최대63worker/CPU1개예약/RAM·AS·시간상한없음. 준비 기능·queue·공유lock 검증 PASS이며 SEC 본 MC는 아직 미시작이다. 실제 상태는 CURRENT와 queue_state/completion을 확인한다.
 
 - **2026-11-02 사용자 승인 후속 준비:** [작은 DEC fixed2000](2026-11-02_dec_small_group_confirmation/README.md), EXP-20261102-02. g2/4/8 × L1/2/4/8, 각2000회, 총24000회 본 MC는 **미실행**. `./run` 수동 실행; 새 전체/stage 시간 상한 없음. 소스 공유/셀별 결과·감사·MODEL/정확한 generic RTL binding 및 자동 요약. 최대16worker/RAM16GiB/CPU2개예약. 앞으로 시간 예상은 정보이며6h deadline 또는 시간 기반 admission을 재도입하지 않는다. 이전 bounded 소스와 결과는 보존한다.

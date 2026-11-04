@@ -1,5 +1,11 @@
 # Experiment Queue
 
+## 2026-11-04 사용자 요청 — 실제 OPT INT8 decode GEMV operand 수집
+
+**DONE / COMPLETE_REAL_W8A8_DECODE / 독립 감사 PASS.** [재현 코드·환경](real_int8_wx_capture/DECODE_README.md), [결과](real_int8_wx_capture/RESULTS_DECODE_20261104.md), [검증 메타데이터와 NPY 복원](real_int8_wx_capture/evidence/README.md). 공개 SmoothQuant W8A8 OPT-6.7B를 batch1로 실행하여 블록0/15/31 q_proj/out_proj의 W4096²와각1000개 actual INT8 single-token activation을 수집했다. WikiText-2 raw test32prompt/1000greedy decode step, hook[1,1,4096]/32layer canonical KV+1, prefill/warmup 제외. 저장된24,576,000 INT64 raw outputs를 두 차례 재계산했고 별도 감사의48scalar dots와6000hook rows도일치했다. 선택한4단계×6모듈의full-prefix INT8비교98,304개도일치했다.
+
+초기 prefill 수집은 별도 역사적 결과이며 decode로 재표기하지 않는다. 원본 W/X/Y는 전용 GPU 서버에 보존하고 코드·설정·검증 기록·분석을 게시한다. CPU0–62/GPU0/실제reference6worker, 시간/RAM상한없음. 이번 완료는 operand 확보이며 새 ABFT/MC/gem5/정확도/성능 실험은 수행하지 않았다. 기존 gem5 재검증 실행은 변경하지 않는다.
+
 ## EXP-20261103-02 — gem5-CIMD MAT16 4K² GEMV 및 correction-overhead 연동 인계
 
 **2026-11-04 이벤트 관리 수정 / ACTUAL_NATIVE_GATES_PASS / RUNNING_SMALL_GEMV.** [수정·재검증](2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[새 run](runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900/manifest.json). 수정commit0123611,checked64-bit/lifecycle ledger·ACK DRAIN·refresh deadline/phase를 수정했다. 실제LC/GB8case(eventpeak1986)와256offers×2epochs=512(eventpeak87268,4outcomes각128)가통과했고 ACKdata대기/ledger불일치0을확인했다. 정상주기refresh는허용한다. 현재small15case→모두PASS시4096²12case+대조6case를순차실행한다. 원래실패run/ELF는보존하며 아래PARTIAL상태는11월3일원래run이다. 새MC0,기존MODEL·Q16·L12범위유지,시간/RAM/AS상한없음,CPU1개예약/gem51/build2.
