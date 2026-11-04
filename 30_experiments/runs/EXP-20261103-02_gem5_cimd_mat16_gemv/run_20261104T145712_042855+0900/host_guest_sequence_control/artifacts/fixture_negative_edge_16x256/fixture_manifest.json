@@ -1,0 +1,126 @@
+{
+  "schema": "piec_portable_fixture_v1",
+  "scope": "HOST_INPUT_PREPROCESS_AND_INDEPENDENT_GOLD_ONLY",
+  "M": 16,
+  "N": 256,
+  "g": 4,
+  "groups": 4,
+  "family": "negative_edge",
+  "seed": 20261103,
+  "RNG": "splitmix64-counter-v1; uint64 masked arithmetic; low8bits two-complement signed",
+  "domains": {
+    "W": "seed XOR0x57575757 XOR(row*N+column)",
+    "x": "seed XOR0x58585858 XORcolumn"
+  },
+  "endianness": "little",
+  "W": {
+    "file": "W.i8",
+    "dtype": "int8",
+    "shape": [
+      16,
+      256
+    ],
+    "layout": "row_major"
+  },
+  "x": {
+    "file": "x.i8",
+    "dtype": "int8",
+    "shape": [
+      256
+    ]
+  },
+  "R": {
+    "file": "R.i16le",
+    "dtype": "signed_int16_little_endian",
+    "shape": [
+      4,
+      4,
+      256
+    ],
+    "layout": "group_check_column"
+  },
+  "golden": {
+    "file": "golden.i64le",
+    "dtype": "signed_int64_little_endian",
+    "shape": [
+      16
+    ]
+  },
+  "K": [
+    [
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      2,
+      -2,
+      1
+    ],
+    [
+      3,
+      -2,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      -3,
+      -1
+    ]
+  ],
+  "matrix_sha256": "72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083",
+  "source_role_bits": [
+    8,
+    8,
+    8,
+    8,
+    10,
+    11,
+    11,
+    11
+  ],
+  "observed_CHECK_extrema": [
+    [
+      -129,
+      256
+    ],
+    [
+      -380,
+      510
+    ],
+    [
+      -381,
+      636
+    ],
+    [
+      -259,
+      641
+    ]
+  ],
+  "source_useful_packed_bits": 76800,
+  "typed_backing_bytes": 12288,
+  "valid_outputs": 16,
+  "padded_group_roles": 0,
+  "files": {
+    "W.i8": {
+      "bytes": 4096,
+      "sha256": "662df3b61a945dbec2faaf560988f9a11756acd0e7bc90068ed2d7e7fc2c086a"
+    },
+    "x.i8": {
+      "bytes": 256,
+      "sha256": "10f18ccde59dfdd6fc408cc620d2e7a306679afd988c18ac6551db4d6990a737"
+    },
+    "R.i16le": {
+      "bytes": 8192,
+      "sha256": "71d757275f5675375ab5a6ec8814bbf63da56a2a8e049ef2a52554d3da63d130"
+    },
+    "golden.i64le": {
+      "bytes": 128,
+      "sha256": "53f58888d83b2c68ac7589e5b69d9042739e2a028e90f0a4eb6e500813c70664"
+    }
+  }
+}

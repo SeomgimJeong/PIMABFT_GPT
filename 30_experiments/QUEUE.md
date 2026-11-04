@@ -2,6 +2,9 @@
 
 ## EXP-20261103-02 — gem5-CIMD MAT16 4K² GEMV 및 correction-overhead 연동 인계
 
+**2026-11-04 이벤트 관리 수정 / ACTUAL_NATIVE_GATES_PASS / RUNNING_SMALL_GEMV.** [수정·재검증](2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[새 run](runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900/manifest.json). 수정commit0123611,checked64-bit/lifecycle ledger·ACK DRAIN·refresh deadline/phase를 수정했다. 실제LC/GB8case(eventpeak1986)와256offers×2epochs=512(eventpeak87268,4outcomes각128)가통과했고 ACKdata대기/ledger불일치0을확인했다. 정상주기refresh는허용한다. 현재small15case→모두PASS시4096²12case+대조6case를순차실행한다. 원래실패run/ELF는보존하며 아래PARTIAL상태는11월3일원래run이다. 새MC0,기존MODEL·Q16·L12범위유지,시간/RAM/AS상한없음,CPU1개예약/gem51/build2.
+
+
 **PARTIAL_OR_FAILED / 종료 — 2026-11-03 23:48:43 KST, 11월4일 사후 검증·분석.** [분석](runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/RESULT_ANALYSIS_KO.md), [기계판독 검증](runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/POSTRUN_AUDIT.json). 실제 upstream/확장 빌드, pristine control,1024행 allocator16 physical mappings, signed 산술372검사는PASS다. LC31bit 이동에서372read 완료를 예약하는 동안 uint8_t outstandingEvents가 overflow하는 정적 결함을 재현했고 native558-burst trace/assertion과 일치했다. 정정 native control·작은 GEMV15case·full/대조18case는 NOT_STARTED. 본4096²/throughput결과는 없다. 원래source47개·두ELF·stage로그SHA를 재검증하고 원본을 보존했다. 이번 분석에서 수정·native재실행·MC를 시작하지 않았다. EXP-20261104-01은 별도 PROPOSED로 유지한다. 아래 시작 인계의 RUNNING/GEM5_NOT_STARTED 문구는 역사적 기록이며 현재상태를 대신하지 않는다.
 
 아래는 원래 인계의 범위 기록이다. 당시 사용자 요청으로 [상세 VSC 지시](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [소스 감사](2026-11-03_gem5_cimd_mat16_gemv/SOURCE_AUDIT.md), [correction 계약](2026-11-03_gem5_cimd_mat16_gemv/CORRECTION_CONTRACT.md), 설정과 독립 정적 검증기를 게시한다. 실제 gem5 build/run·새 MC·RTL·서버 프로세스는 이번 기록에서 시작하지 않았다.

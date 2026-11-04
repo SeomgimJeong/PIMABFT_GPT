@@ -1,0 +1,104 @@
+{
+  "status": "ACTUAL_NATIVE_GATES_PASS_SMALL_GEMV_IN_PROGRESS",
+  "run": "30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900",
+  "fix_commit": "0123611",
+  "patch_sha256": "ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81",
+  "new_MC_samples": 0,
+  "native_validation_execution": {
+    "argv": [
+      "/bin/python3",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native_driver.py",
+      "validate",
+      "--output",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900/native_validate/artifacts",
+      "--cache",
+      "/home/wjdtjarla4/PIM_ABFT/.cache/gem5-CIMD-mat16-f430",
+      "--build-jobs",
+      "2",
+      "--fixtures",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900/fixtures"
+    ],
+    "cwd": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-03_gem5_cimd_mat16_gemv",
+    "finished_at": "2026-11-04T15:02:58.741901+09:00",
+    "returncode": 0,
+    "stage": "native_validate",
+    "started_at": "2026-11-04T14:59:36.792808+09:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fa33e7c5311153c463ee8fb21c34b18edd0a34ecc2b6a11159ecbde9c2b2aaa0",
+    "wall_seconds": 201.9442367553711,
+    "wall_seconds_cap": null
+  },
+  "movement": {
+    "expected": {
+      "piecGBCommands": 4,
+      "piecLCCommands": 4,
+      "piecMoveReadBursts": 3408,
+      "piecMoveWriteBursts": 1704
+    },
+    "result": {
+      "GB": 4,
+      "LC": 4,
+      "cases": 8,
+      "expected_read_bursts": 3408,
+      "expected_write_bursts": 1704,
+      "final_drains": 1,
+      "largest_command_read_bursts": 1984,
+      "native_gem5": true
+    },
+    "status": "PASS_ACTUAL_NATIVE_LC_GB_OVER255_EVENT_CONTROL"
+  },
+  "checkpoint": {
+    "expected": {
+      "piecCheckpointBatches": 2,
+      "piecCheckpointCaptureBursts": 132608,
+      "piecCheckpointCorrected": 128,
+      "piecCheckpointDue": 128,
+      "piecCheckpointFeedbackBursts": 81920,
+      "piecCheckpointOffers": 512,
+      "piecCheckpointUnmaterializable": 128
+    },
+    "result": {
+      "corrected": 128,
+      "due": 128,
+      "expected_capture_bursts": 132608,
+      "expected_feedback_bursts": 81920,
+      "final_drains": 1,
+      "largest_offer_capture_reads": 320,
+      "native_gem5": true,
+      "offers": 512,
+      "pass": 128,
+      "rounds": 2,
+      "unmaterializable": 128
+    },
+    "status": "PASS_ACTUAL_NATIVE_FULL256_CAPTURE_FEEDBACK_EVENT_CONTROL"
+  },
+  "movement_lifecycle": {
+    "piecDrainChecks": 1,
+    "piecDrainCommands": 1,
+    "piecDrainInternalReadPending": 0,
+    "piecDrainLedgerBalance": 0,
+    "piecDrainOutstandingDataEvents": 0,
+    "piecDrainReadEntries": 0,
+    "piecDrainWriteEntries": 0,
+    "piecEventCompleted": 5332362,
+    "piecEventCreated": 5332363,
+    "piecEventPeak": 1986,
+    "snapshot": "final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions"
+  },
+  "checkpoint_lifecycle": {
+    "piecDrainChecks": 1,
+    "piecDrainCommands": 1,
+    "piecDrainInternalReadPending": 0,
+    "piecDrainLedgerBalance": 0,
+    "piecDrainOutstandingDataEvents": 0,
+    "piecDrainReadEntries": 0,
+    "piecDrainWriteEntries": 0,
+    "piecEventCompleted": 15449409,
+    "piecEventCreated": 15449409,
+    "piecEventPeak": 87268,
+    "snapshot": "final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions"
+  },
+  "independent_review": "Raw stdout/stats verified by node_ready_audit; exact bursts/outcomes, Qpeak3<=16, final ACK zero-data snapshots",
+  "diagnostic_scope": "ROI create/complete deltas and live gauges after DRAIN need not equal ACK snapshots because CPU/periodic refresh continue",
+  "actual_full_GEMV_started": false
+}

@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-04 이벤트 관리 수정 및 승인된 재실행
+
+사용자가카운터/lifecycle전체수정·실제재검증·본실험재실행을승인했다. 수정commit0123611,patch ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81. [재검증](../30_experiments/2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[시작receipt](../30_experiments/2026-11-04_mat16_event_repair/LAUNCH_20261104.json).
+
+새run `run_20261104T145712_042855+0900`,PID2636389는14:57KST시작해nativevalidate를15:02:58에PASS했다. 실제이동8case/peak1986,checkpoint512offers/peak87268·4outcomes각128,Q16 peak3<=16,ACKsnapshot5개항목전부0을확인했다. Source compile/hostledger74501events+7negative/driver5/launcher4 controls도PASS. 현재small15case검증후full4096²12case+대조6case를자동진행하는중이다. 현재상태는각runmanifest/receipt가권위다. 완료후사용자가수동호출한다.
+
+기존실패결과/824MB ELF는SHA별외부cache에보존했다. source/build는공유하고고유output만생성한다. 기본gem51/build2/CPU1개예약,시간·고정RAM/AS상한없음. EXP-20261104-01은별도PROPOSED이며L12/arithmetic/data/codegraph조건을변경하지않았다. 아래원래실패분석은역사적결과다.
+
 ## 2026-11-04 사후 확인 — native 본 실험 미실행, 실패 원인 분석 게시
 
 **Nov3 batch 종료, EXP-20261103-02 PARTIAL_OR_FAILED.** 종료2026-11-03 23:48:43KST,21분7.94초. 원래controller 종료와47source drift0·stage로그·두ELF SHA를 확인했다. [분석](../30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/RESULT_ANALYSIS_KO.md), [재현 도구](../30_experiments/2026-11-04_mat16_run_review/README.md).
