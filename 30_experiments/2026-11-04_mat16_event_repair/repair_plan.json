@@ -1,0 +1,47 @@
+{
+  "status": "AUTHORIZED_REPAIR_REVALIDATION_AND_RELAUNCH",
+  "date": "2026-11-04",
+  "previous_failed_run": "30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900",
+  "previous_variant_commit": "7233122cba0d2a598c82ac1b5f2d2fd5793b16bb",
+  "preserved_previous_binary_sha256": "0440a3ad2fa062806925f135a4d105bf97187fbbd38e46687c903e34798e0f52",
+  "shared_campaign": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv",
+  "fixes_required": [
+    "wide checked event counters",
+    "event-category conservation and response parity",
+    "deferred final DRAIN ACK data-quiescence proof",
+    "manual refresh deadline and phase correctness"
+  ],
+  "actual_native_gates": [
+    "original six and two >255 LC/GB cases",
+    "two 256-offer checkpoint epochs with >65535 read reservations",
+    "15 small GEMV healthy/synthetic-control cases"
+  ],
+  "full_matrix": {
+    "M": 4096,
+    "N": 4096,
+    "L": [
+      4,
+      8,
+      12
+    ],
+    "modes": [
+      "M0_DATA_ONLY",
+      "M1_MATCHED_CHECK_COMPUTE_BYPASS",
+      "CHECK_ONLY_HEALTHY",
+      "P0_FULL"
+    ],
+    "primary_cases": 12,
+    "additional_cancellation_tail_cases": 6
+  },
+  "resources": {
+    "gem5_processes": 1,
+    "build_jobs": 2,
+    "reserve_logical_cpus": 1,
+    "wall_seconds_cap": null,
+    "RAM_cap_bytes": null,
+    "AS_cap_bytes": null
+  },
+  "reexecution": "new unique run; fail-closed after any failed gate",
+  "new_MC_samples": 0,
+  "separate_proposed_experiment": "EXP-20261104-01 remains PROPOSED"
+}

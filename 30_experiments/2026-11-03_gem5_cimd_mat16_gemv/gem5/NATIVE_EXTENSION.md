@@ -82,3 +82,54 @@ Full workloads use aggregate gem5 statistics, not unbounded RowOp debug logs.
 The `piec*` counters separate native arithmetic/movement and controller-model
 burst, outcome, queue, and support counts. ROI analysis must use the guest's
 explicit ROI dump; the automatic exit dump can include offline validation.
+
+## 2026-11-04 event lifecycle repair
+
+The failed LC31 control exposed an 8-bit rank event counter wrapping when one
+analytical command scheduled more than255 future read completions. The repair
+uses checked uint64 counters for rank events and read/write entries. A separate
+ledger owns Read, coalesced WriteDone, coalesced Precharge, and asynchronous
+Refresh events; every creation and completion checks category conservation.
+Overflow, underflow, wrong-category completion, and lost event ownership are
+fatal errors. Existing runtime assertions remain enabled.
+
+Internal MOVE/CHECK read callbacks now complete their private read reservation,
+normal read entry, and Read event in order, then follow the normal refresh
+wakeup path. The refresh wakeup avoids scheduling a duplicate refresh event.
+DRAIN closes active banks and waits for outstanding read, write, and precharge
+callbacks. Its zero-data checks execute at the deferred response, after future
+events have fired. A later refresh precharge can postpone that ACK. A periodic
+Refresh event may remain active; this does not make the data drain incomplete.
+
+The native command retains the incoming scheduled refresh phase. Manual refresh
+is triggered at its absolute precharge deadline, and the next REF deadline is
+actual REF issue tick plus tREFI. It no longer derives the next deadline from
+REF completion or restarts the interval at each command. Manual REF commands
+have a separate counter because they do not create asynchronous REF callbacks.
+
+The counters below describe simulator bookkeeping; their peaks are future
+callbacks queued by analytical command expansion, not hardware queue depths or
+additional captured-tuple buffers. The controller's declared Q16 policy is
+unchanged.
+
+| Statistic | Scope |
+|---|---|
+| `piecEventCreated`, `piecEventCompleted` and Read/Write/Precharge/Refresh pairs | Counts since the last gem5 statistics reset |
+| `piecEventPeak` | Largest live bookkeeping count observed since that reset |
+| `piecEventOutstanding`, `piecInternalReadPending`, read/write entry gauges | Current lifetime state; independent of statistics reset |
+| `piecDrainChecks` | Completed DRAIN ACK checks since reset |
+| `piecDrainOutstandingDataEvents`, `piecDrainReadEntries`, `piecDrainWriteEntries`, `piecDrainInternalReadPending` | State at the most recent DRAIN ACK; all must be zero |
+| `piecDrainLedgerBalance` | Zero after verification of the persistent lifetime ledger at that ACK |
+| `piecManualRefreshCommands` | Manual REF command count since reset, separate from asynchronous Refresh events |
+
+Created/completed statistics can straddle a reset while an event remains live;
+the persistent ledger performs conservation checks without subtracting those
+reset-window counters. An arbitrary exit statistics dump can contain new CPU
+traffic or periodic refresh activity. Native controls therefore validate the
+explicit DRAIN ACK snapshots and the guest's ROI dump.
+
+The DRAMPower command list is flushed before resetting its energy window.
+The existing instantaneous manual-refresh power-state transition remains a
+MODEL approximation: power-state time and energy are diagnostic model outputs,
+not qualified physical measurements. This repair does not establish silicon
+energy, achieved corrector frequency, or RTL timing equivalence.

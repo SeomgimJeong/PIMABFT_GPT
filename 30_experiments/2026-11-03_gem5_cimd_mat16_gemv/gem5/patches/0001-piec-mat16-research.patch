@@ -45,7 +45,7 @@ index 5ddc683f..93bd3cd9 100755
          uint64_t *dest = (uint64_t*)(pmemAddr + addrs->dest - range.start());
          uint64_t *src1 = (uint64_t*)(pmemAddr + addrs->src1 - range.start());
 diff --git a/src/mem/dram_interface.cc b/src/mem/dram_interface.cc
-index 08acbbd0..75ca8a95 100755
+index 08acbbd0..545cfdfc 100755
 --- a/src/mem/dram_interface.cc
 +++ b/src/mem/dram_interface.cc
 @@ -39,6 +39,9 @@
@@ -58,6 +58,15 @@ index 08acbbd0..75ca8a95 100755
  
  #include "base/bitfield.hh"
  #include "base/cprintf.hh"
+@@ -344,7 +347,7 @@ DRAMInterface::prechargeBank(Rank& rank_ref, Bank& bank, Tick pre_tick,
+     if (!rank_ref.prechargeEvent.scheduled()) {
+         schedule(rank_ref.prechargeEvent, pre_done_at);
+         // New event, increment count
+-        ++rank_ref.outstandingEvents;
++        rank_ref.addOutstanding(piec_events::Kind::Precharge);
+     } else if (rank_ref.prechargeEvent.when() < pre_done_at) {
+         reschedule(rank_ref.prechargeEvent, pre_done_at);
+     }
 @@ -413,7 +416,7 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
  		// - this code corresponds to the translation into μPrograms
  		// (done by a *Control Unit*) described in Chap4.1 of the MIMDRAM Paper
@@ -81,7 +90,41 @@ index 08acbbd0..75ca8a95 100755
  					break;
  				}
  				case Request::ROWTRSP_INIT:
-@@ -797,7 +803,7 @@ DRAMInterface::DRAMInterface(const DRAMInterfaceParams &_p)
+@@ -522,6 +528,7 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
+     // update the packet ready time
+     if (mem_pkt->isRead()) {
+         mem_pkt->readyTime = cmd_at + tRL + tBURST;
++        rank_ref.latestReadReady=std::max(rank_ref.latestReadReady,mem_pkt->readyTime);
+     } else {
+         mem_pkt->readyTime = cmd_at + tWL + tBURST;
+     }
+@@ -670,7 +677,7 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
+     // Update the stats and schedule the next request
+     if (mem_pkt->isRead()) {
+         // Every respQueue which will generate an event, increment count
+-        ++rank_ref.outstandingEvents;
++        rank_ref.addOutstanding(piec_events::Kind::Read);
+ 
+         stats.readBursts++;
+         if (row_hit)
+@@ -692,14 +699,14 @@ DRAMInterface::doBurstAccess(MemPacket* mem_pkt, Tick next_burst_at,
+         if (!rank_ref.writeDoneEvent.scheduled()) {
+             schedule(rank_ref.writeDoneEvent, mem_pkt->readyTime);
+             // New event, increment count
+-            ++rank_ref.outstandingEvents;
++            rank_ref.addOutstanding(piec_events::Kind::WriteDone);
+ 
+         } else if (rank_ref.writeDoneEvent.when() < mem_pkt->readyTime) {
+             reschedule(rank_ref.writeDoneEvent, mem_pkt->readyTime);
+         }
+         // will remove write from queue when returned to parent function
+         // decrement count for DRAM rank
+-        --rank_ref.writeEntries;
++        rank_ref.removeEntry(false);
+ 
+         stats.writeBursts++;
+         if (row_hit)
+@@ -797,7 +804,7 @@ DRAMInterface::DRAMInterface(const DRAMInterfaceParams &_p)
              rowBufferSize, burstsPerRowBuffer);
  
      rowsPerBank = capacity / (rowBufferSize * banksPerRank * ranksPerChannel);
@@ -90,7 +133,184 @@ index 08acbbd0..75ca8a95 100755
  
      // some basic sanity checks
      if (tREFI <= tRP || tREFI <= tRFC) {
-@@ -1557,6 +1563,167 @@ DRAMInterface::executeRefreshDuringMicroprogram(
+@@ -1067,13 +1074,134 @@ DRAMInterface::decodePacket(const PacketPtr pkt, Addr pkt_addr,
+ 			subarray, row, bank_id, pkt_addr, size); // do we even need subarray-level ??
+ }
+ 
++void
++DRAMInterface::Rank::verifyEvents() const
++{
++    try {
++        eventLedger.verify(outstandingEvents);
++        if(eventLedger.pending(piec_events::Kind::Read)>readEntries ||
++           internalReadPending>eventLedger.pending(piec_events::Kind::Read) ||
++           eventLedger.pending(piec_events::Kind::WriteDone)>1 ||
++           eventLedger.pending(piec_events::Kind::Precharge)>1 ||
++           eventLedger.pending(piec_events::Kind::Refresh)>1)
++            throw std::logic_error("rank event ownership mismatch");
++    } catch(const std::exception&error) {
++        panic("Rank %u event lifecycle failure: %s",rank,error.what());
++    }
++}
++
++void
++DRAMInterface::Rank::addOutstanding(piec_events::Kind kind)
++{
++    try { eventLedger.create(kind,outstandingEvents); }
++    catch(const std::exception&error) {panic("Rank %u event create: %s",rank,error.what());}
++    ++dram.stats.piecEventCreated;
++    if(outstandingEvents>dram.stats.piecEventPeak.value())dram.stats.piecEventPeak=outstandingEvents;
++    switch(kind) {
++      case piec_events::Kind::Read:++dram.stats.piecReadEventsCreated;break;
++      case piec_events::Kind::WriteDone:++dram.stats.piecWriteEventsCreated;break;
++      case piec_events::Kind::Precharge:++dram.stats.piecPrechargeEventsCreated;break;
++      case piec_events::Kind::Refresh:++dram.stats.piecRefreshEventsCreated;break;
++    }
++    verifyEvents();
++}
++
++void
++DRAMInterface::Rank::completeOutstanding(piec_events::Kind kind)
++{
++    try { eventLedger.complete(kind,outstandingEvents); }
++    catch(const std::exception&error) {panic("Rank %u event completion: %s",rank,error.what());}
++    ++dram.stats.piecEventCompleted;
++    switch(kind) {
++      case piec_events::Kind::Read:++dram.stats.piecReadEventsCompleted;break;
++      case piec_events::Kind::WriteDone:++dram.stats.piecWriteEventsCompleted;break;
++      case piec_events::Kind::Precharge:++dram.stats.piecPrechargeEventsCompleted;break;
++      case piec_events::Kind::Refresh:++dram.stats.piecRefreshEventsCompleted;break;
++    }
++    verifyEvents();
++}
++
++void
++DRAMInterface::Rank::addEntry(bool read)
++{
++    try { piec_events::checkedAdd(read?readEntries:writeEntries,1,read?"rank read entries":"rank write entries"); }
++    catch(const std::exception&error) {panic("Rank %u entry create: %s",rank,error.what());}
++}
++
++void
++DRAMInterface::Rank::removeEntry(bool read)
++{
++    try { piec_events::checkedSub(read?readEntries:writeEntries,1,read?"rank read entries":"rank write entries"); }
++    catch(const std::exception&error) {panic("Rank %u entry completion: %s",rank,error.what());}
++}
++
++void
++DRAMInterface::Rank::addInternalRead()
++{
++    try {piec_events::checkedAdd(internalReadPending,1,"PIEC internal reads");}
++    catch(const std::exception&error) {panic("Rank %u internal read create: %s",rank,error.what());}
++    verifyEvents();
++}
++
++void
++DRAMInterface::Rank::completeInternalRead()
++{
++    try {piec_events::checkedSub(internalReadPending,1,"PIEC internal reads");}
++    catch(const std::exception&error) {panic("Rank %u internal read completion: %s",rank,error.what());}
++}
++
++Tick
++DRAMInterface::piecDataReady() const
++{
++    Tick finish=curTick();bool pending=false;
++    for(const auto*r:ranks) {
++        r->verifyEvents();
++        pending=pending||r->eventLedger.dataPending();
++        panic_if(bool(r->eventLedger.pending(piec_events::Kind::WriteDone))!=r->writeDoneEvent.scheduled(),
++                 "Rank %u write completion event ownership mismatch",r->rank);
++        panic_if(bool(r->eventLedger.pending(piec_events::Kind::Precharge))!=r->prechargeEvent.scheduled(),
++                 "Rank %u precharge event ownership mismatch",r->rank);
++        panic_if(r->eventLedger.pending(piec_events::Kind::Read)&&r->latestReadReady<curTick(),
++                 "Rank %u has overdue read completions",r->rank);
++        finish=std::max(finish,r->latestReadReady);
++        if(r->writeDoneEvent.scheduled())finish=std::max(finish,r->writeDoneEvent.when());
++        if(r->prechargeEvent.scheduled())finish=std::max(finish,r->prechargeEvent.when());
++    }
++    // An equal-tick callback may still be behind the barrier in the event
++    // queue. Give it an event edge, rather than asserting before it fires.
++    if(pending&&finish==curTick())finish=curTick()+1;
++    return finish;
++}
++
++void
++DRAMInterface::completePiecDrain()
++{
++    uint64_t events=0,reads=0,writes=0,internal=0;
++    for(const auto*r:ranks) {
++        r->verifyEvents();
++        piec_events::checkedAdd(events,r->eventLedger.dataPending(),"drain data events");
++        piec_events::checkedAdd(reads,r->readEntries,"drain reads");
++        piec_events::checkedAdd(writes,r->writeEntries,"drain writes");
++        piec_events::checkedAdd(internal,r->internalReadPending,"drain internal reads");
++    }
++    // A periodic refresh can be active here. Its independent ledger entry is
++    // allowed; data reads, write completion and precharge must all be done.
++    panic_if(events||reads||writes||internal,
++             "PIEC DRAIN ACK precedes data completion: events=%llu reads=%llu writes=%llu internal=%llu",
++             events,reads,writes,internal);
++    ++stats.piecDrainChecks;
++    stats.piecDrainOutstandingDataEvents=events;stats.piecDrainReadEntries=reads;
++    stats.piecDrainWriteEntries=writes;stats.piecDrainInternalReadPending=internal;
++    stats.piecDrainLedgerBalance=0; // lifetime ledger verified above, no ROI subtraction
++}
++
+ void DRAMInterface::setupRank(const uint8_t rank, const bool is_read)
+ {
+     // increment entry count of the rank based on packet type
+     if (is_read) {
+-        ++ranks[rank]->readEntries;
++        ranks[rank]->addEntry(true);
+     } else {
+-        ++ranks[rank]->writeEntries;
++        ranks[rank]->addEntry(false);
+     }
+ }
+ 
+@@ -1085,7 +1213,7 @@ DRAMInterface::respondEvent(uint8_t rank)
+     // if a read has reached its ready-time, decrement the number of reads
+     // At this point the packet has been handled and there is a possibility
+     // to switch to low-power mode if no other packet is available
+-    --rank_ref.readEntries;
++    rank_ref.removeEntry(true);
+     DPRINTF(DRAM, "number of read entries for rank %d is %d\n",
+             rank, rank_ref.readEntries);
+ 
+@@ -1093,7 +1221,7 @@ DRAMInterface::respondEvent(uint8_t rank)
+     // for this read
+     assert(rank_ref.outstandingEvents > 0);
+     // read response received, decrement count
+-    --rank_ref.outstandingEvents;
++    rank_ref.completeOutstanding(piec_events::Kind::Read);
+ 
+     // at this moment should not have transitioned to a low-power state
+     assert((rank_ref.pwrState != PWR_SREF) &&
+@@ -1130,7 +1258,7 @@ DRAMInterface::checkRefreshState(uint8_t rank)
+     Rank& rank_ref = *ranks[rank];
+ 
+     if ((rank_ref.refreshState == REF_PRE) &&
+-        !rank_ref.prechargeEvent.scheduled()) {
++        !rank_ref.prechargeEvent.scheduled() && !rank_ref.refreshEvent.scheduled()) {
+           // kick the refresh event loop into action again if banks already
+           // closed and just waiting for read to complete
+           schedule(rank_ref.refreshEvent, curTick());
+@@ -1546,17 +1674,187 @@ DRAMInterface::executeRefreshDuringMicroprogram(
+ 
+     rank_ref.cmdList.push_back(Command(MemCommand::REF, 0, cmd_at));
+ 
++    ++stats.piecManualRefreshCommands;
+     rank_ref.transitionPowerStateForRefresh();
+ 
+     DPRINTF(DRAMPower, "%llu,REF,0,%d\n", divCeil(cmd_at, tCK) -
+             timeStampOffset, rank_ref.rank);
+ 
+-    rank_ref.setRefreshDueAt(ref_done_at);
++    rank_ref.setRefreshDueAt(cmd_at+tREFI);
+     rank_ref.refreshState = RefreshState::REF_IDLE;
+ 
      return ref_done_at;
  }
  
@@ -100,29 +320,44 @@ index 08acbbd0..75ca8a95 100755
 +{
 +    panic_if(*packet->row_op != Request::ROWADD && *packet->row_op != Request::ROWMULT,
 +             "PIEC arithmetic carrier must be ADD or MULT");
++    // Preserve the already scheduled refresh phase. The event is scheduled
++    // tRP before the next nominal REF command, including initial startup.
++    auto suspendRefresh = [&]() {
++        panic_if(!rank_ref.refreshEvent.scheduled(),"PIEC command has no pending refresh deadline");
++        rank_ref.setRefreshDueAt(rank_ref.refreshEvent.when()+tRP);
++        rank_ref.deschedule(rank_ref.refreshEvent);
++    };
++    auto refreshIfDue = [&]() {
++        if(cmd_at>=rank_ref.getRefreshDueAt()-tRP)
++            cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
++    };
 +    if(piec_checkpoint::isCheckpoint(packet->elem_bitwidth)) {
 +        const auto*payload=packet->pkt->getConstPtr<Request::RowOpPayload>();
 +        if(payload->size==1) {
 +            panic_if(payload->n!=piec_checkpoint::tag(),"invalid PIEC drain carrier");
-+            ++stats.piecDrainCommands;return;
++            ++stats.piecDrainCommands;
++            for(auto*r:ranks)for(auto&bank:r->banks)
++                if(bank.openRow!=Bank::NO_ROW)
++                    prechargeBank(*r,bank,std::max({cmd_at,curTick(),bank.preAllowedAt}));
++            cmd_at=std::max(cmd_at,piecDataReady());return;
 +        }
 +        ++stats.piecCheckpointBatches;
 +        auto requests=piec_checkpoint::read_descriptor(pmemAddr,range.start(),range.size(),payload->src1,payload->src2);
-+        if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
-+        Tick since_refresh=cmd_at;
++        suspendRefresh();
 +        std::vector<MemPacketQueue> empty_queue(ctrl->numPriorities());
 +        auto burst_at = [&](uint64_t address,bool write,Tick earliest) {
 +            cmd_at=std::max(cmd_at,earliest);
-+            if(cmd_at-since_refresh>=tREFI) {
-+                cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
-+                since_refresh=cmd_at;
-+            }
++            refreshIfDue();
 +            auto*burst=decodePacket(packet->pkt,address,64,!write);
 +            setupRank(burst->rank,!write);
 +            doBurstAccess(burst,cmd_at,empty_queue);
 +            cmd_at=burst->readyTime;
 +            if(!write) {
-+                auto done=new EventFunctionWrapper([this,rank=burst->rank](){respondEvent(rank);},name()+".piec_capture_read",true);
++                ranks[burst->rank]->addInternalRead();
++                auto done=new EventFunctionWrapper([this,rank=burst->rank](){
++                    ranks[rank]->completeInternalRead();respondEvent(rank);
++                    if(!ranks[rank]->internalReadPending)checkRefreshState(rank);
++                },name()+".piec_capture_read",true);
 +                schedule(done,burst->readyTime);
 +            }
 +            delete burst;return cmd_at;
@@ -180,21 +415,21 @@ index 08acbbd0..75ca8a95 100755
 +        if(((payload->n>>52)&3)==1)++stats.piecLCCommands;else ++stats.piecGBCommands;
 +        const auto plan=piec_movement::transactions(range.start(),range.size(),
 +            payload->dest,payload->src1,payload->n,payload->size);
-+        if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
-+        Tick since_refresh=cmd_at;
++        suspendRefresh();
 +        std::vector<MemPacketQueue> empty_queue(ctrl->numPriorities());
 +        for(const auto&transaction:plan) {
 +            if(transaction.write)++stats.piecMoveWriteBursts;else ++stats.piecMoveReadBursts;
-+            if(cmd_at-since_refresh>=tREFI) {
-+                cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
-+                since_refresh=cmd_at;
-+            }
++            refreshIfDue();
 +            auto*burst=decodePacket(packet->pkt,transaction.address,transaction.bytes,!transaction.write);
 +            setupRank(burst->rank,!transaction.write);
 +            doBurstAccess(burst,cmd_at,empty_queue);
 +            cmd_at=burst->readyTime;
 +            if(!transaction.write) {
-+                auto done=new EventFunctionWrapper([this,rank=burst->rank](){respondEvent(rank);},
++                ranks[burst->rank]->addInternalRead();
++                auto done=new EventFunctionWrapper([this,rank=burst->rank](){
++                    ranks[rank]->completeInternalRead();respondEvent(rank);
++                    if(!ranks[rank]->internalReadPending)checkRefreshState(rank);
++                },
 +                    name()+".piec_move_read",true);
 +                schedule(done,burst->readyTime);
 +            }
@@ -219,17 +454,10 @@ index 08acbbd0..75ca8a95 100755
 +        if(row==piec_native::T2) return Bank::B_T2;
 +        return row;
 +    };
-+    Tick since_refresh = cmd_at;
-+    if(rank_ref.refreshEvent.scheduled())rank_ref.deschedule(rank_ref.refreshEvent);
-+    auto refresh = [&]() {
-+        if(cmd_at-since_refresh>=tREFI) {
-+            cmd_at=executeRefreshDuringMicroprogram(rank_ref,bank_ref,cmd_at);
-+            since_refresh=cmd_at;
-+        }
-+    };
++    suspendRefresh();
 +    auto copy = [&](uint32_t source,uint32_t destination) {
 +        aapBank(rank_ref,bank_ref,cmd_at,source,destination,true);
-+        cmd_at=bank_ref.actAllowedAt;refresh();
++        cmd_at=bank_ref.actAllowedAt;refreshIfDue();
 +    };
 +    for(unsigned i=0;i<spec.a;++i)copy(packet->src1_row+i,bound(program.a[i]));
 +    for(unsigned i=0;i<spec.b;++i)copy(packet->src2_row+i,bound(program.b[i]));
@@ -245,7 +473,7 @@ index 08acbbd0..75ca8a95 100755
 +            panic_if(bound(instruction.a)!=Bank::B_T0 || bound(instruction.b)!=Bank::B_T1 || bound(instruction.c)!=Bank::B_T2,
 +                     "PIEC lowerer emitted unsupported triple-row decoder combination");
 +            apBank(rank_ref,bank_ref,cmd_at,Bank::B_T0_T1_T2);
-+            cmd_at=bank_ref.actAllowedAt;refresh();break;
++            cmd_at=bank_ref.actAllowedAt;refreshIfDue();break;
 +        }
 +    }
 +    for(unsigned i=0;i<spec.out;++i)copy(bound(program.out[i]),packet->row+i);
@@ -258,10 +486,108 @@ index 08acbbd0..75ca8a95 100755
  void
  DRAMInterface::executeAmbitMicroprogram(
      Rank& rank_ref, Bank& bank_ref, Tick& cmd_at,
-@@ -2453,6 +2620,45 @@ DRAMInterface::DRAMStats::DRAMStats(DRAMInterface &_dram)
+@@ -1850,7 +2148,7 @@ DRAMInterface::Rank::processPrechargeEvent()
+     // for this precharge
+     assert(outstandingEvents > 0);
+     // precharge complete, decrement count
+-    --outstandingEvents;
++    completeOutstanding(piec_events::Kind::Precharge);
+ 
+     // if we reached zero, then special conditions apply as we track
+     // if all banks are precharged for the power models
+@@ -1882,7 +2180,7 @@ DRAMInterface::Rank::processWriteDoneEvent()
+     assert(outstandingEvents > 0);
+     // Write transfer on bus has completed
+     // decrement per rank counter
+-    --outstandingEvents;
++    completeOutstanding(piec_events::Kind::WriteDone);
+ }
+ 
+ void
+@@ -1898,7 +2196,7 @@ DRAMInterface::Rank::processRefreshEvent()
+ 
+         // make nonzero while refresh is pending to ensure
+         // power down and self-refresh are not entered
+-        ++outstandingEvents;
++        addOutstanding(piec_events::Kind::Refresh);
+ 
+         DPRINTF(DRAM, "Refresh due\n");
+     }
+@@ -2258,7 +2556,7 @@ DRAMInterface::Rank::processPowerEvent()
+         // counter should be one for refresh command only
+         assert(outstandingEvents == 1);
+         // REF complete, decrement count and go back to IDLE
+-        --outstandingEvents;
++        completeOutstanding(piec_events::Kind::Refresh);
+         refreshState = REF_IDLE;
+ 
+         DPRINTF(DRAMState, "Was refreshing for %llu ticks\n", duration);
+@@ -2341,7 +2639,7 @@ DRAMInterface::Rank::processPowerEvent()
+ 
+             // Since refresh was bypassed, remove event by decrementing count
+             assert(outstandingEvents == 1);
+-            --outstandingEvents;
++            completeOutstanding(piec_events::Kind::Refresh);
+ 
+             // reset state back to IDLE temporarily until SREF is entered
+             pwrState = PWR_IDLE;
+@@ -2426,6 +2724,7 @@ DRAMInterface::Rank::resetStats() {
+     // The only way to clear the counters in DRAMPower is to call
+     // calcWindowEnergy function as that then calls clearCounters. The
+     // clearCounters method itself is private.
++    flushCmdList();
+     power.powerlib.calcWindowEnergy(divCeil(curTick(), dram.tCK) -
+                                     dram.timeStampOffset);
+ 
+@@ -2453,6 +2752,90 @@ DRAMInterface::DRAMStats::DRAMStats(DRAMInterface &_dram)
      ADD_STAT(writeBursts, statistics::units::Count::get(),
               "Number of DRAM write bursts"),
  
++    ADD_STAT(piecEventCreated, statistics::units::Count::get(),
++             "piecEventCreated; event count since last gem5 stats reset"),
++    ADD_STAT(piecEventCompleted, statistics::units::Count::get(),
++             "piecEventCompleted; event count since last gem5 stats reset"),
++    ADD_STAT(piecEventPeak, statistics::units::Count::get(),
++             "piecEventPeak; exact event lifecycle accounting"),
++    ADD_STAT(piecReadEventsCreated, statistics::units::Count::get(),
++             "piecReadEventsCreated; event count since last gem5 stats reset"),
++    ADD_STAT(piecReadEventsCompleted, statistics::units::Count::get(),
++             "piecReadEventsCompleted; event count since last gem5 stats reset"),
++    ADD_STAT(piecWriteEventsCreated, statistics::units::Count::get(),
++             "piecWriteEventsCreated; event count since last gem5 stats reset"),
++    ADD_STAT(piecWriteEventsCompleted, statistics::units::Count::get(),
++             "piecWriteEventsCompleted; event count since last gem5 stats reset"),
++    ADD_STAT(piecPrechargeEventsCreated, statistics::units::Count::get(),
++             "piecPrechargeEventsCreated; event count since last gem5 stats reset"),
++    ADD_STAT(piecPrechargeEventsCompleted, statistics::units::Count::get(),
++             "piecPrechargeEventsCompleted; event count since last gem5 stats reset"),
++    ADD_STAT(piecRefreshEventsCreated, statistics::units::Count::get(),
++             "piecRefreshEventsCreated; event count since last gem5 stats reset"),
++    ADD_STAT(piecRefreshEventsCompleted, statistics::units::Count::get(),
++             "piecRefreshEventsCompleted; event count since last gem5 stats reset"),
++    ADD_STAT(piecManualRefreshCommands, statistics::units::Count::get(),
++             "piecManualRefreshCommands; exact event lifecycle accounting"),
++    ADD_STAT(piecDrainChecks, statistics::units::Count::get(),
++             "piecDrainChecks; exact event lifecycle accounting"),
++    ADD_STAT(piecDrainOutstandingDataEvents, statistics::units::Count::get(),
++             "piecDrainOutstandingDataEvents; state snapshot at most recent DRAIN ACK"),
++    ADD_STAT(piecDrainReadEntries, statistics::units::Count::get(),
++             "piecDrainReadEntries; state snapshot at most recent DRAIN ACK"),
++    ADD_STAT(piecDrainWriteEntries, statistics::units::Count::get(),
++             "piecDrainWriteEntries; state snapshot at most recent DRAIN ACK"),
++    ADD_STAT(piecDrainInternalReadPending, statistics::units::Count::get(),
++             "piecDrainInternalReadPending; state snapshot at most recent DRAIN ACK"),
++    ADD_STAT(piecDrainLedgerBalance, statistics::units::Count::get(),
++             "piecDrainLedgerBalance; state snapshot at most recent DRAIN ACK"),
++    ADD_STAT(piecEventOutstanding, statistics::units::Count::get(),
++             "piecEventOutstanding; current lifetime state gauge, not an ROI delta"),
++    ADD_STAT(piecInternalReadPending, statistics::units::Count::get(),
++             "piecInternalReadPending; current lifetime state gauge, not an ROI delta"),
++    ADD_STAT(piecReadEntriesOutstanding, statistics::units::Count::get(),
++             "piecReadEntriesOutstanding; current lifetime state gauge, not an ROI delta"),
++    ADD_STAT(piecWriteEntriesOutstanding, statistics::units::Count::get(),
++             "piecWriteEntriesOutstanding; current lifetime state gauge, not an ROI delta"),
++
 +    ADD_STAT(piecDrainCommands, statistics::units::Count::get(),
 +             "PIEC older-write completion barriers"),
 +    ADD_STAT(piecSignedMultiplies, statistics::units::Count::get(),
@@ -304,14 +630,93 @@ index 08acbbd0..75ca8a95 100755
      ADD_STAT(perBankRdBursts, statistics::units::Count::get(),
               "Per bank write bursts"),
      ADD_STAT(perBankWrBursts, statistics::units::Count::get(),
+@@ -2527,6 +2910,15 @@ DRAMInterface::DRAMStats::regStats()
+ {
+     using namespace statistics;
+ 
++    piecEventOutstanding.functor([this]() { uint64_t total=0; for(const auto*r:dram.ranks)
++        piec_events::checkedAdd(total,r->outstandingEvents,"rank gauge sum"); return total; });
++    piecInternalReadPending.functor([this]() { uint64_t total=0; for(const auto*r:dram.ranks)
++        piec_events::checkedAdd(total,r->internalReadPending,"rank gauge sum"); return total; });
++    piecReadEntriesOutstanding.functor([this]() { uint64_t total=0; for(const auto*r:dram.ranks)
++        piec_events::checkedAdd(total,r->readEntries,"rank gauge sum"); return total; });
++    piecWriteEntriesOutstanding.functor([this]() { uint64_t total=0; for(const auto*r:dram.ranks)
++        piec_events::checkedAdd(total,r->writeEntries,"rank gauge sum"); return total; });
++
+     avgQLat.precision(2);
+     avgBusLat.precision(2);
+     avgMemAccLat.precision(2);
 diff --git a/src/mem/dram_interface.hh b/src/mem/dram_interface.hh
-index f88ee470..4ee77c16 100755
+index f88ee470..d70b6c0a 100755
 --- a/src/mem/dram_interface.hh
 +++ b/src/mem/dram_interface.hh
-@@ -618,6 +618,26 @@ class DRAMInterface : public MemInterface
+@@ -48,6 +48,7 @@
+ 
+ #include "mem/drampower.hh"
+ #include "mem/mem_interface.hh"
++#include "mem/piec_event_counter.hh"
+ #include "mem/request.hh"
+ #include "params/DRAMInterface.hh"
+ 
+@@ -296,19 +297,29 @@ class DRAMInterface : public MemInterface
+        /**
+          * Track number of packets in read queue going to this rank
+          */
+-        uint32_t readEntries;
++        uint64_t readEntries;
+ 
+        /**
+          * Track number of packets in write queue going to this rank
+          */
+-        uint32_t writeEntries;
++        uint64_t writeEntries;
+ 
+         /**
+          * Number of ACT, RD, and WR events currently scheduled
+          * Incremented when a refresh event is started as well
+          * Used to determine when a low-power state can be entered
+          */
+-        uint8_t outstandingEvents;
++        uint64_t outstandingEvents;
++        piec_events::Ledger eventLedger;
++        uint64_t internalReadPending = 0;
++        Tick latestReadReady = 0;
++        void addOutstanding(piec_events::Kind kind);
++        void completeOutstanding(piec_events::Kind kind);
++        void addEntry(bool read);
++        void removeEntry(bool read);
++        void addInternalRead();
++        void completeInternalRead();
++        void verifyEvents() const;
+ 
+         /**
+          * delay low-power exit until this requirement is met
+@@ -618,6 +629,48 @@ class DRAMInterface : public MemInterface
          /** total number of DRAM bursts serviced */
          statistics::Scalar readBursts;
          statistics::Scalar writeBursts;
++        statistics::Scalar piecEventCreated;
++        statistics::Scalar piecEventCompleted;
++        statistics::Scalar piecEventPeak;
++        statistics::Scalar piecReadEventsCreated;
++        statistics::Scalar piecReadEventsCompleted;
++        statistics::Scalar piecWriteEventsCreated;
++        statistics::Scalar piecWriteEventsCompleted;
++        statistics::Scalar piecPrechargeEventsCreated;
++        statistics::Scalar piecPrechargeEventsCompleted;
++        statistics::Scalar piecRefreshEventsCreated;
++        statistics::Scalar piecRefreshEventsCompleted;
++        statistics::Scalar piecManualRefreshCommands;
++        statistics::Scalar piecDrainChecks;
++        statistics::Scalar piecDrainOutstandingDataEvents;
++        statistics::Scalar piecDrainReadEntries;
++        statistics::Scalar piecDrainWriteEntries;
++        statistics::Scalar piecDrainInternalReadPending;
++        statistics::Scalar piecDrainLedgerBalance;
++        statistics::Value piecEventOutstanding;
++        statistics::Value piecInternalReadPending;
++        statistics::Value piecReadEntriesOutstanding;
++        statistics::Value piecWriteEntriesOutstanding;
 +        statistics::Scalar piecDrainCommands;
 +        statistics::Scalar piecSignedMultiplies;
 +        statistics::Scalar piecSignedAdds;
@@ -335,7 +740,7 @@ index f88ee470..4ee77c16 100755
  
          /** DRAM per bank stats */
          statistics::Vector perBankRdBursts;
-@@ -724,6 +744,8 @@ class DRAMInterface : public MemInterface
+@@ -724,6 +777,8 @@ class DRAMInterface : public MemInterface
       * @param op        The RowOp type determining which microprogram file
       * @param n         Element bitwidth (e.g. 4, 8, 16, 32, 64)
       */
@@ -344,11 +749,30 @@ index f88ee470..4ee77c16 100755
      void executeAmbitMicroprogram(
          Rank& rank_ref, Bank& bank_ref, Tick& cmd_at,
          Request::RowOp op, size_t n);
+@@ -750,6 +805,10 @@ class DRAMInterface : public MemInterface
+     }
+ 
+   public:
++    // Validate at the actual deferred ACK, after queued callbacks execute.
++    Tick piecDataReady() const;
++    void completePiecDrain();
++
+     /**
+      * Initialize the DRAM interface and verify parameters
+      */
 diff --git a/src/mem/mem_ctrl.cc b/src/mem/mem_ctrl.cc
-index 6684dcca..9a88cc22 100755
+index 6684dcca..b9016a7d 100755
 --- a/src/mem/mem_ctrl.cc
 +++ b/src/mem/mem_ctrl.cc
-@@ -53,6 +53,7 @@
+@@ -39,6 +39,7 @@
+  */
+ 
+ #include "mem/mem_ctrl.hh"
++#include <limits>
+ 
+ #include "base/logging.hh"
+ #include "base/trace.hh"
+@@ -53,6 +54,7 @@
  #include "mem/mimdram_control_unit.hh"
  #include "mem/nvm_interface.hh"
  #include "mem/request.hh"
@@ -356,7 +780,7 @@ index 6684dcca..9a88cc22 100755
  #include "sim/system.hh"
  
  namespace gem5
-@@ -324,7 +325,8 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
+@@ -324,7 +326,8 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
                  false);
          MemPacket* mem_pkt2 = mem_intr->decodePacket(pkt, addrs->src2, 0,
                  false);
@@ -366,7 +790,15 @@ index 6684dcca..9a88cc22 100755
                  false);
          mem_pkt->is_row_op = true;
          mem_pkt->row_op = addrs->op;
-@@ -460,7 +462,14 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
+@@ -385,6 +388,7 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
+         // Update stats
+         stats.avgWrQLen = totalWriteQueueSize;
+ 
++        panic_if(pendingRowOps==std::numeric_limits<int>::max(),"pending RowOp counter overflow");
+         pendingRowOps++;
+         DPRINTF(RowOp, "pendingRowOps: %d\n", pendingRowOps);
+     } else {
+@@ -460,7 +464,15 @@ MemCtrl::addToWriteQueue(PacketPtr pkt, unsigned int pkt_count,
      // snoop the write queue for any upcoming reads
      // @todo, if a pkt size is larger than burst size, we might need a
      // different front end latency
@@ -375,6 +807,7 @@ index 6684dcca..9a88cc22 100755
 +        (pkt->getConstPtr<Request::RowOpPayload>()->n & piec_native::Flag)) {
 +        // Unlike ordinary early-ack writes, a PIEC command publishes state and
 +        // acknowledges its parent only after the full AP/AAP program completes.
++        panic_if(pendingPiecResponses==std::numeric_limits<unsigned>::max(),"PIEC response counter overflow");
 +        ++pendingPiecResponses;
 +    } else {
 +        accessAndRespond(pkt, frontendLatency, mem_intr);
@@ -382,7 +815,7 @@ index 6684dcca..9a88cc22 100755
  }
  
  void
-@@ -649,6 +658,28 @@ MemPacketQueue::iterator
+@@ -649,6 +661,28 @@ MemPacketQueue::iterator
  MemCtrl::chooseNext(MemPacketQueue& queue, Tick extra_col_delay,
                                                  MemInterface* mem_intr)
  {
@@ -411,7 +844,7 @@ index 6684dcca..9a88cc22 100755
      // This method does the arbitration between requests.
  
      MemPacketQueue::iterator ret = queue.end();
-@@ -897,8 +928,11 @@ MemCtrl::doBurstAccess(MemPacket* mem_pkt, MemInterface* mem_intr)
+@@ -897,8 +931,11 @@ MemCtrl::doBurstAccess(MemPacket* mem_pkt, MemInterface* mem_intr)
      // Issue the next burst and update bus state to reflect
      // when previous command was issued
      std::vector<MemPacketQueue>& queue = selQueue(mem_pkt->isRead());
@@ -423,26 +856,50 @@ index 6684dcca..9a88cc22 100755
  
      DPRINTF(MemCtrl, "Access to %#x, ready at %lld next burst at %lld.\n",
              mem_pkt->addr, mem_pkt->readyTime, mem_intr->nextBurstAt);
-@@ -1234,6 +1268,18 @@ MemCtrl::processNextReqEvent(MemInterface* mem_intr,
+@@ -924,6 +961,7 @@ MemCtrl::doBurstAccess(MemPacket* mem_pkt, MemInterface* mem_intr)
+ 
+         // TODO: put this into separate branch
+         if (mem_pkt->isRowOp()) {
++            panic_if(pendingRowOps<=0,"pending RowOp counter underflow");
+             pendingRowOps--;
+         }
+     }
+@@ -1234,6 +1272,34 @@ MemCtrl::processNextReqEvent(MemInterface* mem_intr,
          // remove the request from the queue - the iterator is no longer valid
          writeQueue[mem_pkt->qosValue()].erase(to_write);
  
 +        if (mem_pkt->isRowOp() && (mem_pkt->elem_bitwidth & piec_native::Flag)) {
 +            PacketPtr packet = mem_pkt->pkt;
-+            auto complete = [this, packet, mem_intr]() {
++            auto complete = [this, packet, mem_intr](auto retry) -> void {
++                const auto*payload=packet->getConstPtr<Request::RowOpPayload>();
++                const bool drain=(payload->n==((uint64_t(1)<<63)|(uint64_t(3)<<52)) && payload->size==1);
++                if(drain) {
++                    auto*piec_dram=dynamic_cast<DRAMInterface*>(mem_intr);
++                    panic_if(!piec_dram,"PIEC drain requires a DRAM backend");
++                    Tick ready=piec_dram->piecDataReady();
++                    if(ready>curTick()) {
++                        // A legitimate periodic refresh may have scheduled a
++                        // new PRE after the analytical barrier was planned.
++                        auto event=new EventFunctionWrapper([retry](){retry(retry);},name()+".piec_drain_wait",true);
++                        schedule(event,ready);return;
++                    }
++                    piec_dram->completePiecDrain();
++                }
 +                accessAndRespond(packet, frontendLatency + backendLatency, mem_intr);
-+                assert(pendingPiecResponses > 0); --pendingPiecResponses;
++                assert(pendingPiecResponses > 0);
++                panic_if(!pendingPiecResponses,"PIEC response counter underflow");
++                --pendingPiecResponses;
 +                if (drainState() == DrainState::Draining && !totalWriteQueueSize &&
 +                    !totalReadQueueSize && respQEmpty() && allIntfDrained())
 +                    signalDrainDone();
 +            };
-+            auto event = new EventFunctionWrapper(complete,name()+".piec_complete",true);
++            auto event = new EventFunctionWrapper([complete](){complete(complete);},name()+".piec_complete",true);
 +            schedule(event,mem_pkt->readyTime);
 +        }
          delete mem_pkt;
  
          // If we emptied the write queue, or got sufficiently below the
-@@ -1547,7 +1593,7 @@ MemCtrl::allIntfDrained() const
+@@ -1547,7 +1613,7 @@ MemCtrl::allIntfDrained() const
     // DRAM: ensure dram is in power down and refresh IDLE states
     // NVM: No outstanding NVM writes
     // NVM: All other queues verified as needed with calling logic
@@ -772,6 +1229,64 @@ index 00000000..1aa5b78e
 +    explicit PiecCheckpointState(piec_checkpoint::BatchResult value):result(std::move(value)){}
 +};
 +}}
+diff --git a/src/mem/piec_event_counter.hh b/src/mem/piec_event_counter.hh
+new file mode 100644
+index 00000000..76494de1
+--- /dev/null
++++ b/src/mem/piec_event_counter.hh
+@@ -0,0 +1,52 @@
++#pragma once
++// Exact accounting for asynchronously queued rank events. Analytical PIEC
++// expansion may create thousands of future read completions in one call.
++#include <array>
++#include <cstdint>
++#include <limits>
++#include <stdexcept>
++#include <string>
++namespace piec_events {
++enum class Kind:unsigned {Read=0,WriteDone=1,Precharge=2,Refresh=3};
++inline void checkedAdd(uint64_t&value,uint64_t amount,const char*name){
++    if(amount>std::numeric_limits<uint64_t>::max()-value)
++        throw std::overflow_error(std::string(name)+" overflow");
++    value+=amount;
++}
++inline void checkedSub(uint64_t&value,uint64_t amount,const char*name){
++    if(amount>value)throw std::underflow_error(std::string(name)+" underflow");
++    value-=amount;
++}
++class Ledger {
++    std::array<uint64_t,4>pending_{};
++    uint64_t created_=0,completed_=0;
++public:
++    uint64_t pending(Kind kind)const{return pending_.at(unsigned(kind));}
++    uint64_t created()const{return created_;}
++    uint64_t completed()const{return completed_;}
++    uint64_t dataPending()const{
++        uint64_t result=pending_[0];checkedAdd(result,pending_[1],"data events");
++        checkedAdd(result,pending_[2],"data events");return result;
++    }
++    void verify(uint64_t outstanding)const{
++        uint64_t total=0;for(auto count:pending_)checkedAdd(total,count,"event category sum");
++        if(completed_>created_||created_-completed_!=outstanding||total!=outstanding)
++            throw std::logic_error("rank event conservation mismatch");
++    }
++    void create(Kind kind,uint64_t&outstanding){
++        verify(outstanding);auto index=unsigned(kind);
++        if(index>=pending_.size())throw std::logic_error("rank event kind");
++        // Check every operand before the first write: rejection is atomic.
++        if(outstanding==UINT64_MAX||pending_[index]==UINT64_MAX||created_==UINT64_MAX)
++            throw std::overflow_error("rank event create overflow");
++        ++outstanding;++pending_[index];++created_;verify(outstanding);
++    }
++    void complete(Kind kind,uint64_t&outstanding){
++        verify(outstanding);auto index=unsigned(kind);
++        if(index>=pending_.size())throw std::logic_error("rank event kind");
++        if(!outstanding||!pending_[index])throw std::underflow_error("rank event completion underflow/wrong kind");
++        if(completed_==UINT64_MAX)throw std::overflow_error("rank event completion overflow");
++        --outstanding;--pending_[index];++completed_;verify(outstanding);
++    }
++};
++} // namespace piec_events
 diff --git a/src/mem/piec_movement.hh b/src/mem/piec_movement.hh
 new file mode 100644
 index 00000000..d5f69f4a

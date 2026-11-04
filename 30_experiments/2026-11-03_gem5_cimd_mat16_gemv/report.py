@@ -17,7 +17,7 @@ def generate(output):
             cases.append(dict(stage=stage,**case))
     keys=sorted(set().union(*(c.keys() for c in cases))) if cases else ['stage','status']
     with (output/'native_cases.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=keys);writer.writeheader()
+        writer=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');writer.writeheader()
         for row in cases:
             writer.writerow({k:json.dumps(v,sort_keys=True) if isinstance(v,(dict,list)) else v for k,v in row.items()})
     result=dict(status=manifest['status'],actual_native_GEMV_completed=manifest.get('actual_native_GEMV_completed',False),

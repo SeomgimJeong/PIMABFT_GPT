@@ -11,7 +11,7 @@ def main():
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=sim,text=True).strip()
     if head!=PIN:raise SystemExit('source pin mismatch')
     # Intent-to-add affects the external cache index only; no commit is made.
-    new=['src/mem/'+name for name in ['piec_primitive.hh','piec_rowop.hh','piec_movement.hh','piec_checkpoint.hh','piec_checkpoint_state.hh']]
+    new=['src/mem/'+name for name in ['piec_primitive.hh','piec_rowop.hh','piec_movement.hh','piec_checkpoint.hh','piec_checkpoint_state.hh','piec_event_counter.hh']]
     subprocess.run(['git','add','-N',*new],cwd=sim,check=True)
     patch=subprocess.check_output(['git','diff','--binary','--no-ext-diff','HEAD'],cwd=sim)
     files=subprocess.check_output(['git','diff','--name-only','HEAD'],cwd=sim,text=True).splitlines()

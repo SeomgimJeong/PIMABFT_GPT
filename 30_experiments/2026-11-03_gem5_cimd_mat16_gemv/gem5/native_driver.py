@@ -28,6 +28,23 @@ def save(path,obj):
     temporary.write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n');temporary.replace(path)
 
 
+def stats_sections(path):
+    """Preserve exact integer counters, including values beyond float53bits."""
+    sections=[];current=None
+    for line in Path(path).read_text().splitlines():
+        if 'Begin Simulation Statistics' in line:current={}
+        elif 'End Simulation Statistics' in line:
+            if current is not None:sections.append(current);current=None
+        elif current is not None:
+            parts=line.split('#',1)[0].split()
+            if len(parts)==2:
+                try:current[parts[0]]=int(parts[1])
+                except ValueError:
+                    try:current[parts[0]]=float(parts[1])
+                    except ValueError:pass
+    return sections
+
+
 class UnsupportedNative(RuntimeError):
     """Required research feature has not been implemented or qualified."""
     pass
@@ -49,6 +66,7 @@ class Driver:
             'selected_chip_MAT_column_functional_masks':'IMPLEMENTED_NOT_NATIVE_QUALIFIED',
             'AP_AAP_physical_scratch_and_special_row_binding':'IMPLEMENTED_NOT_NATIVE_QUALIFIED',
             'ROWOP_response_after_microprogram_completion':'IMPLEMENTED_NOT_NATIVE_QUALIFIED',
+            'checked_event_lifecycle_over255_and_full256_offer_wave':'IMPLEMENTED_NOT_NATIVE_QUALIFIED',
             'LC_GB_functional_bitplanes':'IMPLEMENTED_NOT_NATIVE_QUALIFIED',
             'LC_GB_timing':'MODEL_SERIAL_DDR_TRANSACTIONS_NOT_CALIBRATED_LC_CIRCUIT',
             'ideal_chip_MAT_column_mask_timing':'MODEL_IDEAL_SELECTION_NO_EXTRA_CONTROL_LATENCY',
@@ -58,8 +76,38 @@ class Driver:
         validated=self.metadata/'native_validation.json'
         if validated.exists():
             prior=json.loads(validated.read_text())
-            if PATCH.exists() and prior.get('patch_sha256')==digest(PATCH):
+            if PATCH.exists() and prior.get('patch_sha256')==digest(PATCH) and prior.get('qualification_inputs')==self.qualification_inputs():
                 self.features.update(prior.get('features',{}))
+
+    def qualification_inputs(self):
+        """A patch alone cannot qualify changed guest controls or their driver."""
+        files=[HERE/'native_driver.py',HERE/'configs/piec_gemv.py',HERE/'geometry_validation.py',
+            HERE/'piec_movement.hh',HERE/'piec_checkpoint.hh',
+            HERE/'native/piec_rowop.hh',HERE/'native/piec_primitive.hh',HERE/'native/piec_event_counter.hh',
+            CAMPAIGN/'validation/native_extension_test.cpp',CAMPAIGN/'validation/piec_event_regression.cpp']
+        files += [CAMPAIGN/'workloads'/name for name in ('upstream_control.cpp','piec_allocator_validation.cpp',
+            'piec_arithmetic.cpp','piec_movement.cpp','piec_checkpoint.cpp','piec_op.hh')]
+        return {str(path.relative_to(CAMPAIGN)):digest(path) for path in files}
+
+    def gemv_inputs(self):
+        return {str(path.relative_to(CAMPAIGN)):digest(path) for path in
+            [CAMPAIGN/'workloads/piec_gemv.cpp',CAMPAIGN/'workloads/piec_op.hh',
+             HERE/'piec_movement.hh',HERE/'piec_checkpoint.hh',HERE/'configs/piec_gemv.py']}
+
+    def archive_binary(self,binary,label):
+        if not binary.is_file():return None
+        sha=digest(binary);directory=self.metadata/'binaries'/sha;directory.mkdir(parents=True,exist_ok=True)
+        destination=directory/'gem5.opt'
+        if destination.exists():
+            if digest(destination)!=sha:raise RuntimeError('content-addressed preserved binary hash mismatch')
+        else:
+            temporary=directory/('gem5.opt.tmp.'+str(os.getpid()))
+            shutil.copy2(binary,temporary)
+            if digest(temporary)!=sha:temporary.unlink();raise RuntimeError('preserved binary copy hash mismatch')
+            temporary.replace(destination)
+        result=dict(label=label,source=str(binary),preserved=str(destination),sha256=sha,bytes=destination.stat().st_size)
+        save(self.out/('preserved_'+label+'.json'),result)
+        return result
 
     def command(self,name,cmd,cwd=None,marker=None):
         folder=self.out/name;folder.mkdir(parents=True,exist_ok=True)
@@ -165,11 +213,13 @@ class Driver:
                 self.command('apply_build_extension',['git','apply',PATCH],self.sim)
                 shutil.copy2(PATCH,applied)
             self.verify_sources(self.sim)
+            previous=self.archive_binary(built,'previous_research_binary')
             self.command('build_research',[sys.executable,'-m','SCons','build/X86/gem5.opt','-j'+str(self.a.build_jobs),'--ignore-style'],self.sim)
             state=dict(pin=PIN,baseline_binary=str(baseline),baseline_sha256=digest(baseline),
                 research_binary=str(built),research_binary_sha256=digest(built),
                 research_patch_sha256=digest(PATCH),fidelity='EXTENDED_NATIVE_BINARY_NOT_YET_QUALIFIED',
-                built_epoch=time.time(),build_jobs=self.a.build_jobs,wall_cap_seconds=None)
+                built_epoch=time.time(),build_jobs=self.a.build_jobs,wall_cap_seconds=None,
+                previous_binary_preserved=previous)
             save(self.metadata/'native_build.json',state);save(self.out/'native_build.json',state)
         return state
 
@@ -192,12 +242,19 @@ class Driver:
         folder=self.out/name;folder.mkdir(parents=True,exist_ok=True)
         simbin=self.sim/('.piec/upstream-gem5.opt' if upstream else 'build/X86/gem5.opt')
         config=self.sim/'configs/cim/cim.py' if upstream else HERE/'configs/piec_gemv.py'
-        command=[simbin,'-d',folder,'--debug-flags='+('HugePage,RowOp' if 'control' in name else 'HugePage'),'--debug-file=native_debug.log',
+        # HugePage is required allocator evidence. RowOp traces can exceed1GB
+        # in controls; enable them only for a requested diagnostic run.
+        debug='HugePage,RowOp' if getattr(self.a,'debug_rowop',False) else 'HugePage'
+        command=[simbin,'-d',folder,'--debug-flags='+debug,'--debug-file=native_debug.log',
             config,'--cmd',shlex.join([str(binary),*map(str,args)])]
         return self.command(name,command,self.sim,marker)
 
     def validate(self):
         self.doctor()
+        ledger_binary=self.out/'piec_event_ledger_host_control'
+        self.command('compile_event_ledger_host_control',['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror',
+            '-I'+str(HERE/'native'),CAMPAIGN/'validation/piec_event_regression.cpp','-o',ledger_binary])
+        self.command('event_ledger_host_control',[ledger_binary],marker='PIEC_EVENT_LEDGER_HOST_CONTROL_PASS')
         header_binary=self.out/'native_extension_test'
         self.command('compile_native_header_host_control',['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror',
             '-I'+str(HERE/'native'),'-I'+str(HERE),CAMPAIGN/'validation/native_extension_test.cpp','-o',header_binary])
@@ -224,10 +281,12 @@ class Driver:
         movement_source=CAMPAIGN/'workloads/piec_movement.cpp'
         if movement_source.exists():
             movement=self.compile_guest('piec_movement',movement_source)
-            self.native('movement_control',movement,'PIEC_MOVEMENT_PASS')
+            movement_out=self.native('movement_control',movement,'PIEC_MOVEMENT_PASS')
+            self.validate_movement_control(movement_out)
             self.features['LC_GB_functional_bitplanes']='EXTENDED_VERIFIED'
         checkpoint=self.compile_guest('piec_checkpoint',CAMPAIGN/'workloads/piec_checkpoint.cpp')
-        self.native('checkpoint_control',checkpoint,'PIEC_CHECKPOINT_PASS')
+        checkpoint_out=self.native('checkpoint_control',checkpoint,'PIEC_CHECKPOINT_PASS')
+        self.validate_checkpoint_control(checkpoint_out)
         self.features['controller_correction_capture_feedback_ring16']='EXTENDED_VERIFIED_CONTROLLER_MODEL_SERIAL_DDR_BATCH_BARRIER'
         self.features['fully_native_capture_and_corrector_queue']=False
         self.features['physical_DDR_capture_and_feedback_bursts']=True
@@ -235,6 +294,7 @@ class Driver:
             if self.features[key]=='IMPLEMENTED_NOT_NATIVE_QUALIFIED' and key!='LC_GB_functional_bitplanes':
                 self.features[key]='EXTENDED_VERIFIED'
         save(self.metadata/'native_validation.json',dict(status='PASS',patch_sha256=digest(PATCH),
+            qualification_inputs=self.qualification_inputs(),
             artifact_dir=str(self.out),features=self.features,epoch=time.time()))
         save(self.out/'feature_matrix.json',self.features)
 
@@ -242,6 +302,8 @@ class Driver:
         validated=self.metadata/'native_validation.json'
         if not validated.exists() or json.loads(validated.read_text())['patch_sha256']!=digest(PATCH):
             raise UnsupportedNative('native controls must pass before GEMV')
+        if json.loads(validated.read_text()).get('qualification_inputs')!=self.qualification_inputs():
+            raise UnsupportedNative('native control source/config/driver changed; actual controls must pass again')
         receipt=json.loads((self.metadata/'native_build.json').read_text())
         self.verify_sources(self.sim)
         if digest(self.sim/'build/X86/gem5.opt')!=receipt['research_binary_sha256']:
@@ -260,16 +322,7 @@ class Driver:
         return directory,manifest,digest(path)
 
     def roi_stats(self,folder):
-        sections=[];current=None
-        for line in (folder/'stats.txt').read_text().splitlines():
-            if 'Begin Simulation Statistics' in line:current={}
-            elif 'End Simulation Statistics' in line:
-                if current is not None:sections.append(current);current=None
-            elif current is not None:
-                parts=line.split('#',1)[0].split()
-                if len(parts)==2:
-                    try:current[parts[0]]=float(parts[1])
-                    except ValueError:pass
+        sections=stats_sections(folder/'stats.txt')
         # The compiled guest resets statistics immediately before ROI, emits
         # exactly one explicit dump, then scores offline. Exit emits another.
         if len(sections)<2:raise RuntimeError('explicit ROI and exit stats sections are required')
@@ -278,6 +331,64 @@ class Driver:
         save(folder/'roi_stats.json',dict(selection='first explicit post-reset guest ROI dump',
             selected_section=0,sections=len(sections),stats=selected))
         return selected
+
+    def lifecycle_snapshot(self,folder,stats,minimum_peak=0):
+        """Require the final DRAIN ACK snapshot, not later background events."""
+        prefix='system.mem_ctrl.dram.'
+        required_zero=('piecDrainOutstandingDataEvents','piecDrainReadEntries','piecDrainWriteEntries',
+            'piecDrainInternalReadPending','piecDrainLedgerBalance')
+        values={}
+        for name in required_zero:
+            value=stats.get(prefix+name)
+            if value!=0:raise RuntimeError('final DRAIN lifecycle imbalance/missing snapshot: '+name+'='+str(value))
+            values[name]=value
+        for name in ('piecDrainCommands','piecDrainChecks'):
+            if stats.get(prefix+name)!=1:raise RuntimeError('final DRAIN must execute and validate exactly once inROI: '+name)
+            values[name]=stats[prefix+name]
+        peak=stats.get(prefix+'piecEventPeak')
+        if peak is None or peak<=minimum_peak:raise RuntimeError('lifecycle event peak did not exercise required bound')
+        for name in ('piecEventCreated','piecEventCompleted'):
+            if not stats.get(prefix+name,0)>0:raise RuntimeError('lifecycle conservation instrumentation absent: '+name)
+            values[name]=stats[prefix+name]
+        values['piecEventPeak']=peak
+        values['snapshot']='final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions'
+        save(folder/'lifecycle_validation.json',values)
+        return values
+
+    def control_result(self,folder,prefix):
+        lines=[line[len(prefix):] for line in (folder/'stdout.log').read_text(errors='replace').splitlines() if line.startswith(prefix)]
+        if len(lines)!=1:raise RuntimeError('expected exactly one structured native control result: '+prefix)
+        result=json.loads(lines[0])
+        if result.get('native_gem5') is not True:raise RuntimeError('native control backend label absent')
+        return result
+
+    def validate_movement_control(self,folder):
+        result=self.control_result(folder,'PIEC_MOVEMENT_RESULT ');stats=self.roi_stats(folder)
+        if (result.get('cases'),result.get('LC'),result.get('GB'))!=(8,4,4):raise RuntimeError('movement stress matrix incomplete')
+        if (result.get('largest_command_read_bursts'),result.get('expected_read_bursts'),result.get('expected_write_bursts'))!=(1984,3408,1704):
+            raise RuntimeError('movement stress matrix burst coverage differs from declared cases')
+        expected={'piecLCCommands':4,'piecGBCommands':4,'piecMoveReadBursts':result['expected_read_bursts'],
+            'piecMoveWriteBursts':result['expected_write_bursts']}
+        for name,value in expected.items():
+            if stats.get('system.mem_ctrl.dram.'+name)!=value:raise RuntimeError('native movement burst/command count mismatch: '+name)
+        self.lifecycle_snapshot(folder,stats,1983)
+        save(folder/'validated_control.json',dict(status='PASS_ACTUAL_NATIVE_LC_GB_OVER255_EVENT_CONTROL',result=result,expected=expected))
+
+    def validate_checkpoint_control(self,folder):
+        result=self.control_result(folder,'PIEC_CHECKPOINT_RESULT ');stats=self.roi_stats(folder)
+        if (result.get('rounds'),result.get('offers'))!=(2,512):raise RuntimeError('full256-offer repeated-epoch control incomplete')
+        if any(result.get(k)!=128 for k in ('pass','corrected','due','unmaterializable')):raise RuntimeError('checkpoint mixed outcome coverage incomplete')
+        if result.get('expected_capture_bursts',0)//2<=65535:raise RuntimeError('checkpoint batch fails to exceed16-bit capture event limit')
+        expected={'piecCheckpointBatches':2,'piecCheckpointOffers':512,'piecCheckpointCorrected':128,
+            'piecCheckpointDue':128,'piecCheckpointUnmaterializable':128,
+            'piecCheckpointCaptureBursts':result['expected_capture_bursts'],
+            'piecCheckpointFeedbackBursts':result['expected_feedback_bursts']}
+        for name,value in expected.items():
+            if stats.get('system.mem_ctrl.dram.'+name)!=value:raise RuntimeError('native checkpoint event/outcome count mismatch: '+name)
+        ring=stats.get('system.mem_ctrl.dram.piecCheckpointMaxRing')
+        if ring is None or not 1<=ring<=16:raise RuntimeError('native checkpoint ring exceeds finiteQ16 or is absent')
+        self.lifecycle_snapshot(folder,stats,65535)
+        save(folder/'validated_control.json',dict(status='PASS_ACTUAL_NATIVE_FULL256_CAPTURE_FEEDBACK_EVENT_CONTROL',result=result,expected=expected))
 
     def gemv(self,binary,family,L,mode,inject=False):
         fixture,manifest,fixture_sha=self.fixture(family)
@@ -310,6 +421,7 @@ class Driver:
         for field,guest in [('piecSignedMultiplies','multiply_commands'),('piecSignedAdds','add_commands'),('piecLCCommands','LC_MOV'),('piecGBCommands','GB_MOV')]:
             if counter(field)!=result[guest]:raise RuntimeError('native DDR command counter mismatch '+field)
         if counter('piecDrainCommands')!=1:raise RuntimeError('native backend final drain was not executed')
+        self.lifecycle_snapshot(folder,stats)
         checked=mode in ('CHECK_ONLY_HEALTHY','P0_FULL')
         if counter('piecCheckpointOffers')!=(expected_checks if checked else 0):raise RuntimeError('native actual captured checkpoint coverage mismatch')
         if stats.get('system.mem_ctrl.dram.nrMaj3',0)<=0 or stats.get('system.mem_ctrl.dram.nrRowClones',0)<=0:
@@ -339,7 +451,8 @@ class Driver:
             self.gemv(binary,'smoke',L,'P0_FULL',True)
         self.features['row_lifetime_full_GEMV']='EXTENDED_VERIFIED_SMALL_GEMV_ONLY'
         save(self.metadata/'native_smoke.json',dict(status='PASS',patch_sha256=digest(PATCH),
-            guest_source_sha256=digest(CAMPAIGN/'workloads/piec_gemv.cpp'),artifact_dir=str(self.out),cases=len(self.gemv_cases)))
+            guest_source_sha256=digest(CAMPAIGN/'workloads/piec_gemv.cpp'),gemv_inputs=self.gemv_inputs(),
+            qualification_inputs=self.qualification_inputs(),artifact_dir=str(self.out),cases=len(self.gemv_cases)))
 
     def full(self):
         self.require_native_controls()
@@ -348,6 +461,8 @@ class Driver:
             raise UnsupportedNative('all declared small native modes and synthetic feedback controls must pass first')
         if json.loads(smoke.read_text())['guest_source_sha256']!=digest(CAMPAIGN/'workloads/piec_gemv.cpp'):
             raise RuntimeError('GEMV source changed after native smoke')
+        if json.loads(smoke.read_text()).get('gemv_inputs')!=self.gemv_inputs() or json.loads(smoke.read_text()).get('qualification_inputs')!=self.qualification_inputs():
+            raise RuntimeError('GEMV headers/config/native control inputs changed after native smoke')
         _,manifest,_=self.fixture('fullrange')
         if (manifest['M'],manifest['N'])!=(4096,4096):raise RuntimeError('primary fullrange fixture must be actual4096x4096')
         binary=self.compile_guest('piec_gemv',CAMPAIGN/'workloads/piec_gemv.cpp')
@@ -377,6 +492,7 @@ def main():
     p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--build-jobs',type=int,default=2)
     p.add_argument('--fixtures',type=Path,default=Path(os.environ.get('PIEC_FIXTURE_ROOT',CAMPAIGN/'fixtures')))
+    p.add_argument('--debug-rowop',action='store_true',help='opt-in verbose diagnostic trace; default retains HugePage mapping evidence only')
     a=p.parse_args()
     if not 1<=a.build_jobs<=63:p.error('build-jobs must be1..63')
     d=Driver(a);start=time.time();rc=0;error=None
