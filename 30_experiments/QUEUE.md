@@ -2802,3 +2802,98 @@ Required future directory:
 `30_experiments/runs/EXP-20261104-01_l12_arithmetic_contract_audit/<unique-audit-id>/`
 
 Include config/approval slice,source_graph_layout_manifest.json,edge_width_contract.csv,contract_classification.json,typed_controls.json,root_quality_witness.json,counterlayout_96_192.json,return_fit_and_fault_compatibility.json,resource_and_missing_evidence.json,RESULT_ANALYSIS.md,reproduction command and compact exact audit scripts. Reference immutable originals by hash; no build/cache/raw trace duplication. All these are future artifacts. No99% quality, native speedup, hardware area or physical reachability claim is granted by the proposal.
+
+
+---
+
+### EXP-20261105-01 — Saved decode capture-to-endpoint metric contract audit
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — one offline audit shared by all 2026-11-05 passes; no new fault campaign.
+- **Decision question:** Which raw-accumulator and actual projection-output metrics can be attached reproducibly to the saved OPT decode bank and the g4/L4,L8,L12 comparison? Do saved scale/bias, conversion order and clean output evidence support an actual endpoint reference, or must endpoint agreement remain OPEN? What would justify a later matched-resource r4/r5/radius1 comparison?
+- **Related:** [synthesis](../10_workspace/nightly/2026-11-05_04_summary_decode_endpoint_contract_gate.md), CURRENT-linked [capture contract](real_int8_wx_capture/DECODE_README.md), [results](real_int8_wx_capture/RESULTS_DECODE_20261104.md), [evidence access/restore guide](real_int8_wx_capture/evidence/README.md), [D31 baseline](../10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md).
+- **Executor / approval:** user's VS Code Codex on Linux after daytime approval; model-free CPU/read-only analysis of already saved evidence. No new capture, GPU inference, CUDA endpoint execution, MC, producer/native replay, gem5/build/RTL/synthesis, live-run polling or scheduler. Do not touch the active event-repaired gem5 run, old DEC/SEC sources/samples/locks, EXP-20261104-01 PROPOSED L12 audit or historical results. The endpoint audit does not block valid scoped raw-INT reporting and does not approve any code change.
+
+#### Immutable inputs and exact scope
+
+Target capture: capture_decode_full_20261104T105323_489142Z.
+Producer manifest SHA256: 6aa9763807d5be22c04bd1aebf2f8f787d950253cb6a2b741d1be0b5095718ae.
+Modules, in fixed reporting order:
+layer0_q_proj,layer0_out_proj,layer15_q_proj,layer15_out_proj,layer31_q_proj,layer31_out_proj.
+Each has W[4096,4096] INT8,X[1000,4096] INT8,Y_ref[1000,4096] little-endian INT64,C-contiguous,W[out,in]. All18 external NPY files total321849600bytes including headers. Bind each original file hash, module key and common sample ID to the immutable manifest and saved quant metadata/buffers. The six modules share1000 decode IDs from32 prompts (31×32+8), not6000 independent prompts or fault trials.
+
+Use the metadata archive and available verified arrays via the documented existing authorized data access; do not overwrite originals or clone a model/cache. Metadata-only access is a valid PARTIAL outcome with exact missing files. Confirm manifest-to-completion/validation links: the immutable producer's CAPTURED_PENDING_VALIDATION is historical; COMPLETE_REAL_W8A8_DECODE and its matching validator are the published completed evidence.
+
+Source/model anchors from the capture records: SmoothQuant c61476d728e42ae0d8a35e7e78494edcac3237b5; torch-int 65266db1eadba5ca78941b789803929e6e6c6856; model revision21daf5a055136f5a86c8a8e03bb28ba9ecb3a953. Recover actual binary/container/GPU-arch/compiled dispatch/CUTLASS association from saved provenance; a source pin or synthetic native control alone does not prove every loaded module's actual epilogue. Read saved source snapshots only as needed for that targeted binding. Do not build, import/execute a CUDA extension, mount a new capture pipeline or rerun inference to fill missing evidence.
+
+#### Baseline, fault model, injection location and persistence
+
+Keep D31: M=N4096,signed INT8,DEC g4,t2/r4,L4/8/12,complete products and every reduction in PuD; DATA/CHECK MAT partition and sequential output bundles; healthy exact host R=KW; first-L plus all upper/root checks; T0,no retry,whole original raw DATA+CHECK on DUE/unmaterializable candidate; atomic full feedback before parent use.
+
+K4=[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]],H4=[K4|-I4].
+DATA source8/CHECK10,11,11,11; full products DATA16/CHECK18,19. Preserve actual growing intermediate/capture/committed formats; nominal root DATA28/CHECK30,31,31,31 is a clean-width reference, not a proof for all faulted L12 states. Freeze each L's actual graph/width/decoder/fit/feedback IDs for future use; EXP-20261104-01 and old-to-native fault compatibility remain separate OPEN gates. Do not substitute L8/L16 for L12 or narrow widths using observed real-value ranges.
+
+The intended future reliability law remains homogeneous IID p1.7e-6 per active-bitline MAJ3 output in all DATA/CHECK products/adds/upper merges; a flipped result restores consistently to all3 destructive cells and remains until overwrite. W/x/R,control,MOV/COPY/NOT,capture,separate corrector/feedback and offline endpoint are healthy assumptions,with cost charged in performance work. This is a transferred graph proxy,not calibrated physical MIMDRAM BER.
+
+**This audit draws zero MAJ faults.** Typed controls below replace received CHECK coordinates at one declared checkpoint before exact decoding, then preserve the fully published tuple through healthy zero-sibling ancestors. They are over-radius algebraic interface fixtures,not single physical faults,MAJ-site realizations or new rate estimates. No persistent lane,shared-input,scale/control or endpoint fault is introduced.
+
+#### A. Capture and actual endpoint contract
+
+1. Verify18 file hashes/dtypes/shapes/layout,endian and W/module association; verify common sample/prompt/token-step ordering. Reuse recorded full INT64 validation as published evidence,with its receipt/hash. Do not repeat the enormous full XW^T computation or label a hash check a fresh full matmul audit.
+2. Load actual saved quant buffers and post-load/forward metadata. Record values,shapes,dtypes,scalar conversion semantics and bias for each module; never invent absent scales. Verify how q attention scaling is already represented so it is not applied twice.
+3. Bind raw Y_ref=X_INT64 W_INT64^T before bias/scaling/rounding to the actual endpoint F_m. Source-reported q_proj is INT8-output; out_proj is FP32-output with bias. Verify the actual saved parameters/dispatch rather than replacing them with generic per-channel or ideal ONNX semantics.
+4. Implement an offline CPU semantic reference only for operations whose actual order/range/rounding/clamp/conversion are evidenced. Distinguish accumulator→floating conversion,scalar types,multiply/add versus fused operation,bias handling,output conversion and saturation. Do not silently replace it by exact real affine arithmetic plus one final rounding.
+5. If stored actual clean endpoint outputs and adequate executed-path evidence exist,compare all available matching outputs exactly (INT8 values/FP32 bit patterns),report mismatch count and examples. A source-only reconstruction is SOURCE_REFERENCE_ONLY; runtime agreement remains OPEN if outputs,binary association or exact semantics are missing. Approximate agreement/tolerance alone is not an exact-endpoint certificate. Do not launch new GPU calls to close this gap.
+6. Stream all6000 existing clean vectors/24576000 raw output coordinates through the qualified reference where available. Record module/sample norms,absolute ranges,raw and endpoint vector-norm-zero counts,saturation counts and one-sided boundary margins. Compute ideal-affine or nearest-clamp margins only under that explicitly qualified map; otherwise label them conditional/UNKNOWN. Endpoint agreement is per identified module/path,not a blanket model claim.
+
+#### B. Frozen metric and denominator table
+
+Raw relativeL2 at1/2/3% remains the primary user criterion. Endpoint1/2/3% is secondary diagnostic; no runtime threshold,T>0,clipping repair or accuracy guarantee follows. Keep exact/raw wrong accepted/miscorrection/DUE counters separate even when saturation hides an output error. Raw-DUE can be numerically successful; no censoring or automatic failure solely from DUE.
+
+For future new records, define norm0 relative values as UNDEFINED,report absolute errors separately,and propose exact equality as the conservative zero-gold success rule in a separately labeled stratum; daytime review must freeze it before sampling. Never retrofit older frozen denominators or add a hidden denominator floor.
+
+Reference future bank target: for each module/L,the uniform-over1000-captured-steps mixture conditional on those fixed W/X,with independent sample-ID draws with replacement and fresh fault draws if a later campaign is separately approved. Prompt-uniform weighting is a separately named sensitivity;31 prompts have32steps and the last8,so it is not the same estimand. No fresh seed/namespace or MC sample count is allocated here.
+
+A fixed round-robin/stratified design needs its own uncertainty treatment. Do not pool six modules as independent prompts or multiply their marginal bank rates to infer joint success. A proposed six-module joint endpoint event must associate all six module results by the same trial/sample ID and specify the joint fault law; it is not a faulted-autoregressive trajectory or whole OPT accuracy/PPL result. Keep pointwise versus simultaneous confidence and exploratory versus independent fixed confirmation distinct. No existing fixed2000 job is shortened.
+
+#### C. Fixed exact controls — no bank fault measurements
+
+Run each fixed control once,store full tuples/decisions/raw and endpoint errors,do not count these as statistical successes.
+
+1. H4 alias: clean=(382,0,0,0;382,382,1146,764); received O=(382,0,0,0;383,383,1149,764). Three CHECK errors(+1,+1,+3,0) give s4=(-1,-1,-3,0). Unique radius2 estimate DATA0=-1,CHECK3=-2 publishes E4(383),zero syndrome. All values fit. Healthy zero siblings preserve the wrong codeword.
+2. Synthetic binary-exact endpoint,not actual OPT metadata: F(v)=INT8_clamp(RNE(257v/65536)),bias0. F(382)=1,F(383)=2,raw error1/382≈.2617801% passes1/2/3%; endpoint error100%. Gold margin gives strict sufficient raw radius R<130/257; error1 is outside it. Also retain the200/300→127 saturation countercontrol.
+3. Identical-observation two-truth control: O above can instead arise from true E4(383) with DATA0−1/CHECK3−2. A veto based only on O,K,F returning raw to avoid the first-world patch loses this valid double-error repair. No runtime endpoint veto is implemented.
+4. FP32-order control: y=2^24+1,y_hat=y+1,a1,b=-2^24+1. Exact affine outputs2/3; accumulator-first RN32 then RN32 addition gives1/3. This is legal INT32/raw-root magnitude and an offline arithmetic-order example,not a loaded parameter/binary defect.
+5. Approximate-path countercontrol:4096-vector y=(100,101,100,...),y_hat=y+2e0;norm2=40960201,error2=4. Identity-clamp endpoint keeps both below1%,but toy healthy logits selecting coordinates0/1 change argmax1→0. Never present it as an observed OPT token change.
+6. Small probability controls: last-prompt-only failure gives step992/1000 vs prompt31/32; six disjoint10-ID failures yield six99% marginals but94%joint; with2000trials and four failures/module,coincident failures give1996joint successes,disjoint1976. These are constructed denominators,not capture outcomes.
+
+Within the same lightweight reference audit,retain the proposed fifth-row controls only as mathematical fixtures:
+K5=[K4;(2,3,-1,1)],H5=[K5|-I5].
+All126 five-column minors must be nonzero (absolute1..52),distance6; exact radius2 corrects<=2 and rejects exactly3 erroneous coordinates relative to a fitting valid codeword. Verify independent full nine-coordinate support enumeration against the old mathematical core plus fifth-row/support/fit validation; no tentative patch may publish before all gates. No new decoder RTL or producer is implemented.
+
+Gain: O plus healthy fifth764 is DUE and retains correct DATA382.
+Four-error limit: same O plus fifth766 still miscorrects to E5(383).
+Losing case: true E5(382),received DATA(383,1,0,0),old checks healthy,fifth765: r4 repairs but r5 has three errors and returns wrong raw DATA.
+Inherited-DUE limit: zero intended DATA,child raw checks(2,2,3,0,0) and(-1,-1,0,2,0),both DUE; healthy parent checks(1,1,3,2,0) admits DATA0=-1/CHECK4=-2 and publishes valid wrong DATA0=1. Local triple detection is not a whole-GEMV no-SDC theorem. The extra CHECK must be an independent faultable PuD computation in any later implementation; this audit computes no new R5/MAJ graph.
+
+#### Metrics, decision criteria and limits
+
+Required per-module contract table: exact input/metadata/source/binary hashes,sample weights,actual parameter values/types,raw formula,actual F or reference-only definition,agreement scope/missing fields,norm0 policy,clean raw/endpoint norms,ranges,saturation/margins and all typed control receipts. Explicit fault_trials=0; all actual raw/endpoint fault-success rates,alarm mixes,latencies and accuracy/PPL remain OPEN.
+
+PASS_CONTRACT_TABLE requires correct provenance/order/metric definitions and honest agreement labels. FULL_ENDPOINT_AGREEMENT requires actual recorded endpoint evidence and exact-semantic comparison for the stated range. Missing outputs/dispatch/parameters yields PARTIAL/OPEN,not fabricated equality; observed contradiction is FAIL with minimal fixture. A completed partial table can still be useful.
+
+Decision changes:
+- Verified actual F enables later residuals to be scored under a named endpoint without changing the raw criterion.
+- Bias cancellation or requantization boundaries make raw-only interpretation insufficient for endpoint claims; actual clean margins alone do not supply a small fault-residual bound.
+- Missing F/runtime evidence limits any later study to raw-INT or explicitly conditional source-reference endpoints.
+- r5 is retained only as a conditional correct2/detect3 option; its new fault exposure,raw-DUE losses and finite-MAT cost need separate matched-resource qualification before adoption. Radius1 is a cheaper detection-biased comparator that sacrifices double repair. Endpoint veto is not selected.
+- Nothing here establishes99%,physical fault reachability,old-to-native compatibility,full-model trajectory/accuracy or a native winner. L12 arithmetic audit remains separate; successful endpoint qualification does not close it.
+
+#### Resource estimate and required future output
+
+One CPU worker/thread,reserve one logical CPU; no GPU/model load. Streaming/mmap/chunked analysis over321849600bytes of arrays plus quant metadata and24576000 endpoint scalar evaluations; no full matrix multiplication. Expect modest working memory and I/O/epilogue time in seconds–minutes when the semantic reference is vectorizable; exact-reference/parser/runtime cost and peakRSS are UNKNOWN until measured. Estimates are informational. Overall/stage/tool wall-time caps=null; no fixed RAM/AS cap. Output<=1GiB/free disk>=20GiB guards. Preserve PARTIAL on unavailable data,resource/validation/cancel failure; no automatic retry/resume.
+
+Required future directory:
+`30_experiments/runs/EXP-20261105-01_decode_endpoint_contract_audit/<unique-audit-id>/`
+
+Save config/approval slice,input_and_quant_manifest.json,endpoint_semantics_by_module.json,metric_contract.csv,clean_norm_zero_saturation_margin.csv,runtime_endpoint_agreement.json,typed_controls.json,r4_r5_controls.json,weighting_and_estimand.json,resources_and_missing_fields.json,RESULT_ANALYSIS.md,reproduction command and compact exact/IEEE reference scripts. Preserve source evidence by immutable references/hashes; do not duplicate original NPY/model/cache. All listed artifacts are future outputs. Status remains PROPOSED.
