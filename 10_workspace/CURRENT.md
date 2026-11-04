@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-04 사용자 확정 — PuD ABFT GEMV 기준 구조
+
+사용자가 현재 구조를 재확인하고 GitHub 저장을 요청했다. **4096² signed INT8 GEMV, DEC g=4와 L=4·8·12, MIMDRAM 기반 완성곱·전체 트리 reduction, DATA/CHECK의 MAT 분할 병렬 연산, 출력 묶음별 순차 처리**를 기본 연구·평가 기준으로 기록한다. [전체 확정 기록](active/2026-11-04_pud_gemv_baseline_confirmed.md).
+
+L은 첫 검사까지 합치는 완성곱 항 수이며 이후 모든 상위 병합/root도 검사한다. R=KW는 정상 호스트 전처리, 검사·정정은 별도 공유 회로에서 수행하고 MAT feedback commit 뒤 부모가 진행한다. T=0/no retry/전체 raw DUE 정책을 유지한다. MAT16·출력16·256항 타일과 L12의120/240 매핑, 자원 개수·검사기 위치는 구체적인 구현안 또는 후속 검증 파라미터다. 병렬 배치를 단일 명령·동일 cycle 완료나 무경합으로 해석하지 않는다.
+
+이는 설계·평가 기준의 저장이며 새 실행·설정 변경을 시작하지 않는다. **아래 진행 중인 gem5 재검증·full 실행의 상태와 source/config/표본은 그대로 보존**하며 실제 완료 여부는 해당 manifest/receipt를 따른다.
+
 ## 2026-11-04 이벤트 관리 수정 및 승인된 재실행
 
 사용자가카운터/lifecycle전체수정·실제재검증·본실험재실행을승인했다. 수정commit0123611,patch ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81. [재검증](../30_experiments/2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[시작receipt](../30_experiments/2026-11-04_mat16_event_repair/LAUNCH_20261104.json).

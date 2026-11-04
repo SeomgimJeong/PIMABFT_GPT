@@ -1,13 +1,21 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-11-01 (Asia/Seoul; CS-1 p 고정 및 완전 PuD SEC/DEC/TEC g,L 확장 인계)
-- **Version:** 0.19
+- **Last updated:** 2026-11-04 (Asia/Seoul; PuD ABFT GEMV 기준 구조 확정)
+- **Version:** 0.20
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
-## 0. Read First — 2026-11-01 현재 사용자 결정
+## 0. Read First — 2026-11-04 현재 사용자 결정
+
+### 2026-11-04 — CONFIRMED D31: PuD ABFT GEMV 기준 구조
+
+사용자 확인 및 저장 요청에 따라 **4K² signed INT8 GEMV, DEC g=4·L∈{4,8,12}, MIMDRAM 기반 완성곱·전체 트리 reduction, DATA/CHECK용 MAT 분할 병렬 연산, 출력 묶음별 순차 처리**를 기본 연구·평가 기준으로 확정한다. [상세 기록](10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md).
+
+L은 첫 검사 전 완성곱 항 수이고, 이후 모든 상위 병합/root도 검사한다. 정상 호스트 R=KW 전처리, 별도 공유 검사·정정기, MAT 원자적 feedback 후 부모 진행, T=0/no retry/전체 raw DUE 반환을 유지한다. CHECK는 자체의 넓은 폭으로 PuD에서 곱·누산한다.
+
+MAT16·출력16개씩·128항/MAT·256항 타일 및 L12의120항/MAT·240항 타일은 구체적인 구현·평가안이며 유일한 최종 매핑으로 확정하지 않는다. 실제 병렬 발행 범위·자원 수·큐/feedback·L12 DAG와 산술 폭은 검증 대상이다. 이 결정은 품질99%·native 성능·달성 MHz·물리 면적의 입증이 아니며, 이번 문서 저장은 진행 중 실험의 source/config/표본이나 scheduler를 변경하지 않는다.
 
 **2026-11-02 실행 정책 갱신:** 사용자가 앞으로 **1회 최대 시간 한도를 제거**했다. 새 실행의 전체/stage 시간 상한은 없음(`null`), 시간 예측만으로 승인된 구성 제외 또는 조기 중단 없음. CPU/RAM/디스크 제한은 유지한다. 아래 이전6h/admission 및 완료된 bounded 실행 기록은 역사적 조건이다. [운영 정책](AGENT_WORKFLOW.md)과 [작은 DEC fixed2000 수동 실행기](30_experiments/2026-11-02_dec_small_group_confirmation/README.md)를 적용한다. 본 MC 실행 전 상태이며 연구상의 확률·성능 결론은 추가하지 않는다.
 
@@ -656,3 +664,9 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - D30: 신규 주 실험 p1.7e-6 고정, 물리 CS calibration과 IID 이전 가정 구분.
 - EXP-20261101-01에 DEC 통합 gate와 g2..64/L1..4096 후보, paired baseline/quality/latency/correction/area 지표를 인계.
 - 완료/부분 결과 보존, 신규 서버 MC 및 자동 실행 없음.
+
+### 2026-11-04 — v0.20 PuD ABFT GEMV 기준 구조 확정
+
+- D31: 4K²·DEC g4/L4·L8·L12, MIMDRAM식 PuD 전체 트리, DATA/CHECK MAT 분할 병렬 연산과 출력 묶음별 순차 실행을 기본 기준으로 기록.
+- 첫 L항 이후 모든 부모/root 검사, 정상 R 전처리·별도 공유 정정·원자적 feedback·raw DUE/no retry 유지.
+- 구체적인 MAT 수·묶음/타일 크기와 L12 DAG·폭 및 성능 검증 범위를 구분. 진행 중 실험·설정·scheduler 변경 없이 문서와 CURRENT만 갱신.
