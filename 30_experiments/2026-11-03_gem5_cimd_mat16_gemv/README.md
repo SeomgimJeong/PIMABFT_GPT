@@ -1,5 +1,7 @@
 # EXP-20261103-02 — gem5-CIMD MAT16 GEMV
 
+**최신 상태: PARTIAL_OR_FAILED.** 11월3일23:48KST에 native 이동 검증의 event-counter assertion으로 종료했다. 빌드·allocator·signed 산술control은 통과했고4096² GEMV는 아직 실행되지 않았다. [11월4일 사후 분석](../runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/RESULT_ANALYSIS_KO.md)과 [재현 가능한 저장결과 검증](../2026-11-04_mat16_run_review/README.md)을 확인한다. 아래 실행 방법은 원래 gate를 재현하며 결함 수정·재검증은 후속 작업이다.
+
 실제 native 실행을 위한 코드와 단계별 gate를 구현했다. **실행 상태는 run의 manifest/receipt로 확인한다.** 아래 원래 인계 문서의 NOT_STARTED·미구현 상태는 구현 전 snapshot이며, 기능 reference 통과만으로 native 성공을 선언하지 않는다.
 
 ```bash

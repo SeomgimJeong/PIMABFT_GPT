@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-04 사후 확인 — native 본 실험 미실행, 실패 원인 분석 게시
+
+**Nov3 batch 종료, EXP-20261103-02 PARTIAL_OR_FAILED.** 종료2026-11-03 23:48:43KST,21분7.94초. 원래controller 종료와47source drift0·stage로그·두ELF SHA를 확인했다. [분석](../30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/RESULT_ANALYSIS_KO.md), [재현 도구](../30_experiments/2026-11-04_mat16_run_review/README.md).
+
+실제 gem5 빌드·upstream control·1024행 allocator16매핑·signed 연산372검사는PASS. LC31bit의read완료372개를bulk 예약하는동안8bit outstandingEvents가 overflow하는 결함을 정적으로 재현했으며 마지막558-burst native trace와 assertion이 일치한다. 정정 native control·smoke15·full/대조18case는 NOT_STARTED이며 throughput/latency 비교값이 없다. 원래run은 보존했고 이번 확인은분석·게시이며새native실험/MC/variant수정은 없다.
+
+EXP-20261103-01 저장trace 감사는완료됐으나물리payload/destination·handshake 증거가부족해PARTIAL_RECONSTRUCTABILITY_GATE를유지한다. 새로pull한11b97a8의EXP-20261104-01 L12계약감사는PROPOSED이며자동수행하지않았다. 아래 RUNNING 및시작당시서술은역사적상태다.
+
 ## 2026-11-03 사용자 승인 실행 — trace audit 및 MAT16 native gem5
 
 새 GitHub 지시를 pull한 뒤 [재현 가능한 batch](../30_experiments/2026-11-03_research_batch/README.md)를23:27KST에 시작했다. [시작 receipt](../30_experiments/2026-11-03_research_batch/LAUNCH_20261103.json), batch PID2555210/native controller2555215. 초기 gem5 pristine 빌드는 외부cache에서2threads로 진행 중이며 native pipeline은 같은 build lock에서 기다린다. 완료를 기다리지 않고 사용자의 수동 후속 호출을 받는다.
