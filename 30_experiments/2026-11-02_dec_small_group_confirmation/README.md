@@ -1,5 +1,7 @@
 # 작은 DEC 그룹의 fixed2000 확인 — EXP-20261102-02
 
+**DONE — 2026-11-03 07:50 KST,12셀×2,000=24,000 confirmation.** 독립 감사·입력 pairing·MODEL·generic RTL·최종 요약 PASS. [결과 분석·품질표·검증·원본 경로](../publication/2026-11-05_execution_update/README.md). 사용자 요청으로 실행 도중 최대63worker/CPU1개예약/시간·RAM·AS 상한없음으로 확장한 기록은 게시한 `DEC_RANDOM_DONE/resource_changes/`에 보존했다. 아래 자원 기본값은 최초 launcher 설정의 설명이며 완료 실행의 최종 자원 상태와 구분한다. 본 MC source와 원본 결과는 그대로 보존했다.
+
 **2026-11-02 사용자 직접 실행 승인:** 에이전트가 전체 실험을 실행하고 완료 후 검증·분석·commit/push한다.
 실제 진행/완료 상태는 [CURRENT](../../10_workspace/CURRENT.md)와 각 run의 manifest/completion receipt를 따른다.
 `./run`은 빌드·독립 검증 후 24,000회 본 Monte Carlo의 모든 셀을 수행하고 결과를 정리한다.

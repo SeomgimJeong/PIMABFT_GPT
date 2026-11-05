@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-05 19:24 KST — 완료 MC 게시와 진행 중 실험 보존
+
+사용자가 현재까지의 코드·결과 push를 명시적으로 요청했다. 원격 main 7개 커밋을 먼저 반영하고 [게시 자료·상태·재현·검증](../30_experiments/publication/2026-11-05_execution_update/README.md)을 정리했다. **실제 OPT decode DEC g4 L4/8/12는60,000/60,000 DONE**, 난수 DEC g2/4/8×L1/2/4/8는24,000 DONE, 난수 SEC g2/4×L1/2는8,000 DONE이며 각 최종 검증 receipt를 보존했다. 실제/난수 비교·평균 L2·NMSE와 per-trial metrics를 함께 게시한다. 이 완료 상태가 아래 과거의 미시작/실행 중 설명을 대체한다.
+
+후속 [DEC g4 L1/2 실제·난수](../30_experiments/2026-11-05_dec_g4_L1_L2_random_real/README.md)는 **RUNNING**, 게시 snapshot은11,312/44,000회다(실제 동일10쌍40,000+새 난수4,000 예정).63 one-thread worker/CPU1개예약/시간·RAM 상한없음이며 source/config/seed를 동결했다. gem5-CIMD 재실행은 native controls·15-case smoke DONE, **native_full RUNNING**으로 전체 완료가 아니다. 현재 상태는 서버 원본 manifest를 확인한다.
+
+이번 게시에서 새 실험·재시도·프로세스 재시작·스케줄 변경·raw 삭제는0이다. 수십 GB 원시 벡터/debug/ELF는 서버에 보존하고, 약74MiB의 요약·검증 자료와 원본 경로/SHA 및 실행 코드를 정리했다. 아래 PIM H0/H1 등 새 요청은 NOT_STARTED/PROPOSED 상태를 유지하며 이번 push 요청이 새 실행 승인을 뜻하지 않는다. D35 사전 게시 승인 정책은 유지되며 이번 게시만 현재 명시적 요청으로 승인됐다.
+
 ## 2026-11-05 최신 — PIM H0/H1 낮은 p_eff와 실제 W/X 실험 요청
 
 **EXP-20261105-02 / USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [요청](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md) · [VSC 지시](../30_experiments/2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md) · [설정](../30_experiments/2026-11-05_pim_h0_h1_peff_request/config.json).

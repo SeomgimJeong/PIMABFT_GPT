@@ -1,0 +1,246 @@
+{
+  "M0_total_active_MAT_budget": 16,
+  "code": {
+    "DUE_policy": "retain_whole_raw_DATA_and_CHECK_tuple",
+    "K": [
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        2,
+        -2,
+        1
+      ],
+      [
+        3,
+        -2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        -3,
+        -1
+      ]
+    ],
+    "T": 0,
+    "arithmetic": "exact_signed_integer",
+    "g": 4,
+    "matrix_sha256": "72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083",
+    "name": "compact_prefix4_DEC_g4",
+    "r": 4,
+    "retry": false,
+    "root_role_bits": [
+      28,
+      28,
+      28,
+      28,
+      30,
+      31,
+      31,
+      31
+    ],
+    "source_role_bits": [
+      8,
+      8,
+      8,
+      8,
+      10,
+      11,
+      11,
+      11
+    ],
+    "t": 2,
+    "unmaterializable_policy": "retain_whole_raw_DATA_and_CHECK_tuple"
+  },
+  "correction": {
+    "CDC_backend": "TO_DECLARE_if_clock_domains_differ",
+    "alarm_accept_interval_cycles": "solver_supports_tried+4",
+    "alarm_engines": 1,
+    "alarm_response_cycles": "solver_supports_tried+3",
+    "capture_backend": "TO_IMPLEMENT_native_transactions_or_explicit_parameterized_model",
+    "capture_buffer_entries": null,
+    "clock_source": "ASSUMED_SENSITIVITY_NO_ACHIEVED_MHZ",
+    "commit_order": "ordered",
+    "corrector_clock_hz": 500000000,
+    "feedback_backend": "TO_IMPLEMENT_full_tuple_atomic_RMW_or_validated_mask",
+    "integration_status": "IMPLEMENTED_FINITE_Q16_MODEL_NATIVE_QUALIFICATION_PENDING",
+    "location": "controller_MODEL_sensitivity_not_final_physical_choice",
+    "normal_II_cycles": 1,
+    "normal_lanes": 1,
+    "normal_latency_cycles": 1,
+    "outcome_sources": [
+      "healthy_p0",
+      "deterministic_protocol_fixture",
+      "compatible_saved_fault_trace"
+    ],
+    "outstanding_ring_entries": 16,
+    "p_reference": 1.7e-06,
+    "p_reference_scope": "historical_PuDGhost_CS1_graph_IID_proxy_not_new_fault_injection",
+    "parent_release": "both_children_committed_and_physical_resources_available",
+    "transport_bits_per_role": 40
+  },
+  "date": "2026-11-03",
+  "evidence_labels": [
+    "UPSTREAM_VERIFIED",
+    "EXTENDED_VERIFIED",
+    "MODEL",
+    "OPEN",
+    "BLOCKED"
+  ],
+  "execution_scope": "User-authorized event-counter/lifecycle repair, actual revalidation and a unique native rerun; per-run receipts determine outcome",
+  "execution_state_authority": "Per-run manifest.json and native_*/artifacts/receipt.json; no completed timing or quality claim in this specification",
+  "experiment_id": "EXP-20261103-02_gem5_cimd_mat16_gemv",
+  "experiment_id_note": "Publication review resolved collision with existing EXP-20261103-01_node_ready_trace_audit; that prior proposal is unchanged.",
+  "geometry": {
+    "active_compute_chip": 0,
+    "active_compute_mats": 16,
+    "all_backing_memory_restricted_to_16_mats": false,
+    "channels": 1,
+    "check0_mats": [
+      8,
+      9
+    ],
+    "check1_mats": [
+      10,
+      11
+    ],
+    "check2_mats": [
+      12,
+      13
+    ],
+    "check3_mats": [
+      14,
+      15
+    ],
+    "chips_per_rank": 8,
+    "columns_per_mat": 512,
+    "data_mats": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mat_clockstep": "conservative_16MAT_stage_barrier_with_shared_CHECK",
+    "mats_per_chip_subarray": 16,
+    "physical_layout_status": "IMPLEMENTED_NATIVE_QUALIFICATION_PENDING",
+    "rank_logical_row_bits": 65536,
+    "ranks": 1,
+    "rows_per_mat": 1024,
+    "special_compute_rows_accounting": "REQUIRES_LIFETIME_VALIDATED_ALLOCATOR",
+    "upstream_allocator_rows": 256,
+    "upstream_controller_rows": 1024,
+    "upstream_rank_columns": 65536,
+    "variant": "PIEC_MAT16_R1024_C512_PROPOSED"
+  },
+  "modes": [
+    "M0_DATA_ONLY",
+    "M1_MATCHED_CHECK_COMPUTE_BYPASS",
+    "CHECK_ONLY_HEALTHY",
+    "P0_FULL"
+  ],
+  "non_goals": [
+    "new_large_Monte_Carlo",
+    "new_PDK_or_replication_area",
+    "real_LLM_accuracy_PPL",
+    "LPDDR6_native_timing",
+    "128MAT_overlap_as_first_implementation"
+  ],
+  "resources": {
+    "RAM_policy": "inspect current capacity and current user policy; do not change running campaigns",
+    "automatic_scheduler_or_restart": false,
+    "free_disk_guard": "measure and preserve existing global safeguards",
+    "global_core_config": "30_experiments/core_config.txt",
+    "initial_build_jobs": 2,
+    "initial_gem5_processes": 1,
+    "reserve_logical_CPUs_if_available": 1,
+    "stage_wall_seconds": null,
+    "total_wall_seconds": null
+  },
+  "roi_primary": "steady_GEMV_including_backing_to_workarea_staging_and_final_drain",
+  "schema": "piec_gem5_mat16_handoff_v1",
+  "simulator": {
+    "branch_observed": "stable",
+    "cache_policy": "cacheless_upstream_bringup",
+    "commit": "f430790813eaefdd092335f1a03c632cb6c53a85",
+    "cpu": "TimingSimpleCPU",
+    "extension_patch_sha256": "ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81",
+    "extension_status": "EVENT_REPAIR_BUILT_NATIVE_REQUALIFICATION_PENDING",
+    "memory": "DDR4_2400_8x8_upstream_bringup",
+    "older_MIMDRAM_reference": "23495f10950d891a95a0b8a05d0a6a88e92de154",
+    "url": "https://github.com/tud-ccc/gem5-CIMD"
+  },
+  "status": "EVENT_REPAIR_BUILT_NATIVE_REQUALIFICATION_PENDING",
+  "timezone": "Asia/Seoul",
+  "variants": [
+    {
+      "L": 4,
+      "checkpoint_graph_id": "proposed_mat128_tile256_firstL4_online_temporal_v1",
+      "expected_checks": 2096128,
+      "expected_logical_capture_bits": 341578752,
+      "expected_product_waves": 4096,
+      "output_batches": 256,
+      "outputs_per_batch": 16,
+      "status": "EVALUATION_FAMILY_CONFIRMED_MAPPING_PROPOSED",
+      "terms_per_mat": 128,
+      "tile_terms": 256,
+      "tiles_per_output_batch": 16
+    },
+    {
+      "L": 8,
+      "checkpoint_graph_id": "proposed_mat128_tile256_firstL8_online_temporal_v1",
+      "expected_checks": 1047552,
+      "expected_logical_capture_bits": 179049472,
+      "expected_product_waves": 4096,
+      "output_batches": 256,
+      "outputs_per_batch": 16,
+      "status": "EVALUATION_FAMILY_CONFIRMED_MAPPING_PROPOSED",
+      "terms_per_mat": 128,
+      "tile_terms": 256,
+      "tiles_per_output_batch": 16
+    },
+    {
+      "L": 12,
+      "checkpoint_graph_id": "proposed_mat120_tile240_firstL12_online_temporal_v1",
+      "expected_checks": 699392,
+      "expected_product_waves": 4608,
+      "first_leaves_per_group": 342,
+      "internal_12term_graph": "proposed_8plus4_to_be_lowered_and_hashed",
+      "last_leaf_terms": 4,
+      "last_tile_terms": 16,
+      "legacy_quality_or_alarm_trace_reusable": false,
+      "output_batches": 256,
+      "outputs_per_batch": 16,
+      "proposed_DAG_logical_capture_bits": 125117440,
+      "status": "EVALUATION_FAMILY_CONFIRMED_NEW_DAG_PROPOSED",
+      "terms_per_mat": 120,
+      "tile_terms": 240,
+      "tiles_per_output_batch": 18
+    }
+  ],
+  "workload": {
+    "M": 4096,
+    "N": 4096,
+    "R_precompute": "trusted exact host R=K*W before ROI",
+    "W_dtype": "signed_INT8",
+    "fixture_format": "portable binary; shape/endian/SHA256 manifest; RNG implementation recorded",
+    "fixture_seed": 20261103,
+    "fixture_sha256": null,
+    "host_reduction_allowed_in_ROI": false,
+    "input_family": "synthetic_fullrange",
+    "operation": "y=W*x",
+    "product": "signed full product in PuD",
+    "reduction": "all nodes in PuD",
+    "runtime_staging": "included for all output batches",
+    "x_dtype": "signed_INT8"
+  }
+}

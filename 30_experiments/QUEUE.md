@@ -1,5 +1,19 @@
 # Experiment Queue
 
+## 2026-11-05 19:24 KST 실행 결과 게시 — 최신 실행 상태
+
+사용자의 현재 push 요청으로 [완료 결과·중간 기록·코드·재현 안내](publication/2026-11-05_execution_update/README.md)를 정리했다. 아래 항목의 과거 미시작/대기/실행 중 문구보다 이 완료 receipt를 우선한다. 새 PIM 요청은 그대로 미실행이다.
+
+| 실행 | 상태·확인 표본 | 게시 자료 |
+|---|---|---|
+| 실제 OPT decode DEC g4 L4/8/12 | DONE, 60,000/60,000;10쌍×3L×2,000 | [보고서](publication/2026-11-05_execution_update/real_decode_L4_L8_L12_DONE/report/report.md), [L2/NMSE·난수 비교](publication/2026-11-05_execution_update/README.md) |
+| EXP-20261102-02 난수 DEC | DONE,12셀×2,000=24,000;독립 감사/최종 요약 PASS | [분석](publication/2026-11-05_execution_update/DEC_RANDOM_DONE/RESULT_ANALYSIS.md) |
+| EXP-20261102-03 난수 SEC | DONE,4셀×2,000=8,000;독립 감사/최종 요약 PASS | [분석](publication/2026-11-05_execution_update/SEC_RANDOM_DONE/RESULT_ANALYSIS.md) |
+| 실제·난수 DEC g4 L1/2 | RUNNING, snapshot11,312/44,000;qualification/benchmark PASS | [실행 코드](2026-11-05_dec_g4_L1_L2_random_real/README.md), [snapshot](publication/2026-11-05_execution_update/L1_L2_RUNNING_SNAPSHOT/manifest.json) |
+| EXP-20261103-02 gem5-CIMD 재실행 | RUNNING;native controls/smoke DONE,full RUNNING | [snapshot](publication/2026-11-05_execution_update/GEM5_RUNNING_SNAPSHOT/manifest.json) |
+
+실제·난수/캠페인별 모집단과 paired 정책을 구분한다. 게시 중 동결 source와 실행 프로세스는 변경하지 않았고 새 simulation0회다. 원시 로그·벡터·build는 서버에 보존하며 원본 경로와 hash·압축 복원 방법을 게시 자료에 기록했다. 이번 요청의 게시 승인 범위만 적용하며 D35를 유지한다.
+
 ## EXP-20261105-02 — PIM H0/H1 p_eff1e-12…1e-9 실제 decode W/X g/L 평가 요청
 
 **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** 사용자가 수정된 요청의 GitHub 게시를 명시했다. [전체 요청](2026-11-05_pim_h0_h1_peff_request/README.md), [상세 VSC 지시](2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md), [설정](2026-11-05_pim_h0_h1_peff_request/config.json), [정적 계획 검증](2026-11-05_pim_h0_h1_peff_request/generated/PLAN_VALIDATION.json).

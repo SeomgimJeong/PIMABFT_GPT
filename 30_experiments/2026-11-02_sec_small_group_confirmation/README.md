@@ -1,5 +1,7 @@
 # SEC 작은 g/L 확인 — EXP-20261102-03
 
+**DONE — 2026-11-03 13:33 KST,4셀×2,000=8,000 confirmation.** DEC 정상 종료·검증 뒤 후속 queue가 실행했고 독립 감사·입력 pairing·MODEL·generic RTL·최종 요약 PASS다. [결과 분석·품질표·검증·원본 경로](../publication/2026-11-05_execution_update/README.md). 원본 `campaign_after_dec_20261102T220029_407651+0900/`를 보존한다. 아래 queue 설명은 실행·재현 방법이며 현재 대기 중이라는 뜻이 아니다.
+
 사용자 승인: 현재 DEC 실험이 끝난 다음 SEC 실험을 이어서 실행한다.
 기본 범위는 **g2/4 × L1/2,4개 구성,각 fresh fixed2000**이다.
 g2/L1은 검증된 native 엔진의 최소값이며 g1은 지원하지 않는다.

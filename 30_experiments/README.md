@@ -1,6 +1,8 @@
 # Experiments
 
-- [2026-11-03 gem5-CIMD MAT16 4K² GEMV와 correction-overhead 연동](2026-11-03_gem5_cimd_mat16_gemv/README.md) — 사용자 요청 VSC 인계, source/정적 검증만 완료. gem5 빌드·native GEMV 미실행.
+**2026-11-05 실행 상태·게시:** [완료 결과와 진행 중 snapshot](publication/2026-11-05_execution_update/README.md). 실제 OPT decode DEC g4 L4/8/12 60,000회, 난수 DEC24,000회·SEC8,000회는 DONE/검증 PASS다. [후속 L1/2 실제·난수44,000회](2026-11-05_dec_g4_L1_L2_random_real/README.md)는 RUNNING(게시 시점11,312회). 코드·고정 config·seed·L2/NMSE·원본 경로/SHA·압축 복원 안내를 함께 보존했다.
+
+- [2026-11-03 gem5-CIMD MAT16 4K² GEMV와 correction-overhead 연동](2026-11-03_gem5_cimd_mat16_gemv/README.md) — Nov4 event 수정 뒤 native controls·15-case smoke DONE, native_full RUNNING. [게시 시점 manifest](publication/2026-11-05_execution_update/GEM5_RUNNING_SNAPSHOT/manifest.json). 전체 native GEMV/throughput 완료를 뜻하지 않는다.
 
 Keep each experiment campaign in a dated directory:
 
@@ -25,9 +27,9 @@ executions within one campaign get their own timestamped run directories.
 
 - **2026-11-04 실제 모델 입력 확보 완료:** [OPT-6.7B 실제 decode W/X](real_int8_wx_capture/DECODE_README.md), `COMPLETE_REAL_W8A8_DECODE`. 블록0/15/31 q_proj/out_proj,6개4096²INT8 W와각1000개 실제 single-token decode X,전체 INT64 재검증 두 차례 PASS. [분석](real_int8_wx_capture/RESULTS_DECODE_20261104.md)·[검증 기록/복원](real_int8_wx_capture/evidence/README.md). 기존 prefill은 별도 보존, 새 ABFT/MC/gem5 실행은 하지 않았다.
 
-- **2026-11-02 사용자 승인 SEC 후속:** [작은 SEC fixed2000](2026-11-02_sec_small_group_confirmation/README.md),EXP-20261102-03. g2/4 × L1/2,4셀 각2000회. 현재 DEC 전체 종료/검증 뒤 자동 시작하도록 one-time queue로 연결한다. 최대63worker/CPU1개예약/RAM·AS·시간상한없음. 준비 기능·queue·공유lock 검증 PASS이며 SEC 본 MC는 아직 미시작이다. 실제 상태는 CURRENT와 queue_state/completion을 확인한다.
+- **2026-11-03 SEC 완료:** [작은 SEC fixed2000](2026-11-02_sec_small_group_confirmation/README.md),EXP-20261102-03. g2/4 × L1/2,4셀 각2000회/총8000회 DONE. DEC 종료·검증 뒤 one-time queue로 실행했고 독립 감사·MODEL·generic RTL·최종 요약 PASS다. [결과 분석](publication/2026-11-05_execution_update/SEC_RANDOM_DONE/RESULT_ANALYSIS.md). CPU1개예약/최대63worker/시간·RAM·AS 상한없음.
 
-- **2026-11-02 사용자 승인 후속 준비:** [작은 DEC fixed2000](2026-11-02_dec_small_group_confirmation/README.md), EXP-20261102-02. g2/4/8 × L1/2/4/8, 각2000회, 총24000회 본 MC는 **미실행**. `./run` 수동 실행; 새 전체/stage 시간 상한 없음. 소스 공유/셀별 결과·감사·MODEL/정확한 generic RTL binding 및 자동 요약. 최대16worker/RAM16GiB/CPU2개예약. 앞으로 시간 예상은 정보이며6h deadline 또는 시간 기반 admission을 재도입하지 않는다. 이전 bounded 소스와 결과는 보존한다.
+- **2026-11-03 DEC 완료:** [작은 DEC fixed2000](2026-11-02_dec_small_group_confirmation/README.md), EXP-20261102-02. g2/4/8 × L1/2/4/8,각2000회/총24000회 DONE. 독립 감사·MODEL·generic RTL·최종 요약 PASS. [분석·자원 변경 이력](publication/2026-11-05_execution_update/DEC_RANDOM_DONE/RESULT_ANALYSIS.md). 진행 중 사용자 승인으로 최대63worker/CPU1개예약/시간·RAM·AS 상한없음으로 확장했으며 완료 ID는 보존했다. source/설정/자원 변경 기록과 이전 결과를 유지한다.
 
 - **2026-11-01 최신 요청:** [CS-1 단일 p의 SEC/DEC/TEC g,L 확장](2026-11-01_cs1_sec_dec_tec_frontier/README.md) · [VSC_TASK](2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). p1.7e-6, g2..64/L1..4096,234개 후보/93개 coarse 요청. **PARTIAL, 독립 감사 PASS:**5869회/17607출력,SEC4/L1·DEC64/L1 fresh2000씩완료;99%지원점0,SEC3%미해결,TEC확인미배정. DEC64MODEL8000records와신규DEC4종합성/기존6종검증재사용. 실제결과/후속제안은위README,이전run보존.
 

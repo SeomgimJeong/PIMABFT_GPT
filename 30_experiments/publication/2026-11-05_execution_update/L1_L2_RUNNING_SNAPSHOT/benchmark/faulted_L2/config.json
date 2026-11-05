@@ -1,0 +1,119 @@
+{
+  "profile": {
+    "M": 4096,
+    "N": 4096,
+    "g": 4,
+    "t": 2,
+    "L": 2,
+    "p": 1.7e-06,
+    "architecture": "wx_pud_hierarchical_checked_tree",
+    "schedule": "balanced_tree_growing_level_width",
+    "input_family": "actual_decode_fixed_and_fresh_random_separate",
+    "graph_version": "native_mat16_checkpoint_tree_small_L_v2",
+    "scalar": false,
+    "trace": false
+  },
+  "fixture": {
+    "key": "fx00_layer15_q_proj_27eaaaab4a",
+    "fixture_id": "fx00_layer15_q_proj_27eaaaab4a",
+    "module": "layer15_q_proj",
+    "sample_index": 731,
+    "sample_id": "27eaaaab4aedca0d458f86106b6110c2d315f56e68d1c7801e6b5e7eae72483e",
+    "prompt_id": "wiki_0001188",
+    "decode_step_index": 27,
+    "input_token_id": 29,
+    "M": 4096,
+    "N": 4096,
+    "phase": "DECODE_AUTOREGRESSIVE",
+    "W_column_major_bin": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/weights/layer15_q_proj_f1fe8d7fe05a3721.column_major.i8",
+    "x_bin": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/pairs/fx00_layer15_q_proj_27eaaaab4a/x.i8",
+    "y_ref_bin": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/pairs/fx00_layer15_q_proj_27eaaaab4a/gold.i64le",
+    "sha256": {
+      "W_column_major_bin": "f1fe8d7fe05a372164d5a4a7a406ffaac759d52051ff868c05acca78af8b78fe",
+      "x_bin": "f0ea07278c67225ce4d8cf13594332c733eb4f5febeb548f2d7872c3919a2fa6",
+      "y_ref_bin": "ff9058711ced16e47fc2907b249716dba17540741d458494d77132e8ead67c4e"
+    },
+    "W_col_path": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/weights/layer15_q_proj_f1fe8d7fe05a3721.column_major.i8",
+    "x_path": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/pairs/fx00_layer15_q_proj_27eaaaab4a/x.i8",
+    "gold_path": "/home/wjdtjarla4/PIM_ABFT/2026-11-05_real_decode_dec_g4_mc/inputs/pairs/fx00_layer15_q_proj_27eaaaab4a/gold.i64le",
+    "source_arrays": {
+      "W": {
+        "file": "/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z/modules/layer15_q_proj/W_int8.npy",
+        "file_sha256": "8755aed7c8453f7f8949816df615fe44631b74005b03ea142e13bd1436b3c008",
+        "raw_sha256": "a3479f2f6d195d27023f6bacf61692f51bd461156bb30218140445f2540d41dc",
+        "shape": [
+          4096,
+          4096
+        ],
+        "dtype": "int8"
+      },
+      "X": {
+        "file": "/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z/modules/layer15_q_proj/X_int8.npy",
+        "file_sha256": "7b7942e5dda0b0f3a0444e71689719b6f2830420a3191c7283d18ea69c5658ec",
+        "raw_sha256": "a7abc2e90494f011a4c8d2d54ef5e7de60b315024c10384395fdf91c4c89c00d",
+        "shape": [
+          1000,
+          4096
+        ],
+        "dtype": "int8"
+      },
+      "Y_ref": {
+        "file": "/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z/modules/layer15_q_proj/Y_ref_int64.npy",
+        "file_sha256": "61f6ed44a1e7d07006bcd3bcc30ed299290a05652f481d2e5f5333599f471d92",
+        "raw_sha256": "66872379965722012a2eb8d1dc9c02c0b14a40eaec88fa864a909321fa5b8531",
+        "shape": [
+          1000,
+          4096
+        ],
+        "dtype": "int64"
+      }
+    },
+    "source_sample": {
+      "array_row": 731,
+      "dataset_row_id": 1188,
+      "decode_step_index": 27,
+      "forward_id": 755,
+      "input_token_id": 29,
+      "module_key": "layer15_q_proj",
+      "original_input_length": 1,
+      "original_valid_length": 1,
+      "phase": "DECODE_AUTOREGRESSIVE",
+      "prompt_id": "wiki_0001188",
+      "prompt_valid_length": 128,
+      "sample_id": "27eaaaab4aedca0d458f86106b6110c2d315f56e68d1c7801e6b5e7eae72483e",
+      "token_id": 29,
+      "token_position": 155
+    },
+    "gold_squared_norm": "37274973214",
+    "layout": {
+      "source_W": "C_row_major [out,k]",
+      "W_bin": "column_major W[k*M+out]",
+      "W_x_dtype": "signed int8 two_complement",
+      "gold_dtype": "signed int64 little_endian"
+    },
+    "integer_gold_verified_all_outputs": 4096,
+    "additional_python_integer_dots": 5,
+    "input_kind": "actual_decode",
+    "input_family": "actual_decode_fixed"
+  },
+  "trial_ids": [
+    0
+  ],
+  "seeds": [
+    {
+      "W": 0,
+      "x": 0,
+      "data": 8959606623515666806,
+      "check": 888400719905903190
+    }
+  ],
+  "input_kind": "actual_decode",
+  "policies": [
+    "M0",
+    "M1",
+    "P0"
+  ],
+  "events_enabled": false,
+  "attribution_vectors": false,
+  "event_codec": "state_delta_v1"
+}

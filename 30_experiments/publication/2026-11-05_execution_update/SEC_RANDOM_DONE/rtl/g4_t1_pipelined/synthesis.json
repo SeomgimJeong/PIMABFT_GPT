@@ -1,0 +1,69 @@
+{
+  "cell_area_um2": "UNAVAILABLE_NO_PDK",
+  "clock_target": "500/1000MHz MODEL scenarios; no timing closure claim",
+  "component_cell_histograms": {
+    "exact_decoder": {
+      "$_AND_": 14211,
+      "$_DFFE_PP_": 276,
+      "$_DFF_P_": 5,
+      "$_MUX_": 4281,
+      "$_NOT_": 2197,
+      "$_OR_": 6866,
+      "$_SDFFE_PP0P_": 401,
+      "$_XOR_": 7705
+    },
+    "service_top": {
+      "$_AND_": 1316,
+      "$_DFFE_PP_": 8256,
+      "$_DFF_P_": 16,
+      "$_MUX_": 16181,
+      "$_NOT_": 220,
+      "$_OR_": 705,
+      "$_SDFFCE_PN0P_": 560,
+      "$_SDFFE_PP0P_": 62,
+      "$_SDFF_PP0_": 4,
+      "$_XOR_": 820
+    }
+  },
+  "current_tool": {
+    "WASM_sha256": {
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/yowasp_yosys/yosys.wasm": "a35c25e046acdccbbebe315d93fff65fd64747141a540ecc7e602549d154eb4f"
+    },
+    "command": [
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+      "-V"
+    ],
+    "executable": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+    "executable_sha256": "a1a318c1bc3826edead29472c3ea25cb79c7425dc4e831ca20261b03b62b989a",
+    "full_version": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+    "status": "AVAILABLE",
+    "synthesis_recipe": "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+  },
+  "elapsed_seconds": 54.89406254142523,
+  "generic_cell_histogram": {
+    "$_AND_": 15527,
+    "$_DFFE_PP_": 8532,
+    "$_DFF_P_": 21,
+    "$_MUX_": 20462,
+    "$_NOT_": 2417,
+    "$_OR_": 7571,
+    "$_SDFFCE_PN0P_": 560,
+    "$_SDFFE_PP0P_": 463,
+    "$_SDFF_PP0_": 4,
+    "$_XOR_": 8525
+  },
+  "generic_one_bit_cells": 64082,
+  "netlist_sha256": "0b5c85912c767f334b9d0eb5f66e23d23d355053dafceda57577b5c5c3a5a83d",
+  "new_synthesis_performed": true,
+  "register_cells": 9580,
+  "slack": "UNAVAILABLE_NO_PDK",
+  "source_sha256": "4b7d93b301491f59e811d37405df1b5fa59d495202473b2c8fe71cbb46386381",
+  "status": "PASS_GENERIC",
+  "tool_command": [
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-10-31_pum_tree_latency_area/rtl/.tools/bin/yowasp-yosys",
+    "-p",
+    "read_verilog -sv service.sv; hierarchy -check -top service_top; synth -top service_top -noabc; stat; write_json netlist.json"
+  ],
+  "unit": "Yosys internal one-bit primitives after synth -noabc; unweighted count, no library area ratio",
+  "unmapped_coarse_cells": []
+}

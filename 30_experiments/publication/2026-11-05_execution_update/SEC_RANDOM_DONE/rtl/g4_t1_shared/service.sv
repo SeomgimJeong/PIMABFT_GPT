@@ -1,0 +1,115 @@
+// Generated exact integer decoder. See spec.json for proven arbitrary-word bounds.
+module exact_decoder(input clk,input rst,input in_valid,output in_ready,
+ input [239:0] in_tuple,input [35:0] in_widths,output out_valid,input out_ready,
+ output reg [239:0] out_tuple,output reg [1:0] status,
+ output reg unmaterializable,output reg [31:0] supports_tried);
+ localparam G=4,R=6,S=2,W=40,IW=47,NS=6;
+ reg [2:0] state; reg [31:0] step; integer a,i,j,k,size,aa,ii;
+ reg signed [IW-1:0] raw[0:R-1],syn[0:S-1],candidate[0:R-1];reg [5:0] physical_width[0:R-1];
+ reg signed [IW-1:0] err[0:2],adj[0:8],det,num,acc,h;
+ integer col[0:2],pivot[0:2];reg valid,zero,fit; reg [R*W-1:0] packed_candidate;
+ assign in_ready=(state==0);assign out_valid=(state==4);
+ function signed [IW-1:0] coeff;
+ input integer row,column; reg signed [IW-1:0] h;
+ begin h=0;case(row*R+column)
+ 0: h=47'sd1;1: h=47'sd1;2: h=47'sd1;3: h=47'sd1;4: h=-47'sd1;5: h=47'sd0;6: h=-47'sd2;7: h=-47'sd1;8: h=47'sd1;9: h=47'sd2;10: h=47'sd0;11: h=-47'sd1;
+ endcase coeff=h;end endfunction
+ always @* begin
+ size=0;det=1;for(i=0;i<3;i=i+1)begin col[i]=0;pivot[i]=0;err[i]=0;end
+ for(i=0;i<9;i=i+1)adj[i]=0;
+ case(step)
+ 0: begin size=1; det=47'sd1;
+col[0]=0;
+pivot[0]=0;
+adj[0]=47'sd1;
+end
+1: begin size=1; det=47'sd1;
+col[0]=1;
+pivot[0]=0;
+adj[0]=47'sd1;
+end
+2: begin size=1; det=47'sd1;
+col[0]=2;
+pivot[0]=0;
+adj[0]=47'sd1;
+end
+3: begin size=1; det=47'sd1;
+col[0]=3;
+pivot[0]=0;
+adj[0]=47'sd1;
+end
+4: begin size=1; det=-47'sd1;
+col[0]=4;
+pivot[0]=0;
+adj[0]=47'sd1;
+end
+5: begin size=1; det=-47'sd1;
+col[0]=5;
+pivot[0]=1;
+adj[0]=47'sd1;
+end
+
+ endcase
+ valid=(size!=0);for(i=0;i<3;i=i+1)if(i<size)begin
+ num=0;for(j=0;j<3;j=j+1)if(j<size)num=num+adj[i*3+j]*syn[pivot[j]];
+ if(det==0)begin valid=0;err[i]=0;end else begin
+ err[i]=num/det;if(num%det!=0 || err[i]==0)valid=0;end end
+ for(a=0;a<S;a=a+1)begin acc=0;for(i=0;i<3;i=i+1)if(i<size)acc=acc+coeff(a,col[i])*err[i];if(acc!=syn[a])valid=0;end
+ for(i=0;i<R;i=i+1)candidate[i]=raw[i];
+ for(j=0;j<3;j=j+1)if(j<size)candidate[col[j]]=raw[col[j]]-err[j];
+ fit=1;packed_candidate=0;for(i=0;i<R;i=i+1)begin
+ if(physical_width[i]<1 || physical_width[i]>W || candidate[i] < -(47'sd1 << (physical_width[i]-1)) || candidate[i] >= (47'sd1 << (physical_width[i]-1)))fit=0;
+ packed_candidate[i*W+:W]=candidate[i];end
+ // Validate every row again on the full candidate, including changed check fields.
+ for(a=0;a<S;a=a+1)begin acc=0;for(i=0;i<R;i=i+1)acc=acc+coeff(a,i)*candidate[i];if(acc!=0)valid=0;end
+ end
+ always @(posedge clk)begin
+ if(rst)begin state<=0;out_tuple<=0;status<=0;unmaterializable<=0;supports_tried<=0;step<=0;for(aa=0;aa<S;aa=aa+1)syn[aa]<=0;end
+ else case(state)
+ 0:if(in_valid)begin for(ii=0;ii<R;ii=ii+1)begin raw[ii]<=$signed(in_tuple[ii*W+:W]);physical_width[ii]<=in_widths[ii*6+:6];end out_tuple<=in_tuple;supports_tried<=0;unmaterializable<=0;state<=1;end
+ 1:begin for(aa=0;aa<S;aa=aa+1)begin syn[aa]=0;for(ii=0;ii<R;ii=ii+1)syn[aa]=syn[aa]+coeff(aa,ii)*raw[ii];end state<=2;end
+ 2:begin zero=1;for(aa=0;aa<S;aa=aa+1)if(syn[aa]!=0)zero=0;
+ if(zero)begin status<=0;state<=4;end else begin step<=0;state<=3;end end
+ 3:begin supports_tried<=supports_tried+1;if(valid)begin status<=1;unmaterializable<=!fit;if(fit)out_tuple<=packed_candidate;state<=4;end
+ else if(step==NS-1)begin status<=2;state<=4;end else step<=step+1;end
+ 4:if(out_ready)state<=0;
+ endcase end
+endmodule
+
+// Finite outstanding request/response ring and atomic readiness. The pipelined
+// normal checker accepts one classification/cycle; alarm work is shared. Shared
+// style sends every tuple through the same exact decoder. Output remains ordered.
+module service_top(input clk,input rst,input in_valid,output in_ready,
+ input [239:0] in_tuple,input [35:0] in_widths,output out_valid,input out_ready,input feedback_ack,
+ output [239:0] out_tuple,output [1:0] status,
+ output unmaterializable,output [31:0] supports_tried);
+ localparam D=16,W=40,R=6,S=2,IW=47,PIPE=0;
+ reg [R*W-1:0] tuples[0:D-1],answers[0:D-1];reg [R*6-1:0] widths[0:D-1];reg pending[0:D-1],done[0:D-1];
+ reg [1:0] states[0:D-1];reg unm[0:D-1];reg [31:0] steps[0:D-1];
+ integer head,tail,count,scan,active,ii,aa,offset;reg busy,allzero;
+ reg signed [IW-1:0] sum;wire dec_ready,dec_valid;wire [R*W-1:0] dec_tuple;
+ wire [1:0] dec_status;wire dec_unm;wire [31:0] dec_steps;
+ wire commit_ready=out_valid&&out_ready&&((states[head]!=1)||unm[head]||feedback_ack);
+ reg send;integer chosen;
+ function signed [IW-1:0] coeff;input integer row,column;reg signed [IW-1:0] h;
+ begin h=0;case(row*R+column)
+ 0: h=47'sd1;1: h=47'sd1;2: h=47'sd1;3: h=47'sd1;4: h=-47'sd1;5: h=47'sd0;6: h=-47'sd2;7: h=-47'sd1;8: h=47'sd1;9: h=47'sd2;10: h=47'sd0;11: h=-47'sd1;
+ endcase coeff=h;end endfunction
+ assign in_ready=(count<D);assign out_valid=(count>0)&&done[head];
+ assign out_tuple=answers[head];assign status=states[head];assign unmaterializable=unm[head];assign supports_tried=steps[head];
+ always @*begin chosen=-1;for(offset=0;offset<D;offset=offset+1)begin
+ scan=(head+offset)%D;if(chosen<0&&pending[scan])chosen=scan;end
+ send=(!busy)&&(chosen>=0);end
+ exact_decoder decoder(clk,rst,send,dec_ready,tuples[chosen<0?0:chosen],widths[chosen<0?0:chosen],dec_valid,1'b1,dec_tuple,dec_status,dec_unm,dec_steps);
+ always @(posedge clk)begin
+ if(rst)begin head<=0;tail<=0;count<=0;busy<=0;active<=0;for(ii=0;ii<D;ii=ii+1)begin pending[ii]<=0;done[ii]<=0;answers[ii]<=0;states[ii]<=0;unm[ii]<=0;steps[ii]<=0;end end
+ else begin
+ case({in_valid&&in_ready,commit_ready})2'b10:count<=count+1;2'b01:count<=count-1;endcase
+ if(commit_ready)begin done[head]<=0;head<=(head+1)%D;end
+ if(in_valid&&in_ready)begin tuples[tail]<=in_tuple;widths[tail]<=in_widths;answers[tail]<=in_tuple;states[tail]<=0;unm[tail]<=0;steps[tail]<=0;allzero=1;
+ for(aa=0;aa<S;aa=aa+1)begin sum=0;for(ii=0;ii<R;ii=ii+1)sum=sum+coeff(aa,ii)*$signed(in_tuple[ii*W+:W]);if(sum!=0)allzero=0;end
+ if(PIPE&&allzero)begin done[tail]<=1;pending[tail]<=0;end else begin pending[tail]<=1;done[tail]<=0;end tail<=(tail+1)%D;end
+ if(send&&dec_ready)begin busy<=1;active<=chosen;pending[chosen]<=0;end
+ if(dec_valid)begin busy<=0;answers[active]<=dec_tuple;states[active]<=dec_status;unm[active]<=dec_unm;steps[active]<=dec_steps;done[active]<=1;end
+ end end
+endmodule

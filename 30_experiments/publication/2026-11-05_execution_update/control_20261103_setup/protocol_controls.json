@@ -1,0 +1,597 @@
+{
+  "status": "PASS_DETERMINISTIC_PROTOCOL_CONTROLS",
+  "new_MC_samples": 0,
+  "stale_valid_child": {
+    "syndrome": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "quality": {
+      "squared_error": 1,
+      "squared_norm": 400,
+      "exact": false,
+      "success1": false,
+      "success2": false,
+      "success3": false
+    },
+    "ownership_rejection": true
+  },
+  "premature_DATA_ready": {
+    "raw": [
+      0,
+      10,
+      0,
+      0,
+      -11,
+      22,
+      -20,
+      20
+    ],
+    "parent_syndrome": [
+      1,
+      -2,
+      2,
+      0
+    ],
+    "premature_result": [
+      0,
+      21,
+      0,
+      0,
+      -21,
+      42,
+      -42,
+      42
+    ],
+    "proper_result": [
+      0,
+      20,
+      0,
+      0,
+      -20,
+      40,
+      -40,
+      40
+    ],
+    "partial_ACK_rejected": true
+  },
+  "whole_raw_DUE": {
+    "status": "DUE",
+    "state": 2,
+    "steps": 36,
+    "error": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw": [
+      1,
+      11,
+      2,
+      0,
+      -10,
+      20,
+      -20,
+      20
+    ],
+    "candidate": [
+      1,
+      11,
+      2,
+      0,
+      -10,
+      20,
+      -20,
+      20
+    ],
+    "committed": [
+      1,
+      11,
+      2,
+      0,
+      -10,
+      20,
+      -20,
+      20
+    ],
+    "unmaterializable": false
+  },
+  "unmaterializable_whole_raw": {
+    "status": "CORRECTED",
+    "state": 1,
+    "steps": 2,
+    "error": [
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw": [
+      0,
+      127,
+      0,
+      0,
+      -129,
+      258,
+      -258,
+      258
+    ],
+    "candidate": [
+      0,
+      129,
+      0,
+      0,
+      -129,
+      258,
+      -258,
+      258
+    ],
+    "committed": [
+      0,
+      127,
+      0,
+      0,
+      -129,
+      258,
+      -258,
+      258
+    ],
+    "unmaterializable": true
+  },
+  "payload_capacity": {
+    "two_child_plus_distinct_destination_deadlock": true,
+    "constructive_last_use_release": true,
+    "descriptor_ACK_is_not_payload_last_use": true
+  },
+  "fixed_ready_three_policy": {
+    "global_ordered": {
+      "ACKs": {
+        "A": 41,
+        "B": 42,
+        "C": 43
+      },
+      "trace": [
+        {
+          "node": "A",
+          "ack": 41
+        },
+        {
+          "node": "B",
+          "ack": 42
+        },
+        {
+          "node": "C",
+          "ack": 43
+        }
+      ]
+    },
+    "two_shards": {
+      "ACKs": {
+        "B": 3,
+        "A": 41,
+        "C": 42
+      },
+      "trace": [
+        {
+          "node": "B",
+          "ack": 3
+        },
+        {
+          "node": "A",
+          "ack": 41
+        },
+        {
+          "node": "C",
+          "ack": 42
+        }
+      ]
+    },
+    "tagged_node_ready": {
+      "ACKs": {
+        "B": 3,
+        "C": 4,
+        "A": 41
+      },
+      "trace": [
+        {
+          "node": "B",
+          "ack": 3
+        },
+        {
+          "node": "C",
+          "ack": 4
+        },
+        {
+          "node": "A",
+          "ack": 41
+        }
+      ]
+    }
+  },
+  "complete_seven_node": {
+    "global_ordered_D_alarm_False": {
+      "ACKs": {
+        "A": 10,
+        "B": 11,
+        "C": 12,
+        "D": 13,
+        "P": 14,
+        "Q": 16,
+        "R": 19
+      },
+      "last_root_ACK": 19,
+      "peak_descriptors": 4,
+      "timeline": [
+        {
+          "node": "A",
+          "event": "admit",
+          "cycle": 0
+        },
+        {
+          "node": "B",
+          "event": "admit",
+          "cycle": 1
+        },
+        {
+          "node": "C",
+          "event": "admit",
+          "cycle": 2
+        },
+        {
+          "node": "D",
+          "event": "admit",
+          "cycle": 3
+        },
+        {
+          "node": "A",
+          "event": "ACK",
+          "cycle": 10
+        },
+        {
+          "node": "B",
+          "event": "ACK",
+          "cycle": 11
+        },
+        {
+          "node": "C",
+          "event": "ACK",
+          "cycle": 12
+        },
+        {
+          "node": "P",
+          "event": "admit",
+          "cycle": 12
+        },
+        {
+          "node": "D",
+          "event": "ACK",
+          "cycle": 13
+        },
+        {
+          "node": "P",
+          "event": "ACK",
+          "cycle": 14
+        },
+        {
+          "node": "Q",
+          "event": "admit",
+          "cycle": 14
+        },
+        {
+          "node": "Q",
+          "event": "ACK",
+          "cycle": 16
+        },
+        {
+          "node": "R",
+          "event": "admit",
+          "cycle": 17
+        },
+        {
+          "node": "R",
+          "event": "ACK",
+          "cycle": 19
+        }
+      ]
+    },
+    "tagged_node_ready_D_alarm_False": {
+      "ACKs": {
+        "B": 3,
+        "C": 4,
+        "D": 5,
+        "Q": 8,
+        "A": 10,
+        "P": 13,
+        "R": 16
+      },
+      "last_root_ACK": 16,
+      "peak_descriptors": 3,
+      "timeline": [
+        {
+          "node": "A",
+          "event": "admit",
+          "cycle": 0
+        },
+        {
+          "node": "B",
+          "event": "admit",
+          "cycle": 1
+        },
+        {
+          "node": "C",
+          "event": "admit",
+          "cycle": 2
+        },
+        {
+          "node": "B",
+          "event": "ACK",
+          "cycle": 3
+        },
+        {
+          "node": "D",
+          "event": "admit",
+          "cycle": 3
+        },
+        {
+          "node": "C",
+          "event": "ACK",
+          "cycle": 4
+        },
+        {
+          "node": "D",
+          "event": "ACK",
+          "cycle": 5
+        },
+        {
+          "node": "Q",
+          "event": "admit",
+          "cycle": 6
+        },
+        {
+          "node": "Q",
+          "event": "ACK",
+          "cycle": 8
+        },
+        {
+          "node": "A",
+          "event": "ACK",
+          "cycle": 10
+        },
+        {
+          "node": "P",
+          "event": "admit",
+          "cycle": 11
+        },
+        {
+          "node": "P",
+          "event": "ACK",
+          "cycle": 13
+        },
+        {
+          "node": "R",
+          "event": "admit",
+          "cycle": 14
+        },
+        {
+          "node": "R",
+          "event": "ACK",
+          "cycle": 16
+        }
+      ]
+    },
+    "global_ordered_D_alarm_True": {
+      "ACKs": {
+        "A": 10,
+        "B": 11,
+        "C": 12,
+        "D": 24,
+        "P": 25,
+        "Q": 27,
+        "R": 30
+      },
+      "last_root_ACK": 30,
+      "peak_descriptors": 4,
+      "timeline": [
+        {
+          "node": "A",
+          "event": "admit",
+          "cycle": 0
+        },
+        {
+          "node": "B",
+          "event": "admit",
+          "cycle": 1
+        },
+        {
+          "node": "C",
+          "event": "admit",
+          "cycle": 2
+        },
+        {
+          "node": "D",
+          "event": "admit",
+          "cycle": 3
+        },
+        {
+          "node": "A",
+          "event": "ACK",
+          "cycle": 10
+        },
+        {
+          "node": "B",
+          "event": "ACK",
+          "cycle": 11
+        },
+        {
+          "node": "C",
+          "event": "ACK",
+          "cycle": 12
+        },
+        {
+          "node": "P",
+          "event": "admit",
+          "cycle": 12
+        },
+        {
+          "node": "D",
+          "event": "ACK",
+          "cycle": 24
+        },
+        {
+          "node": "P",
+          "event": "ACK",
+          "cycle": 25
+        },
+        {
+          "node": "Q",
+          "event": "admit",
+          "cycle": 25
+        },
+        {
+          "node": "Q",
+          "event": "ACK",
+          "cycle": 27
+        },
+        {
+          "node": "R",
+          "event": "admit",
+          "cycle": 28
+        },
+        {
+          "node": "R",
+          "event": "ACK",
+          "cycle": 30
+        }
+      ]
+    },
+    "tagged_node_ready_D_alarm_True": {
+      "ACKs": {
+        "B": 3,
+        "C": 4,
+        "A": 10,
+        "P": 13,
+        "D": 24,
+        "Q": 27,
+        "R": 30
+      },
+      "last_root_ACK": 30,
+      "peak_descriptors": 3,
+      "timeline": [
+        {
+          "node": "A",
+          "event": "admit",
+          "cycle": 0
+        },
+        {
+          "node": "B",
+          "event": "admit",
+          "cycle": 1
+        },
+        {
+          "node": "C",
+          "event": "admit",
+          "cycle": 2
+        },
+        {
+          "node": "B",
+          "event": "ACK",
+          "cycle": 3
+        },
+        {
+          "node": "D",
+          "event": "admit",
+          "cycle": 3
+        },
+        {
+          "node": "C",
+          "event": "ACK",
+          "cycle": 4
+        },
+        {
+          "node": "A",
+          "event": "ACK",
+          "cycle": 10
+        },
+        {
+          "node": "P",
+          "event": "admit",
+          "cycle": 11
+        },
+        {
+          "node": "P",
+          "event": "ACK",
+          "cycle": 13
+        },
+        {
+          "node": "D",
+          "event": "ACK",
+          "cycle": 24
+        },
+        {
+          "node": "Q",
+          "event": "admit",
+          "cycle": 25
+        },
+        {
+          "node": "Q",
+          "event": "ACK",
+          "cycle": 27
+        },
+        {
+          "node": "R",
+          "event": "admit",
+          "cycle": 28
+        },
+        {
+          "node": "R",
+          "event": "ACK",
+          "cycle": 30
+        }
+      ]
+    }
+  },
+  "usable_credit_controls": {
+    "global_Q16": 16,
+    "two_shards_all_same_group": 8,
+    "four_shards_reference_all_same_group": 4,
+    "one_empty_slot_eight_ring_usable": 7,
+    "full_capacity_reference_counter": 8
+  },
+  "finite_ring_head_blocking": {
+    "Q": 16,
+    "admit_cycles": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "first_blocked_offer_cycle": 16,
+    "head_ACK_cycle": 41,
+    "credit_wait_cycles": 25,
+    "convention": "head-completion40; commit1; same-boundary credit reused at ACK41"
+  },
+  "scope": "Independent deterministic integer/protocol MODEL controls only; no actual-trace timing or physical-fault rate"
+}
