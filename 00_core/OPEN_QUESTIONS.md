@@ -1,5 +1,11 @@
 # Open Questions
 
+## 2026-11-05 PIM MAC와 작은 soft/cell 오류 확률
+
+[단위·문헌·sweep제안](../30_experiments/2026-11-05_pim_error_probability_sweep/README.md). LP6/HBM의측정per-lane rate는미확보이며현재grid는sensitivity다. 향후실제전압/공정/clock/온도/refresh조건에서측정·보정한rate와spatial/temporal상관을어떻게적용할것인가?
+
+H1에작은ACC/cell오류를더하면어떤역할·그룹에겹치며DUE/yield와최종L2가어떻게변하는가? g13/g29와작은g4/g5의추가CHECK노출·normal서비스·repair/queue/full-drain을포함하면선택이바뀌는가? 짧은L의wholeGEMV충돌감소를가정하지않고실제상태와support로확인한다. 기존PuD참고p와가정한낮은p_MAJ를구분한다. 새campaign실행은미승인/미실행이다.
+
 ## 2026-11-05 PIM SECDED 후속 판단
 
 [현재 자료와 VSC 지시](../30_experiments/2026-11-04_pim_secded_study/README.md). 사용자 요구는 한 영구 lane의 그룹 SECDED이며 LP6/HBM은 미정이다. g13/g29를 제안 주 비교군으로 두되 실제 ISA·finite service를 보고 고른다.
@@ -176,6 +182,7 @@ Each entry should include:
 - **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
 - **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
 - **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
+
 
 
 

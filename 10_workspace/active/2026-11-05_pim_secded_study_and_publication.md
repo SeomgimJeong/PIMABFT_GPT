@@ -1,5 +1,16 @@
 # PIM SECDED 논의와 검증 결과 및 지속 게시 원칙
 
+## 2026-11-05 후속 논의 오류 확률의 단위와 작은 soft 오류
+
+사용자는 한 MAC lane이 연산 오류를 낼 확률의 문헌 근거와 BER sweep을 물었고, 향후 작은 저장 cell 오류와 PuD soft 오류도 포함하고 싶다고 밝혔다. [문헌·권장 sweep·혼합 오류 경계](../../30_experiments/2026-11-05_pim_error_probability_sweep/README.md), [출처](../../30_experiments/2026-11-05_pim_error_probability_sweep/SOURCES.md), [제안 설정](../../30_experiments/2026-11-05_pim_error_probability_sweep/PROPOSED_SWEEP.json).
+
+확인한 공개 자료에서 직접 채택할 LP6/HBM lane의 보편적 nominal per-MAC 실측 p는 확보하지 못했다. permanent 결함 밀도·고장 site 활성화·ACC soft bit·저장 cell snapshot/refresh 확률을 분리한다. ApproxABFT의 operation bit sweep1e-10…1e-6와 ReaLM의 완성 GEMM 출력 선택bit30 sweep1e-8…1e-2는 다른 단위다. ECC-PIM의1.4e-8은 bit/refresh window의 역산 모델 lower bound이며 MAC p가 아니다.
+
+**PROPOSED:** H0/H1 고정 site와 별도 ACC32 bit당 active update 확률0,1e-12…1e-6, cell snapshot0,1e-12…1e-8 및source reference1.4e-8, 낮은 PuD MAJ0,1e-10…1e-6 sensitivity. 기존 PuD1.7e-6 graph-IID proxy·2.6e-6 sensitivity·Base9.2e-5 reference는 유지한다. b_ACC1e-5/1e-4와 cell1e-7…1e-5는stress다. 수치 채택이나 새 campaign 승인은 아니다.
+
+g13/B8의CHECK·tail 포함ACC bit 기회98,369,536에서 b1e-8의기대flip은0.983695/GEMV다. 이주입확률은최종DUE/SDC와다르다. hard1심볼에다른역할soft1심볼이겹치면SECDED는정정대신DUE이며,짧은L도전체hard+one-soft충돌을자동제거하지않는다. 작은g4/g5와normalcheck비용을함께비교한다. 결정적노출계산·기존case활성화재집계·48bit/word동치와6dimensioncontrols만수행했고새MC/native/GPU실행은0회다.
+
+
 - 연구·검증일2026-11-04, GitHub 게시일2026-11-05 KST.
 - 사용자 요청: “일단 지금까지 내용 github에 업로드해. 앞으로도 큰 대화 줄기가 있으면 업로드해줘.”
 - [보고서와 재현 자료](../../30_experiments/2026-11-04_pim_secded_study/README.md) · [설계 요약](../../20_design/PIM_SECDED.md) · [VSC 인계](../../30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md).
@@ -31,3 +42,4 @@ g29 balanced/mixed full4K permanent gate → 기존실제OPT operand·scale검�
 ## 2026-11-05부터 적용할 게시 원칙
 
 PIEC에서 중요한연구방향·설계결정·검증결과·실험인계등큰대화줄기가정리되면별도매회승인없이main에저장한다. 핵심논의와근거,미확정사항과다음단계를한topic파일로정리하고CURRENT/필요한core/context를갱신한다. 작은질문을모두로그로만들거나무관한개인대화를수집하지않는다. 제안은PROPOSED,사용자결정은CONFIRMED,검증결과는조건·분모·한계와함께기록한다. 새실험실행·예약·범위확대승인은별도다.
+

@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-05 후속 검토 PIM MAC와 cell 및 PuD 오류 확률
+
+[문헌과 제안 sweep](../30_experiments/2026-11-05_pim_error_probability_sweep/README.md), [명시적 단위·설정](../30_experiments/2026-11-05_pim_error_probability_sweep/PROPOSED_SWEEP.json). 사용자는 향후 작은 cell/PuD soft 오류를 포함할 의도를 밝혔다(D34). 영구 lane 조건부 평가와 ACC32 각 bit의 active update당 b, W/R snapshot rho, MAJ3 결과당 p를 분리한다. 문헌의 숫자는 해당 단위의 sensitivity prior이며 실제 LP6/HBM rate 확정값이 아니다.
+
+제안 ACC grid는0,1e-12…1e-6(핵심0/1e-9/1e-8/1e-7),cell0,1e-12…1e-8과reference1.4e-8,낮은PuD0,1e-10…1e-6이다. 기존1.7e-6/2.6e-6와Base9.2e-5의출처·proxy표기를유지한다. hard1+다른soft1은SECDED DUE이며짧은L이전체충돌을항상줄이지않는다. 정확성·품질·yield와정상검사/finitequeue비용을함께본다.
+
+결정적노출계산과기존case재집계는완료했지만새faultMC/native/GPU실행은0회다. grid는PROPOSED이며사용자최종수치선택·새실행승인·scheduler변경이아니다. 기존PuD작업·승인·야간focus는보존한다.
+
 ## 2026-11-05 PIM SECDED 검토 게시와 지속 게시 승인
 
 [현재 논의](active/2026-11-05_pim_secded_study_and_publication.md) · [설계](../20_design/PIM_SECDED.md) · [보고서·코드·검증](../30_experiments/2026-11-04_pim_secded_study/README.md) · [VSC 상세 인계](../30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md).
@@ -222,6 +230,7 @@ Do not rescan unrelated archives or old proposal chains. Consult older completed
 The user explicitly asked to redirect the existing nightly research; this repository handoff records that direction. Existing scoped writing/publication rules in AGENT_WORKFLOW apply. No new heavy/native/GPU campaign is authorized by this note; no completed result or existing execution approval is reset. Historical FP, erasure, PuD retry, arbitrary selector/control-fault work stays out of this primary task.
 
 The existing nightly workflow reads this file and AGENT_WORKFLOW. Saving these instructions does not prove that a future run has consumed them. No scheduler time, activation or replacement automation is changed by this handoff.
+
 
 
 

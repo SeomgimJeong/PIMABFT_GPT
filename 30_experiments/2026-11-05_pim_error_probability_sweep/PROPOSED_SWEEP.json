@@ -1,0 +1,151 @@
+{
+  "schema": "PIEC_PIM_PuD_error_probability_sweep_proposal_v1",
+  "date_KST": "2026-11-05",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "user_requirement": "evaluate MAC lane error probability priors and sensitivity, with later small cell/PuD soft errors",
+  "rate_calibration": "NOT_A_MEASURED_LP6_OR_HBM_DEVICE_RATE",
+  "GEMV": {
+    "M": 4096,
+    "N": 4096,
+    "arithmetic": "INT8/exact integer",
+    "current_ACC_bits": 32,
+    "reference_block_terms": 8,
+    "native_B": "UNDECIDED"
+  },
+  "g_primary_proposed": [
+    13,
+    29
+  ],
+  "g_references": [
+    4,
+    5,
+    61
+  ],
+  "hard_axis": {
+    "states": [
+      "H0_no_permanent_fault",
+      "H1_one_fixed_permanent_lane"
+    ],
+    "positions": "all64_in_research_geometry",
+    "lifetime": "wholeGEMV_terms_groups_windows_and_CHECK_limbs",
+    "per_update_hard_Bernoulli": false,
+    "physical_population_probability": null,
+    "two_hard_lane_panel": "optional_boundary_control_not_primary_guarantee"
+  },
+  "acc_soft_axis": {
+    "name": "b_ACC",
+    "unit": "per_ACC32_result_bit_after_each_issued_active_lane_update",
+    "main_grid": [
+      0,
+      1e-12,
+      1e-11,
+      1e-10,
+      1e-09,
+      1e-08,
+      1e-07,
+      1e-06
+    ],
+    "first_look": [
+      0,
+      1e-09,
+      1e-08,
+      1e-07
+    ],
+    "stress_only": [
+      1e-05,
+      0.0001
+    ],
+    "mask_model": "independentBernoulliPerBit",
+    "scope": "DATA_and_CHECK_limb_MACs",
+    "idle_held_lanes_counted": false,
+    "prior": "ApproxABFToperation-output-bit_sensitivity_1e-10..1e-6; not identicalnativeboundary"
+  },
+  "alternative_acc_event_axis": {
+    "name": "p_update",
+    "unit": "one_fault_event_per_active_lane_update",
+    "grid": [
+      0,
+      1e-09,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05
+    ],
+    "mapping": "p_any=1-(1-b_ACC)^32 onlymatches_eventprobability_not_multi_bit_distribution"
+  },
+  "cell_axis": {
+    "name": "rho_cell_snapshot",
+    "unit": "one_wrong_bit_in_stored_W_or_preencoded_R_snapshot",
+    "grid": [
+      0,
+      1e-12,
+      1e-11,
+      1e-10,
+      1e-09,
+      1e-08,
+      1.4e-08
+    ],
+    "stress_only": [
+      1e-07,
+      1e-06,
+      1e-05
+    ],
+    "persistent_until": "rewrite_or_repair",
+    "inject_after": "trusted_R_encoding",
+    "x": "healthy_or_separatelyprotected_sharedbroadcast_boundary",
+    "ODECC": "raw-versus-residual_mustbeexplicit",
+    "reference_original_unit": "ECC-PIM_model_1.4e-8/bit/refreshwindow; snapshot_samevalue_is_sensitivity_not_automatic_time_conversion"
+  },
+  "pud_axis": {
+    "name": "p_MAJ",
+    "unit": "one_executed_MAJ3_result_bit",
+    "low_error_sensitivity": [
+      0,
+      1e-10,
+      1e-09,
+      1e-08,
+      1e-07,
+      1e-06
+    ],
+    "existing_CS1_graph_IID_proxy": 1.7e-06,
+    "existing_sensitivity": 2.6e-06,
+    "PuDGhost_Base_reference": 9.2e-05,
+    "physical_radiation_SER": false,
+    "exposure": "actual_emitted_MAJ_graph; no_MAC_to_MAJ_equal_p_claim"
+  },
+  "initial_panels": [
+    "H1_only_reuse",
+    "H0_plus_ACC_soft",
+    "H0_plus_cell",
+    "H1_plus_ACC_soft",
+    "H1_plus_cell",
+    "selected_H1_plus_cell_plus_ACC_soft"
+  ],
+  "hard_and_soft_order": "preserve_stuck_bit_constraint; soft_event_must_not_unclamp_a_physical_stuck_node",
+  "bit_position_profiles": [
+    "uniform_ACC32_independent_soft",
+    "separate_high_bit_timing_stress",
+    "report_low0..7_middle8..15_high16..30_sign31"
+  ],
+  "mixed_support_gate": "different_roles_same_group hard1+soft1 ->two_symbols_DUE; same_role remainsone; differentgroups separatelydecode",
+  "L_gate": "shortLdoesnotautomaticallylowerwholeGEMVhard_plus_one_soft_collision_withfixedtotalexposure",
+  "metrics": [
+    "wholeGEMV_exact_accepted",
+    "DUE",
+    "wrong_accepted",
+    "conditional_correction_given_raw_corruption",
+    "relativeL2_raw_and_post_correction",
+    "accepted_yield",
+    "normal_check_cost",
+    "alarm_patch_cost",
+    "queue_stall",
+    "final_drain",
+    "source_exposures_and_bitwidths"
+  ],
+  "rare_event_method": "conditionalF strata_plus_Binomial(E,p)_weights_and_omitted_tail_bound; directMCcrosscheckwhenapproved",
+  "new_MC_cases": 0,
+  "native_runs": 0,
+  "GPU_runs": 0,
+  "scheduler_changes": false,
+  "existing_experiments_modified": false
+}

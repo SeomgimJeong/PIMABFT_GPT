@@ -2,6 +2,8 @@
 
 Research workspace for the PIEC project.
 
+[MAC·cell·PuD 오류 확률의 문헌과 sweep 검토](30_experiments/2026-11-05_pim_error_probability_sweep/README.md) — 확률 단위별 제안과 재현 가능한 노출 계산, 새 fault campaign 미실행.
+
 Latest PIM discussion: [SECDED design and verified scope](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md), [report/code/RTL and full evidence](30_experiments/2026-11-04_pim_secded_study/README.md), [VSC handoff](30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md). Future substantial PIEC discussion threads are covered by the user's November5 standing publication authorization.
 
 ## Repository
@@ -46,5 +48,6 @@ The user's 2026-11-05 standing instruction authorizes saving substantial PIEC di
 The 2026-10-08 reports are present, but their original staged handoff was incomplete. See [the repository audit](10_workspace/active/2026-10-08_repository_audit.md) and `10_workspace/CURRENT.md` for recovery and automation-status limits.
 
 See `AGENT_WORKFLOW.md` for operating rules.
+
 
 

@@ -1,13 +1,20 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-11-05 (Asia/Seoul; PIM SECDED 검토 결과 게시 및 큰 논의 지속 게시 승인)
-- **Version:** 0.21
+- **Last updated:** 2026-11-05 (Asia/Seoul; PIM MAC·cell·PuD 오류 확률 단위와 작은 soft sweep 검토)
+- **Version:** 0.22
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
 ## 0. Read First — 2026-11-05 현재 사용자 결정
+
+### 2026-11-05 후속 D34 작은 cell 및 PuD soft 오류 평가 요구
+
+**사용자 의도:** 한 PIM MAC lane의 연산 오류 확률에 대한 문헌 근거·sweep을 검토하고, 향후 비교적 작은 저장 cell 오류 및 PuD soft 오류도 평가한다. [검토와 제안](30_experiments/2026-11-05_pim_error_probability_sweep/README.md). 정확한 확률·주입 모델의 최종 채택과 새 campaign 실행은 아직 승인하지 않았다.
+
+**분석 완료/제안 분리:** 직접 채택할 LP6/HBM per-lane nominal 실측 p는 확인하지 못했다. 영구 lane 한 개의 조건부 고정 site와 별도 ACC bit/active update 확률, W/R bit snapshot/refresh 확률, MAJ3 결과당 p를 구분한다. 제안 ACC32 grid0,1e-12…1e-6는 문헌 기반 sensitivity이며 cell·PuD와 분모가 다르다. ECC-PIM1.4e-8은 bit/refresh의 역산 lower bound, ReaLM1e-8…1e-2는 완성 GEMM 선택bit30이다. 기존 PuD1.7e-6 graph-IID proxy/2.6e-6 sensitivity/Base9.2e-5는 보존한다. hard1+다른역할soft1이남으면SECDED는DUE이며짧은L이전체충돌을자동으로없애지않는다. 결정적노출계산·기존case재집계만추가했고새MC/native/GPU실행은0회다.
+
 
 ### 2026-11-05 — CONFIRMED D32와 D33 PIM 검토 및 큰 논의 지속 게시
 
@@ -169,6 +176,7 @@ MAT16·출력16개씩·128항/MAT·256항 타일 및 L12의120항/MAT·240항 �
 | D29 | 2026-10-30 | 작은 g·긴 L에서 DEC/TEC의 최종 GEMV 상대 L2<=1% 성공률99/95/90% 경계를 찾도록 요청. DUE는 raw 그대로 출력, 무정정 M0/M1 비교와 연산·데이터·정정기 전체 비용을 필수로 한다. 전체 WX 정정을 우선하고 bitplane 구조를 구분한다. 여러 조건의 VSC 구현·제한된 실행 인계 및 GitHub 게시를 명시적으로 승인. 2%/3%는 같은 잔차의 보조 기준이며 모델 accuracy 보장은 아님. | [EXP-20261030-03](30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) |
 | D32 | 2026-11-04 | PIM의 bank당 MAC1개·MAC당4output lane 연구 가정에서 한 영구 lane을 그룹 SECDED로 정정하도록 g/L/강도·계수·회로와 실험을 검토한다. LP6/HBM·최종 g/L은 미정. g13/g29와 wide L4096은 분석 제안이며 사용자 최종 채택은 아니다. | [PIM 검토](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md) |
 | D33 | 2026-11-05 | 현재 PIM 검토를 GitHub에 게시하고, 앞으로 PIEC의 큰 대화 줄기가 정리되면 별도 매회 확인 없이 main에 핵심 결론·근거·미확정 사항·다음 단계를 저장하도록 지속 승인한다. 새 실험·예약·범위 확대 승인은 별도다. | 현재 사용자 지시 및 AGENT_WORKFLOW |
+| D34 | 2026-11-05 | PIM MAC lane의 오류 확률 선례·sweep을 검토하고 향후 작은 cell 오류와 PuD soft 오류도 포함할 의도를 밝혔다. 영구 존재·활성화·일시적ACC bit·저장bit·MAJ 단위를 분리한다. grid 수치·새 campaign은 미채택/미실행이다. | [검토](30_experiments/2026-11-05_pim_error_probability_sweep/README.md) |
 
 
 과거 결정의 상충되는 기준은 최신 §0·D29가 우선한다. 이번 캠페인은 DEC/TEC와 무정정 비교에 집중하며 D25/D26의 기존 PIM/C2M/SEC–QEC 비교·실행 승인과 완료 결과는 보존한다. 실제 코드·폭·매핑·보장·성능은 각 실험의 구현/검증 근거로 판단한다. 새 VSC 실행 승인은 EXP-20261030-03의 제한된 범위이며 scheduler 변경은 포함하지 않는다.
@@ -689,3 +697,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - 11월4일 동결 계수·폭·정적 매핑·4K 기능 MODEL1920조건 및 generic RTL4구성/88fixture의 실제 결과·분모·한계와 원본 SHA를 보존해 게시했다. balanced 전체4K fault/native/PDK·실모델 결과로 확대하지 않았다.
 - D33에 따라 앞으로 큰 PIEC 논의는 별도 매회 확인 없이 main에 기록하도록 10월8일 저장 정책을 해당 범위에서 대체했다. 새 실험이나 scheduler 변경 권한을 추가하지 않았다.
 - CURRENT/core/설계/실험 자료와 기존 실제 OPT operand 재사용 경로를 연결했다. 진행 중 PuD 작업·기존 승인 상태는 변경하지 않았다.
+
+
+### 2026-11-05 — v0.22 PIM MAC와 작은 cell 및 PuD soft 오류 확률 검토
+
+- D34의향후혼합오류평가요구와PROPOSED sweep수치를분리했다. 오류율의단위·기간·결함존재/활성화·물리calibration을구분했다.
+- ApproxABFT/ReaLM공개코드/ECC-PIM/PuDGhost와permanent MAC문헌의서로다른분모를원문으로확인했다. 기존p를다른primitive의실측확률로전용하지않는다.
+- 노출계산과기존1920case의활성화재집계·48bit/word동치/6dimensioncontrols를추가했다. 새faultMC/native/GPU실행은0회이고기존실험·예약을변경하지않았다.
+- H1+다른역할의soft1은SECDED정정범위를넘어DUE가되므로품질·yield·전체검사비용과g/L선택을함께검토하도록기록했다.

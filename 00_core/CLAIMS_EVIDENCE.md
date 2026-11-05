@@ -1,5 +1,12 @@
 # Claims and Evidence
 
+## 2026-11-05 오류 확률의 단위와 노출 계산
+
+- **SOURCE-VERIFIED:**ApproxABFT operation-output bit BER1e-10…1e-6,ReaLM완성GEMM선택bit30의p1e-8…1e-2,ECC-PIM bit/refresh lower-bound model1.4e-8은서로다른단위다. [원문·code pin·확인한계](../30_experiments/2026-11-05_pim_error_probability_sweep/SOURCES.md).
+- **SUPPORTED analytical MODEL:**g13/B8의CHECK/tail포함ACC bit주입기회98,369,536,b1e-8의기대0.983695flip/GEMV. 이는injection-event이며DUE/SDC발생률이아니다. [계산과검증](../30_experiments/2026-11-05_pim_error_probability_sweep/probability_design.json).
+- **SUPPORTED conditional bound:**이미hard1심볼이오염된tuple에다른soft1심볼이남으면SECDED는DUE이며동시정정을보장하지않는다. fixedtotalexposure/alwaysvisiblehard에서는짧은L이wholeGEMVhard+one-soft충돌확률을낮추지않을수있다.
+- **OPEN/PROPOSED:**LP6/HBM nominal per-lane physicalp,제안grid의채택,실제mixed-fault품질/yield/nativeperformance. 새faultMC/native/GPU0회이며이미완료한permanent-only결과를혼합결과로승격하지않는다.
+
 ## 2026-11-05 PIM SECDED 검토의 조건부 근거
 
 - **SUPPORTED under exact integer and q≤1:** H=[K|-I3] 임의3열 독립인 compact code가 미지1DATA/CHECK심볼 정정·2심볼DUE를 보장한다. [K·구조·검증](../30_experiments/2026-11-04_pim_secded_study/study/coefficients/candidates.json). q는 물리 lane이 같은 그룹에서 오염시키는 역할 수이며 범용 shared-input/control fault 보장이 아니다.
@@ -25,5 +32,6 @@ Use this file to connect paper claims to evidence.
 | Q29-04 | Small g/bit checkpoints provide lower-cost quality-preserving PuD | HYPOTHESIS | Actual decoder residuals, yield, model quality and complete external-corrector cost | Prior discussion analytical table only, [§10](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) | Width/trace reproduction, actual quality, finite resources OPEN |
 
 Status examples: HYPOTHESIS, PARTIAL, SUPPORTED, REJECTED.
+
 
 
