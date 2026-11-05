@@ -1,10 +1,14 @@
 # Research Roadmap
 
+## 2026-11-05 최신 PIM 범위 축소 요청
+
+[EXP-20261105-02](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md): 기존실제OPT decode W/X로H0/H1×g13/29/61×L64…4096×p_eff1e-12…1e-9를평가한다. q≤1/rank/폭·상태gate→조건부F탐색→후보동결→heldout확인을인계했으며현재실행은0회다. native플랫폼은OPEN이고아래g29mixed최적화는이번주그리드밖이다. D35에따라이후게시전사전승인을받는다. PuD우선순위·진행중실험·scheduler는변경하지않는다.
+
 ## 2026-11-05 낮 PIM 검토 인계
 
 [PIM SECDED 자료](../30_experiments/2026-11-04_pim_secded_study/README.md)의계수·폭·소유권/4K기능MODEL/genericRTL근거를재사용한다. 다음제안은g29balanced/mixed전체faultgate→기존실제OPT operand/scale→LP6/HBM명령기능표→finitequeue/corrector전체비용비교다. g13/g29는PROPOSED이며최종g/L·플랫폼은OPEN이다. 아래PuD진행중작업·야간focus·기존실험승인/scheduler는변경하지않는다.
 
-사용자D33에따라큰PIEC논의가정리되면별도매회확인없이main에게시한다. 게시권한과새실험실행/예약권한을구분하고제안·확정·검증범위를정확히남긴다.
+최신D35가이전D33의자동게시를철회했다. 이후GitHub기록은사전승인을받고,이미명시된task별게시승인만그범위에서사용한다.
 
 ## 최신 우선순위 — CS-1 SEC/DEC/TEC g,L, 2026-11-01
 
@@ -117,6 +121,3 @@ See [the active discussion](../10_workspace/active/2026-10-08_static_threshold_r
 The later threshold study should evaluate actual weight tensors with representative activation conditions to choose shared versus tensor/operator-specific profiles. Include model/weight/quantization/configuration validity.
 
 The user discussed host-selected static T delivery. Compare fairly with host-generated/cached-weight V-ABFT where input availability permits it; separate host computation, transfer, DRAM verification and recovery. Protocol and measured benefit remain open. This extends deferred EXP-20261008-03 and does not approve a simulator run.
-
-
-

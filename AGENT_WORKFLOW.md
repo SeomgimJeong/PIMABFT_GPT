@@ -9,26 +9,25 @@ This repository separates confirmed state, high-churn exploration, evidence, mee
 - Keep frozen historical sources/configurations and completed bounded results intact. New work must use an unlimited-duration launcher rather than a legacy bounded controller. The approved small-DEC continuation uses [the November 2 launcher](30_experiments/2026-11-02_dec_small_group_confirmation/README.md).
 - Runtime estimates are informational. A later explicit user time limit can override this default for that particular task.
 
-## GitHub write authorization — user instruction, 2026-11-05
+## GitHub write authorization — latest user instruction, 2026-11-05
 
-- The user explicitly requested uploading the current PIM study and gave standing authorization: “앞으로도 큰 대화 줄기가 있으면 업로드해줘.” For substantial PIEC discussion threads, this supersedes the 2026-10-08 requirement to ask separately before saving each daytime idea.
-- At a natural discussion milestone, save the important research direction, design decision, analysis/proof, verified result or experiment handoff directly to main without asking again. Prefer one topic/day note and update CURRENT, relevant canonical state and evidence links as warranted. State what was saved and provide the resulting commit/link.
-- Record conclusions, evidence, unresolved questions and next steps. Preserve CONFIRMED/PROPOSED/OPEN distinctions; publication is not acceptance of an assistant recommendation or proof of native feasibility. Do not log every small question or unrelated personal conversation.
-- If the user explicitly excludes a discussion from publication, honor that restriction. For unrelated outputs outside this standing PIEC scope, obtain a concrete saving request or explicit acceptance as before.
-- This standing publication authorization does not authorize new experiments, extra sampling, automatic retries/resumes, scheduling changes, fault-scope expansion or destructive actions. It is a conversation workflow, not a request for a new background monitor or timer. Preserve existing experiment-publication authorization below.
-- Every storage, promotion, CURRENT or queue edit follows the applicable authorization scope. Verify the remote main state and preserve concurrent changes using an expected-head non-force update. [November5 record](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md).
+- The user revoked the earlier standing automatic-publication instruction: “앞으로 github에 기록하는건 나에게 요청하고 나서 해. 메모리에 적어놔.” Obtain user approval BEFORE future GitHub recording, including major PIEC discussion milestones and experiment-output publication, unless that specific task already explicitly includes publication.
+- The current follow-up explicitly authorizes uploading the revised PIM H0/H1 experiment request. This is task-scoped approval for that request and the related CURRENT/context/queue/policy reconciliation; it does not reinstate automatic publication.
+- Present concrete reviewable content before asking when approval is missing. Explicit instructions to upload, or an already-authorized task that includes its publication, supply approval without a redundant question.
+- Preserve CONFIRMED / PROPOSED / OPEN and actual NOT_STARTED / PARTIAL / FAILED / DONE distinctions. Publishing a handoff does not establish a native implementation, measured reliability, final g/L selection, or a running campaign.
+- Read the latest main head; preserve concurrent changes using a non-force expected-head update and verify live files after publication.
+- This rule supersedes both the earlier November5 major-thread automatic publication rule (D33) and any blanket inference that experiment approval always authorizes a future upload. Existing task-specific explicit publication requests remain valid within their original scope.
 
-### Standing experiment-publication authorization — user instruction, 2026-10-28
+### Experiment output preservation
 
-- After each user-authorized experiment, the user explicitly requires committing and pushing its code/configuration, validation, results and analysis. This standing instruction supplies GitHub saving approval for those experiment outputs; do not ask again after each run.
-- Before publication, verify actual completed/partial/failed status, preserve provenance and negative results, and update the relevant experiment index. Publish partial and failed outcomes with their limitations; do not label an unfinished experiment DONE.
-- Fetch/pull and reconcile remote changes while preserving local work and other agents' reports. Commit the experiment-scoped changes directly to `main`, push without force, then verify the live remote commit and local synchronization. Report the resulting commit or any concrete publication failure.
-- Keep source/build caches and very large raw trees out of Git. Preserve original local evidence and publish compact summaries or losslessly archived records with checksums, extraction instructions and reproducibility links.
-- This instruction does not approve new experiments, expand research scope, promote hypotheses to confirmed decisions, or create/change schedulers. Unrelated daytime ideas still follow the saving-authorization rule above.
+- Preserve code/configuration, validation, results, failures, provenance and analysis after user-authorized experiments. Preserve completed and partial evidence locally even if GitHub publication awaits approval.
+- Publish only within an explicit task-specific upload request or after obtaining the user's approval. Do not ask again when the active request already explicitly includes upload.
+- Before an authorized publication, reconcile current main, verify actual completion, and retain compact reproducible evidence and hashes. Large raw datasets and caches stay outside Git.
+- GitHub publication, new experiments, extra sampling, automatic retry/resume, scheduler changes and scope expansion are separate actions.
 
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
-2. For substantial PIEC discussion threads covered by the November5 standing authorization, or another explicit saving request, put the authorized ongoing work in `10_workspace/active/` without asking again. Prefer updating one topic/day file over creating many tiny notes.
+2. For PIEC work with a current explicit saving request or specific prior publication approval, put the authorized ongoing work in `10_workspace/active/` without asking again. Prefer updating one topic/day file over creating many tiny notes.
 3. Within the authorized saving scope, update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, relevant meeting/feedback, or next-night priority changes.
 4. Promote only explicit user decisions or verified results to `RESEARCH_CONTEXT.md` and `00_core/`.
 5. Move reusable, sufficiently mature design material to `20_design/`; reproducible experiments belong in `30_experiments/`.
@@ -151,4 +150,3 @@ Daytime GPT + user:
 
 ## Large files
 Git should contain what is needed to understand and reproduce the work: source, configs, compact logs, CSV/JSON results, summaries, and figures. Very large traces, checkpoints, binaries, or raw datasets should be externalized and referenced from the corresponding experiment run.
-

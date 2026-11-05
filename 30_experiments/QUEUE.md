@@ -1,5 +1,19 @@
 # Experiment Queue
 
+## EXP-20261105-02 — PIM H0/H1 p_eff1e-12…1e-9 실제 decode W/X g/L 평가 요청
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** 사용자가 수정된 요청의 GitHub 게시를 명시했다. [전체 요청](2026-11-05_pim_h0_h1_peff_request/README.md), [상세 VSC 지시](2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md), [설정](2026-11-05_pim_h0_h1_peff_request/config.json), [정적 계획 검증](2026-11-05_pim_h0_h1_peff_request/generated/PLAN_VALIDATION.json).
+
+- 질문: 고정 lane 하나가 없는 H0와 whole-GEMV 동일 lane·함수의 H1에서 낮은 통합 p_eff를 더할 때 어떤 g/L이 exact/quality/yield와 정상검사·MAC/저장/정정비용의 균형을 보이는가?
+- 축: g13/29/61(작은 비교군 제외), L64/128/256/512/1024/2048/4096, p_eff1e-12/1e-11/1e-10/1e-9. 원문의10^12는10^-12로해석. p0는별도정확성gate. 168nominal/504mode family.
+- 실제 입력: 이미추출한 OPT-6.7B decode W4096²/x4096 INT8,6projection/각1000input. 새GPU수집·난수주평가를하지않는다. 데이터/hash가없으면BLOCKED다.
+- 계약: r3 exactINT SECDED,T0,base128동결K,한group한lane당한역할(q≤1),B8 ACC32bit당통합flip,dirty상태전달,hardclamp지속. L항독립resetsegment/외부정확합,rawDUE/flag/continue/no retry. H1hard1+다른soft1의동시정정은보장하지않는다.
+- 단계: 실제입력/소유권/폭·p0새gate(기존tail차이포함)→conditional-F discovery128/F/family→최대3g/L후보사전동결→heldout24prompt fresh2000/F/family확인. 표본수와segment/DUE는기준안이며목표99%를새로채택하지않는다. Binomial(E,p)재가중·tail<=1e-12·stratum CI·공유표본dedup를필수로한다.
+- 출력: uniqueledger·정확/quality/DUE/wrongaccept·actualpatch·정상check/MAC/저장/merge비용·module/mode/role표·CI/tail·Pareto. nativeLP6/HBM시간은OPEN또는명시적MODEL로구분한다.
+- 실행: VSC사용자호출후구현/gate부터. 현재게시에서신규faultMC/GPU/native/server0회. 시간상한null,기본worker1/BLAS1로profile,현재CPU/RAM/디스크/공유lock보존. 자동retry/resume/scheduler변경없음.
+- 결과경로: `30_experiments/runs/EXP-20261105-02_pim_h0_h1_peff/<unique-run>/`. 기존EXP-20261105-01 decode endpoint audit와별개이며PuD진행중작업을변경하지않는다.
+- 게시: 이번요청은승인됨. 이후GitHub기록은사용자의사전승인을받는다.
+
 ## 2026-11-04 사용자 요청 — 실제 OPT INT8 decode GEMV operand 수집
 
 **DONE / COMPLETE_REAL_W8A8_DECODE / 독립 감사 PASS.** [재현 코드·환경](real_int8_wx_capture/DECODE_README.md), [결과](real_int8_wx_capture/RESULTS_DECODE_20261104.md), [검증 메타데이터와 NPY 복원](real_int8_wx_capture/evidence/README.md). 공개 SmoothQuant W8A8 OPT-6.7B를 batch1로 실행하여 블록0/15/31 q_proj/out_proj의 W4096²와각1000개 actual INT8 single-token activation을 수집했다. WikiText-2 raw test32prompt/1000greedy decode step, hook[1,1,4096]/32layer canonical KV+1, prefill/warmup 제외. 저장된24,576,000 INT64 raw outputs를 두 차례 재계산했고 별도 감사의48scalar dots와6000hook rows도일치했다. 선택한4단계×6모듈의full-prefix INT8비교98,304개도일치했다.

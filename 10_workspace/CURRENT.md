@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-05 최신 — PIM H0/H1 낮은 p_eff와 실제 W/X 실험 요청
+
+**EXP-20261105-02 / USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [요청](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md) · [VSC 지시](../30_experiments/2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md) · [설정](../30_experiments/2026-11-05_pim_h0_h1_peff_request/config.json).
+
+사용자 수정: p_eff=1e-12/1e-11/1e-10/1e-9(원문10^12는10^-12로해석), L≤32 제외, 작은 부적격g 제외, 기존 실제 W/X 사용. 구체 실행안은 g13/29/61 × L64/128/256/512/1024/2048/4096 × H0/H1이며168nominal/504고장mode family다. p0는별도gate다. 작은g자체가hard정정불가인것은아니며 실제gate는q≤1/H3/폭/소유권·상태다.
+
+기존 실제OPT decode6projection/각1000input을재사용하고 새실제input gate→conditional-F discovery→후보동결→heldout확인으로진행한다. soft 원인분해·PuD·g29mixed·고p stress를추가하지않는다. 정적계획검증만수행했고 새faultMC/GPU/native/server는0회다.
+
+**최신 게시 정책 D35:** 앞으로 GitHub 기록은 먼저 사용자 승인을 받는다. D33의 큰 논의 자동 게시 권한은 철회됐다. 이번 요청은 사용자가 명시적으로 업로드를 지시한 범위에 한정하며 자동 게시 권한을 복원하지 않는다. 기존 PuD 실행·스케줄·과거 결과는 보존한다.
+
 ## 2026-11-05 후속 검토 PIM MAC와 cell 및 PuD 오류 확률
 
 [문헌과 제안 sweep](../30_experiments/2026-11-05_pim_error_probability_sweep/README.md), [명시적 단위·설정](../30_experiments/2026-11-05_pim_error_probability_sweep/PROPOSED_SWEEP.json). 사용자는 향후 작은 cell/PuD soft 오류를 포함할 의도를 밝혔다(D34). 영구 lane 조건부 평가와 ACC32 각 bit의 active update당 b, W/R snapshot rho, MAJ3 결과당 p를 분리한다. 문헌의 숫자는 해당 단위의 sensitivity prior이며 실제 LP6/HBM rate 확정값이 아니다.
@@ -8,7 +18,7 @@
 
 결정적노출계산과기존case재집계는완료했지만새faultMC/native/GPU실행은0회다. grid는PROPOSED이며사용자최종수치선택·새실행승인·scheduler변경이아니다. 기존PuD작업·승인·야간focus는보존한다.
 
-## 2026-11-05 PIM SECDED 검토 게시와 지속 게시 승인
+## 2026-11-05 이전 PIM SECDED 게시 기록 — 지속 자동 게시 부분은 D35로 철회
 
 [현재 논의](active/2026-11-05_pim_secded_study_and_publication.md) · [설계](../20_design/PIM_SECDED.md) · [보고서·코드·검증](../30_experiments/2026-11-04_pim_secded_study/README.md) · [VSC 상세 인계](../30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md).
 
@@ -16,7 +26,7 @@
 
 다음은g29 balanced/mixed전체4K gate, 이미수집한실제OPT decode operand재사용, platformISA/동시성확인과finitequeue·corrector/full-drain비용비교다. 상세지시는실행인계이며이번저장으로새run/QUEUE승인/scheduler변경을시작하지않는다. 아래진행중PuD gem5·기존실험상태와야간focus는보존한다.
 
-**새 운영 지시 D33:** 앞으로 PIEC에서 큰 대화 줄기가 정리되면 별도 매회 확인 없이 main에 핵심 결론·근거·미확정사항·다음 단계를 저장한다. AGENT_WORKFLOW와context의11월5일정책이10월8일매회저장승인요구를해당범위에서대체한다. 제안/사용자결정/검증결과와실험실행승인은구분한다.
+**역사적 D33은 최신 D35로 철회됨:** 앞으로 기록 전에 사용자 승인을 받는다. 당시 PIM 자료의 실제 게시/검증 기록은 보존하며 새 요청은 위 EXP-20261105-02를 따른다.
 
 ## 2026-11-04 사용자 확정 — PuD ABFT GEMV 기준 구조
 
@@ -230,7 +240,3 @@ Do not rescan unrelated archives or old proposal chains. Consult older completed
 The user explicitly asked to redirect the existing nightly research; this repository handoff records that direction. Existing scoped writing/publication rules in AGENT_WORKFLOW apply. No new heavy/native/GPU campaign is authorized by this note; no completed result or existing execution approval is reset. Historical FP, erasure, PuD retry, arbitrary selector/control-fault work stays out of this primary task.
 
 The existing nightly workflow reads this file and AGENT_WORKFLOW. Saving these instructions does not prove that a future run has consumed them. No scheduler time, activation or replacement automation is changed by this handoff.
-
-
-
-

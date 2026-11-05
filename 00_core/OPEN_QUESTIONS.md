@@ -1,5 +1,9 @@
 # Open Questions
 
+## 2026-11-05 최신 PIM 평가 질문
+
+[EXP-20261105-02](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md)의g13/29/61·L64…4096·p_eff1e-12…1e-9범위에서실제OPT decode값의masking·상쇄와hard+soft 충돌을반영하면정확복구/품질/yield·전체비용이어떻게달라지는가? 작은g비교와원인별cell분해는이번주그리드에서제외한다. 새input/injector/tailgate는미실행이며그룹별q≤1조건을먼저확인한다. 아래이전확률/작은g제안은역사적검토로보존한다.
+
 ## 2026-11-05 PIM MAC와 작은 soft/cell 오류 확률
 
 [단위·문헌·sweep제안](../30_experiments/2026-11-05_pim_error_probability_sweep/README.md). LP6/HBM의측정per-lane rate는미확보이며현재grid는sensitivity다. 향후실제전압/공정/clock/온도/refresh조건에서측정·보정한rate와spatial/temporal상관을어떻게적용할것인가?
@@ -182,7 +186,3 @@ Each entry should include:
 - **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
 - **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
 - **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
-
-
-
-

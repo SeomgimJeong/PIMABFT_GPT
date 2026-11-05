@@ -1,5 +1,9 @@
 # Claims and Evidence
 
+## 2026-11-05 수정 PIM 요청의 근거 경계
+
+[새 요청](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md)은실제W/X·p_eff1e-12…1e-9·L>32를사용한다. g13/29/61의정적H3/역할소유권과확률가중치만검사했으며새실제input fault결과는없다. 작은g자체가hard정정불가라는주장은하지않는다. q≤1과exact폭/상태가조건이며이전g4gate도통과했다. p0새gate및혼합오류실행으로확인해야하고LP6/HBM native성능은OPEN이다.
+
 ## 2026-11-05 오류 확률의 단위와 노출 계산
 
 - **SOURCE-VERIFIED:**ApproxABFT operation-output bit BER1e-10…1e-6,ReaLM완성GEMM선택bit30의p1e-8…1e-2,ECC-PIM bit/refresh lower-bound model1.4e-8은서로다른단위다. [원문·code pin·확인한계](../30_experiments/2026-11-05_pim_error_probability_sweep/SOURCES.md).
@@ -32,6 +36,3 @@ Use this file to connect paper claims to evidence.
 | Q29-04 | Small g/bit checkpoints provide lower-cost quality-preserving PuD | HYPOTHESIS | Actual decoder residuals, yield, model quality and complete external-corrector cost | Prior discussion analytical table only, [§10](../10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) | Width/trace reproduction, actual quality, finite resources OPEN |
 
 Status examples: HYPOTHESIS, PARTIAL, SUPPORTED, REJECTED.
-
-
-

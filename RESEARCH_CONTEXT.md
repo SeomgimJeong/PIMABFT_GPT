@@ -1,13 +1,23 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-11-05 (Asia/Seoul; PIM MAC·cell·PuD 오류 확률 단위와 작은 soft sweep 검토)
-- **Version:** 0.22
+- **Last updated:** 2026-11-05 (Asia/Seoul; PIM H0/H1 실제 W/X 요청·낮은 p_eff/L 범위·사전 게시 승인)
+- **Version:** 0.23
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
 - **Evidence scope:** 현재 대화, 검색으로 확인한 관련 이전 대화, 첨부 PDF, 기존 참고용 시뮬레이터 산출물. 다른 대화 전체의 원문을 모두 열람한 기록은 아님.
 
 ## 0. Read First — 2026-11-05 현재 사용자 결정
+
+### 2026-11-05 최신 D35/D36 — 사전 게시 승인과 수정 PIM 실험 요청
+
+**D35 운영 원칙:** 사용자가 “앞으로 github에 기록하는건 나에게 요청하고 나서 해”라고 지시했다. 이전 D33의 큰 논의 자동 게시 권한은 철회됐다. 이후 GitHub 기록은 사전 승인을 받으며, 현재 사용자의 “수정사항을 반영해서 github에 실험 요청을 업로드해”는 이번 요청 및 관련 현재 상태·정책 정리의 명시적 승인이다. 지속 자동 게시나 새 scheduler 승인이 아니다.
+
+**D36 사용자 요청 범위:** PIM에서 고정 hard lane이 없는 H0와 whole-GEMV 고정 lane 하나가 있는 H1을 비교하고, **p_eff=1e-12/1e-11/1e-10/1e-9**, **L>32**, 기존에 추출한 실제 W/X를 사용한다. 원문의10^12는 확률과 문맥상10^-12로 해석한다. 작은 부적격 g는 제외한다.
+
+[EXP-20261105-02 상세 요청](30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md), [VSC 지시](30_experiments/2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md), [설정](30_experiments/2026-11-05_pim_h0_h1_peff_request/config.json). 실행 후보는 **g13/29/61, L64/128/256/512/1024/2048/4096**으로 구체화했다. 정확한 g 집합은 assistant의 구현 선택이며 유일 최적/사용자 개별값 확정이 아니다. 단일 lane 보장은 g 자체의 하한이 아니라 **그룹별 q≤1 소유권 + H3 rank + 실제 폭/상태 계약**에 달려 있다. 작은g도 조건을 만족하면 정정 가능하며 기존g4 gate는 통과했다.
+
+기존 OPT-6.7B decode6projection×각1000입력을 재사용한다. p0는 독립 gate, 네 nonzero p는 conditional-F 재가중으로 비교한다. 독립 reset segment/외부 정확 합산·raw DUE/no retry는 기능 기준안, 표본128/2000은 제안이다. 새 actual-input p0/fault gate와 구현이 필요하며 현재 게시에서 faultMC/GPU/native/server 실행은0회다. LP6/HBM·native latency는OPEN이다. PuD의 기존 실행·승인·야간focus는 보존한다.
 
 ### 2026-11-05 후속 D34 작은 cell 및 PuD soft 오류 평가 요구
 
@@ -16,13 +26,13 @@
 **분석 완료/제안 분리:** 직접 채택할 LP6/HBM per-lane nominal 실측 p는 확인하지 못했다. 영구 lane 한 개의 조건부 고정 site와 별도 ACC bit/active update 확률, W/R bit snapshot/refresh 확률, MAJ3 결과당 p를 구분한다. 제안 ACC32 grid0,1e-12…1e-6는 문헌 기반 sensitivity이며 cell·PuD와 분모가 다르다. ECC-PIM1.4e-8은 bit/refresh의 역산 lower bound, ReaLM1e-8…1e-2는 완성 GEMM 선택bit30이다. 기존 PuD1.7e-6 graph-IID proxy/2.6e-6 sensitivity/Base9.2e-5는 보존한다. hard1+다른역할soft1이남으면SECDED는DUE이며짧은L이전체충돌을자동으로없애지않는다. 결정적노출계산·기존case재집계만추가했고새MC/native/GPU실행은0회다.
 
 
-### 2026-11-05 — CONFIRMED D32와 D33 PIM 검토 및 큰 논의 지속 게시
+### 2026-11-05 이전 D32/D33 기록 — D33 지속 게시 부분은 D35로 철회
 
 **D32 사용자 요구:** bank당 MAC1개·MAC당 독립 output lane4개인 연구 가정에서 그룹별 SECDED로 최소 한 미지 영구 lane 고장을 정정하도록 g/L/강도·계수·회로 비용·실험을 심층 검토한다. LP6/HBM과 최종 g/L은 미정이다. [논의와 근거](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md), [검증·재현·보고서](30_experiments/2026-11-04_pim_secded_study/README.md), [VSC 지시](30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md).
 
 **검증 결과와 제안의 구분:** exact H3·폭·lane ownership 검증, synthetic 4K² W/x의1920개 결정적영구lane조건(1880오염+40padding)전체복원,4구성genericRTL합성/88fixture는완료했다. q≤1·정확정수·정상input/control/외부재구성·정정·merge의조건부결과이며물리성공확률/실모델/native성능은아니다. g13/g29 primary, g4/g5/g61 reference, wide L4096 및 짧은segment정책은 **PROPOSED**, 최종채택은미정이다. 기존61+3결과는보존한다. balanced256 scalar검증과그전체4K fault gate미실행을구분한다.
 
-**D33 사용자 운영 지시:** “일단 지금까지 내용 github에 업로드해. 앞으로도 큰 대화 줄기가 있으면 업로드해줘.” 앞으로 PIEC의큰논의가정리되면핵심결론·근거·미확정사항·다음단계를별도매회승인없이main에게시한다. 2026-10-08의매회저장승인요구는이범위에서대체한다. 제안/확정/검증을구분하며새실험·예약·범위확대승인은별도다. AGENT_WORKFLOW의최신규칙을따른다.
+**역사적 D33 (지속 자동 게시 부분 SUPERSEDED by D35):** “일단 지금까지 내용 github에 업로드해. 앞으로도 큰 대화 줄기가 있으면 업로드해줘.” 당시 PIEC의 큰 논의를 별도 매회 승인 없이 게시하도록 요청했다. 이후 사용자가 사전 승인 원칙으로 변경했으므로 현재 게시 권한은 위 D35 및 AGENT_WORKFLOW의 최신 규칙을 따른다. 당시 게시 결과와 다른 실험의 승인·실행 상태는 보존한다.
 
 아래 PuD 기준과 이미진행중인실험·기존승인·scheduler는그대로보존한다. 이번PIM자료게시는새서버실행이나야간연구우선순위변경이아니다.
 
@@ -113,13 +123,13 @@ MAT16·출력16개씩·128항/MAT·256항 타일 및 L12의120항/MAT·240항 �
 6. 결과는 configuration, fault model, 산술·decoder 조건, 시행 수, 산출물 이름을 함께 기록한다.
 7. 이 파일은 연구 상태의 요약이다. 대화 전체나 논문 전체를 계속 붙이지 않는다.
 
-### GitHub 저장 승인 — 사용자 운영 원칙 2026-11-05
+### GitHub 저장 승인 — 최신 사용자 운영 원칙 2026-11-05
 
-- 사용자가 현재 PIM 검토의 게시와 앞으로 큰 대화 줄기의 지속 게시를 명시적으로 승인했다(D33). PIEC의 중요한 연구 방향·설계·검증·실험 인계가 정리되는 시점에 별도 확인 없이 main에 기록한다.
-- 핵심 내용과 근거·미확정 사항·다음 단계를 한 topic 파일에 정리하고 CURRENT 및 필요한 context/core를 갱신한다. 제안을 사용자 확정으로 승격하지 않는다.
-- 2026-10-08의 매회 저장 승인 요구는 위 범위에서 대체한다. 작은 질문 전부나 무관한 개인 대화를 자동 기록하지 않으며 명시적 비공개/저장 제외 지시를 따른다.
-- GitHub 게시는 새 실험 실행·예약·fault scope 확대 승인이 아니다. 기존 실험의 승인·실패·부분 완료와 scheduler 상태를 보존한다.
-- main의 최신 head를 확인하고 concurrent 변경을 보존한 비강제 갱신 후 실제 파일을 검증한다. 자세한 규칙은 AGENT_WORKFLOW.md를 따른다.
+- D35가 이전 D33의 큰 논의 자동 게시 권한을 철회했다. 이후 기록은 먼저 사용자 승인을 받는다.
+- 이미 구체적 작업에 업로드까지 명시적으로 지시받았다면 같은 범위에서 재확인하지 않는다. 이번 수정 PIM 실험 요청은 명시적 게시 승인이다.
+- 코드·데이터·검증을 검토 가능하게 준비한 뒤 승인받는다. 제안을 사용자 확정이나 검증 결과로 승격하지 않는다.
+- GitHub 게시와 새 실험 실행·sampling 확대·예약 변경을 구분한다. main의 최신 head와 concurrent 변경을 보존하고 실제 게시 파일을 확인한다.
+- D33과 과거 자동 게시 문구는 역사적 기록이며 현재 운영 권한이 아니다.
 
 ## 2. Research Goal — 목표와 검토할 기여
 
@@ -175,8 +185,10 @@ MAT16·출력16개씩·128항/MAT·256항 타일 및 L12의120항/MAT·240항 �
 | D28 | 2026-10-29 | 출력 오차·상쇄·모델 tolerance까지 최근 논의를 GitHub에 저장하고 실험/구현 방향을 정리하도록 요청. D27 기준을 유지한 잔류 오류/모델 품질/반환율 평가 계획을 기록한다. 1% GEMV 오차, 0.5%p accuracy 감소, bit-checkpoint·근사/MSB 구조는 PROPOSED이며 새 대형 실행을 승인한 것으로 해석하지 않는다. | [품질·구현 계획](10_workspace/active/2026-10-29_pud_quality_aware_experiment_plan.md) |
 | D29 | 2026-10-30 | 작은 g·긴 L에서 DEC/TEC의 최종 GEMV 상대 L2<=1% 성공률99/95/90% 경계를 찾도록 요청. DUE는 raw 그대로 출력, 무정정 M0/M1 비교와 연산·데이터·정정기 전체 비용을 필수로 한다. 전체 WX 정정을 우선하고 bitplane 구조를 구분한다. 여러 조건의 VSC 구현·제한된 실행 인계 및 GitHub 게시를 명시적으로 승인. 2%/3%는 같은 잔차의 보조 기준이며 모델 accuracy 보장은 아님. | [EXP-20261030-03](30_experiments/2026-10-30_dec_tec_quality_frontier/README.md) |
 | D32 | 2026-11-04 | PIM의 bank당 MAC1개·MAC당4output lane 연구 가정에서 한 영구 lane을 그룹 SECDED로 정정하도록 g/L/강도·계수·회로와 실험을 검토한다. LP6/HBM·최종 g/L은 미정. g13/g29와 wide L4096은 분석 제안이며 사용자 최종 채택은 아니다. | [PIM 검토](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md) |
-| D33 | 2026-11-05 | 현재 PIM 검토를 GitHub에 게시하고, 앞으로 PIEC의 큰 대화 줄기가 정리되면 별도 매회 확인 없이 main에 핵심 결론·근거·미확정 사항·다음 단계를 저장하도록 지속 승인한다. 새 실험·예약·범위 확대 승인은 별도다. | 현재 사용자 지시 및 AGENT_WORKFLOW |
+| D33 | 2026-11-05 | **SUPERSEDED by D35 (지속 자동 게시 부분).** 당시 현재 PIM 검토를 GitHub에 게시하고, 앞으로 PIEC의 큰 대화 줄기가 정리되면 별도 매회 확인 없이 main에 핵심 결론·근거·미확정 사항·다음 단계를 저장하도록 지속 승인한다. 새 실험·예약·범위 확대 승인은 별도다. | 현재 사용자 지시 및 AGENT_WORKFLOW |
 | D34 | 2026-11-05 | PIM MAC lane의 오류 확률 선례·sweep을 검토하고 향후 작은 cell 오류와 PuD soft 오류도 포함할 의도를 밝혔다. 영구 존재·활성화·일시적ACC bit·저장bit·MAJ 단위를 분리한다. grid 수치·새 campaign은 미채택/미실행이다. | [검토](30_experiments/2026-11-05_pim_error_probability_sweep/README.md) |
+| D35 | 2026-11-05 | 향후 GitHub 기록은 먼저 사용자에게 요청해 승인을 받은 뒤 수행한다. D33의 지속 자동 게시 권한 철회. 명시적 task-scoped 업로드 요청은 그 범위에서 유효하다. | 현재 대화 최신 운영 지시 |
+| D36 | 2026-11-05 | PIM H0/H1 실험 요청을 p_eff1e-12…1e-9, L>32, 작은 부적격g 제외, 기존 실제 W/X로 수정해 GitHub에 게시하도록 명시. g13/29/61·L64…4096은 구체화한 실행안이며 최종 최적값은 미정이다. | [EXP-20261105-02](30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md) |
 
 
 과거 결정의 상충되는 기준은 최신 §0·D29가 우선한다. 이번 캠페인은 DEC/TEC와 무정정 비교에 집중하며 D25/D26의 기존 PIM/C2M/SEC–QEC 비교·실행 승인과 완료 결과는 보존한다. 실제 코드·폭·매핑·보장·성능은 각 실험의 구현/검증 근거로 판단한다. 새 VSC 실행 승인은 EXP-20261030-03의 제한된 범위이며 scheduler 변경은 포함하지 않는다.
@@ -705,3 +717,11 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - ApproxABFT/ReaLM공개코드/ECC-PIM/PuDGhost와permanent MAC문헌의서로다른분모를원문으로확인했다. 기존p를다른primitive의실측확률로전용하지않는다.
 - 노출계산과기존1920case의활성화재집계·48bit/word동치/6dimensioncontrols를추가했다. 새faultMC/native/GPU실행은0회이고기존실험·예약을변경하지않았다.
 - H1+다른역할의soft1은SECDED정정범위를넘어DUE가되므로품질·yield·전체검사비용과g/L선택을함께검토하도록기록했다.
+
+
+### 2026-11-05 — v0.23 사전 게시 승인 복원과 PIM H0/H1 실제 데이터 요청
+
+- D35에 따라 지속 자동 게시를 철회하고 현재 명시적 요청만 게시 승인으로 기록했다.
+- D36의 낮은 p_eff 네 점·L>32·실제 decode W/X·부적격 그룹 제외 요구를 EXP-20261105-02에 구체화했다.
+- g13/29/61과 q≤1 조건, p0 별도 gate, exact K/limb/상태와 conditional-F 가중·tail/CI·전체비용을 인계했다. 이전 synthetic gate를 새 실제-input 결과로 확대하지 않았다.
+- 새 faultMC/GPU/native/server/scheduler 실행0회. 기존 결과와 PuD 작업을 보존했다.
