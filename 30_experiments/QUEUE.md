@@ -2925,3 +2925,104 @@ Required future directory:
 `30_experiments/runs/EXP-20261105-01_decode_endpoint_contract_audit/<unique-audit-id>/`
 
 Save config/approval slice,input_and_quant_manifest.json,endpoint_semantics_by_module.json,metric_contract.csv,clean_norm_zero_saturation_margin.csv,runtime_endpoint_agreement.json,typed_controls.json,r4_r5_controls.json,weighting_and_estimand.json,resources_and_missing_fields.json,RESULT_ANALYSIS.md,reproduction command and compact exact/IEEE reference scripts. Preserve source evidence by immutable references/hashes; do not duplicate original NPY/model/cache. All listed artifacts are future outputs. Status remains PROPOSED.
+
+
+---
+
+### EXP-20261106-01 — Saved-root L1/L2 paired quality and cost decision audit
+
+- **Status:** PROPOSED
+- **Priority:** HIGH — one read-only follow-up shared by all 2026-11-06 passes; no additional fault samples.
+- **Decision question:** On the already selected ten actual W/x fixtures and the separate new random cohort, does L1 or L2 support the primary raw1% target (with2/3% secondary), and which supported option is nondominated after finite inspection/repair/feedback cost? What paired root-energy change is attributable to the correction innovation, without inventing a multiplier-origin trace?
+- **Related:** [synthesis](../10_workspace/nightly/2026-11-06_04_summary_l1_l2_paired_decision_gate.md); directly CURRENT-linked [L1/L2 contract](2026-11-05_dec_g4_L1_L2_random_real/README.md), [published completed/reference results](publication/2026-11-05_execution_update/README.md), [D31 baseline](../10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md).
+- **Executor / approval:** user's VS Code Codex on Linux after daytime approval, using immutable existing results only. No MC/producer rerun, extra seeds, replay to fill missing nodes, native/gem5/build/RTL/synthesis, source/parameter change, live polling loop, automatic retry/resume or scheduler. Preserve active L1/L2/native jobs and all original/failed/completed records.
+- **Dependencies:** the existing44,000-case L1/L2 campaign's final completion/verification/export must be published or available as a stable completed snapshot. At the nightly read, only RUNNING11312/44000 at Nov5 19:24KST is published. Do not treat it as final or wait/poll. If still incomplete at the single daytime readiness check, record NOT_READY/PARTIAL and missing receipt; do not launch, restart, resample or create a watcher.
+- **Publication boundary:** this nightly heartbeat authorizes this plan and summary. Later audit-output publication follows D35 and needs explicit task-specific approval if not included in the daytime request. Preserve all results locally even when publication is pending.
+
+#### Exact scientific configuration and reused sample/seed contract
+
+M=N4096,signed INT8 W/x,DEC t2/r4,g4,T0,healthy exact host R=KW. Complete signed products and ALL balanced/tree reduction remain in PuD. L1 checks immediately after each complete product;L2 after two complete products;all upper merges/root checked. Retain original128/MAT·256/tile graph and growing field formats for this comparison;no bitplane-checkpoint reinterpretation.
+
+K=[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]],H=[K|-I4].
+Bind actual compact profile/matrix SHA256 (expected72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083),binary/source/decoder/fit/graph hashes. DATA source8/CHECK10,11,11,11;products DATA16/CHECK18,19;clean nominal root DATA28/CHECK30,31,31,31. Preserve actual intermediate/raw/candidate/transport/commit formats and wrap rules;arbitrary-precision Python int/BigInt for independent norms,syndromes and cross terms. Do not narrow based on small actual values.
+
+Fault model being audited: homogeneous IID p1.7e-6 per active-bitline logical MAJ3 output in DATA/CHECK products/adds/upper merges;destructive flipped result restored consistently into all3 cells and retained until overwrite. W/x/R storage,control,MOV/COPY/NOT/INIT,capture,separate corrector and feedback are healthy assumptions,with performance cost separately charged. No retry;DUE or unmaterializable candidate returns the entire ORIGINAL raw DATA+CHECK tuple;full atomic feedback precedes parent use. Logical C++ MAJ Monte Carlo is not native AP/AAP timing or calibrated physical MIMDRAM BER.
+
+**New trials=0;new fault draws=0.** Reuse the complete predeclared2000-ID set per fixture/L and its original source/input/seed bindings. Expected campaign coverage:
+- Ten fixed real fixtures×L1/2×2000=40000 cases,or20000 intended paired comparisons.
+- Separate fresh-random cohort×L1/2×2000=4000 cases,or2000 intended paired comparisons.
+- Total44000 cases/132000 M0/M1/P0 outputs;policies and L values are paired observations,not independent extra trials. Gold/control/benchmark/qualification do not enter n.
+
+Real fixtures are EXACTLY the prior L4/8/12 ten selected pairs from the saved input manifest,not the entire1000-step bank and not handpicked failures/successes. Real seed namespace is real_decode_dec_g4_main_20261105_v1;new random namespace is dec_g4_L1_L2_fresh_random_20261105_v1 with W/x/DATA/CHECK fields per frozen recipe. Preserve uint64 seeds as lossless integers/strings and original job/fixture/rep IDs;do not regenerate using another RNG mapping.
+
+Bind L1/L2 pairs by immutable fixture bytes/gold,seed records and logical ID. Same seed is a valid intended statistical coupling after marginal verification;it does NOT certify identical flips at common semantic MAJ sites or a pathwise multiplier cause. Actual prior L4/8/12 comparisons can be paired only after their fixture/rep/seed/source-semantic compatibility is verified. The OLD Nov2 random g4/L1/2/4/8 cohorts have different seeds:keep them unpaired references,not added n or McNemar pairs. Never pool heterogeneous fixed fixtures or fixed actual versus random populations.
+
+M0 is natural DATA-only,M1 protected computation with correction disabled,P0 actual DEC. Verify M0/M1 DATA equality within each case and common M0 between each intended L1/L2 pair from saved vectors;do not assume equality from namespace labels. Different adapter/source versions may have different hashes:verify each frozen inventory and scientific compatibility rather than demand identical source bytes across campaigns.
+
+#### A. Readiness, integrity and full paired table
+
+1. Verify final receipt/status,exact declared IDs,DONE/return-code rules,source/build/end hashes,input/gold/seed bindings,CRC/hash/envelopes and exported-byte recovery. Preserve setup failures and exclude their zero-MC controls from confirmation. Missing/duplicate/truncated/changed records are integrity failures,not silently dropped or resampled trials.
+2. Stream existing gold/M0/M1/P0 root vectors and exact E,Q;cross-check report metrics. Do not recompute W*x or rerun MAJ/decoder production. Use integer E=sum(P0-gold)^2,Q=sum(gold)^2 and inclusive cut10000E<=j^2Q for j1,2,3.
+3. Preserve the ORIGINAL zero-norm classification. Completed actual L4/8/12 publication defines relative error only for Q>0 and excludes Q0 from cut n;exact counts stay separate. Read and retain the L1/L2 frozen rule rather than importing EXP-20261105-01's proposed future convention. Report total requested/completed/returned/defined/zero/invalid separately,with no hidden denominator floor or return-only censoring.
+4. For each of ten real fixtures plus the separate random cohort,L,cut:report n,pass count/rate,exact count and pointwise one-sided95% exact Clopper-Pearson lower/upper. LCB>=.99 supports,UCB<.99 excludes,otherwise unresolved. The displayed two one-sided bounds are not a two-sided95% interval or simultaneous grid certificate.
+5. For each valid L1/L2 pair and cut,report n11,n10(L1-only),n01(L2-only),n00,paired rate difference(n10-n01)/n,exact McNemar conditional discordant test and all undefined/unpaired IDs. McNemar tests equality of paired rates;it is not absolute99% certification. No bootstrap or new random seed is required. If a simultaneous/family claim is requested,it needs a predeclared separate adjustment;do not imply one from pointwise panels.
+6. Add the already published real L4/8/12 per-fixture counts and new matched actual cross-L discordances only where original per-trial identity is available. Otherwise compare aggregates descriptively. Old random quality/MODEL/generic-cell results remain separately labeled named-population evidence.
+
+#### B. Exact root-energy decomposition and causal limit
+
+For a verified common baseline,
+e0=M0-gold,d1=P0_L1-M0,d2=P0_L2-M0.
+Check exactly for every paired record:
+E_L=||e0||^2+||d_L||^2+2<e0,d_L>,
+E1-E2=||d1||^2-||d2||^2+2<e0,d1-d2>.
+
+Store innovations' energy and signed same-vector cross terms;report relativeL2=sqrt(E/Q),NMSE=E/Q,mean relativeL2,mean NMSE and sum(E)/sum(Q) under DIFFERENT names. Signed cross terms inside a single output vector describe real cancellation;averaging signed errors across trials/coordinates is not a success metric.
+
+A common-baseline mismatch is FAIL_PAIRING/UNVERIFIED for that identity,not permission to force equality. Retain separate per-L identities diagnostically,with explicit source/fixture cause unresolved until evidence identifies it. Paired rate comparisons still require correct intended trial association.
+
+CORRECTED/DUE/candidate miscorrected/wrong accepted/committed wrong are distinct counters. Zero DUE or many CORRECTED decisions do not establish true restoration. Final vectors,decoder totals or the cross-term identity do not locate first wrong publication,first product or a physical fault phase.
+
+Only if ALREADY saved full-node controls match the fixture/profile/seed may a tiny additional static join compare committed children,healthy no-new-fault ADD reference,received raw,candidate,fit decision and physical published tuple. No new full-node generation/producer replay. Without those fields,first-escape/multiplier-origin frequencies stay UNIDENTIFIABLE. Even matching final seed is not a semantic-site fault coupling.
+
+#### C. Fixed small controls within the same audit
+
+These are deterministic received-state fixtures,not MAJ samples or new failure frequencies. Inject the stated tuples immediately before child exact DEC;preserve full publication and run healthy parent/zero-sibling continuation,no additional arithmetic fault.
+
+Using E(d)=(d,0,0,0;d,d,3d,2d):
+Araw=(1,0,0,0;0,0,3,2),gold E0;
+Braw=(20,0,0,0;20,20,60,38),gold E20.
+Coarse ADD then DEC has syndrome(1,1,0,2),error estimate DATA0=1/CHECK2=3,and returns E20.
+Fine A DEC has syndrome(1,1,0,0),estimate CHECK0=-1/CHECK1=-1,publishes wrong E1;B corrects CHECK3=-2 to E20;parent PASSes E21. DUE count0 throughout,final5% error fails all1/2/3% cuts. Legal nonzero INT8 fixture:x0=x1=1,W(output0,k1)=20,other entries0. This is compound numeric corruption (A3symbols,B1),not a demonstrated native MAJ event or t2-guarantee violation.
+
+Preserve a mixed-strength discriminator only as a static algebra fixture:
+K6=[K;(2,3,-1,1);(1,3,1,-2)],H6=[K6|-I6].
+All210 six-column minors nonzero (abs1..130),distance7. Append healthy extra checks(0,0) to A,(40,20) to B;exact radius3 first-frontier repair then projection to DATA+old4CHECK makes the upper DEC parent exact20. Losing control:true E6(0),received(1,0,0,0;1,0,0,0;2,1) has4 actual errors and TEC miscorrects to E6(1),while old r4 repairs. No new TEC producer,extra faultable CHECK stream,native mapping or counterfactual trial is synthesized from actual saved roots.
+
+The optional exposure certificate may be recorded ONLY if actual predetermined per-role U_v,i and disjoint independent role footprint evidence already exist:
+q_i=1-(1-p)^U_i,T3=P(at least3/8 exposed),
+P(root wrong)<=sum_v T3<=p^3 sum_v e3(U_v).
+No checkpoint independence is needed;within-node role independence/coverage,exact publication and completion are prerequisites. Count injected roles,not actual symbol-error probability;fault-selected post-event counts are not fixed U. Bound>.01 fails to certify;it is not a failure floor or a prerequisite for valid MC publication. Missing U leaves certificate OPEN,without blocking the paired table. Do not instrument/rerun a producer to fill it.
+
+#### Cost attachment, decision changes and failure criteria
+
+Attach only compatible ALREADY computed finite-service cost/traffic/normal/alarm/repair/feedback/drain evidence,with matched input/profile/matrix/transport/Q/service/area hashes. No new MODEL replay or synthesis. L1/L2 full-tree calls are8387584/4193280 per GEMV;numeric DATA+CHECK products33554432 and ADD33546240 are unchanged. Request-count ratio is not latency ratio. Generic g4 common40/Q16 circuit152334 is not native/PDK/achieved-clock evidence. Missing matched L1/L2 cost remains OPEN.
+
+Decision rule:
+- If L1/L2 supports primary1% on the named fixture(s),compare compatible added-GEMV latency,actual repair/feedback and total circuit cost;choose/report the nondominated conditional option,not a universal model default.
+- If both qualify,prefer measured cost rather than minimum L by itself. If some fixture remains excluded/unresolved,do not hide it in a ten-fixture pooled mean.
+- If neither qualifies for the named goal,retain those results;mixed-strength frontier is a separately approved candidate,not an automatic extension or proof of a physical multiplier failure floor.
+- Random g8/L4 is a published population-specific MODEL/cell competitor,not a transferred actual-input guarantee. A relaxed trusted collector changes D31 and is not adopted.
+- A root difference without causal node evidence stays a paired quality/energy result. No fabricated multiplier-origin attribution or missing extra-check outcomes.
+
+PASS_AUDIT requires complete original-ID/provenance/root arithmetic/denominator/pairing checks and honest cost/causal labels;it does not require passing99%. Integrity/baseline disagreement is FAIL/UNVERIFIED with affected IDs. Incomplete campaign/absent raw/semantics is PARTIAL/NOT_READY;no observed failed sample is replaced or censored. Passing every panel pointwise is not a simultaneous family claim.
+
+#### Resources and required future output
+
+One CPU worker/thread,reserve one logical CPU,stream roots/chunks,arbitrary-precision sums;no GPU/model load. Four4096-coordinate int64-equivalent vectors per44000cases represent5,767,168,000bytes (~5.37GiB) before compression/metadata;this is an accounting estimate,not actual stored format/size. Read actual manifest sizes first,avoid copying raw vectors/caches or materializing the whole campaign. Existing prior reports/per-trial metrics are read only as needed for cross-L binding.
+
+Runtime is I/O/parser/integer-arithmetic dependent,possibly minutes–hours;benchmark estimates are informational,not truncation/admission. Overall/stage/tool wall-time caps=null,no fixed RAM/AS cap. Output<=1GiB/free disk>=20GiB safeguards;record actual RSS/walltime,retain completed audit evidence on resource/validation/cancel failure,no automatic retry/resume.
+
+Required future directory:
+`30_experiments/runs/EXP-20261106-01_l1_l2_paired_decision_audit/<unique-audit-id>/`
+
+Include readiness_and_source_input_seed_manifest.json,coverage_and_original_denominators.json,per_fixture_L_cut_decisions.csv,paired_discordances.csv,root_energy_cross_terms.csv,baseline_and_identity_checks.json,published_reference_comparison.csv,matched_cost_or_OPEN.csv,typed_controls.json,causal_evidence_or_UNIDENTIFIABLE.json,resources_and_missing_fields.json,RESULT_ANALYSIS.md,reproduction command and compact exact audit scripts. Preserve original evidence by hashes/lossless references. All requested artifacts are future outputs;status remains PROPOSED.
