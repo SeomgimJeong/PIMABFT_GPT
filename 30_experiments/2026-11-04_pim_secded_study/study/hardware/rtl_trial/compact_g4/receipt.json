@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "g": 4,
+    "raw_mode": "base128",
+    "role_bits": [
+      32,
+      32,
+      32,
+      32,
+      40,
+      40,
+      40
+    ],
+    "raw_bits": 248,
+    "internal_bits": 42,
+    "index_bits": 3,
+    "coefficient_bits": 3,
+    "boundary": "syndrome+SECDEDpatch core;no tuplebuffer/queue/capture/feedback/writeback",
+    "parallel": "output-registerpipeline",
+    "serial": "oneoutstandingFSM;axisclassifier+g DATA candidates"
+  },
+  "source_sha256": "ec16078b417ad48a9fd001b735879316b283ff31824236c832bc57023b1d60c0",
+  "K": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    [
+      1,
+      -2,
+      -1,
+      2
+    ]
+  ],
+  "comb_SAT_cases": 12,
+  "comb_SAT_status": "PASS",
+  "comb_SAT_wall_seconds": 0.4748992460008594,
+  "serial_SAT_cases": 6,
+  "syntheses": [
+    {
+      "top": "secded_parallel",
+      "wall_seconds": 0.7103791489971627,
+      "stat": {
+        "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "invocation": "stat -json ",
+        "modules": {
+          "\\secded_parallel": {
+            "num_wires": 797,
+            "num_wire_bits": 6605,
+            "num_pub_wires": 46,
+            "num_pub_wire_bits": 1834,
+            "num_ports": 10,
+            "num_port_bits": 301,
+            "num_memories": 0,
+            "num_memory_bits": 0,
+            "num_processes": 0,
+            "num_cells": 4657,
+            "num_submodules": 0,
+            "num_cells_by_type": {
+              "$_AND_": 1508,
+              "$_MUX_": 230,
+              "$_NOT_": 354,
+              "$_OR_": 1027,
+              "$_SDFFE_PP0P_": 48,
+              "$_XOR_": 1488,
+              "$scopeinfo": 2
+            }
+          }
+        },
+        "design": {
+          "num_wires": 797,
+          "num_wire_bits": 6605,
+          "num_pub_wires": 46,
+          "num_pub_wire_bits": 1834,
+          "num_ports": 10,
+          "num_port_bits": 301,
+          "num_memories": 0,
+          "num_memory_bits": 0,
+          "num_processes": 0,
+          "num_cells": 4657,
+          "num_submodules": 0,
+          "num_cells_by_type": {
+            "$_AND_": 1508,
+            "$_MUX_": 230,
+            "$_NOT_": 354,
+            "$_OR_": 1027,
+            "$_SDFFE_PP0P_": 48,
+            "$_XOR_": 1488,
+            "$scopeinfo": 2
+          }
+        }
+      }
+    },
+    {
+      "top": "secded_serial",
+      "wall_seconds": 0.7679766729997937,
+      "stat": {
+        "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+        "invocation": "stat -json ",
+        "modules": {
+          "\\secded_serial": {
+            "num_wires": 1235,
+            "num_wire_bits": 7634,
+            "num_pub_wires": 41,
+            "num_pub_wire_bits": 1653,
+            "num_ports": 10,
+            "num_port_bits": 301,
+            "num_memories": 0,
+            "num_memory_bits": 0,
+            "num_processes": 0,
+            "num_cells": 5767,
+            "num_submodules": 0,
+            "num_cells_by_type": {
+              "$_AND_": 2308,
+              "$_DFF_P_": 4,
+              "$_MUX_": 233,
+              "$_NOT_": 374,
+              "$_OR_": 1059,
+              "$_SDFFE_PP0P_": 175,
+              "$_XOR_": 1613,
+              "$scopeinfo": 1
+            }
+          }
+        },
+        "design": {
+          "num_wires": 1235,
+          "num_wire_bits": 7634,
+          "num_pub_wires": 41,
+          "num_pub_wire_bits": 1653,
+          "num_ports": 10,
+          "num_port_bits": 301,
+          "num_memories": 0,
+          "num_memory_bits": 0,
+          "num_processes": 0,
+          "num_cells": 5767,
+          "num_submodules": 0,
+          "num_cells_by_type": {
+            "$_AND_": 2308,
+            "$_DFF_P_": 4,
+            "$_MUX_": 233,
+            "$_NOT_": 374,
+            "$_OR_": 1059,
+            "$_SDFFE_PP0P_": 175,
+            "$_XOR_": 1613,
+            "$scopeinfo": 1
+          }
+        }
+      }
+    }
+  ],
+  "parallel_SAT_status": "PASS_FIXED_INPUT_PROTOCOL",
+  "parallel_SAT_cases": 4,
+  "parallel_SAT_wall_seconds": 0.3449508400008199,
+  "serial_SAT_status": "PASS_FIXED_INPUT_SPECIALIZATION",
+  "serial_SAT_wall_seconds": 1.7159433209999406,
+  "serial_SAT_scope": "raw input tied and constant-folded separately per fixture; full synchronous FSM then bounded SAT to expectedresponse; not universalproof"
+}

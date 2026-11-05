@@ -1,5 +1,11 @@
 # Research Roadmap
 
+## 2026-11-05 낮 PIM 검토 인계
+
+[PIM SECDED 자료](../30_experiments/2026-11-04_pim_secded_study/README.md)의계수·폭·소유권/4K기능MODEL/genericRTL근거를재사용한다. 다음제안은g29balanced/mixed전체faultgate→기존실제OPT operand/scale→LP6/HBM명령기능표→finitequeue/corrector전체비용비교다. g13/g29는PROPOSED이며최종g/L·플랫폼은OPEN이다. 아래PuD진행중작업·야간focus·기존실험승인/scheduler는변경하지않는다.
+
+사용자D33에따라큰PIEC논의가정리되면별도매회확인없이main에게시한다. 게시권한과새실험실행/예약권한을구분하고제안·확정·검증범위를정확히남긴다.
+
 ## 최신 우선순위 — CS-1 SEC/DEC/TEC g,L, 2026-11-01
 
 사용자 확정: 신규 MAJ3 p=1.7e-6(CS-1 graph-IID proxy). [EXP-20261101-01](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/README.md)의 완전 PUM SEC/DEC/TEC와 g2..64/L1..4096을 우선한다. DEC 통합 검증→n16 탐색→독립n128→독립fixedn2000 및 latency/repair/area frontier 순서다. 비트별 검증 없음, T0/no retry/raw DUE, 기존 결과 보존. 서버 실행 전이며 자동 실행/scheduler 변경 없음. 아래 이전 주 실험 지시는 이 절과 양립하는 범위에서 유지한다.
@@ -111,5 +117,6 @@ See [the active discussion](../10_workspace/active/2026-10-08_static_threshold_r
 The later threshold study should evaluate actual weight tensors with representative activation conditions to choose shared versus tensor/operator-specific profiles. Include model/weight/quantization/configuration validity.
 
 The user discussed host-selected static T delivery. Compare fairly with host-generated/cached-weight V-ABFT where input availability permits it; separate host computation, transfer, DRAM verification and recovery. Protocol and measured benefit remain open. This extends deferred EXP-20261008-03 and does not approve a simulator run.
+
 
 

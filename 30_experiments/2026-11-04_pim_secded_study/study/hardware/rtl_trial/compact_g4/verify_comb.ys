@@ -1,0 +1,52 @@
+read_verilog core.v
+prep -top secded_comb -flatten
+design -save comb_template
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffeafffffffcfffffffbfffffffafffffff9
+opt
+sat -set raw 248'h20000000007ffffffffeafffffffcfffffffbfffffffafffffff9 -prove status 0 -prove location 0 -prove error_value 42'h0 -verify
+design -load comb_template
+connect -set raw 248'h2000000000700000ffffffffffffcfffffffbfffffffafffffff9
+opt
+sat -set raw 248'h2000000000700000ffffffffffffcfffffffbfffffffafffffff9 -prove status 1 -prove location 4 -prove error_value 42'h100015 -verify
+design -load comb_template
+connect -set raw 248'h2000010001cffffffffeafffffffcfffffffbfffffffafffffff9
+opt
+sat -set raw 248'h2000010001cffffffffeafffffffcfffffffbfffffffafffffff9 -prove status 1 -prove location 5 -prove error_value 42'h100015 -verify
+design -load comb_template
+connect -set raw 248'h1000170000000007ffffffffeafffffffcfffffffbfffffffafffffff9
+opt
+sat -set raw 248'h1000170000000007ffffffffeafffffffcfffffffbfffffffafffffff9 -prove status 1 -prove location 6 -prove error_value 42'h100015 -verify
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffeafffffffcfffffffbfffffffa3ffffff9
+opt
+sat -set raw 248'h20000000007ffffffffeafffffffcfffffffbfffffffa3ffffff9 -prove status 1 -prove location 0 -prove error_value 42'h40000000 -verify
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffeafffffffc3ffffffbfffffffafffffff9
+opt
+sat -set raw 248'h20000000007ffffffffeafffffffc3ffffffbfffffffafffffff9 -prove status 1 -prove location 2 -prove error_value 42'h40000000 -verify
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffea80000000fffffffbfffffffafffffff9
+opt
+sat -set raw 248'h20000000007ffffffffea80000000fffffffbfffffffafffffff9 -prove status 1 -prove location 3 -prove error_value 42'h3ff80000004 -verify
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffeafffffffbfffffffbfffffffafffffffa
+opt
+sat -set raw 248'h20000000007ffffffffeafffffffbfffffffbfffffffafffffffa -prove status 2 -prove location 0 -prove error_value 42'h0 -verify
+design -load comb_template
+connect -set raw 248'h20000000007ffffffffebfffffffcfffffffbfffffffafffffffa
+opt
+sat -set raw 248'h20000000007ffffffffebfffffffcfffffffbfffffffafffffffa -prove status 2 -prove location 0 -prove error_value 42'h0 -verify
+design -load comb_template
+connect -set raw 248'h2000000000effffffffeafffffffcfffffffbfffffffafffffffc
+opt
+sat -set raw 248'h2000000000effffffffeafffffffcfffffffbfffffffafffffffc -prove status 2 -prove location 0 -prove error_value 42'h0 -verify
+design -load comb_template
+connect -set raw 248'h9000000000affffffffeafffffffcfffffffbfffffffafffffff9
+opt
+sat -set raw 248'h9000000000affffffffeafffffffcfffffffbfffffffafffffff9 -prove status 2 -prove location 0 -prove error_value 42'h0 -verify
+design -load comb_template
+connect -set raw 248'h7fffffffff7fffffffff7fffffffff7fffffff7fffffff7fffffff7fffffff
+opt
+sat -set raw 248'h7fffffffff7fffffffff7fffffffff7fffffff7fffffff7fffffff7fffffff -prove status 2 -prove location 0 -prove error_value 42'h0 -verify
+

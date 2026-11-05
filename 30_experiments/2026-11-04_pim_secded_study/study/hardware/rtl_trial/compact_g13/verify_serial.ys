@@ -1,0 +1,30 @@
+read_verilog core.v
+prep -top secded_serial -flatten
+memory_map
+opt
+design -save serial_template
+design -load serial_template
+connect -set raw 536'h4400000000d2fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9
+opt
+sat -seq 4 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400000000d2fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9 -prove out_valid 1 -prove status 0 -prove location 0 -prove error_value 44'h0 -prove-skip 3 -verify
+design -load serial_template
+connect -set raw 536'h4400001000e7fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9
+opt
+sat -seq 4 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400001000e7fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9 -prove out_valid 1 -prove status 1 -prove location 14 -prove error_value 44'h100015 -prove-skip 3 -verify
+design -load serial_template
+connect -set raw 536'h4400000000d2fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffa3ffffff9
+opt
+sat -seq 5 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400000000d2fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffa3ffffff9 -prove out_valid 1 -prove status 1 -prove location 0 -prove error_value 44'h40000000 -prove-skip 4 -verify
+design -load serial_template
+connect -set raw 536'h4400000000d2fffffffff3800000000000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9
+opt
+sat -seq 17 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400000000d2fffffffff3800000000000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffff9 -prove out_valid 1 -prove status 1 -prove location 12 -prove error_value 44'hfff7ffffffb -prove-skip 16 -verify
+design -load serial_template
+connect -set raw 536'h4400000000d2fffffffff3000000040000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffffa
+opt
+sat -seq 4 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400000000d2fffffffff3000000040000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffffa -prove out_valid 1 -prove status 2 -prove location 0 -prove error_value 44'h0 -prove-skip 3 -verify
+design -load serial_template
+connect -set raw 536'h4400000000d9fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffffc
+opt
+sat -seq 17 -set-init-zero -set rst 0 -set-at 1 rst 1 -set in_valid 0 -set-at 2 in_valid 1 -set out_ready 0 -set raw 536'h4400000000d9fffffffff3000000050000000400000003000000020000000100000000fffffffffffffffefffffffdfffffffcfffffffbfffffffafffffffc -prove out_valid 1 -prove status 2 -prove location 0 -prove error_value 44'h0 -prove-skip 16 -verify
+

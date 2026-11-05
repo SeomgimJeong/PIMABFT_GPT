@@ -1,0 +1,1284 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_parallel
+Used module:     \secded_comb
+Used module:         \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_parallel
+Used module:     \secded_comb
+Used module:         \syndrome
+Removing unused module `\secded_serial'.
+Removed 1 unused modules.
+Mapping positional arguments of cell secded_parallel.comb (secded_comb).
+Mapping positional arguments of cell secded_comb.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$core.v:101$226 in module secded_parallel.
+Marked 5 switch rules as full_case in process $proc$core.v:93$199 in module secded_comb.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_parallel.$proc$core.v:101$226'.
+     1/4: $0\out_valid[0:0]
+     2/4: $0\error_value[43:0]
+     3/4: $0\location[3:0]
+     4/4: $0\status[1:0]
+Creating decoders for process `\secded_comb.$proc$core.v:93$199'.
+     1/15: $5\error_value[43:0]
+     2/15: $5\location[3:0]
+     3/15: $5\status[1:0]
+     4/15: $4\error_value[43:0]
+     5/15: $4\location[3:0]
+     6/15: $4\status[1:0]
+     7/15: $3\error_value[43:0]
+     8/15: $3\location[3:0]
+     9/15: $3\status[1:0]
+    10/15: $2\error_value[43:0]
+    11/15: $2\location[3:0]
+    12/15: $2\status[1:0]
+    13/15: $1\status[1:0]
+    14/15: $1\error_value[43:0]
+    15/15: $1\location[3:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_comb.\status' from process `\secded_comb.$proc$core.v:93$199'.
+No latch inferred for signal `\secded_comb.\location' from process `\secded_comb.$proc$core.v:93$199'.
+No latch inferred for signal `\secded_comb.\error_value' from process `\secded_comb.$proc$core.v:93$199'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\secded_parallel.\status' using process `\secded_parallel.$proc$core.v:101$226'.
+  created $dff cell `$procdff$423' with positive edge clock.
+Creating register for signal `\secded_parallel.\location' using process `\secded_parallel.$proc$core.v:101$226'.
+  created $dff cell `$procdff$424' with positive edge clock.
+Creating register for signal `\secded_parallel.\error_value' using process `\secded_parallel.$proc$core.v:101$226'.
+  created $dff cell `$procdff$425' with positive edge clock.
+Creating register for signal `\secded_parallel.\out_valid' using process `\secded_parallel.$proc$core.v:101$226'.
+  created $dff cell `$procdff$426' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\secded_parallel.$proc$core.v:101$226'.
+Removing empty process `secded_parallel.$proc$core.v:101$226'.
+Found and cleaned up 5 empty switches in `\secded_comb.$proc$core.v:93$199'.
+Removing empty process `secded_comb.$proc$core.v:93$199'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+Optimizing module secded_comb.
+<suppressed ~40 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Checking module secded_comb...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module secded_comb.
+Deleting now unused module syndrome.
+<suppressed ~2 debug messages>
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~81 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Found and reported 0 problems.
+
+2.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 190 unused wires.
+<suppressed ~4 debug messages>
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 243 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 212 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 211 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~96 debug messages>
+Removed a total of 32 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\comb.$procmux$394.
+    dead port 1/2 on $mux $flatten\comb.$procmux$391.
+    dead port 1/2 on $mux $flatten\comb.$procmux$406.
+    dead port 1/2 on $mux $flatten\comb.$procmux$385.
+    dead port 1/2 on $mux $flatten\comb.$procmux$382.
+    dead port 1/2 on $mux $flatten\comb.$procmux$292.
+    dead port 1/2 on $mux $flatten\comb.$procmux$295.
+    dead port 1/2 on $mux $flatten\comb.$procmux$298.
+    dead port 1/2 on $mux $flatten\comb.$procmux$301.
+    dead port 1/2 on $mux $flatten\comb.$procmux$307.
+    dead port 1/2 on $mux $flatten\comb.$procmux$310.
+    dead port 1/2 on $mux $flatten\comb.$procmux$313.
+    dead port 1/2 on $mux $flatten\comb.$procmux$316.
+    dead port 1/2 on $mux $flatten\comb.$procmux$322.
+    dead port 1/2 on $mux $flatten\comb.$procmux$325.
+    dead port 1/2 on $mux $flatten\comb.$procmux$328.
+    dead port 1/2 on $mux $flatten\comb.$procmux$331.
+    dead port 1/2 on $mux $flatten\comb.$procmux$337.
+    dead port 1/2 on $mux $flatten\comb.$procmux$340.
+    dead port 1/2 on $mux $flatten\comb.$procmux$343.
+    dead port 1/2 on $mux $flatten\comb.$procmux$349.
+    dead port 1/2 on $mux $flatten\comb.$procmux$352.
+    dead port 1/2 on $mux $flatten\comb.$procmux$355.
+    dead port 1/2 on $mux $flatten\comb.$procmux$361.
+    dead port 1/2 on $mux $flatten\comb.$procmux$364.
+    dead port 1/2 on $mux $flatten\comb.$procmux$367.
+    dead port 1/2 on $mux $flatten\comb.$procmux$373.
+    dead port 1/2 on $mux $flatten\comb.$procmux$376.
+    dead port 1/2 on $mux $flatten\comb.$procmux$400.
+    dead port 1/2 on $mux $flatten\comb.$procmux$412.
+Removed 30 multiplexer ports.
+<suppressed ~60 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 181 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 62 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 181 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing FSM pass (extract and optimize FSM).
+
+2.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking secded_parallel.status as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+2.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 181 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 181 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$423 ($dff) from module secded_parallel (D = $procmux$283_Y, Q = \status, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$429 ($sdff) from module secded_parallel (D = \st, Q = \status).
+Adding SRST signal on $procdff$424 ($dff) from module secded_parallel (D = $procmux$276_Y, Q = \location, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$433 ($sdff) from module secded_parallel (D = \loc, Q = \location).
+Adding SRST signal on $procdff$425 ($dff) from module secded_parallel (D = $procmux$269_Y, Q = \error_value, rval = 44'00000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$437 ($sdff) from module secded_parallel (D = \er, Q = \error_value).
+Adding SRST signal on $procdff$426 ($dff) from module secded_parallel (D = $procmux$262_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$441 ($sdff) from module secded_parallel (D = \in_valid, Q = \out_valid).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 173 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 171 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 171 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing WREDUCE pass (reducing word size of cells).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:20$4 ($add) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:20$4 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:20$4 ($add).
+Removed top 11 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:20$4 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:21$6 ($add) from unsigned to signed.
+Removed top 11 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:21$6 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:21$6 ($add).
+Removed top 10 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:21$6 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:22$8 ($add) from unsigned to signed.
+Removed top 10 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:22$8 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:22$8 ($add).
+Removed top 9 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:22$8 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:23$10 ($add) from unsigned to signed.
+Removed top 9 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:23$10 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:23$10 ($add).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:23$10 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:24$12 ($add) from unsigned to signed.
+Removed top 8 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:24$12 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:24$12 ($add).
+Removed top 7 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:24$12 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:25$14 ($add) from unsigned to signed.
+Removed top 7 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:25$14 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:25$14 ($add).
+Removed top 6 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:25$14 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:26$16 ($add) from unsigned to signed.
+Removed top 6 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:26$16 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:26$16 ($add).
+Removed top 5 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:26$16 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:27$18 ($add) from unsigned to signed.
+Removed top 5 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:27$18 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:27$18 ($add).
+Removed top 4 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:27$18 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:28$20 ($add) from unsigned to signed.
+Removed top 4 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:28$20 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:28$20 ($add).
+Removed top 3 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:28$20 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:29$22 ($add) from unsigned to signed.
+Removed top 3 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:29$22 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:29$22 ($add).
+Removed top 2 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:29$22 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:30$24 ($add) from unsigned to signed.
+Removed top 2 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:30$24 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:30$24 ($add).
+Removed top 1 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:30$24 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:31$26 ($add) from unsigned to signed.
+Removed top 1 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:31$26 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:31$26 ($add).
+Removed top 4 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:32$27 ($sub).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:34$28 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:34$28 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:34$28 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:34$28 ($mul).
+Removed top 8 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:35$31 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:36$32 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:36$32 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:36$32 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:36$32 ($mul).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:36$33 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:37$34 ($neg).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:38$36 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:38$36 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:38$36 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:38$36 ($mul).
+Removed top 9 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:38$37 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:39$38 ($neg).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:40$40 ($neg).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:41$43 ($add).
+Removed top 11 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:42$45 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:43$46 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:43$46 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:43$46 ($mul).
+Removed top 9 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:43$47 ($add).
+Removed top 10 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:44$49 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:45$50 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:45$50 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:45$50 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:45$50 ($mul).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:45$51 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:46$52 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:46$52 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:46$52 ($mul).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:46$53 ($add).
+Removed top 4 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:47$54 ($sub).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:49$55 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:49$55 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:49$55 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:49$55 ($mul).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:50$57 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:50$57 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:50$57 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:50$58 ($add) from unsigned to signed.
+Removed top 8 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:50$58 ($add).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:50$58 ($add).
+Removed top 7 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:50$58 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:51$59 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:51$59 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:51$59 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:51$59 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:51$60 ($add) from unsigned to signed.
+Removed top 7 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:51$60 ($add).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:51$60 ($add).
+Removed top 6 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:51$60 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:52$61 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:52$61 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:52$61 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:52$61 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:52$62 ($add) from unsigned to signed.
+Removed top 6 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:52$62 ($add).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:52$62 ($add).
+Removed top 5 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:52$62 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:53$63 ($neg).
+Removed top 5 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:53$64 ($add).
+Removed top 10 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:54$66 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:55$67 ($neg).
+Removed top 11 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:56$70 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:57$71 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:57$71 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:57$71 ($mul).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:57$72 ($add).
+Removed top 12 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:58$74 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:59$75 ($mul) from unsigned to signed.
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:59$75 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:59$75 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:59$75 ($mul).
+Removed top 9 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:59$76 ($add).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:60$77 ($neg).
+Removed top 12 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:61$79 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:61$79 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:61$79 ($mul).
+Removed top 9 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:61$80 ($add).
+Removed top 4 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:62$81 ($sub).
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:89$182 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:85$164 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:83$158 ($mul).
+Removed top 1 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:82$153 ($or).
+Removed top 1 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:80$144 ($or).
+Removed top 1 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:78$135 ($or).
+Removed top 1 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:76$126 ($or).
+Removed top 1 bits (of 44) from port A of cell secded_parallel.$flatten\comb.$mul$core.v:75$122 ($neg).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:75$119 ($mul) from unsigned to signed.
+Removed top 41 bits (of 44) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:75$119 ($mul).
+Removed top 2 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:74$117 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:73$113 ($mul) from unsigned to signed.
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:73$113 ($mul).
+Removed top 2 bits (of 44) from port A of cell secded_parallel.$flatten\comb.$mul$core.v:73$110 ($neg).
+Removed top 3 bits (of 4) from port A of cell secded_parallel.$flatten\comb.$or$core.v:72$108 ($or).
+Removed top 2 bits (of 4) from port B of cell secded_parallel.$flatten\comb.$or$core.v:72$108 ($or).
+Removed top 2 bits (of 4) from port Y of cell secded_parallel.$flatten\comb.$or$core.v:72$108 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:71$104 ($mul) from unsigned to signed.
+Removed top 40 bits (of 44) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:71$104 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:69$95 ($mul).
+Removed top 8 bits (of 44) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:35$31 ($add).
+Removed top 7 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:35$31 ($add).
+Removed top 7 bits (of 44) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:36$33 ($add).
+Removed top 6 bits (of 44) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:36$33 ($add).
+
+2.12. Executing PEEPOPT pass (run peephole optimizers).
+
+2.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module secded_parallel:
+  creating $macc model for $flatten\comb.$mul$core.v:89$182 ($mul).
+  creating $macc model for $flatten\comb.$mul$core.v:75$122 ($neg).
+  creating $macc model for $flatten\comb.$mul$core.v:73$110 ($neg).
+  creating $macc model for $flatten\comb.$neg$core.v:96$216 ($neg).
+  creating $macc model for $flatten\comb.$mul$core.v:73$113 ($mul).
+  creating $macc model for $flatten\comb.$neg$core.v:97$222 ($neg).
+  creating $macc model for $flatten\comb.$mul$core.v:71$104 ($mul).
+  creating $macc model for $flatten\comb.$mul$core.v:83$158 ($mul).
+  creating $macc model for $flatten\comb.$mul$core.v:85$164 ($mul).
+  creating $macc model for $flatten\comb.\syn.$sub$core.v:62$81 ($sub).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:61$80 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:61$79 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:60$78 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:60$77 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:59$76 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:59$75 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:58$74 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:57$72 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:57$71 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:56$70 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:55$68 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:55$67 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:54$66 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:53$64 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:53$63 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:52$62 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:52$61 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:51$60 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:51$59 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:50$58 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:50$57 ($mul).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:49$55 ($mul).
+  creating $macc model for $flatten\comb.\syn.$sub$core.v:47$54 ($sub).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:46$53 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:46$52 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:45$51 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:45$50 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:44$49 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:43$47 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:43$46 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:42$45 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:41$43 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:40$41 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:40$40 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:39$39 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:39$38 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:38$37 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:38$36 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:37$35 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:37$34 ($neg).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:36$33 ($add).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:36$32 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:35$31 ($add).
+  creating $macc model for $flatten\comb.$mul$core.v:79$137 ($neg).
+  creating $macc model for $flatten\comb.\syn.$mul$core.v:34$28 ($mul).
+  creating $macc model for $flatten\comb.\syn.$sub$core.v:32$27 ($sub).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:31$26 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:30$24 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:29$22 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:28$20 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:27$18 ($add).
+  creating $macc model for $flatten\comb.$mul$core.v:69$95 ($mul).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:26$16 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:25$14 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:24$12 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:23$10 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:22$8 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:21$6 ($add).
+  creating $macc model for $flatten\comb.\syn.$add$core.v:20$4 ($add).
+  creating $macc model for $flatten\comb.$mul$core.v:75$119 ($mul).
+  merging $macc model for $flatten\comb.\syn.$add$core.v:20$4 into $flatten\comb.\syn.$add$core.v:21$6.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:21$6 into $flatten\comb.\syn.$add$core.v:22$8.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:22$8 into $flatten\comb.\syn.$add$core.v:23$10.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:23$10 into $flatten\comb.\syn.$add$core.v:24$12.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:24$12 into $flatten\comb.\syn.$add$core.v:25$14.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:25$14 into $flatten\comb.\syn.$add$core.v:26$16.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:26$16 into $flatten\comb.\syn.$add$core.v:27$18.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:27$18 into $flatten\comb.\syn.$add$core.v:28$20.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:28$20 into $flatten\comb.\syn.$add$core.v:29$22.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:29$22 into $flatten\comb.\syn.$add$core.v:30$24.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:30$24 into $flatten\comb.\syn.$add$core.v:31$26.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:31$26 into $flatten\comb.\syn.$sub$core.v:32$27.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:34$28 into $flatten\comb.\syn.$add$core.v:35$31.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:35$31 into $flatten\comb.\syn.$add$core.v:36$33.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:36$32 into $flatten\comb.\syn.$add$core.v:36$33.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:37$35 into $flatten\comb.\syn.$add$core.v:38$37.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:38$36 into $flatten\comb.\syn.$add$core.v:38$37.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:38$37 into $flatten\comb.\syn.$add$core.v:39$39.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:39$39 into $flatten\comb.\syn.$add$core.v:40$41.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:40$40 into $flatten\comb.\syn.$add$core.v:40$41.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:40$41 into $flatten\comb.\syn.$add$core.v:41$43.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:41$43 into $flatten\comb.\syn.$add$core.v:42$45.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:42$45 into $flatten\comb.\syn.$add$core.v:43$47.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:43$46 into $flatten\comb.\syn.$add$core.v:43$47.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:43$47 into $flatten\comb.\syn.$add$core.v:44$49.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:44$49 into $flatten\comb.\syn.$add$core.v:45$51.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:45$50 into $flatten\comb.\syn.$add$core.v:45$51.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:45$51 into $flatten\comb.\syn.$add$core.v:46$53.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:46$53 into $flatten\comb.\syn.$sub$core.v:47$54.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:49$55 into $flatten\comb.\syn.$add$core.v:50$58.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:50$58 into $flatten\comb.\syn.$add$core.v:51$60.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:51$59 into $flatten\comb.\syn.$add$core.v:51$60.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:51$60 into $flatten\comb.\syn.$add$core.v:52$62.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:52$61 into $flatten\comb.\syn.$add$core.v:52$62.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:52$62 into $flatten\comb.\syn.$add$core.v:53$64.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:53$64 into $flatten\comb.\syn.$add$core.v:54$66.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:54$66 into $flatten\comb.\syn.$add$core.v:55$68.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:55$68 into $flatten\comb.\syn.$add$core.v:56$70.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:56$70 into $flatten\comb.\syn.$add$core.v:57$72.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:57$72 into $flatten\comb.\syn.$add$core.v:58$74.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:58$74 into $flatten\comb.\syn.$add$core.v:59$76.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:59$75 into $flatten\comb.\syn.$add$core.v:59$76.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:59$76 into $flatten\comb.\syn.$add$core.v:60$78.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:60$77 into $flatten\comb.\syn.$add$core.v:60$78.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:60$78 into $flatten\comb.\syn.$add$core.v:61$80.
+  merging $macc model for $flatten\comb.\syn.$mul$core.v:61$79 into $flatten\comb.\syn.$add$core.v:61$80.
+  merging $macc model for $flatten\comb.\syn.$add$core.v:61$80 into $flatten\comb.\syn.$sub$core.v:62$81.
+  creating $alu model for $macc $flatten\comb.$mul$core.v:79$137.
+  creating $alu model for $macc $flatten\comb.$neg$core.v:97$222.
+  creating $alu model for $macc $flatten\comb.$neg$core.v:96$216.
+  creating $alu model for $macc $flatten\comb.$mul$core.v:73$110.
+  creating $alu model for $macc $flatten\comb.$mul$core.v:75$122.
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:57$71: $auto$alumacc.cc:427:replace_macc$443
+  creating $macc cell for $flatten\comb.\syn.$add$core.v:36$33: $auto$alumacc.cc:427:replace_macc$444
+  creating $macc cell for $flatten\comb.\syn.$sub$core.v:32$27: $auto$alumacc.cc:427:replace_macc$445
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:46$52: $auto$alumacc.cc:427:replace_macc$446
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:39$38: $auto$alumacc.cc:427:replace_macc$447
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:53$63: $auto$alumacc.cc:427:replace_macc$448
+  creating $macc cell for $flatten\comb.\syn.$sub$core.v:47$54: $auto$alumacc.cc:427:replace_macc$449
+  creating $macc cell for $flatten\comb.$mul$core.v:75$119: $auto$alumacc.cc:427:replace_macc$450
+  creating $macc cell for $flatten\comb.\syn.$sub$core.v:62$81: $auto$alumacc.cc:427:replace_macc$451
+  creating $macc cell for $flatten\comb.$mul$core.v:85$164: $auto$alumacc.cc:427:replace_macc$452
+  creating $macc cell for $flatten\comb.$mul$core.v:83$158: $auto$alumacc.cc:427:replace_macc$453
+  creating $macc cell for $flatten\comb.$mul$core.v:71$104: $auto$alumacc.cc:427:replace_macc$454
+  creating $macc cell for $flatten\comb.$mul$core.v:69$95: $auto$alumacc.cc:427:replace_macc$455
+  creating $macc cell for $flatten\comb.$mul$core.v:73$113: $auto$alumacc.cc:427:replace_macc$456
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:50$57: $auto$alumacc.cc:427:replace_macc$457
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:55$67: $auto$alumacc.cc:427:replace_macc$458
+  creating $macc cell for $flatten\comb.\syn.$mul$core.v:37$34: $auto$alumacc.cc:427:replace_macc$459
+  creating $macc cell for $flatten\comb.$mul$core.v:89$182: $auto$alumacc.cc:427:replace_macc$460
+  creating $alu cell for $flatten\comb.$mul$core.v:75$122: $auto$alumacc.cc:578:replace_alu$461
+  creating $alu cell for $flatten\comb.$mul$core.v:73$110: $auto$alumacc.cc:578:replace_alu$464
+  creating $alu cell for $flatten\comb.$neg$core.v:96$216: $auto$alumacc.cc:578:replace_alu$467
+  creating $alu cell for $flatten\comb.$neg$core.v:97$222: $auto$alumacc.cc:578:replace_alu$470
+  creating $alu cell for $flatten\comb.$mul$core.v:79$137: $auto$alumacc.cc:578:replace_alu$473
+  created 5 $alu and 18 $macc cells.
+
+2.15. Executing SHARE pass (SAT-based resource sharing).
+Found 10 cells in module secded_parallel that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:34$28 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:35$31
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:34$28
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:36$32 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:36$32
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:38$36 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:46$53
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:45$51
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:44$49
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:43$47
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:42$45
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:41$43
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:40$41
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:39$39
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:38$37
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:38$36
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:43$46 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:43$46
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:45$50 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:45$50
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:49$55 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:61$80
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:60$78
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:59$76
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:58$74
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:57$72
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:56$70
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:55$68
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:54$66
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:53$64
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:52$62
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:51$60
+    Found cell that is never activated: $flatten\comb.\syn.$add$core.v:50$58
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:49$55
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:51$59 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:51$59
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:52$61 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:52$61
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:59$75 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:59$75
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\comb.\syn.$mul$core.v:61$79 ($mul):
+    Found cell that is never activated: $flatten\comb.\syn.$mul$core.v:61$79
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 32 cells in module secded_parallel:
+  Removing cell $flatten\comb.\syn.$mul$core.v:61$79 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:59$75 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:52$61 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:51$59 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:49$55 ($mul).
+  Removing cell $flatten\comb.\syn.$add$core.v:50$58 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:51$60 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:52$62 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:53$64 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:54$66 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:55$68 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:56$70 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:57$72 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:58$74 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:59$76 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:60$78 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:61$80 ($add).
+  Removing cell $flatten\comb.\syn.$mul$core.v:45$50 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:43$46 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:38$36 ($mul).
+  Removing cell $flatten\comb.\syn.$add$core.v:38$37 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:39$39 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:40$41 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:41$43 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:42$45 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:43$47 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:44$49 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:45$51 ($add).
+  Removing cell $flatten\comb.\syn.$add$core.v:46$53 ($add).
+  Removing cell $flatten\comb.\syn.$mul$core.v:36$32 ($mul).
+  Removing cell $flatten\comb.\syn.$mul$core.v:34$28 ($mul).
+  Removing cell $flatten\comb.\syn.$add$core.v:35$31 ($add).
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 139 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 139 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 15 unused cells and 12 unused wires.
+<suppressed ~18 debug messages>
+
+2.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 124 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.17. Executing MEMORY pass.
+
+2.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~158 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 122 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.5. Finished fast OPT passes.
+
+2.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 122 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 122 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.21.6. Executing OPT_SHARE pass.
+
+2.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.21.10. Finished fast OPT passes. (There is nothing left to do.)
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$17bd1effe0473bb3fde27cb1622cbc3a7b8ab76b\_90_alu for cells of type $alu.
+Using template $paramod$e07ea82be074bdb70ab399d9fcd381da12e2e547\_90_alu for cells of type $alu.
+Using template $paramod$3dc5a0ea2f0ea33d63aef0e46419eff993766870\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \comb.s0 * 4'0101 (44x4 bits, signed)
+  sub \raw [127:96] (32 bits, signed)
+  sub \raw [223:192] (32 bits, signed)
+  add \raw [63:32] * 3'101 (32x3 bits, signed)
+  add \comb.s0 * 4'1011 (44x4 bits, signed)
+  add \comb.s0 * 3'101 (44x3 bits, signed)
+  add \comb.s0 * 4'1001 (44x4 bits, signed)
+  add \comb.s0 * 3'011 (44x3 bits, signed)
+  add \comb.s0 * 3'011 (44x3 bits, signed)
+  add \raw [31:0] * 4'0101 (32x4 bits, signed)
+  add \raw [95:64] * 4'1001 (32x4 bits, signed)
+  add \raw [127:96] * 4'1011 (32x4 bits, signed)
+  add \raw [351:320] * 3'101 (32x3 bits, signed)
+  add \raw [415:384] * 3'011 (32x3 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:35$30_Y [35:1] 1'0 } (36 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:53$63_Y [43:1] 1'0 } (44 bits, signed)
+  add { \raw [191:160] 2'00 } (34 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:55$67_Y [43:2] 2'00 } (44 bits, signed)
+  add { \raw [255:224] 1'0 } (33 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:57$71_Y [35:1] 1'0 } (36 bits, signed)
+  add \raw [319:288] (32 bits, signed)
+  sub \raw [383:352] (32 bits, signed)
+  sub \raw [535:496] (40 bits, signed)
+  packed 20 (2) bits / 1 words into adder tree
+  add \comb.s0 * 3'101 (44x3 bits, signed)
+  add \raw [159:128] * 3'101 (32x3 bits, signed)
+  add \raw [319:288] * 3'011 (32x3 bits, signed)
+  add \raw [383:352] * 4'0101 (32x4 bits, signed)
+  add \comb.syn.acc1_3 [37:0] (38 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:37$34_Y [43:2] 2'00 } (44 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:39$38_Y [43:1] 1'0 } (44 bits, signed)
+  sub \raw [223:192] (32 bits, signed)
+  add \raw [255:224] (32 bits, signed)
+  add { \raw [287:256] 1'0 } (33 bits, signed)
+  add { \raw [351:320] 2'00 } (34 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:46$52_Y [35:1] 1'0 } (36 bits, signed)
+  sub \raw [495:456] (40 bits, signed)
+  packed 4 (1) bits / 1 words into adder tree
+  sub \raw [159:128] (32 bits, signed)
+  sub \raw [191:160] (32 bits, signed)
+  add \raw [415:384] * 3'011 (32x3 bits, signed)
+  add \raw [31:0] (32 bits, signed)
+  add \raw [63:32] (32 bits, signed)
+  add \raw [95:64] (32 bits, signed)
+  add \raw [127:96] (32 bits, signed)
+  add \raw [159:128] (32 bits, signed)
+  add \raw [191:160] (32 bits, signed)
+  add \raw [223:192] (32 bits, signed)
+  add \raw [255:224] (32 bits, signed)
+  add \raw [287:256] (32 bits, signed)
+  add \raw [319:288] (32 bits, signed)
+  add \raw [351:320] (32 bits, signed)
+  add \raw [383:352] (32 bits, signed)
+  add \raw [415:384] (32 bits, signed)
+  sub \raw [455:416] (40 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+  add \raw [31:0] * 4'1001 (32x4 bits, signed)
+  add \raw [95:64] * 4'1011 (32x4 bits, signed)
+  add { $flatten\comb.\syn.$mul$core.v:35$30_Y [35:1] 1'0 } (36 bits, signed)
+  add \raw [287:256] * 3'011 (32x3 bits, signed)
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100011 for cells of type $fa.
+Using template $paramod$46bb7404051772a584cf91a8bfdc4832ffc1d8ba\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100110 for cells of type $fa.
+Using template $paramod$c7f685413b22256ea2bbbfc71a16a94e0ecdf3fb\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101100 for cells of type $fa.
+Using template $paramod$ed2a0424f59c17e2727a10b34d08cad64b7729ea\_90_alu for cells of type $alu.
+Using template $paramod$52434018ec8a02e79051cb559e8516c70bddda5e\_90_alu for cells of type $alu.
+Using template $paramod$7ad0a2715cbe7438acc372ec84186a7c022b6ee1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101011 for cells of type $fa.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~6155 debug messages>
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~14106 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 22091 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 20889 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 20267 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19869 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19576 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19405 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19277 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19172 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19075 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 19012 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18969 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18947 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18913 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18893 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18854 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18834 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18802 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18790 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18776 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18773 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18771 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~9960 debug messages>
+Removed a total of 3320 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 721 unused cells and 3503 unused wires.
+<suppressed ~722 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `secded_parallel'. Setting top module to secded_parallel.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \secded_parallel
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \secded_parallel
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== secded_parallel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2512 wires
+    25864 wire bits
+       95 public wires
+     4561 public wire bits
+       10 ports
+      592 port bits
+    18050 cells
+     6577   $_AND_
+      248   $_MUX_
+      571   $_NOT_
+     3847   $_OR_
+       51   $_SDFFE_PP0P_
+     6754   $_XOR_
+        2   $scopeinfo
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~12 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 18038 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 18020 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17994 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17982 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17972 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17963 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17955 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17953 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 17952 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~258 debug messages>
+Removed a total of 86 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 17952 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 17952 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+3.16. Finished fast OPT passes. (There is nothing left to do.)
+{
+   "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\secded_parallel": {
+         "num_wires":         2500,
+         "num_wire_bits":     25852,
+         "num_pub_wires":     95,
+         "num_pub_wire_bits": 4561,
+         "num_ports":         10,
+         "num_port_bits":     592,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         17952,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 6528,
+            "$_MUX_": 248,
+            "$_NOT_": 571,
+            "$_OR_": 3844,
+            "$_SDFFE_PP0P_": 51,
+            "$_XOR_": 6708,
+            "$scopeinfo": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2500,
+         "num_wire_bits":     25852,
+         "num_pub_wires":     95,
+         "num_pub_wire_bits": 4561,
+         "num_ports":         10,
+         "num_port_bits":     592,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         17952,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 6528,
+            "$_MUX_": 248,
+            "$_NOT_": 571,
+            "$_OR_": 3844,
+            "$_SDFFE_PP0P_": 51,
+            "$_XOR_": 6708,
+            "$scopeinfo": 2
+         }
+      }
+}
+

@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-05 PIM SECDED 검토 게시와 지속 게시 승인
+
+[현재 논의](active/2026-11-05_pim_secded_study_and_publication.md) · [설계](../20_design/PIM_SECDED.md) · [보고서·코드·검증](../30_experiments/2026-11-04_pim_secded_study/README.md) · [VSC 상세 인계](../30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md).
+
+사용자는 bank당 MAC1개·4output lane 가정에서 최소 한 영구 lane을 그룹 SECDED로 정정할 g/L/계수·회로를 검토하도록 요청했다. LP6/HBM은미정이다. 분석의 g13/g29 primary·wideL4096·segment정책은PROPOSED이며 최종채택이아니다. q≤1과exactinteger조건에서 synthetic4K²의1920고유조건(1880오염+40padding)전부복원, H3/폭/분해/정적매핑 및genericRTL4구성/88fixture를완료했다. base128기능MODEL과balanced256scalar검증을구분하며 native/실모델PIMfault/PDK성능은미실행이다. 원본보고서·ZIP·전체source/log/receipt/SHA를보존했다.
+
+다음은g29 balanced/mixed전체4K gate, 이미수집한실제OPT decode operand재사용, platformISA/동시성확인과finitequeue·corrector/full-drain비용비교다. 상세지시는실행인계이며이번저장으로새run/QUEUE승인/scheduler변경을시작하지않는다. 아래진행중PuD gem5·기존실험상태와야간focus는보존한다.
+
+**새 운영 지시 D33:** 앞으로 PIEC에서 큰 대화 줄기가 정리되면 별도 매회 확인 없이 main에 핵심 결론·근거·미확정사항·다음 단계를 저장한다. AGENT_WORKFLOW와context의11월5일정책이10월8일매회저장승인요구를해당범위에서대체한다. 제안/사용자결정/검증결과와실험실행승인은구분한다.
+
 ## 2026-11-04 사용자 확정 — PuD ABFT GEMV 기준 구조
 
 사용자가 현재 구조를 재확인하고 GitHub 저장을 요청했다. **4096² signed INT8 GEMV, DEC g=4와 L=4·8·12, MIMDRAM 기반 완성곱·전체 트리 reduction, DATA/CHECK의 MAT 분할 병렬 연산, 출력 묶음별 순차 처리**를 기본 연구·평가 기준으로 기록한다. [전체 확정 기록](active/2026-11-04_pud_gemv_baseline_confirmed.md).
@@ -212,5 +222,6 @@ Do not rescan unrelated archives or old proposal chains. Consult older completed
 The user explicitly asked to redirect the existing nightly research; this repository handoff records that direction. Existing scoped writing/publication rules in AGENT_WORKFLOW apply. No new heavy/native/GPU campaign is authorized by this note; no completed result or existing execution approval is reset. Historical FP, erasure, PuD retry, arbitrary selector/control-fault work stays out of this primary task.
 
 The existing nightly workflow reads this file and AGENT_WORKFLOW. Saving these instructions does not prove that a future run has consumed them. No scheduler time, activation or replacement automation is changed by this handoff.
+
 
 

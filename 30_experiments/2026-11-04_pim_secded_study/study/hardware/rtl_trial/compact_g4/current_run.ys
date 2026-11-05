@@ -1,0 +1,5 @@
+read_verilog core.v
+synth -noabc -flatten -top secded_serial
+opt
+tee -o secded_serial_stat.json stat -json
+

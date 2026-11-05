@@ -1,0 +1,275 @@
+{
+  "schema": "pim_actual_generic_RTL_synthesis_v1",
+  "date": "2026-11-04",
+  "status": "PASS_COMPACT_PROTOTYPES_GENERIC_SYNTH_AND_FIXED_INPUT_SAT",
+  "synth_flow": "read_verilog; synth -noabc -flatten -top; opt; stat -json",
+  "library": "Yosys generic bit-level primitives, noPDK,noABC",
+  "actual_source_boundary": "normal3syndrome+SECDEDstatus/location/errorpatch+style-specific registers; excludesfulltuplebuffer/queue/capture/patchapply/materializationfit/feedback/CDC",
+  "clock_timing": "no_clock_constraint_or_timing_closure; latency/II followsRTLprotocol only",
+  "formal_scope": "deterministicfixedinputfixtures only; serialfixedrawconstantfoldingbeforeboundedSAT; not universalformalverification",
+  "fixtures": [
+    {
+      "folder": "compact_g4",
+      "comb": 12,
+      "serial": 6,
+      "parallel": 4
+    },
+    {
+      "folder": "compact_g13",
+      "comb": 12,
+      "serial": 6,
+      "parallel": 4
+    },
+    {
+      "folder": "compact_g29_mixed",
+      "comb": 12,
+      "serial": 6,
+      "parallel": 4
+    },
+    {
+      "folder": "compact_g61",
+      "comb": 12,
+      "serial": 6,
+      "parallel": 4
+    }
+  ],
+  "rows": [
+    {
+      "folder": "compact_g4",
+      "g": 4,
+      "style": "secded_parallel",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        40,
+        40
+      ],
+      "internal_bits": 42,
+      "primitive_cells": 4655,
+      "FF_bits": 48,
+      "combinational_primitive_cells": 4607,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 2
+      },
+      "by_primitive": {
+        "$_AND_": 1508,
+        "$_MUX_": 230,
+        "$_NOT_": 354,
+        "$_OR_": 1027,
+        "$_SDFFE_PP0P_": 48,
+        "$_XOR_": 1488,
+        "$scopeinfo": 2
+      },
+      "source_sha256": "ec16078b417ad48a9fd001b735879316b283ff31824236c832bc57023b1d60c0"
+    },
+    {
+      "folder": "compact_g4",
+      "g": 4,
+      "style": "secded_serial",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        40,
+        40
+      ],
+      "internal_bits": 42,
+      "primitive_cells": 5766,
+      "FF_bits": 179,
+      "combinational_primitive_cells": 5587,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 1
+      },
+      "by_primitive": {
+        "$_AND_": 2308,
+        "$_DFF_P_": 4,
+        "$_MUX_": 233,
+        "$_NOT_": 374,
+        "$_OR_": 1059,
+        "$_SDFFE_PP0P_": 175,
+        "$_XOR_": 1613,
+        "$scopeinfo": 1
+      },
+      "source_sha256": "ec16078b417ad48a9fd001b735879316b283ff31824236c832bc57023b1d60c0"
+    },
+    {
+      "folder": "compact_g13",
+      "g": 13,
+      "style": "secded_parallel",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        40,
+        40
+      ],
+      "internal_bits": 44,
+      "primitive_cells": 17950,
+      "FF_bits": 51,
+      "combinational_primitive_cells": 17899,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 2
+      },
+      "by_primitive": {
+        "$_AND_": 6528,
+        "$_MUX_": 248,
+        "$_NOT_": 571,
+        "$_OR_": 3844,
+        "$_SDFFE_PP0P_": 51,
+        "$_XOR_": 6708,
+        "$scopeinfo": 2
+      },
+      "source_sha256": "cf3e11fa776cbf9020d38175007354b77fffd14e3fadaf75f3ccb0af8f32ea41"
+    },
+    {
+      "folder": "compact_g13",
+      "g": 13,
+      "style": "secded_serial",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        40,
+        40
+      ],
+      "internal_bits": 44,
+      "primitive_cells": 16247,
+      "FF_bits": 198,
+      "combinational_primitive_cells": 16049,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 1
+      },
+      "by_primitive": {
+        "$_AND_": 6846,
+        "$_DFF_P_": 11,
+        "$_MUX_": 276,
+        "$_NOT_": 573,
+        "$_OR_": 2914,
+        "$_SDFFE_PP0P_": 186,
+        "$_SDFF_PP0_": 1,
+        "$_XOR_": 5440,
+        "$scopeinfo": 1
+      },
+      "source_sha256": "cf3e11fa776cbf9020d38175007354b77fffd14e3fadaf75f3ccb0af8f32ea41"
+    },
+    {
+      "folder": "compact_g29_mixed",
+      "g": 29,
+      "style": "secded_parallel",
+      "raw_mode": "mixed",
+      "CHECK_ports_bits": [
+        40,
+        41,
+        41
+      ],
+      "internal_bits": 45,
+      "primitive_cells": 45206,
+      "FF_bits": 53,
+      "combinational_primitive_cells": 45153,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 2
+      },
+      "by_primitive": {
+        "$_AND_": 16893,
+        "$_MUX_": 258,
+        "$_NOT_": 992,
+        "$_OR_": 9700,
+        "$_SDFFE_PP0P_": 53,
+        "$_XOR_": 17310,
+        "$scopeinfo": 2
+      },
+      "source_sha256": "775b971df3207406f5ed9222046e9234019790ca4895a6150f801a5e6242b39b"
+    },
+    {
+      "folder": "compact_g29_mixed",
+      "g": 29,
+      "style": "secded_serial",
+      "raw_mode": "mixed",
+      "CHECK_ports_bits": [
+        40,
+        41,
+        41
+      ],
+      "internal_bits": 45,
+      "primitive_cells": 38693,
+      "FF_bits": 206,
+      "combinational_primitive_cells": 38487,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 1
+      },
+      "by_primitive": {
+        "$_AND_": 16611,
+        "$_DFF_P_": 13,
+        "$_MUX_": 316,
+        "$_NOT_": 963,
+        "$_OR_": 6987,
+        "$_SDFFE_PP0P_": 192,
+        "$_SDFF_PP0_": 1,
+        "$_XOR_": 13610,
+        "$scopeinfo": 1
+      },
+      "source_sha256": "775b971df3207406f5ed9222046e9234019790ca4895a6150f801a5e6242b39b"
+    },
+    {
+      "folder": "compact_g61",
+      "g": 61,
+      "style": "secded_parallel",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        47,
+        47
+      ],
+      "internal_bits": 48,
+      "primitive_cells": 110558,
+      "FF_bits": 57,
+      "combinational_primitive_cells": 110501,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 2
+      },
+      "by_primitive": {
+        "$_AND_": 41968,
+        "$_MUX_": 278,
+        "$_NOT_": 1941,
+        "$_OR_": 23531,
+        "$_SDFFE_PP0P_": 57,
+        "$_XOR_": 42783,
+        "$scopeinfo": 2
+      },
+      "source_sha256": "bd5d283b3f0f69406a827767364e8bccf167a6abb35668912fe38330c1fdc074"
+    },
+    {
+      "folder": "compact_g61",
+      "g": 61,
+      "style": "secded_serial",
+      "raw_mode": "base128",
+      "CHECK_ports_bits": [
+        40,
+        47,
+        47
+      ],
+      "internal_bits": 48,
+      "primitive_cells": 89059,
+      "FF_bits": 222,
+      "combinational_primitive_cells": 88837,
+      "excluded_metadata_cells": {
+        "$scopeinfo": 1
+      },
+      "by_primitive": {
+        "$_AND_": 38245,
+        "$_DFF_P_": 15,
+        "$_MUX_": 403,
+        "$_NOT_": 1849,
+        "$_OR_": 16147,
+        "$_SDFFE_PP0P_": 206,
+        "$_SDFF_PP0_": 1,
+        "$_XOR_": 32193,
+        "$scopeinfo": 1
+      },
+      "source_sha256": "bd5d283b3f0f69406a827767364e8bccf167a6abb35668912fe38330c1fdc074"
+    }
+  ],
+  "deferred": [
+    "momentactualRTLcomparison",
+    "PDKarea/timing",
+    "fulltuplebufferandfeedbackarea",
+    "finitequeueandmultigroupintegration"
+  ]
+}

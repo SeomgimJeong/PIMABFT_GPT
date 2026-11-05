@@ -9,14 +9,14 @@ This repository separates confirmed state, high-churn exploration, evidence, mee
 - Keep frozen historical sources/configurations and completed bounded results intact. New work must use an unlimited-duration launcher rather than a legacy bounded controller. The approved small-DEC continuation uses [the November 2 launcher](30_experiments/2026-11-02_dec_small_group_confirmation/README.md).
 - Runtime estimates are informational. A later explicit user time limit can override this default for that particular task.
 
-## GitHub write authorization — user instruction, 2026-10-08
+## GitHub write authorization — user instruction, 2026-11-05
 
-- Upload or update ideas, analyses, research notes, proposals, handoffs, or experiment plans on GitHub only when the user explicitly requests that saving operation, or explicitly accepts a concrete saving proposal after the necessary discussion.
-- A request to review, explain, compare, or discuss an idea does not authorize a GitHub upload. Marking a draft PROPOSED does not authorize saving it either.
-- When a useful decision or discussion may otherwise be forgotten, finish the necessary discussion, briefly identify the content/files to save, and ask whether to upload them. Wait for affirmative approval; silence, general interest in the idea, and approval of the research direction are not approval to upload.
-- The rule to write directly to main describes the destination for authorized writes; it is not blanket permission to record every conversation.
-- Existing explicit authorization applies only to its stated task/output scope. Do not extend authorization for scheduled nightly outputs to new daytime ideas or notes.
-- Every storage, promotion, CURRENT update, queue update, or archival instruction below is subject to this authorization rule. A new explicit request that includes those updates already supplies approval within that scope.
+- The user explicitly requested uploading the current PIM study and gave standing authorization: “앞으로도 큰 대화 줄기가 있으면 업로드해줘.” For substantial PIEC discussion threads, this supersedes the 2026-10-08 requirement to ask separately before saving each daytime idea.
+- At a natural discussion milestone, save the important research direction, design decision, analysis/proof, verified result or experiment handoff directly to main without asking again. Prefer one topic/day note and update CURRENT, relevant canonical state and evidence links as warranted. State what was saved and provide the resulting commit/link.
+- Record conclusions, evidence, unresolved questions and next steps. Preserve CONFIRMED/PROPOSED/OPEN distinctions; publication is not acceptance of an assistant recommendation or proof of native feasibility. Do not log every small question or unrelated personal conversation.
+- If the user explicitly excludes a discussion from publication, honor that restriction. For unrelated outputs outside this standing PIEC scope, obtain a concrete saving request or explicit acceptance as before.
+- This standing publication authorization does not authorize new experiments, extra sampling, automatic retries/resumes, scheduling changes, fault-scope expansion or destructive actions. It is a conversation workflow, not a request for a new background monitor or timer. Preserve existing experiment-publication authorization below.
+- Every storage, promotion, CURRENT or queue edit follows the applicable authorization scope. Verify the remote main state and preserve concurrent changes using an expected-head non-force update. [November5 record](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md).
 
 ### Standing experiment-publication authorization — user instruction, 2026-10-28
 
@@ -28,7 +28,7 @@ This repository separates confirmed state, high-churn exploration, evidence, mee
 
 ## Daytime interactive work
 1. Start from `RESEARCH_CONTEXT.md`, `00_core/`, and `10_workspace/CURRENT.md`.
-2. After the user requests or approves GitHub saving, put the authorized ongoing work in `10_workspace/active/`. Prefer updating one topic/day file over creating many tiny notes.
+2. For substantial PIEC discussion threads covered by the November5 standing authorization, or another explicit saving request, put the authorized ongoing work in `10_workspace/active/` without asking again. Prefer updating one topic/day file over creating many tiny notes.
 3. Within the authorized saving scope, update `10_workspace/CURRENT.md` when the active question, important file set, experiment state, relevant meeting/feedback, or next-night priority changes.
 4. Promote only explicit user decisions or verified results to `RESEARCH_CONTEXT.md` and `00_core/`.
 5. Move reusable, sufficiently mature design material to `20_design/`; reproducible experiments belong in `30_experiments/`.
@@ -151,3 +151,4 @@ Daytime GPT + user:
 
 ## Large files
 Git should contain what is needed to understand and reproduce the work: source, configs, compact logs, CSV/JSON results, summaries, and figures. Very large traces, checkpoints, binaries, or raw datasets should be externalized and referenced from the corresponding experiment run.
+

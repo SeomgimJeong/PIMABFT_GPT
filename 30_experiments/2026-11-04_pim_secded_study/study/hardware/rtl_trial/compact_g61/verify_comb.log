@@ -1,0 +1,1444 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_comb
+Used module:     \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_comb
+Used module:     \syndrome
+Removing unused module `\secded_serial'.
+Removing unused module `\secded_parallel'.
+Removed 2 unused modules.
+Mapping positional arguments of cell secded_comb.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$core.v:381$919 in module secded_comb.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_comb.$proc$core.v:381$919'.
+     1/15: $5\error_value[47:0]
+     2/15: $5\location[5:0]
+     3/15: $5\status[1:0]
+     4/15: $4\error_value[47:0]
+     5/15: $4\location[5:0]
+     6/15: $4\status[1:0]
+     7/15: $3\error_value[47:0]
+     8/15: $3\location[5:0]
+     9/15: $3\status[1:0]
+    10/15: $2\error_value[47:0]
+    11/15: $2\location[5:0]
+    12/15: $2\status[1:0]
+    13/15: $1\status[1:0]
+    14/15: $1\error_value[47:0]
+    15/15: $1\location[5:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_comb.\status' from process `\secded_comb.$proc$core.v:381$919'.
+No latch inferred for signal `\secded_comb.\location' from process `\secded_comb.$proc$core.v:381$919'.
+No latch inferred for signal `\secded_comb.\error_value' from process `\secded_comb.$proc$core.v:381$919'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\secded_comb.$proc$core.v:381$919'.
+Removing empty process `secded_comb.$proc$core.v:381$919'.
+Cleaned up 5 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~136 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module syndrome.
+<suppressed ~1 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 435 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 925 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Computing hashes of 795 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Computing hashes of 794 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+<suppressed ~393 debug messages>
+Removed a total of 131 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$986.
+    dead port 1/2 on $mux $procmux$989.
+    dead port 1/2 on $mux $procmux$992.
+    dead port 1/2 on $mux $procmux$995.
+    dead port 1/2 on $mux $procmux$1001.
+    dead port 1/2 on $mux $procmux$1004.
+    dead port 1/2 on $mux $procmux$1007.
+    dead port 1/2 on $mux $procmux$1010.
+    dead port 1/2 on $mux $procmux$1016.
+    dead port 1/2 on $mux $procmux$1019.
+    dead port 1/2 on $mux $procmux$1022.
+    dead port 1/2 on $mux $procmux$1025.
+    dead port 1/2 on $mux $procmux$1031.
+    dead port 1/2 on $mux $procmux$1034.
+    dead port 1/2 on $mux $procmux$1037.
+    dead port 1/2 on $mux $procmux$1043.
+    dead port 1/2 on $mux $procmux$1046.
+    dead port 1/2 on $mux $procmux$1049.
+    dead port 1/2 on $mux $procmux$1055.
+    dead port 1/2 on $mux $procmux$1058.
+    dead port 1/2 on $mux $procmux$1061.
+    dead port 1/2 on $mux $procmux$1067.
+    dead port 1/2 on $mux $procmux$1070.
+    dead port 1/2 on $mux $procmux$1076.
+    dead port 1/2 on $mux $procmux$1079.
+    dead port 1/2 on $mux $procmux$1085.
+    dead port 1/2 on $mux $procmux$1088.
+    dead port 1/2 on $mux $procmux$1094.
+    dead port 1/2 on $mux $procmux$1100.
+    dead port 1/2 on $mux $procmux$1106.
+Removed 30 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 764 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 161 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 764 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 6) from port A of cell secded_comb.$or$core.v:264$396 ($or).
+Removed top 4 bits (of 6) from port B of cell secded_comb.$or$core.v:264$396 ($or).
+Removed top 4 bits (of 6) from port Y of cell secded_comb.$or$core.v:264$396 ($or).
+Removed top 4 bits (of 6) from port A of cell secded_comb.$or$core.v:266$405 ($or).
+Removed top 4 bits (of 6) from port B of cell secded_comb.$or$core.v:266$405 ($or).
+Removed top 4 bits (of 6) from port Y of cell secded_comb.$or$core.v:266$405 ($or).
+Removed top 4 bits (of 6) from port A of cell secded_comb.$or$core.v:268$414 ($or).
+Removed top 3 bits (of 6) from port B of cell secded_comb.$or$core.v:268$414 ($or).
+Removed top 3 bits (of 6) from port Y of cell secded_comb.$or$core.v:268$414 ($or).
+Removed top 3 bits (of 6) from port A of cell secded_comb.$or$core.v:270$423 ($or).
+Removed top 3 bits (of 6) from port B of cell secded_comb.$or$core.v:270$423 ($or).
+Removed top 3 bits (of 6) from port Y of cell secded_comb.$or$core.v:270$423 ($or).
+Removed top 3 bits (of 6) from port A of cell secded_comb.$or$core.v:272$432 ($or).
+Removed top 3 bits (of 6) from port B of cell secded_comb.$or$core.v:272$432 ($or).
+Removed top 3 bits (of 6) from port Y of cell secded_comb.$or$core.v:272$432 ($or).
+Removed top 3 bits (of 6) from port A of cell secded_comb.$or$core.v:274$441 ($or).
+Removed top 3 bits (of 6) from port B of cell secded_comb.$or$core.v:274$441 ($or).
+Removed top 3 bits (of 6) from port Y of cell secded_comb.$or$core.v:274$441 ($or).
+Removed top 3 bits (of 6) from port A of cell secded_comb.$or$core.v:276$450 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:276$450 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:276$450 ($or).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:278$459 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:278$459 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:278$459 ($or).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:280$468 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:280$468 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:280$468 ($or).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:282$477 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:282$477 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:282$477 ($or).
+Converting cell secded_comb.$mul$core.v:283$482 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:283$482 ($mul).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:284$486 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:284$486 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:284$486 ($or).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:286$495 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:286$495 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:286$495 ($or).
+Converting cell secded_comb.$mul$core.v:287$497 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:287$497 ($mul).
+Converting cell secded_comb.$mul$core.v:287$500 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:287$500 ($mul).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:288$504 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:288$504 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:288$504 ($or).
+Converting cell secded_comb.$mul$core.v:289$506 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:289$506 ($mul).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:290$513 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_comb.$or$core.v:290$513 ($or).
+Removed top 2 bits (of 6) from port Y of cell secded_comb.$or$core.v:290$513 ($or).
+Removed top 2 bits (of 6) from port A of cell secded_comb.$or$core.v:292$522 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:292$522 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:292$522 ($or).
+Converting cell secded_comb.$mul$core.v:293$527 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:293$527 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:294$531 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:294$531 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:294$531 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:296$540 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:296$540 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:296$540 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:298$549 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:298$549 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:298$549 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:300$558 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:300$558 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:300$558 ($or).
+Converting cell secded_comb.$mul$core.v:301$560 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:301$560 ($mul).
+Converting cell secded_comb.$mul$core.v:301$563 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:301$563 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:302$567 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:302$567 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:302$567 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:304$576 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:304$576 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:304$576 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:306$585 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:306$585 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:306$585 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:308$594 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:308$594 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:308$594 ($or).
+Converting cell secded_comb.$mul$core.v:309$596 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:309$596 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:310$603 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:310$603 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:310$603 ($or).
+Converting cell secded_comb.$mul$core.v:311$608 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:311$608 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:312$612 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:312$612 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:312$612 ($or).
+Converting cell secded_comb.$mul$core.v:313$614 ($mul) from unsigned to signed.
+Removed top 45 bits (of 48) from port B of cell secded_comb.$mul$core.v:313$614 ($mul).
+Converting cell secded_comb.$mul$core.v:313$617 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:313$617 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:314$621 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:314$621 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:314$621 ($or).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:316$630 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:316$630 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:316$630 ($or).
+Converting cell secded_comb.$mul$core.v:317$632 ($mul) from unsigned to signed.
+Removed top 46 bits (of 48) from port B of cell secded_comb.$mul$core.v:317$632 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:318$639 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:318$639 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:318$639 ($or).
+Converting cell secded_comb.$mul$core.v:319$641 ($mul) from unsigned to signed.
+Removed top 47 bits (of 48) from port B of cell secded_comb.$mul$core.v:319$641 ($mul).
+Converting cell secded_comb.$mul$core.v:319$644 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:319$644 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:320$648 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:320$648 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:320$648 ($or).
+Converting cell secded_comb.$mul$core.v:321$653 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:321$653 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:322$657 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_comb.$or$core.v:322$657 ($or).
+Removed top 1 bits (of 6) from port Y of cell secded_comb.$or$core.v:322$657 ($or).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$mul$core.v:323$659 ($mul).
+Converting cell secded_comb.$mul$core.v:323$662 ($mul) from unsigned to signed.
+Removed top 45 bits (of 48) from port B of cell secded_comb.$mul$core.v:323$662 ($mul).
+Removed top 1 bits (of 6) from port A of cell secded_comb.$or$core.v:324$666 ($or).
+Converting cell secded_comb.$mul$core.v:327$680 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:327$680 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:329$686 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:331$695 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:333$704 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:333$707 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:337$722 ($mul).
+Converting cell secded_comb.$mul$core.v:339$734 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:339$734 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:341$740 ($mul).
+Converting cell secded_comb.$mul$core.v:341$743 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:341$743 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:343$749 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$mul$core.v:343$752 ($mul).
+Converting cell secded_comb.$mul$core.v:345$761 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:345$761 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:347$767 ($mul).
+Converting cell secded_comb.$mul$core.v:347$770 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:347$770 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:349$776 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:351$785 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:351$788 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:353$794 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:353$797 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:355$803 ($mul).
+Converting cell secded_comb.$mul$core.v:355$806 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:355$806 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:357$812 ($mul).
+Converting cell secded_comb.$mul$core.v:357$815 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:357$815 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:359$821 ($mul).
+Converting cell secded_comb.$mul$core.v:359$824 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:359$824 ($mul).
+Converting cell secded_comb.$mul$core.v:361$833 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:361$833 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:363$839 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:363$842 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:365$848 ($mul).
+Converting cell secded_comb.$mul$core.v:365$851 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:365$851 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:367$857 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:367$860 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:369$866 ($mul).
+Converting cell secded_comb.$mul$core.v:369$869 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_comb.$mul$core.v:369$869 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:371$875 ($mul).
+Converting cell secded_comb.$mul$core.v:371$878 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:371$878 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:373$884 ($mul).
+Converting cell secded_comb.$mul$core.v:373$887 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:373$887 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:375$893 ($mul).
+Converting cell secded_comb.$mul$core.v:375$896 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_comb.$mul$core.v:375$896 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:377$902 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$mul$core.v:377$905 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:379$911 ($mul).
+Converting cell secded_comb.$mul$core.v:379$914 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_comb.$mul$core.v:379$914 ($mul).
+Removed top 1 bits (of 48) from port B of cell secded_comb.$flatten\syn.$sub$core.v:254$369 ($sub).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:253$367 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:253$367 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:253$367 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:253$367 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:251$363 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:251$363 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:251$363 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:251$363 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:250$361 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:250$361 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:250$361 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:250$361 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:249$359 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:249$359 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:249$359 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:249$359 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:248$357 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:248$357 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:248$357 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:248$357 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:247$355 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:247$355 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:247$355 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:247$355 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:246$353 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:246$353 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:246$353 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:246$353 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:245$351 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:245$351 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:245$351 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:245$351 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:244$349 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:244$349 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:244$349 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:244$349 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:243$347 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:243$347 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:243$347 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:243$347 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:242$345 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:242$345 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:242$345 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:242$345 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:241$343 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:241$343 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:241$343 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:241$343 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:240$341 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:240$341 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:240$341 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:240$341 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:239$339 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:239$339 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:239$339 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:239$339 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:238$337 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:238$337 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:238$337 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:238$337 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:237$335 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:237$335 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:237$335 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:237$335 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:236$333 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:236$333 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:236$333 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:236$333 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:235$331 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:235$331 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:235$331 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:234$329 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:234$329 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:234$329 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:234$329 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:233$327 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:233$327 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:233$327 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:233$327 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:232$325 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:232$325 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:232$325 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:232$325 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:231$323 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:231$323 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:231$323 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:231$323 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:230$321 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:230$321 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:230$321 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:230$321 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:229$319 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:229$319 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:229$319 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:229$319 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:228$317 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:228$317 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:228$317 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:228$317 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:227$315 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:227$315 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:227$315 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:227$315 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:226$313 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:226$313 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:226$313 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:226$313 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:225$311 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:225$311 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:225$311 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:225$311 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:224$309 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:224$309 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:224$309 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:224$309 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:223$307 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:223$307 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:223$307 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:223$307 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:222$305 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:222$305 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:222$305 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:222$305 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:221$303 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:221$303 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:221$303 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:221$303 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:220$301 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:220$301 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:220$301 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:220$301 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:219$299 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:219$299 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:219$299 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:219$299 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:218$297 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:218$297 ($mul).
+Removed top 47 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:218$297 ($mul).
+Removed top 15 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:218$297 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:217$295 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:217$295 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:217$295 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:217$295 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:216$293 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:216$293 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:216$293 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:216$293 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:215$291 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:215$291 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:215$291 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:215$291 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:214$289 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:214$289 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:214$289 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:214$289 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:213$287 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:213$287 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:213$287 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:213$287 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:212$285 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:212$285 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:212$285 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:212$285 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:211$283 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:211$283 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:211$283 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:211$283 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:210$281 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:210$281 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:210$281 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:210$281 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:209$279 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:209$279 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:209$279 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:209$279 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:208$277 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:208$277 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:208$277 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:208$277 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:207$275 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:207$275 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:207$275 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:207$275 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:206$273 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:206$273 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:206$273 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:206$273 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:205$271 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:205$271 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:205$271 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:205$271 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:204$269 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:204$269 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:204$269 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:204$269 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:203$267 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:203$267 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:203$267 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:203$267 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:202$265 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:202$265 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:202$265 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:202$265 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:201$263 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:201$263 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:201$263 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:201$263 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:200$261 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:200$261 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:200$261 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:200$261 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:199$259 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:199$259 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:199$259 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:198$257 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:198$257 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:198$257 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:198$257 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:197$255 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:197$255 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:197$255 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:197$255 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:196$253 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:196$253 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:196$253 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:196$253 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:195$251 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:195$251 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:195$251 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:195$251 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:194$249 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:194$249 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:194$249 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:194$249 ($mul).
+Removed top 47 bits (of 48) from port A of cell secded_comb.$flatten\syn.$add$core.v:193$248 ($add).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:193$247 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:193$247 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:193$247 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:193$247 ($mul).
+Removed top 1 bits (of 48) from port B of cell secded_comb.$flatten\syn.$sub$core.v:191$246 ($sub).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:190$244 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:190$244 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:190$244 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:190$244 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:189$242 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:189$242 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:189$242 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:189$242 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:188$240 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:188$240 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:188$240 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:188$240 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:187$238 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:187$238 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:187$238 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:187$238 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:186$236 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:186$236 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:186$236 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:186$236 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:185$234 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:185$234 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:185$234 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:185$234 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:184$232 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:184$232 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:184$232 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:184$232 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:183$230 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:183$230 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:183$230 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:183$230 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:182$228 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:182$228 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:182$228 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:182$228 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:181$226 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:181$226 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:181$226 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:181$226 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:180$224 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:180$224 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:180$224 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:180$224 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:179$222 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:179$222 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:179$222 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:179$222 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:178$220 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:178$220 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:178$220 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:178$220 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:177$218 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:177$218 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:177$218 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:177$218 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:176$216 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:176$216 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:176$216 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:176$216 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:175$214 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:175$214 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:175$214 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:175$214 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:174$212 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:174$212 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:174$212 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:174$212 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:173$210 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:173$210 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:173$210 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:173$210 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:172$208 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:172$208 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:172$208 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:172$208 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:171$206 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:171$206 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:171$206 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:171$206 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:170$204 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:170$204 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:170$204 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:170$204 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:169$202 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:169$202 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:169$202 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:169$202 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:168$200 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:168$200 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:168$200 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:168$200 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:167$198 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:167$198 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:167$198 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:167$198 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:166$196 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:166$196 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:166$196 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:166$196 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:165$194 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:165$194 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:165$194 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:165$194 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:164$192 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:164$192 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:164$192 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:164$192 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:163$190 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:163$190 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:163$190 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:162$188 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:162$188 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:162$188 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:160$184 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:160$184 ($mul).
+Removed top 47 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:160$184 ($mul).
+Removed top 15 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:160$184 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:159$182 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:159$182 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:159$182 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:159$182 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:158$180 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:158$180 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:158$180 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:158$180 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:157$178 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:157$178 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:157$178 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:157$178 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:156$176 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:156$176 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:156$176 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:156$176 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:155$174 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:155$174 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:155$174 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:155$174 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:154$172 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:154$172 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:154$172 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:154$172 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:153$170 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:153$170 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:153$170 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:153$170 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:152$168 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:152$168 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:152$168 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:152$168 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:151$166 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:151$166 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:151$166 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:151$166 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:150$164 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:150$164 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:150$164 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:150$164 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:149$162 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:149$162 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:149$162 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:149$162 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:148$160 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:148$160 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:148$160 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:148$160 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:147$158 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:147$158 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:147$158 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:147$158 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:146$156 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:146$156 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:146$156 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:146$156 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:145$154 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:145$154 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:145$154 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:145$154 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:144$152 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:144$152 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:144$152 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:144$152 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:143$150 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:143$150 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:143$150 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:143$150 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:142$148 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:142$148 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:142$148 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:142$148 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:141$146 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:141$146 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:141$146 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:141$146 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:140$144 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:140$144 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:140$144 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:140$144 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:139$142 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:139$142 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:139$142 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:139$142 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:138$140 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:138$140 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:138$140 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:138$140 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:137$138 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:137$138 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:137$138 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:137$138 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:136$136 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:136$136 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:136$136 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:136$136 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:135$134 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:135$134 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:135$134 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:135$134 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:134$132 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:134$132 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:134$132 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:134$132 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:133$130 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:133$130 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:133$130 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:133$130 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:132$128 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:132$128 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:132$128 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:132$128 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:131$126 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:131$126 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:131$126 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:131$126 ($mul).
+Removed top 47 bits (of 48) from port A of cell secded_comb.$flatten\syn.$add$core.v:130$125 ($add).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:130$124 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:130$124 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:130$124 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:130$124 ($mul).
+Removed top 8 bits (of 48) from port B of cell secded_comb.$flatten\syn.$sub$core.v:128$123 ($sub).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:127$121 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:127$121 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:127$121 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:126$119 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:126$119 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:126$119 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:125$117 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:125$117 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:125$117 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:124$115 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:124$115 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:124$115 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:123$113 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:123$113 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:123$113 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:122$111 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:122$111 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:122$111 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:121$109 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:121$109 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:121$109 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:120$107 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:120$107 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:120$107 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:119$105 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:119$105 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:119$105 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:118$103 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:118$103 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:118$103 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:117$101 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:117$101 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:117$101 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:116$99 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:116$99 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:116$99 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:115$97 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:115$97 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:115$97 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:114$95 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:114$95 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:114$95 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:113$93 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:113$93 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:113$93 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:112$91 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:112$91 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:112$91 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:111$89 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:111$89 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:111$89 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:110$87 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:110$87 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:110$87 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:109$85 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:109$85 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:109$85 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:108$83 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:108$83 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:108$83 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:107$81 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:107$81 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:107$81 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:106$79 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:106$79 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:106$79 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:105$77 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:105$77 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:105$77 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:104$75 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:104$75 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:104$75 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:103$73 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:103$73 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:103$73 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:102$71 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:102$71 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:102$71 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:101$69 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:101$69 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:101$69 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:100$67 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:100$67 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:100$67 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:99$65 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:99$65 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:99$65 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:98$63 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:98$63 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:98$63 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:97$61 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:97$61 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:97$61 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:96$59 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:96$59 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:96$59 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:95$57 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:95$57 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:95$57 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:94$55 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:94$55 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:94$55 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:93$53 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:93$53 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:93$53 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:92$51 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:92$51 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:92$51 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:91$49 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:91$49 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:91$49 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:90$47 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:90$47 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:90$47 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:89$45 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:89$45 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:89$45 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:88$43 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:88$43 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:88$43 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:87$41 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:87$41 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:87$41 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:86$39 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:86$39 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:86$39 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:85$37 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:85$37 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:85$37 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:84$35 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:84$35 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:84$35 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:83$33 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:83$33 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:83$33 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:82$31 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:82$31 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:82$31 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:81$29 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:81$29 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:81$29 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:80$27 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:80$27 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:80$27 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:79$25 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:79$25 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:79$25 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:78$23 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:78$23 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:78$23 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:77$21 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:77$21 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:77$21 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:76$19 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:76$19 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:76$19 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:75$17 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:75$17 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:75$17 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:74$15 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:74$15 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:74$15 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:73$13 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:73$13 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:73$13 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:72$11 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:72$11 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:72$11 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:71$9 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:71$9 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:71$9 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:70$7 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:70$7 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:70$7 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:69$5 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:69$5 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:69$5 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:68$3 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:68$3 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:68$3 ($mul).
+Removed top 47 bits (of 48) from port A of cell secded_comb.$flatten\syn.$add$core.v:67$2 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_comb.$flatten\syn.$mul$core.v:67$1 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_comb.$flatten\syn.$mul$core.v:67$1 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:67$1 ($mul).
+Removed top 1 bits (of 6) from wire secded_comb.loc_or32.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or31.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or30.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or29.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or28.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or27.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or26.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or25.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or24.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or23.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or22.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or21.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or20.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or19.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or18.
+Removed top 1 bits (of 6) from wire secded_comb.loc_or17.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or16.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or15.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or14.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or13.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or12.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or11.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or10.
+Removed top 2 bits (of 6) from wire secded_comb.loc_or9.
+Removed top 3 bits (of 6) from wire secded_comb.loc_or8.
+Removed top 3 bits (of 6) from wire secded_comb.loc_or7.
+Removed top 3 bits (of 6) from wire secded_comb.loc_or6.
+Removed top 3 bits (of 6) from wire secded_comb.loc_or5.
+Removed top 4 bits (of 6) from wire secded_comb.loc_or4.
+Removed top 4 bits (of 6) from wire secded_comb.loc_or3.
+Removed top 5 bits (of 6) from wire secded_comb.loc_or2.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 764 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== secded_comb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      778 wires
+    29073 wire bits
+      324 public wires
+    16892 public wire bits
+        4 ports
+     2142 port bits
+      764 cells
+      183   $add
+      122   $eq
+      129   $logic_and
+        3   $logic_not
+      242   $mul
+       15   $mux
+        3   $neg
+       59   $or
+        3   $reduce_bool
+        1   $reduce_or
+        1   $scopeinfo
+        3   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'00
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000000
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000010000000001011001000000000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000010000000001011001000000000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'111101
+Import proof-constraint: \error_value = 48'000000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000010000000000000001010111110101
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000100000100100011111011000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000100000100100011111011000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'111110
+Import proof-constraint: \error_value = 48'000000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000010000000000000001010111111001
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'0000000000000000000000000001111111011000011001000000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'0000000000000000000000000001111111011000011001000000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'111111
+Import proof-constraint: \error_value = 48'000000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000010000000000000001010111111101
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000100000000000000000000000000000000000001
+
+Solving problem with 981312 variables and 2906888 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100001000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100001000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'011110
+Import proof-constraint: \error_value = 48'000000000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000100000000000000000000000000000001111001
+
+Solving problem with 981315 variables and 2906897 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101110000000000000000000000000000000000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101110000000000000000000000000000000000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'111100
+Import proof-constraint: \error_value = 48'111111111111111101111111111111111111111111001011
+Final proof equation: { \error_value \location \status } = 56'11111111111111110111111111111111111111111100101111110001
+
+Solving problem with 981311 variables and 2906885 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110100000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111101100000000000000000000000000110100000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000010
+
+Solving problem with 981313 variables and 2906891 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111110000000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011100110000000000000000000000000000001010111110000000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000010
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011101101000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000001110100000000000000000000000000000000100100011101101000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000010
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+13. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'1111111111111111111111111111111111011000010010000000000000000000000000000000000100100011101001000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 2086'1111111111111111111111111111111111011000010010000000000000000000000000000000000100100011101001000000000000000000000000000001010111101100000000000000000000000000110101000000000000000000000000001101000000000000000000000000000011001100000000000000000000000000110010000000000000000000000000001100010000000000000000000000000011000000000000000000000000000000101111000000000000000000000000001011100000000000000000000000000010110100000000000000000000000000101100000000000000000000000000001010110000000000000000000000000010101000000000000000000000000000101001000000000000000000000000001010000000000000000000000000000010011100000000000000000000000000100110000000000000000000000000001001010000000000000000000000000010010000000000000000000000000000100011000000000000000000000000001000100000000000000000000000000010000100000000000000000000000000100000000000000000000000000000000111110000000000000000000000000001111000000000000000000000000000011101000000000000000000000000000111000000000000000000000000000001101100000000000000000000000000011010000000000000000000000000000110010000000000000000000000000001100000000000000000000000000000010111000000000000000000000000000101100000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000010
+
+Solving problem with 981314 variables and 2906894 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 2086'0111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111011111111111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111
+Final constraint equation: \raw = 2086'0111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111011111111111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111
+Imported 764 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 56'00000000000000000000000000000000000000000000000000000010
+
+Solving problem with 982843 variables and 2911481 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

@@ -1,0 +1,1772 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_comb
+Used module:     \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_comb
+Used module:     \syndrome
+Removing unused module `\secded_serial'.
+Removing unused module `\secded_parallel'.
+Removed 2 unused modules.
+Mapping positional arguments of cell secded_comb.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$core.v:189$439 in module secded_comb.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_comb.$proc$core.v:189$439'.
+     1/15: $5\error_value[44:0]
+     2/15: $5\location[4:0]
+     3/15: $5\status[1:0]
+     4/15: $4\error_value[44:0]
+     5/15: $4\location[4:0]
+     6/15: $4\status[1:0]
+     7/15: $3\error_value[44:0]
+     8/15: $3\location[4:0]
+     9/15: $3\status[1:0]
+    10/15: $2\error_value[44:0]
+    11/15: $2\location[4:0]
+    12/15: $2\status[1:0]
+    13/15: $1\status[1:0]
+    14/15: $1\error_value[44:0]
+    15/15: $1\location[4:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_comb.\status' from process `\secded_comb.$proc$core.v:189$439'.
+No latch inferred for signal `\secded_comb.\location' from process `\secded_comb.$proc$core.v:189$439'.
+No latch inferred for signal `\secded_comb.\error_value' from process `\secded_comb.$proc$core.v:189$439'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\secded_comb.$proc$core.v:189$439'.
+Removing empty process `secded_comb.$proc$core.v:189$439'.
+Cleaned up 5 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~72 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module syndrome.
+<suppressed ~1 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 243 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 477 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Computing hashes of 411 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Computing hashes of 410 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+<suppressed ~201 debug messages>
+Removed a total of 67 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$542.
+    dead port 1/2 on $mux $procmux$539.
+    dead port 1/2 on $mux $procmux$536.
+    dead port 1/2 on $mux $procmux$530.
+    dead port 1/2 on $mux $procmux$527.
+    dead port 1/2 on $mux $procmux$524.
+    dead port 1/2 on $mux $procmux$521.
+    dead port 1/2 on $mux $procmux$515.
+    dead port 1/2 on $mux $procmux$512.
+    dead port 1/2 on $mux $procmux$509.
+    dead port 1/2 on $mux $procmux$506.
+    dead port 1/2 on $mux $procmux$545.
+    dead port 1/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$554.
+    dead port 1/2 on $mux $procmux$557.
+    dead port 1/2 on $mux $procmux$563.
+    dead port 1/2 on $mux $procmux$566.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 1/2 on $mux $procmux$581.
+    dead port 1/2 on $mux $procmux$587.
+    dead port 1/2 on $mux $procmux$590.
+    dead port 1/2 on $mux $procmux$596.
+    dead port 1/2 on $mux $procmux$599.
+    dead port 1/2 on $mux $procmux$605.
+    dead port 1/2 on $mux $procmux$608.
+    dead port 1/2 on $mux $procmux$614.
+    dead port 1/2 on $mux $procmux$620.
+    dead port 1/2 on $mux $procmux$626.
+Removed 30 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 380 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 97 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 380 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 5) from port A of cell secded_comb.$or$core.v:136$204 ($or).
+Removed top 3 bits (of 5) from port B of cell secded_comb.$or$core.v:136$204 ($or).
+Removed top 3 bits (of 5) from port Y of cell secded_comb.$or$core.v:136$204 ($or).
+Removed top 3 bits (of 5) from port A of cell secded_comb.$or$core.v:138$213 ($or).
+Removed top 3 bits (of 5) from port B of cell secded_comb.$or$core.v:138$213 ($or).
+Removed top 3 bits (of 5) from port Y of cell secded_comb.$or$core.v:138$213 ($or).
+Removed top 3 bits (of 5) from port A of cell secded_comb.$or$core.v:140$222 ($or).
+Removed top 2 bits (of 5) from port B of cell secded_comb.$or$core.v:140$222 ($or).
+Removed top 2 bits (of 5) from port Y of cell secded_comb.$or$core.v:140$222 ($or).
+Converting cell secded_comb.$mul$core.v:141$224 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:141$224 ($mul).
+Removed top 2 bits (of 5) from port A of cell secded_comb.$or$core.v:142$231 ($or).
+Removed top 2 bits (of 5) from port B of cell secded_comb.$or$core.v:142$231 ($or).
+Removed top 2 bits (of 5) from port Y of cell secded_comb.$or$core.v:142$231 ($or).
+Converting cell secded_comb.$mul$core.v:143$233 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:143$233 ($mul).
+Removed top 2 bits (of 5) from port A of cell secded_comb.$or$core.v:144$240 ($or).
+Removed top 2 bits (of 5) from port B of cell secded_comb.$or$core.v:144$240 ($or).
+Removed top 2 bits (of 5) from port Y of cell secded_comb.$or$core.v:144$240 ($or).
+Removed top 2 bits (of 5) from port A of cell secded_comb.$or$core.v:146$249 ($or).
+Removed top 2 bits (of 5) from port B of cell secded_comb.$or$core.v:146$249 ($or).
+Removed top 2 bits (of 5) from port Y of cell secded_comb.$or$core.v:146$249 ($or).
+Removed top 2 bits (of 5) from port A of cell secded_comb.$or$core.v:148$258 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:148$258 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:148$258 ($or).
+Converting cell secded_comb.$mul$core.v:149$260 ($mul) from unsigned to signed.
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:149$260 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:150$267 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:150$267 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:150$267 ($or).
+Converting cell secded_comb.$mul$core.v:151$272 ($mul) from unsigned to signed.
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:151$272 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:152$276 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:152$276 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:152$276 ($or).
+Converting cell secded_comb.$mul$core.v:153$281 ($mul) from unsigned to signed.
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:153$281 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:154$285 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:154$285 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:154$285 ($or).
+Converting cell secded_comb.$mul$core.v:155$290 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:155$290 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:156$294 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:156$294 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:156$294 ($or).
+Converting cell secded_comb.$mul$core.v:157$296 ($mul) from unsigned to signed.
+Removed top 43 bits (of 45) from port B of cell secded_comb.$mul$core.v:157$296 ($mul).
+Converting cell secded_comb.$mul$core.v:157$299 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:157$299 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:158$303 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:158$303 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:158$303 ($or).
+Converting cell secded_comb.$mul$core.v:159$305 ($mul) from unsigned to signed.
+Removed top 44 bits (of 45) from port B of cell secded_comb.$mul$core.v:159$305 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:160$312 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:160$312 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:160$312 ($or).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$mul$core.v:161$314 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:162$321 ($or).
+Removed top 1 bits (of 5) from port B of cell secded_comb.$or$core.v:162$321 ($or).
+Removed top 1 bits (of 5) from port Y of cell secded_comb.$or$core.v:162$321 ($or).
+Converting cell secded_comb.$mul$core.v:163$326 ($mul) from unsigned to signed.
+Removed top 42 bits (of 45) from port B of cell secded_comb.$mul$core.v:163$326 ($mul).
+Removed top 1 bits (of 5) from port A of cell secded_comb.$or$core.v:164$330 ($or).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$mul$core.v:165$332 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:169$350 ($mul).
+Converting cell secded_comb.$mul$core.v:169$353 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:169$353 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:173$368 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$mul$core.v:173$371 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:175$380 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:177$386 ($mul).
+Converting cell secded_comb.$mul$core.v:177$389 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:177$389 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:179$395 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:179$398 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:181$404 ($mul).
+Converting cell secded_comb.$mul$core.v:181$407 ($mul) from unsigned to signed.
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:181$407 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:183$413 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$mul$core.v:183$416 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:185$422 ($mul).
+Converting cell secded_comb.$mul$core.v:185$425 ($mul) from unsigned to signed.
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:185$425 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$mul$core.v:187$431 ($mul).
+Converting cell secded_comb.$mul$core.v:187$434 ($mul) from unsigned to signed.
+Removed top 42 bits (of 45) from port B of cell secded_comb.$mul$core.v:187$434 ($mul).
+Removed top 4 bits (of 45) from port B of cell secded_comb.$flatten\syn.$sub$core.v:126$177 ($sub).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:125$175 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:125$175 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:125$175 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:125$175 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:124$173 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:124$173 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:124$173 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:124$173 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:123$171 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:123$171 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:123$171 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:123$171 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:122$169 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:122$169 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:122$169 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:122$169 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:121$167 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:121$167 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:121$167 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:121$167 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:120$165 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:120$165 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:120$165 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:120$165 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:119$163 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:118$161 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:118$161 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:118$161 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:117$159 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:117$159 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:117$159 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:117$159 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:116$157 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:116$157 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:116$157 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:116$157 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:115$155 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:115$155 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:115$155 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:115$155 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:114$153 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:114$153 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:114$153 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:114$153 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:113$151 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:112$149 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:112$149 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:112$149 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:111$147 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:111$147 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:111$147 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:111$147 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:110$145 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:110$145 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:110$145 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:110$145 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:109$143 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:109$143 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:109$143 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:109$143 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:108$141 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:108$141 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:108$141 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:108$141 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:107$139 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:107$139 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:107$139 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:107$139 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:106$137 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:106$137 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:106$137 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:106$137 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:105$135 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:105$135 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:105$135 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:105$135 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:104$133 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:104$133 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:104$133 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:104$133 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:102$129 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:102$129 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:102$129 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:102$129 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:101$127 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:101$127 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:101$127 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:101$127 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:100$125 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:100$125 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:100$125 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:100$125 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:99$123 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:99$123 ($mul).
+Removed top 44 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:99$123 ($mul).
+Removed top 12 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:99$123 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:98$121 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 44 bits (of 45) from port A of cell secded_comb.$flatten\syn.$add$core.v:97$120 ($add).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:97$119 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 4 bits (of 45) from port B of cell secded_comb.$flatten\syn.$sub$core.v:95$118 ($sub).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:94$116 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:94$116 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:94$116 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:94$116 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:93$114 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:93$114 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:93$114 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:93$114 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:92$112 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:92$112 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:92$112 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:92$112 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:91$110 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:91$110 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:91$110 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:91$110 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:90$108 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:90$108 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:90$108 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:90$108 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:89$106 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:89$106 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:89$106 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:89$106 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:88$104 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:88$104 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:88$104 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:88$104 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:87$102 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:87$102 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:87$102 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:87$102 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:86$100 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:86$100 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:86$100 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:86$100 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:85$98 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:85$98 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:85$98 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:85$98 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:84$96 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:84$96 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:84$96 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:84$96 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:82$92 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:82$92 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:82$92 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:80$88 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:80$88 ($mul).
+Removed top 44 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:80$88 ($mul).
+Removed top 12 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:80$88 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:79$86 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:79$86 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:79$86 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:79$86 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:78$84 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:78$84 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:78$84 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:78$84 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:77$82 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:77$82 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:77$82 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:77$82 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:76$80 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:76$80 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:76$80 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:76$80 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:75$78 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:75$78 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:75$78 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:75$78 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:74$76 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:74$76 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:74$76 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:74$76 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:73$74 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:73$74 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:73$74 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:73$74 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:72$72 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:72$72 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:72$72 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:72$72 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:71$70 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:71$70 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:71$70 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:71$70 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:70$68 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:70$68 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:70$68 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:70$68 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:69$66 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:69$66 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:69$66 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:69$66 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:68$64 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:68$64 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:68$64 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:68$64 ($mul).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:67$62 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:67$62 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:67$62 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:67$62 ($mul).
+Removed top 44 bits (of 45) from port A of cell secded_comb.$flatten\syn.$add$core.v:66$61 ($add).
+Converting cell secded_comb.$flatten\syn.$mul$core.v:66$60 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 5 bits (of 45) from port B of cell secded_comb.$flatten\syn.$sub$core.v:64$59 ($sub).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:63$57 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:63$57 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:63$57 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:62$55 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:62$55 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:62$55 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:61$53 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:61$53 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:61$53 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:60$51 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:60$51 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:60$51 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:59$49 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:59$49 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:59$49 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:58$47 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:58$47 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:58$47 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:57$45 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:57$45 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:57$45 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:56$43 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:56$43 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:56$43 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:55$41 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:55$41 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:55$41 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:54$39 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:54$39 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:54$39 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:53$37 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:53$37 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:53$37 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:52$35 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:52$35 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:52$35 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:51$33 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:51$33 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:51$33 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:50$31 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:50$31 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:50$31 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:49$29 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:49$29 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:49$29 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:48$27 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:48$27 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:48$27 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:47$25 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:47$25 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:47$25 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:46$23 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:46$23 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:46$23 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:45$21 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:45$21 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:45$21 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:44$19 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:44$19 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:44$19 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:43$17 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:43$17 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:43$17 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:42$15 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:42$15 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:42$15 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:41$13 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:41$13 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:41$13 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:40$11 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:40$11 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:40$11 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:39$9 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:39$9 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:39$9 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:38$7 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:38$7 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:38$7 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:37$5 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:37$5 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:37$5 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:36$3 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:36$3 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:36$3 ($mul).
+Removed top 44 bits (of 45) from port A of cell secded_comb.$flatten\syn.$add$core.v:35$2 ($add).
+Removed top 13 bits (of 45) from port A of cell secded_comb.$flatten\syn.$mul$core.v:35$1 ($mul).
+Removed top 43 bits (of 45) from port B of cell secded_comb.$flatten\syn.$mul$core.v:35$1 ($mul).
+Removed top 11 bits (of 45) from port Y of cell secded_comb.$flatten\syn.$mul$core.v:35$1 ($mul).
+Removed top 1 bits (of 5) from wire secded_comb.loc_or16.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or15.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or14.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or13.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or12.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or11.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or10.
+Removed top 1 bits (of 5) from wire secded_comb.loc_or9.
+Removed top 2 bits (of 5) from wire secded_comb.loc_or8.
+Removed top 2 bits (of 5) from wire secded_comb.loc_or7.
+Removed top 2 bits (of 5) from wire secded_comb.loc_or6.
+Removed top 2 bits (of 5) from wire secded_comb.loc_or5.
+Removed top 3 bits (of 5) from wire secded_comb.loc_or4.
+Removed top 3 bits (of 5) from wire secded_comb.loc_or3.
+Removed top 4 bits (of 5) from wire secded_comb.loc_or2.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 380 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== secded_comb ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      394 wires
+    13639 wire bits
+      164 public wires
+     8065 public wire bits
+        4 ports
+     1102 port bits
+      380 cells
+       87   $add
+       58   $eq
+       65   $logic_and
+        3   $logic_not
+      114   $mul
+       15   $mux
+        3   $neg
+       27   $or
+        3   $reduce_bool
+        1   $reduce_or
+        1   $scopeinfo
+        3   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module secded_comb...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+3.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'00
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000000
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000001000000000000111000000000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000001000000000000111000000000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'11101
+Import proof-constraint: \error_value = 45'000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000001000000000000000101011110101
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000010000000010000000001100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000010000000010000000001100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'11110
+Import proof-constraint: \error_value = 45'000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000001000000000000000101011111001
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+9.16. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'000000000000000000000111111111111110000100000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'000000000000000000000111111111111110000100000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'11111
+Import proof-constraint: \error_value = 45'000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000001000000000000000101011111101
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~379 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000010000000000000000000000000000000000001
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~379 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000010000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000010000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'01110
+Import proof-constraint: \error_value = 45'000000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000010000000000000000000000000000000111001
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~379 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+15.16. Finished fast OPT passes. (There is nothing left to do.)
+
+16. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010111000000000000000000000000000000000000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010111000000000000000000000000000000000000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 5'11100
+Import proof-constraint: \error_value = 45'111111111111101111111111111111111111111101011
+Final proof equation: { \error_value \location \status } = 52'1111111111111011111111111111111111111111010111110001
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+17. Executing OPT pass (performing simple optimizations).
+
+17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+17.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+17.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+17.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+17.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+17.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+17.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+17.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+17.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+17.16. Finished fast OPT passes. (There is nothing left to do.)
+
+18. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010000000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110010110000000000000000000000000001010000000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000010
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+19. Executing OPT pass (performing simple optimizations).
+
+19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+19.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+19.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+19.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+19.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+19.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+19.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+19.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+19.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+19.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+19.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+19.16. Finished fast OPT passes. (There is nothing left to do.)
+
+20. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110011000000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111110111000000000000000000000000000000000110011000000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000010
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+21. Executing OPT pass (performing simple optimizations).
+
+21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~379 debug messages>
+
+21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+21.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+21.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+21.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+21.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+21.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+21.16. Finished fast OPT passes. (There is nothing left to do.)
+
+22. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111111010100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101011010000000000000000000000000000001111111010100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000010
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+23. Executing OPT pass (performing simple optimizations).
+
+23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~437 debug messages>
+
+23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+23.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+23.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+23.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+23.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+23.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+23.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+23.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+23.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+23.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+23.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+23.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+23.16. Finished fast OPT passes. (There is nothing left to do.)
+
+24. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'111111111111111111111111111111111101101000000000000000000000000000000001111111000100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: \raw = 1050'111111111111111111111111111111111101101000000000000000000000000000000001111111000100000000000000000000000000000000110010110000000000000000000000000001010100000000000000000000000000010100000000000000000000000000000100110000000000000000000000000001001000000000000000000000000000010001000000000000000000000000000100000000000000000000000000000000111100000000000000000000000000001110000000000000000000000000000011010000000000000000000000000000110000000000000000000000000000001011000000000000000000000000000010100000000000000000000000000000100100000000000000000000000000001000000000000000000000000000000001110000000000000000000000000000011000000000000000000000000000000101000000000000000000000000000001000000000000000000000000000000001100000000000000000000000000000010000000000000000000000000000000010000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111110111111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000010
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+25. Executing OPT pass (performing simple optimizations).
+
+25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+<suppressed ~379 debug messages>
+
+25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+Removed 0 unused cells and 264 unused wires.
+<suppressed ~34 debug messages>
+
+25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_comb..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_comb.
+Performed a total of 0 changes.
+
+25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_comb'.
+Computing hashes of 1 cells of `\secded_comb'.
+Finding duplicate cells in `\secded_comb'.
+Removed a total of 0 cells.
+
+25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_comb..
+
+25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_comb.
+
+25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+26. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \raw = 1050'011111111111111111111111111111111111111110111111111111111111111111111111111111111101111111111111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111
+Final constraint equation: \raw = 1050'011111111111111111111111111111111111111110111111111111111111111111111111111111111101111111111111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101111111111111111111111111111111
+Imported 1 cells to SAT database.
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 5'00000
+Import proof-constraint: \error_value = 45'000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status } = 52'0000000000000000000000000000000000000000000000000010
+
+Solving problem with 2 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

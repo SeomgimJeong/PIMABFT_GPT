@@ -1,0 +1,1831 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_serial
+Used module:     \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_serial
+Used module:     \syndrome
+Removing unused module `\secded_parallel'.
+Removing unused module `\secded_comb'.
+Removed 2 unused modules.
+Mapping positional arguments of cell secded_serial.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$core.v:233$472 in module secded_serial.
+Marked 9 switch rules as full_case in process $proc$core.v:233$472 in module secded_serial.
+Marked 1 switch rules as full_case in process $proc$core.v:201$469 in module secded_serial.
+Removed a total of 1 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~11 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_serial.$proc$core.v:233$472'.
+     1/8: $0\scan[4:0]
+     2/8: $0\state[1:0]
+     3/8: $0\error_value[44:0]
+     4/8: $0\location[4:0]
+     5/8: $0\status[1:0]
+     6/8: $0\s2[44:0]
+     7/8: $0\s1[44:0]
+     8/8: $0\s0[44:0]
+Creating decoders for process `\secded_serial.$proc$core.v:201$469'.
+     1/1: { $1\cb[4:0] $1\ca[4:0] }
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_serial.\ca' from process `\secded_serial.$proc$core.v:201$469'.
+No latch inferred for signal `\secded_serial.\cb' from process `\secded_serial.$proc$core.v:201$469'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\secded_serial.\s0' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$664' with positive edge clock.
+Creating register for signal `\secded_serial.\s1' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$665' with positive edge clock.
+Creating register for signal `\secded_serial.\s2' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$666' with positive edge clock.
+Creating register for signal `\secded_serial.\status' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$667' with positive edge clock.
+Creating register for signal `\secded_serial.\location' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$668' with positive edge clock.
+Creating register for signal `\secded_serial.\error_value' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$669' with positive edge clock.
+Creating register for signal `\secded_serial.\state' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$670' with positive edge clock.
+Creating register for signal `\secded_serial.\scan' using process `\secded_serial.$proc$core.v:233$472'.
+  created $dff cell `$procdff$671' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 11 empty switches in `\secded_serial.$proc$core.v:233$472'.
+Removing empty process `secded_serial.$proc$core.v:233$472'.
+Found and cleaned up 1 empty switch in `\secded_serial.$proc$core.v:201$469'.
+Removing empty process `secded_serial.$proc$core.v:201$469'.
+Cleaned up 12 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~18 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module syndrome.
+<suppressed ~1 debug messages>
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~107 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Found and reported 0 problems.
+
+2.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 188 unused wires.
+<suppressed ~4 debug messages>
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 246 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 226 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 225 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 225 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 225 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing FSM pass (extract and optimize FSM).
+
+2.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register secded_serial.state.
+Not marking secded_serial.status as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+2.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\secded_serial'.
+  found $dff cell for state register: $procdff$670
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: \out_valid
+  found ctrl input: $procmux$514_CMP
+  found ctrl input: $procmux$530_CMP
+  found ctrl input: \in_ready
+  found ctrl input: \out_ready
+  found state code: 2'00
+  found ctrl input: $logic_and$core.v:241$499_Y
+  found ctrl input: $eq$core.v:241$500_Y
+  found state code: 2'11
+  found ctrl input: $logic_and$core.v:236$477_Y
+  found ctrl input: $logic_and$core.v:237$482_Y
+  found ctrl input: $logic_and$core.v:238$488_Y
+  found ctrl input: $logic_and$core.v:239$494_Y
+  found ctrl input: $eq$core.v:236$473_Y
+  found state code: 2'10
+  found ctrl input: \in_valid
+  found state code: 2'01
+  found ctrl output: \out_valid
+  found ctrl output: $procmux$514_CMP
+  found ctrl output: $procmux$530_CMP
+  found ctrl output: \in_ready
+  ctrl inputs: { $eq$core.v:241$500_Y $logic_and$core.v:241$499_Y $logic_and$core.v:239$494_Y $logic_and$core.v:238$488_Y $logic_and$core.v:237$482_Y $logic_and$core.v:236$477_Y $eq$core.v:236$473_Y \out_ready \in_valid \rst }
+  ctrl outputs: { $procmux$530_CMP $procmux$514_CMP $0\state[1:0] \out_valid \in_ready }
+  transition:       2'00 10'--------00 ->       2'00 6'000001
+  transition:       2'00 10'--------10 ->       2'01 6'000101
+  transition:       2'00 10'---------1 ->       2'00 6'000001
+  transition:       2'10 10'00-------0 ->       2'10 6'011000
+  transition:       2'10 10'10-------0 ->       2'11 6'011100
+  transition:       2'10 10'-1-------0 ->       2'11 6'011100
+  transition:       2'10 10'---------1 ->       2'00 6'010000
+  transition:       2'01 10'--00000--0 ->       2'10 6'101000
+  transition:       2'01 10'--00001--0 ->       2'11 6'101100
+  transition:       2'01 10'--1000---0 ->       2'11 6'101100
+  transition:       2'01 10'---100---0 ->       2'11 6'101100
+  transition:       2'01 10'----10---0 ->       2'11 6'101100
+  transition:       2'01 10'-----1---0 ->       2'11 6'101100
+  transition:       2'01 10'---------1 ->       2'00 6'100000
+  transition:       2'11 10'-------0-0 ->       2'11 6'001110
+  transition:       2'11 10'-------1-0 ->       2'00 6'000010
+  transition:       2'11 10'---------1 ->       2'00 6'000010
+
+2.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$673' from module `\secded_serial'.
+
+2.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+2.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$673' from module `\secded_serial'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+2.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$673' from module `\secded_serial' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+2.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$673' from module `secded_serial':
+-------------------------------------
+
+  Information on FSM $fsm$\state$673 (\state):
+
+  Number of input signals:   10
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: \in_valid
+    2: \out_ready
+    3: $eq$core.v:236$473_Y
+    4: $logic_and$core.v:236$477_Y
+    5: $logic_and$core.v:237$482_Y
+    6: $logic_and$core.v:238$488_Y
+    7: $logic_and$core.v:239$494_Y
+    8: $logic_and$core.v:241$499_Y
+    9: $eq$core.v:241$500_Y
+
+  Output signals:
+    0: \in_ready
+    1: \out_valid
+    2: $procmux$514_CMP
+    3: $procmux$530_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 10'--------00   ->     0 4'0001
+      1:     0 10'---------1   ->     0 4'0001
+      2:     0 10'--------10   ->     2 4'0001
+      3:     1 10'---------1   ->     0 4'0100
+      4:     1 10'00-------0   ->     1 4'0100
+      5:     1 10'10-------0   ->     3 4'0100
+      6:     1 10'-1-------0   ->     3 4'0100
+      7:     2 10'---------1   ->     0 4'1000
+      8:     2 10'--00000--0   ->     1 4'1000
+      9:     2 10'--00001--0   ->     3 4'1000
+     10:     2 10'--1000---0   ->     3 4'1000
+     11:     2 10'---100---0   ->     3 4'1000
+     12:     2 10'----10---0   ->     3 4'1000
+     13:     2 10'-----1---0   ->     3 4'1000
+     14:     3 10'-------1-0   ->     0 4'0010
+     15:     3 10'---------1   ->     0 4'0010
+     16:     3 10'-------0-0   ->     3 4'0010
+
+-------------------------------------
+
+2.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$673' from module `\secded_serial'.
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~5 debug messages>
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 239 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 239 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$664 ($dff) from module secded_serial (D = $procmux$658_Y, Q = \s0, rval = 45'000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$740 ($sdff) from module secded_serial (D = \q0, Q = \s0).
+Adding SRST signal on $procdff$665 ($dff) from module secded_serial (D = $procmux$648_Y, Q = \s1, rval = 45'000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$744 ($sdff) from module secded_serial (D = \q1, Q = \s1).
+Adding SRST signal on $procdff$666 ($dff) from module secded_serial (D = $procmux$638_Y, Q = \s2, rval = 45'000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$748 ($sdff) from module secded_serial (D = \q2, Q = \s2).
+Adding SRST signal on $procdff$667 ($dff) from module secded_serial (D = $procmux$615_Y, Q = \status, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$752 ($sdff) from module secded_serial (D = $procmux$615_Y, Q = \status).
+Adding SRST signal on $procdff$668 ($dff) from module secded_serial (D = $procmux$593_Y, Q = \location, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$760 ($sdff) from module secded_serial (D = $procmux$593_Y, Q = \location).
+Adding SRST signal on $procdff$669 ($dff) from module secded_serial (D = $procmux$571_Y, Q = \error_value, rval = 45'000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$768 ($sdff) from module secded_serial (D = $procmux$571_Y, Q = \error_value).
+Adding SRST signal on $procdff$671 ($dff) from module secded_serial (D = $procmux$513_Y, Q = \scan, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$776 ($sdff) from module secded_serial (D = $procmux$513_Y, Q = \scan).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 13 unused cells and 19 unused wires.
+<suppressed ~14 debug messages>
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~4 debug messages>
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 247 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 240 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 238 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 238 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 27 address bits (of 32) from memory init port secded_serial.$auto$mem.cc:351:emit$505 ($auto$proc_rom.cc:155:do_switch$503).
+Removed top 1 bits (of 2) from port B of cell secded_serial.$auto$simple.cc:194:make_patterns_logic$765 ($ne).
+Removed top 4 bits (of 6) from port B of cell secded_serial.$auto$fsm_map.cc:77:implement_pattern_cache$712 ($eq).
+Removed top 31 bits (of 32) from port B of cell secded_serial.$add$core.v:241$501 ($add).
+Removed top 27 bits (of 32) from port Y of cell secded_serial.$add$core.v:241$501 ($add).
+Removed top 4 bits (of 45) from port B of cell secded_serial.$flatten\syn.$sub$core.v:126$177 ($sub).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:125$175 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:124$173 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:124$173 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:124$173 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:124$173 ($mul).
+Removed top 11 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:123$172 ($add).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:122$169 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:122$169 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:122$169 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:122$169 ($mul).
+Removed top 10 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:121$168 ($add).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:120$165 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:120$165 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:120$165 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:120$165 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:119$163 ($mul).
+Removed top 12 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:118$162 ($add).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:117$159 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_serial.$flatten\syn.$mul$core.v:117$159 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:117$159 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:116$157 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:116$157 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:116$157 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:115$155 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:115$155 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:115$155 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:115$155 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:114$153 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:114$153 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:114$153 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:113$151 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:113$151 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:112$149 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:112$149 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:112$149 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:111$147 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:111$147 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:111$147 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:111$147 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:110$145 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_serial.$flatten\syn.$mul$core.v:110$145 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:110$145 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:109$143 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:109$143 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:109$143 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:109$143 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:108$141 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:108$141 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:108$141 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:108$141 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:107$139 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:106$137 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:106$137 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:106$137 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:106$137 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:105$135 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:105$135 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:105$135 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:105$135 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:104$133 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:104$133 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:104$133 ($mul).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:103$132 ($add).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:102$129 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:102$129 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:102$129 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:102$129 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:101$127 ($neg).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:100$125 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:100$125 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:100$125 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:99$123 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:98$121 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:98$121 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:97$119 ($mul).
+Removed top 4 bits (of 45) from port B of cell secded_serial.$flatten\syn.$sub$core.v:95$118 ($sub).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:94$116 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:94$116 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:94$116 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:93$114 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:93$114 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:93$114 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:93$114 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:92$112 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_serial.$flatten\syn.$mul$core.v:92$112 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:92$112 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:91$110 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:91$110 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:91$110 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:91$110 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:90$108 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:90$108 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:90$108 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:89$106 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:89$106 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:89$106 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:89$106 ($mul).
+Removed top 10 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:88$105 ($add).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:87$102 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:87$102 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:87$102 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:87$102 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:86$100 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:86$100 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:86$100 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:85$98 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:85$98 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:85$98 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:85$98 ($mul).
+Removed top 11 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:84$97 ($add).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:83$94 ($mul).
+Removed top 12 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:82$93 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:81$91 ($add).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:80$88 ($neg).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:79$86 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:78$84 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:78$84 ($mul).
+Removed top 42 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:78$84 ($mul).
+Removed top 10 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:78$84 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:77$82 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:76$80 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:76$80 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:76$80 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:76$80 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:75$78 ($mul).
+Removed top 41 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:75$78 ($mul).
+Removed top 9 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:75$78 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:74$76 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:74$76 ($mul).
+Removed top 41 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:74$76 ($mul).
+Removed top 9 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:74$76 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:73$74 ($neg).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:72$72 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:72$72 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:72$72 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:72$72 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:71$70 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:71$70 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:71$70 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:70$68 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:70$68 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:70$68 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:70$68 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:69$66 ($mul).
+Removed top 40 bits (of 43) from port B of cell secded_serial.$flatten\syn.$mul$core.v:69$66 ($mul).
+Removed top 8 bits (of 43) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:69$66 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:68$64 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:68$64 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:68$64 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:68$64 ($mul).
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:67$62 ($mul).
+Removed top 40 bits (of 44) from port B of cell secded_serial.$flatten\syn.$mul$core.v:67$62 ($mul).
+Removed top 8 bits (of 44) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:67$62 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:66$60 ($mul) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 40 bits (of 45) from port B of cell secded_serial.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 8 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:66$60 ($mul).
+Removed top 5 bits (of 45) from port B of cell secded_serial.$flatten\syn.$sub$core.v:64$59 ($sub).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:63$58 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:62$56 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:61$54 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:60$52 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:59$50 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:58$48 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:57$46 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:56$44 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:55$42 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:54$40 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:53$38 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:52$36 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:51$34 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:50$32 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:49$30 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:48$28 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:47$26 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:46$24 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:45$22 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:44$20 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:43$18 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:42$16 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:41$14 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:40$12 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:39$10 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:38$8 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:37$6 ($add).
+Converting cell secded_serial.$flatten\syn.$add$core.v:36$4 ($add) from unsigned to signed.
+Removed top 13 bits (of 45) from port A of cell secded_serial.$flatten\syn.$add$core.v:36$4 ($add).
+Removed top 13 bits (of 45) from port B of cell secded_serial.$flatten\syn.$add$core.v:36$4 ($add).
+Removed top 12 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$add$core.v:36$4 ($add).
+Removed top 12 bits (of 45) from port A of cell secded_serial.$flatten\syn.$add$core.v:37$6 ($add).
+Removed top 11 bits (of 45) from port Y of cell secded_serial.$flatten\syn.$add$core.v:37$6 ($add).
+Removed top 27 bits (of 32) from wire secded_serial.$add$core.v:241$501_Y.
+
+2.12. Executing PEEPOPT pass (run peephole optimizers).
+
+2.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module secded_serial:
+  creating $macc model for $flatten\syn.$add$core.v:74$77 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:75$78 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:75$79 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:76$80 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:76$81 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:77$82 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:77$83 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:78$84 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:78$85 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:79$86 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:79$87 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:80$88 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:80$89 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:38$8 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:81$91 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:51$34 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:82$93 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:83$94 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:83$95 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:37$6 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:84$97 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:85$98 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:85$99 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:86$100 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:86$101 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:87$102 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:87$103 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:44$20 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:88$105 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:89$106 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:89$107 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:90$108 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:90$109 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:91$110 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:91$111 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:92$112 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:92$113 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:93$114 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:93$115 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:94$116 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:94$117 ($add).
+  creating $macc model for $flatten\syn.$sub$core.v:95$118 ($sub).
+  creating $macc model for $flatten\syn.$mul$core.v:97$119 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:43$18 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:98$121 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:98$122 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:99$123 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:99$124 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:100$125 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:100$126 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:101$127 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:101$128 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:102$129 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:102$130 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:36$4 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:103$132 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:104$133 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:104$134 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:105$135 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:105$136 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:106$137 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:106$138 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:107$139 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:107$140 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:108$141 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:108$142 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:109$143 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:109$144 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:110$145 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:110$146 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:111$147 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:111$148 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:112$149 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:112$150 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:113$151 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:113$152 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:114$153 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:114$154 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:115$155 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:115$156 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:116$157 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:116$158 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:117$159 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:117$160 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:52$36 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:118$162 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:119$163 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:119$164 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:120$165 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:120$166 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:54$40 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:121$168 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:122$169 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:122$170 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:123$172 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:124$173 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:124$174 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:125$175 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:125$176 ($add).
+  creating $macc model for $flatten\syn.$sub$core.v:126$177 ($sub).
+  creating $macc model for $flatten\syn.$mul$core.v:74$76 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:73$75 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:47$26 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:55$42 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:73$74 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:72$73 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:42$16 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:56$44 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:49$30 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:57$46 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:72$72 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:41$14 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:71$71 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:58$48 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:71$70 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:70$69 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:70$68 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:69$67 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:69$66 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:45$22 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:68$65 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:68$64 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:67$63 ($add).
+  creating $macc model for $flatten\syn.$mul$core.v:67$62 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:59$50 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:40$12 ($add).
+  creating $macc model for $add$core.v:241$501 ($add).
+  creating $macc model for $neg$core.v:239$495 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:60$52 ($add).
+  creating $macc model for $neg$core.v:238$489 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:50$32 ($add).
+  creating $macc model for $neg$core.v:237$483 ($neg).
+  creating $macc model for $flatten\syn.$add$core.v:61$54 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:39$10 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:62$56 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:53$38 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:46$24 ($add).
+  creating $macc model for $flatten\syn.$add$core.v:63$58 ($add).
+  creating $macc model for $mul$core.v:232$471 ($mul).
+  creating $macc model for $mul$core.v:232$470 ($mul).
+  creating $macc model for $flatten\syn.$sub$core.v:64$59 ($sub).
+  creating $macc model for $flatten\syn.$mul$core.v:66$60 ($mul).
+  creating $macc model for $flatten\syn.$add$core.v:48$28 ($add).
+  merging $macc model for $flatten\syn.$add$core.v:47$26 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:46$24 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:45$22 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:44$20 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:43$18 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:42$16 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:41$14 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:40$12 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:39$10 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:38$8 into $flatten\syn.$add$core.v:48$28.
+  merging $macc model for $flatten\syn.$add$core.v:63$58 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:62$56 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:61$54 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:60$52 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:59$50 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:58$48 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:57$46 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:56$44 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:55$42 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:54$40 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:53$38 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:52$36 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:51$34 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:50$32 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:49$30 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:48$28 into $flatten\syn.$sub$core.v:64$59.
+  merging $macc model for $flatten\syn.$add$core.v:67$63 into $flatten\syn.$add$core.v:68$65.
+  merging $macc model for $flatten\syn.$add$core.v:68$65 into $flatten\syn.$add$core.v:69$67.
+  merging $macc model for $flatten\syn.$add$core.v:69$67 into $flatten\syn.$add$core.v:70$69.
+  merging $macc model for $flatten\syn.$add$core.v:70$69 into $flatten\syn.$add$core.v:71$71.
+  merging $macc model for $flatten\syn.$add$core.v:71$71 into $flatten\syn.$add$core.v:72$73.
+  merging $macc model for $flatten\syn.$add$core.v:72$73 into $flatten\syn.$add$core.v:73$75.
+  merging $macc model for $flatten\syn.$add$core.v:125$176 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:124$174 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:123$172 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:122$170 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:121$168 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:120$166 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:119$164 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:118$162 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:117$160 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:116$158 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:115$156 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:114$154 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:113$152 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:112$150 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:111$148 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:110$146 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:109$144 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:108$142 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:107$140 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:106$138 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:105$136 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:104$134 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:103$132 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:102$130 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:101$128 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:100$126 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:99$124 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:98$122 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$mul$core.v:99$123 into $flatten\syn.$sub$core.v:126$177.
+  merging $macc model for $flatten\syn.$add$core.v:94$117 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:93$115 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:92$113 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:91$111 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:90$109 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:89$107 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:88$105 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:87$103 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:86$101 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:85$99 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:84$97 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:83$95 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:82$93 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:81$91 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:80$89 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:79$87 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:78$85 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:77$83 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:76$81 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:75$79 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:74$77 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:73$75 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$mul$core.v:80$88 into $flatten\syn.$sub$core.v:95$118.
+  merging $macc model for $flatten\syn.$add$core.v:36$4 into $flatten\syn.$add$core.v:37$6.
+  creating $alu model for $macc $add$core.v:241$501.
+  creating $alu model for $macc $neg$core.v:239$495.
+  creating $alu model for $macc $neg$core.v:238$489.
+  creating $alu model for $macc $neg$core.v:237$483.
+  creating $macc cell for $flatten\syn.$mul$core.v:114$153: $auto$alumacc.cc:427:replace_macc$797
+  creating $macc cell for $flatten\syn.$mul$core.v:102$129: $auto$alumacc.cc:427:replace_macc$798
+  creating $macc cell for $flatten\syn.$mul$core.v:71$70: $auto$alumacc.cc:427:replace_macc$799
+  creating $macc cell for $flatten\syn.$mul$core.v:101$127: $auto$alumacc.cc:427:replace_macc$800
+  creating $macc cell for $flatten\syn.$mul$core.v:122$169: $auto$alumacc.cc:427:replace_macc$801
+  creating $macc cell for $flatten\syn.$mul$core.v:100$125: $auto$alumacc.cc:427:replace_macc$802
+  creating $macc cell for $flatten\syn.$mul$core.v:70$68: $auto$alumacc.cc:427:replace_macc$803
+  creating $macc cell for $flatten\syn.$mul$core.v:69$66: $auto$alumacc.cc:427:replace_macc$804
+  creating $macc cell for $flatten\syn.$mul$core.v:119$163: $auto$alumacc.cc:427:replace_macc$805
+  creating $macc cell for $flatten\syn.$mul$core.v:98$121: $auto$alumacc.cc:427:replace_macc$806
+  creating $macc cell for $flatten\syn.$mul$core.v:107$139: $auto$alumacc.cc:427:replace_macc$807
+  creating $macc cell for $flatten\syn.$mul$core.v:97$119: $auto$alumacc.cc:427:replace_macc$808
+  creating $macc cell for $flatten\syn.$sub$core.v:95$118: $auto$alumacc.cc:427:replace_macc$809
+  creating $macc cell for $flatten\syn.$mul$core.v:106$137: $auto$alumacc.cc:427:replace_macc$810
+  creating $macc cell for $flatten\syn.$mul$core.v:94$116: $auto$alumacc.cc:427:replace_macc$811
+  creating $macc cell for $flatten\syn.$mul$core.v:125$175: $auto$alumacc.cc:427:replace_macc$812
+  creating $macc cell for $flatten\syn.$mul$core.v:93$114: $auto$alumacc.cc:427:replace_macc$813
+  creating $macc cell for $flatten\syn.$mul$core.v:68$64: $auto$alumacc.cc:427:replace_macc$814
+  creating $macc cell for $flatten\syn.$mul$core.v:92$112: $auto$alumacc.cc:427:replace_macc$815
+  creating $macc cell for $flatten\syn.$mul$core.v:74$76: $auto$alumacc.cc:427:replace_macc$816
+  creating $macc cell for $flatten\syn.$mul$core.v:91$110: $auto$alumacc.cc:427:replace_macc$817
+  creating $macc cell for $flatten\syn.$mul$core.v:67$62: $auto$alumacc.cc:427:replace_macc$818
+  creating $macc cell for $flatten\syn.$mul$core.v:90$108: $auto$alumacc.cc:427:replace_macc$819
+  creating $macc cell for $flatten\syn.$mul$core.v:112$149: $auto$alumacc.cc:427:replace_macc$820
+  creating $macc cell for $flatten\syn.$mul$core.v:89$106: $auto$alumacc.cc:427:replace_macc$821
+  creating $macc cell for $flatten\syn.$mul$core.v:105$135: $auto$alumacc.cc:427:replace_macc$822
+  creating $macc cell for $flatten\syn.$mul$core.v:113$151: $auto$alumacc.cc:427:replace_macc$823
+  creating $macc cell for $flatten\syn.$sub$core.v:64$59: $auto$alumacc.cc:427:replace_macc$824
+  creating $macc cell for $flatten\syn.$mul$core.v:87$102: $auto$alumacc.cc:427:replace_macc$825
+  creating $macc cell for $flatten\syn.$mul$core.v:120$165: $auto$alumacc.cc:427:replace_macc$826
+  creating $macc cell for $flatten\syn.$mul$core.v:86$100: $auto$alumacc.cc:427:replace_macc$827
+  creating $macc cell for $flatten\syn.$mul$core.v:73$74: $auto$alumacc.cc:427:replace_macc$828
+  creating $macc cell for $flatten\syn.$mul$core.v:85$98: $auto$alumacc.cc:427:replace_macc$829
+  creating $macc cell for $flatten\syn.$mul$core.v:104$133: $auto$alumacc.cc:427:replace_macc$830
+  creating $macc cell for $flatten\syn.$add$core.v:37$6: $auto$alumacc.cc:427:replace_macc$831
+  creating $macc cell for $flatten\syn.$sub$core.v:126$177: $auto$alumacc.cc:427:replace_macc$832
+  creating $macc cell for $flatten\syn.$mul$core.v:83$94: $auto$alumacc.cc:427:replace_macc$833
+  creating $macc cell for $flatten\syn.$mul$core.v:108$141: $auto$alumacc.cc:427:replace_macc$834
+  creating $macc cell for $flatten\syn.$mul$core.v:116$157: $auto$alumacc.cc:427:replace_macc$835
+  creating $macc cell for $flatten\syn.$mul$core.v:111$147: $auto$alumacc.cc:427:replace_macc$836
+  creating $macc cell for $flatten\syn.$mul$core.v:117$159: $auto$alumacc.cc:427:replace_macc$837
+  creating $macc cell for $flatten\syn.$mul$core.v:109$143: $auto$alumacc.cc:427:replace_macc$838
+  creating $macc cell for $flatten\syn.$mul$core.v:66$60: $auto$alumacc.cc:427:replace_macc$839
+  creating $macc cell for $flatten\syn.$mul$core.v:124$173: $auto$alumacc.cc:427:replace_macc$840
+  creating $macc cell for $flatten\syn.$mul$core.v:79$86: $auto$alumacc.cc:427:replace_macc$841
+  creating $macc cell for $flatten\syn.$mul$core.v:115$155: $auto$alumacc.cc:427:replace_macc$842
+  creating $macc cell for $flatten\syn.$mul$core.v:78$84: $auto$alumacc.cc:427:replace_macc$843
+  creating $macc cell for $flatten\syn.$mul$core.v:72$72: $auto$alumacc.cc:427:replace_macc$844
+  creating $macc cell for $flatten\syn.$mul$core.v:77$82: $auto$alumacc.cc:427:replace_macc$845
+  creating $macc cell for $flatten\syn.$mul$core.v:110$145: $auto$alumacc.cc:427:replace_macc$846
+  creating $macc cell for $flatten\syn.$mul$core.v:76$80: $auto$alumacc.cc:427:replace_macc$847
+  creating $macc cell for $mul$core.v:232$471: $auto$alumacc.cc:427:replace_macc$848
+  creating $macc cell for $flatten\syn.$mul$core.v:75$78: $auto$alumacc.cc:427:replace_macc$849
+  creating $macc cell for $mul$core.v:232$470: $auto$alumacc.cc:427:replace_macc$850
+  creating $alu cell for $neg$core.v:237$483: $auto$alumacc.cc:578:replace_alu$851
+  creating $alu cell for $neg$core.v:238$489: $auto$alumacc.cc:578:replace_alu$854
+  creating $alu cell for $neg$core.v:239$495: $auto$alumacc.cc:578:replace_alu$857
+  creating $alu cell for $add$core.v:241$501: $auto$alumacc.cc:578:replace_alu$860
+  created 4 $alu and 54 $macc cells.
+
+2.15. Executing SHARE pass (SAT-based resource sharing).
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 238 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 237 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 237 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 85 unused cells and 85 unused wires.
+<suppressed ~168 debug messages>
+
+2.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 152 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.17. Executing MEMORY pass.
+
+2.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$503'[0] in module `\secded_serial':
+    no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$503'[0] in module `\secded_serial':
+    merged address FF to cell.
+
+2.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~36 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 143 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.5. Finished fast OPT passes.
+
+2.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$503 in module \secded_serial:
+  created 32 $dff cells and 0 static cells of width 10.
+Extracted data FF from read port 0 of secded_serial.$auto$proc_rom.cc:155:do_switch$503: $$auto$proc_rom.cc:155:do_switch$503$rdreg[0]
+  read interface: 1 $dff and 31 $mux cells.
+  write interface: 0 write mux blocks.
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~1 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 173 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+2.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][13]$953:
+      Old ports: A=10'0010001100, B=10'1010101101, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910 [9:1] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910 [0] 3'010 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910 [0] 4'0110 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][12]$950:
+      Old ports: A=10'0100001010, B=10'1101101011, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [9:1] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] 4'0101 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][11]$947:
+      Old ports: A=10'0011001000, B=10'1000101001, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [9:7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [5:1] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [0] 4'0100 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][10]$944:
+      Old ports: A=10'0110000110, B=10'0001000111, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [9:8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [6:1] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [0] 5'00011 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][9]$941:
+      Old ports: A=10'0010100100, B=10'1001000101, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [0] 4'0010 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][8]$938:
+      Old ports: A=10'1110100010, B=10'0111000011, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 2'11 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] 4'0001 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][7]$935:
+      Old ports: A=10'0100111111, B=10'0001100001, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [9:7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [5:2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][6]$932:
+      Old ports: A=10'1001111101, B=10'1010011110, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [9:2] = { 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [1:0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [0] 3'111 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][5]$929:
+      Old ports: A=10'1100011011, B=10'1100111100, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [9:3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [1] } = { 4'1100 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [2] 2'11 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][4]$926:
+      Old ports: A=10'0110111001, B=10'0101111010, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [9:2] = { 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [1] 4'1110 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][3]$923:
+      Old ports: A=10'0000110111, B=10'0101011000, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [9:4] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [2:1] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][2]$920:
+      Old ports: A=10'1111010101, B=10'0011110110, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [9:2] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [0] 2'11 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [1] 3'101 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][1]$917:
+      Old ports: A=10'1111110011, B=10'1011010100, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [9:3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [1] } = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] 2'11 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][0]$914:
+      Old ports: A=10'1101010001, B=10'1011110010, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [9:2] = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 3'100 }
+    Consolidated identical input bits for $mux cell $procmux$596:
+      Old ports: A=5'00000, B=5'11111, Y=$procmux$596_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$596_Y [0]
+      New connections: $procmux$596_Y [4:1] = { $procmux$596_Y [0] $procmux$596_Y [0] $procmux$596_Y [0] $procmux$596_Y [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][4][14]$956:
+      Old ports: A=10'1110001110, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [9:2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1] 3'000 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1] 1'0 }
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$911:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][7]$a$912 [1], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [9:2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] 3'000 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$908:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] }, B={ 3'010 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$b$910 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [9:7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [5:3] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [0] 2'01 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$905:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [0] 3'001 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$a$906 [0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [0] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$b$907 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [4] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$902:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$b$904 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [4:3] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [1:0] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$899:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883
+      New ports: A={ 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [1:0] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$a$900 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][3]$b$901 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [2:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [5:3] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [2] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$896:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [1] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$a$897 [1:0] }, B={ 3'100 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$b$898 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [7:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [4:3] } = 3'111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$893:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [0] 4'1101 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$a$894 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$b$895 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [5:4] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$890:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$b$892 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [9:8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [6:3] } = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [0] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [1] 2'10 }
+    Consolidated identical input bits for $mux cell $procmux$599:
+      Old ports: A=$procmux$596_Y, B=5'11110, Y=$procmux$599_Y
+      New ports: A={ $procmux$596_Y [0] $procmux$596_Y [0] }, B=2'10, Y=$procmux$599_Y [1:0]
+      New connections: $procmux$599_Y [4:2] = { $procmux$599_Y [1] $procmux$599_Y [1] $procmux$599_Y [1] }
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$887:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [6] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$b$889 [1] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [3:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [8:7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [5:4] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$884:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [4] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$881:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$b$874
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [9] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [7:5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$b$883 [2:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$b$874 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$b$874 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$b$874 [4] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$b$874 [3]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$878:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [5:4] = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $procmux$602:
+      Old ports: A=$procmux$599_Y, B=5'11101, Y=$procmux$602_Y
+      New ports: A={ $procmux$599_Y [1] $procmux$599_Y [1:0] }, B=3'101, Y=$procmux$602_Y [2:0]
+      New connections: $procmux$602_Y [4:3] = { $procmux$602_Y [2] $procmux$602_Y [2] }
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$875:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876, B=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877, Y=$memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][0][0]$b$871
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [3:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [2] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$b$877 [3:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][0][0]$b$871 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][0][0]$b$871 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][0][0]$b$871 [4] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$605:
+      Old ports: A=$procmux$602_Y, B=5'00000, Y=$procmux$605_Y
+      New ports: A=$procmux$602_Y [2:0], B=3'000, Y=$procmux$605_Y [2:0]
+      New connections: $procmux$605_Y [4:3] = { $procmux$605_Y [2] $procmux$605_Y [2] }
+  Optimizing cells in module \secded_serial.
+Performed a total of 32 changes.
+
+2.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 173 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 162 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.21.6. Executing OPT_SHARE pass.
+
+2.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 44 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~3 debug messages>
+
+2.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~54 debug messages>
+
+2.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$908:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] }, B={ 3'010 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][6]$a$909 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [2:0] }
+      New ports: A={ $auto$rtlil.cc:3381:Mux$868 [0] 2'01 }, B=3'010, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [2:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][3]$a$888 [0] = $auto$rtlil.cc:3381:Mux$868 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][5]$905:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] 3'001 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] 3'001 }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [6:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$902:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 3'101 }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 2'10 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][2]$896:
+      Old ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, B={ 3'100 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [7:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [2:0] }
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] }, B={ 3'100 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [7:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [2:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][1]$a$882 [0] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][1]$893:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] 4'1101 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] 4'1101 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [0] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$890:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1] }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [0] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0]
+  Optimizing cells in module \secded_serial.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$884:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [3:0] }
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [9] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [7] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$a$885 [2:1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [8] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [6:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [3] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][2]$b$886 [1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [9:5] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [3:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][1]$a$876 [0] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][4]$a$903 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$878:
+      Old ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [3:0] }
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [7] 2'10 $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$a$879 [2:1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][2][0]$b$880 [3:1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [9:6] $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [3:1] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][1][0]$a$873 [0] = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][3][0]$a$891 [0]
+  Optimizing cells in module \secded_serial.
+Performed a total of 8 changes.
+
+2.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 160 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.21.14. Executing OPT_SHARE pass.
+
+2.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $$auto$proc_rom.cc:155:do_switch$503$rdreg[0] ($dff) from module secded_serial (D = $memory$auto$proc_rom.cc:155:do_switch$503$rdmux[0][0][0]$a$870 [4], Q = \ca [4], rval = 1'0).
+
+2.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+2.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 161 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.21.22. Executing OPT_SHARE pass.
+
+2.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$2f115274a1d1f37006f3e1e4006e25f9d668c8b8\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \s0 * \ca (45x5 bits, signed)
+  add \raw [319:288] * 3'101 (32x3 bits, signed)
+  add \s0 * \cb (45x5 bits, signed)
+  add \raw [351:320] * 4'1011 (32x4 bits, signed)
+  add \raw [447:416] * 3'101 (32x3 bits, signed)
+  sub \raw [383:352] (32 bits, signed)
+  add \raw [223:192] * 5'10111 (32x5 bits, signed)
+  add \raw [415:384] * 3'101 (32x3 bits, signed)
+  add \raw [607:576] * 4'0101 (32x4 bits, signed)
+  sub \raw [447:416] (32 bits, signed)
+  add \raw [895:864] * 5'10101 (32x5 bits, signed)
+  add \raw [31:0] * 5'10001 (32x5 bits, signed)
+  add \raw [415:384] * 5'10011 (32x5 bits, signed)
+  add \raw [479:448] * 5'01001 (32x5 bits, signed)
+  add \raw [639:608] * 4'1001 (32x4 bits, signed)
+  add \raw [383:352] * 4'1001 (32x4 bits, signed)
+  add \raw [575:544] * 3'011 (32x3 bits, signed)
+  add { \syn.acc2_1 [35:1] 1'0 } (36 bits, signed)
+  add $flatten\syn.$mul$core.v:98$121_Y [36:0] (37 bits, signed)
+  sub \raw [95:64] (32 bits, signed)
+  add { $flatten\syn.$mul$core.v:100$125_Y [36:1] 1'0 } (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:101$127_Y [44:1] 1'0 } (45 bits, signed)
+  add $flatten\syn.$mul$core.v:102$129_Y [35:0] (36 bits, signed)
+  add \raw [223:192] (32 bits, signed)
+  add { $flatten\syn.$mul$core.v:104$133_Y [36:1] 1'0 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:105$135_Y [36:0] (37 bits, signed)
+  add $flatten\syn.$mul$core.v:106$137_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:107$139_Y [44:3] 3'000 } (45 bits, signed)
+  add $flatten\syn.$mul$core.v:108$141_Y [35:0] (36 bits, signed)
+  add $flatten\syn.$mul$core.v:109$143_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:110$145_Y [36:2] 2'00 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:111$147_Y [36:0] (37 bits, signed)
+  add $flatten\syn.$mul$core.v:112$149_Y [34:0] (35 bits, signed)
+  add $flatten\syn.$mul$core.v:113$151_Y [34:0] (35 bits, signed)
+  add { $flatten\syn.$mul$core.v:114$153_Y [36:1] 1'0 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:115$155_Y [35:0] (36 bits, signed)
+  add { $flatten\syn.$mul$core.v:116$157_Y [36:1] 1'0 } (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:117$159_Y [36:2] 2'00 } (37 bits, signed)
+  add { \raw [703:672] 1'0 } (33 bits, signed)
+  add { $flatten\syn.$mul$core.v:119$163_Y [35:1] 1'0 } (36 bits, signed)
+  add $flatten\syn.$mul$core.v:120$165_Y [36:0] (37 bits, signed)
+  add { \raw [799:768] 3'000 } (35 bits, signed)
+  add $flatten\syn.$mul$core.v:122$169_Y [35:0] (36 bits, signed)
+  add { \raw [863:832] 2'00 } (34 bits, signed)
+  add $flatten\syn.$mul$core.v:124$173_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:125$175_Y [44:2] 2'00 } (45 bits, signed)
+  sub \raw [1049:1009] (41 bits, signed)
+  add \raw [31:0] (32 bits, signed)
+  add \raw [63:32] (32 bits, signed)
+  add \raw [95:64] (32 bits, signed)
+  add \raw [255:224] * 4'0101 (32x4 bits, signed)
+  add \raw [639:608] * 4'0101 (32x4 bits, signed)
+  sub \raw [255:224] (32 bits, signed)
+  add \raw [671:640] * 3'011 (32x3 bits, signed)
+  add \raw [767:736] * 5'10001 (32x5 bits, signed)
+  add \raw [703:672] * 4'0111 (32x4 bits, signed)
+  add \syn.acc0_3 [33:0] (34 bits, signed)
+  add \raw [127:96] (32 bits, signed)
+  add \raw [159:128] (32 bits, signed)
+  add \raw [191:160] (32 bits, signed)
+  add \raw [223:192] (32 bits, signed)
+  add \raw [255:224] (32 bits, signed)
+  add \raw [287:256] (32 bits, signed)
+  add \raw [319:288] (32 bits, signed)
+  add \raw [351:320] (32 bits, signed)
+  add \raw [383:352] (32 bits, signed)
+  add \raw [415:384] (32 bits, signed)
+  add \raw [447:416] (32 bits, signed)
+  add \raw [479:448] (32 bits, signed)
+  add \raw [511:480] (32 bits, signed)
+  add \raw [543:512] (32 bits, signed)
+  add \raw [575:544] (32 bits, signed)
+  add \raw [607:576] (32 bits, signed)
+  add \raw [639:608] (32 bits, signed)
+  add \raw [671:640] (32 bits, signed)
+  add \raw [703:672] (32 bits, signed)
+  add \raw [735:704] (32 bits, signed)
+  add \raw [767:736] (32 bits, signed)
+  add \raw [799:768] (32 bits, signed)
+  add \raw [831:800] (32 bits, signed)
+  add \raw [863:832] (32 bits, signed)
+  add \raw [895:864] (32 bits, signed)
+  add \raw [927:896] (32 bits, signed)
+  sub \raw [967:928] (40 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+  add \raw [543:512] * 3'101 (32x3 bits, signed)
+  add \raw [287:256] * 5'01101 (32x5 bits, signed)
+  add \raw [767:736] * 5'01001 (32x5 bits, signed)
+  add \raw [511:480] * 3'011 (32x3 bits, signed)
+  add \raw [799:768] * 4'0101 (32x4 bits, signed)
+  add \raw [63:32] * 4'1001 (32x4 bits, signed)
+  add \raw [831:800] * 5'01011 (32x5 bits, signed)
+  add \raw [287:256] * 4'1001 (32x4 bits, signed)
+  add \raw [863:832] * 3'011 (32x3 bits, signed)
+  add \raw [95:64] * 5'10011 (32x5 bits, signed)
+  add \raw [895:864] * 5'01101 (32x5 bits, signed)
+  sub \raw [927:896] (32 bits, signed)
+  add \raw [927:896] * 4'0111 (32x4 bits, signed)
+  add \raw [319:288] * 5'01011 (32x5 bits, signed)
+  add \syn.acc1_1 [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:67$62_Y [36:1] 1'0 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:68$64_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:69$66_Y [36:2] 2'00 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:70$68_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:71$70_Y [36:1] 1'0 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:72$72_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:73$74_Y [44:3] 3'000 } (45 bits, signed)
+  add $flatten\syn.$mul$core.v:74$76_Y [35:0] (36 bits, signed)
+  add { $flatten\syn.$mul$core.v:75$78_Y [35:1] 1'0 } (36 bits, signed)
+  add $flatten\syn.$mul$core.v:76$80_Y [35:0] (36 bits, signed)
+  add { $flatten\syn.$mul$core.v:77$82_Y [44:2] 2'00 } (45 bits, signed)
+  add $flatten\syn.$mul$core.v:78$84_Y [34:0] (35 bits, signed)
+  add { $flatten\syn.$mul$core.v:79$86_Y [44:1] 1'0 } (45 bits, signed)
+  sub \raw [479:448] (32 bits, signed)
+  add \raw [511:480] (32 bits, signed)
+  add { \raw [543:512] 1'0 } (33 bits, signed)
+  add $flatten\syn.$mul$core.v:83$94_Y [34:0] (35 bits, signed)
+  add { \raw [607:576] 2'00 } (34 bits, signed)
+  add $flatten\syn.$mul$core.v:85$98_Y [35:0] (36 bits, signed)
+  add { $flatten\syn.$mul$core.v:117$159_Y [36:2] 1'0 } (36 bits, signed)
+  add $flatten\syn.$mul$core.v:87$102_Y [35:0] (36 bits, signed)
+  add { \raw [735:704] 3'000 } (35 bits, signed)
+  add $flatten\syn.$mul$core.v:89$106_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:90$108_Y [36:1] 1'0 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:91$110_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:92$112_Y [36:2] 2'00 } (37 bits, signed)
+  add $flatten\syn.$mul$core.v:93$114_Y [36:0] (37 bits, signed)
+  add { $flatten\syn.$mul$core.v:94$116_Y [36:1] 1'0 } (37 bits, signed)
+  sub \raw [1008:968] (41 bits, signed)
+  add \raw [31:0] * 3'101 (32x3 bits, signed)
+  sub \raw [351:320] (32 bits, signed)
+  add \raw [63:32] * 5'10111 (32x5 bits, signed)
+  add \raw [735:704] * 3'011 (32x3 bits, signed)
+  add \raw [127:96] * 3'101 (32x3 bits, signed)
+  add \raw [159:128] * 5'10101 (32x5 bits, signed)
+  add \raw [127:96] * 4'1011 (32x4 bits, signed)
+  add \raw [831:800] * 4'1011 (32x4 bits, signed)
+  sub \raw [159:128] (32 bits, signed)
+  add \raw [191:160] * 4'1011 (32x4 bits, signed)
+  add \raw [191:160] * 4'0111 (32x4 bits, signed)
+  add \raw [575:544] * 4'0111 (32x4 bits, signed)
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100100 for cells of type $fa.
+Using template $paramod$9fb24bf0faa43f804d3c379242188667e42c235c\_90_alu for cells of type $alu.
+Using template $paramod$ed2a0424f59c17e2727a10b34d08cad64b7729ea\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100101 for cells of type $fa.
+Using template $paramod$7fa6970f0c97644a990ba1d0dcc56c6042128be7\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100011 for cells of type $fa.
+Using template $paramod$46bb7404051772a584cf91a8bfdc4832ffc1d8ba\_90_alu for cells of type $alu.
+Using template $paramod$7ad0a2715cbe7438acc372ec84186a7c022b6ee1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101100 for cells of type $fa.
+Using template $paramod$52434018ec8a02e79051cb559e8516c70bddda5e\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101011 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101101 for cells of type $fa.
+Using template $paramod$b1f9526e0098bf1f451eff1f929263555cabc805\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100010 for cells of type $fa.
+Using template $paramod$dbef6e48cd28208af1b77a9bd7dfc80580f16131\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000101011 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~13084 debug messages>
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~31093 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 44784 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 43252 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 42578 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 42242 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 42014 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41815 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41704 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41604 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41512 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41463 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41418 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41372 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41346 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41325 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41305 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41294 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 41293 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~10473 debug messages>
+Removed a total of 3491 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 2209 unused cells and 6447 unused wires.
+<suppressed ~2210 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `secded_serial'. Setting top module to secded_serial.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \secded_serial
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \secded_serial
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== secded_serial ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6746 wires
+    51064 wire bits
+       66 public wires
+     4472 public wire bits
+       10 ports
+     1108 port bits
+    39084 cells
+    16771   $_AND_
+       13   $_DFF_P_
+      321   $_MUX_
+      963   $_NOT_
+     7039   $_OR_
+      192   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+    13783   $_XOR_
+        1   $scopeinfo
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~23 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 39061 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 39033 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38993 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38931 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38862 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38801 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38764 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38731 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38716 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38706 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38700 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38695 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 38694 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~1101 debug messages>
+Removed a total of 367 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 38694 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 38694 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+3.16. Finished fast OPT passes. (There is nothing left to do.)
+{
+   "creator": "Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\secded_serial": {
+         "num_wires":         6728,
+         "num_wire_bits":     51046,
+         "num_pub_wires":     66,
+         "num_pub_wire_bits": 4472,
+         "num_ports":         10,
+         "num_port_bits":     1108,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         38694,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 16611,
+            "$_DFF_P_": 13,
+            "$_MUX_": 316,
+            "$_NOT_": 963,
+            "$_OR_": 6987,
+            "$_SDFFE_PP0P_": 192,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 13610,
+            "$scopeinfo": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         6728,
+         "num_wire_bits":     51046,
+         "num_pub_wires":     66,
+         "num_pub_wire_bits": 4472,
+         "num_ports":         10,
+         "num_port_bits":     1108,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         38694,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 16611,
+            "$_DFF_P_": 13,
+            "$_MUX_": 316,
+            "$_NOT_": 963,
+            "$_OR_": 6987,
+            "$_SDFFE_PP0P_": 192,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 13610,
+            "$scopeinfo": 1
+         }
+      }
+}
+

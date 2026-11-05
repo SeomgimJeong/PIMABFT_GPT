@@ -2,6 +2,8 @@
 
 Research workspace for the PIEC project.
 
+Latest PIM discussion: [SECDED design and verified scope](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md), [report/code/RTL and full evidence](30_experiments/2026-11-04_pim_secded_study/README.md), [VSC handoff](30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md). Future substantial PIEC discussion threads are covered by the user's November5 standing publication authorization.
+
 ## Repository
 
 The active GitHub repository is [SeomgimJeong/PIMABFT_GPT](https://github.com/SeomgimJeong/PIMABFT_GPT), restored at the user's request on 2026-10-08. Authorized uploads target its `main` branch. The Linux working directory remains `/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT`; its `origin` points to this repository.
@@ -39,9 +41,10 @@ This repository is organized around a day/night research loop with a weekly prof
 7. `20_design/`, `30_experiments/runs/`, `40_paper/`, and `50_references/` only as needed.
 
 The repository intentionally starts flat. Add subdirectories only when real file volume makes them useful.
-GitHub uploads/updates require an explicit user saving request or affirmative acceptance of a concrete saving proposal after the necessary discussion. Ask when recording would prevent a useful idea from being forgotten, and wait for approval. For authorized writes, target `main` directly, per the user's 2026-10-08 instruction. Verify each saved report on `main` before a later pass relies on it; see `AGENT_WORKFLOW.md` for write-failure handling.
+The user's 2026-11-05 standing instruction authorizes saving substantial PIEC discussion threads to `main` without asking again at each milestone. Record conclusions, evidence, unresolved points and next steps while preserving CONFIRMED/PROPOSED/OPEN distinctions. This replaces the older per-topic saving approval requirement within that scope; it does not authorize new experiments or scheduler changes. Verify each saved report on `main`; see `AGENT_WORKFLOW.md` for scope and failure handling.
 
 The 2026-10-08 reports are present, but their original staged handoff was incomplete. See [the repository audit](10_workspace/active/2026-10-08_repository_audit.md) and `10_workspace/CURRENT.md` for recovery and automation-status limits.
 
 See `AGENT_WORKFLOW.md` for operating rules.
+
 

@@ -1,0 +1,1883 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_serial
+Used module:     \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_serial
+Used module:     \syndrome
+Removing unused module `\secded_parallel'.
+Removing unused module `\secded_comb'.
+Removed 2 unused modules.
+Mapping positional arguments of cell secded_serial.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$core.v:58$97 in module secded_serial.
+Marked 9 switch rules as full_case in process $proc$core.v:58$97 in module secded_serial.
+Removed 1 dead cases from process $proc$core.v:51$94 in module secded_serial.
+Marked 1 switch rules as full_case in process $proc$core.v:51$94 in module secded_serial.
+Removed a total of 2 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_serial.$proc$core.v:58$97'.
+     1/8: $0\scan[1:0]
+     2/8: $0\state[1:0]
+     3/8: $0\error_value[41:0]
+     4/8: $0\location[2:0]
+     5/8: $0\status[1:0]
+     6/8: $0\s2[41:0]
+     7/8: $0\s1[41:0]
+     8/8: $0\s0[41:0]
+Creating decoders for process `\secded_serial.$proc$core.v:51$94'.
+     1/2: $1\cb[2:0]
+     2/2: $1\ca[2:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_serial.\ca' from process `\secded_serial.$proc$core.v:51$94'.
+No latch inferred for signal `\secded_serial.\cb' from process `\secded_serial.$proc$core.v:51$94'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\secded_serial.\s0' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$294' with positive edge clock.
+Creating register for signal `\secded_serial.\s1' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$295' with positive edge clock.
+Creating register for signal `\secded_serial.\s2' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$296' with positive edge clock.
+Creating register for signal `\secded_serial.\status' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$297' with positive edge clock.
+Creating register for signal `\secded_serial.\location' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$298' with positive edge clock.
+Creating register for signal `\secded_serial.\error_value' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$299' with positive edge clock.
+Creating register for signal `\secded_serial.\state' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$300' with positive edge clock.
+Creating register for signal `\secded_serial.\scan' using process `\secded_serial.$proc$core.v:58$97'.
+  created $dff cell `$procdff$301' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 11 empty switches in `\secded_serial.$proc$core.v:58$97'.
+Removing empty process `secded_serial.$proc$core.v:58$97'.
+Found and cleaned up 1 empty switch in `\secded_serial.$proc$core.v:51$94'.
+Removing empty process `secded_serial.$proc$core.v:51$94'.
+Cleaned up 12 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~20 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module syndrome.
+<suppressed ~1 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 75 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 144 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 116 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 114 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~62 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 114 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~62 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 114 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell secded_serial.$add$core.v:66$126 ($add).
+Removed top 30 bits (of 32) from port Y of cell secded_serial.$add$core.v:66$126 ($add).
+Removed top 1 bits (of 2) from mux cell secded_serial.$procmux$167 ($mux).
+Removed top 1 bits (of 2) from mux cell secded_serial.$procmux$170 ($mux).
+Removed top 1 bits (of 2) from mux cell secded_serial.$procmux$173 ($mux).
+Removed top 1 bits (of 2) from mux cell secded_serial.$procmux$176 ($mux).
+Removed top 1 bits (of 2) from mux cell secded_serial.$procmux$179 ($mux).
+Removed top 1 bits (of 2) from port B of cell secded_serial.$procmux$250_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell secded_serial.$procmux$292_CMP0 ($eq).
+Removed top 2 bits (of 42) from port B of cell secded_serial.$flatten\syn.$sub$core.v:26$27 ($sub).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:24$23 ($mul) from unsigned to signed.
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:24$23 ($mul).
+Removed top 41 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:24$23 ($mul).
+Removed top 9 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:24$23 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:23$21 ($mul) from unsigned to signed.
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:23$21 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:23$21 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:23$21 ($mul).
+Removed top 41 bits (of 42) from port A of cell secded_serial.$flatten\syn.$add$core.v:22$20 ($add).
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:22$19 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:22$19 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:22$19 ($mul).
+Removed top 2 bits (of 42) from port B of cell secded_serial.$flatten\syn.$sub$core.v:20$18 ($sub).
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:19$16 ($mul).
+Removed top 39 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:19$16 ($mul).
+Removed top 7 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:19$16 ($mul).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:17$12 ($mul) from unsigned to signed.
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:17$12 ($mul).
+Removed top 41 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:17$12 ($mul).
+Removed top 9 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:17$12 ($mul).
+Removed top 41 bits (of 42) from port A of cell secded_serial.$flatten\syn.$add$core.v:16$11 ($add).
+Converting cell secded_serial.$flatten\syn.$mul$core.v:16$10 ($mul) from unsigned to signed.
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:16$10 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:16$10 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:16$10 ($mul).
+Removed top 2 bits (of 42) from port B of cell secded_serial.$flatten\syn.$sub$core.v:14$9 ($sub).
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:13$7 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:13$7 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:13$7 ($mul).
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:12$5 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:12$5 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:12$5 ($mul).
+Removed top 10 bits (of 42) from port A of cell secded_serial.$flatten\syn.$mul$core.v:11$3 ($mul).
+Removed top 40 bits (of 42) from port B of cell secded_serial.$flatten\syn.$mul$core.v:11$3 ($mul).
+Removed top 8 bits (of 42) from port Y of cell secded_serial.$flatten\syn.$mul$core.v:11$3 ($mul).
+Removed top 1 bits (of 2) from wire secded_serial.$procmux$179_Y.
+Removed top 1 bits (of 2) from wire secded_serial.$procmux$176_Y.
+Removed top 1 bits (of 2) from wire secded_serial.$procmux$173_Y.
+Removed top 1 bits (of 2) from wire secded_serial.$procmux$170_Y.
+Removed top 1 bits (of 2) from wire secded_serial.$procmux$167_Y.
+Removed top 30 bits (of 32) from wire secded_serial.$add$core.v:66$126_Y.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 114 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== secded_serial ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      133 wires
+     3220 wire bits
+       48 public wires
+     1945 public wire bits
+       10 ports
+      301 port bits
+      114 cells
+       12   $add
+        8   $dff
+        8   $eq
+        8   $logic_and
+        5   $logic_not
+       11   $mul
+       45   $mux
+        3   $neg
+        7   $pmux
+        3   $reduce_bool
+        1   $scopeinfo
+        3   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module secded_serial...
+Found and reported 0 problems.
+
+3. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~18 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 109 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 108 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~62 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 108 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$301 ($dff) from module secded_serial (D = $procmux$134_Y, Q = \scan, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$309 ($sdff) from module secded_serial (D = $procmux$134_Y, Q = \scan).
+Adding SRST signal on $procdff$300 ($dff) from module secded_serial (D = $procmux$157_Y, Q = \state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$329 ($sdff) from module secded_serial (D = $procmux$157_Y, Q = \state).
+Adding SRST signal on $procdff$299 ($dff) from module secded_serial (D = $procmux$192_Y, Q = \error_value, rval = 42'000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$341 ($sdff) from module secded_serial (D = $procmux$192_Y, Q = \error_value).
+Adding SRST signal on $procdff$298 ($dff) from module secded_serial (D = $procmux$214_Y, Q = \location, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$349 ($sdff) from module secded_serial (D = $procmux$214_Y, Q = \location).
+Adding SRST signal on $procdff$297 ($dff) from module secded_serial (D = $procmux$236_Y, Q = \status, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$357 ($sdff) from module secded_serial (D = $procmux$236_Y, Q = \status).
+Adding SRST signal on $procdff$296 ($dff) from module secded_serial (D = $procmux$259_Y, Q = \s2, rval = 42'000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$365 ($sdff) from module secded_serial (D = \q2, Q = \s2).
+Adding SRST signal on $procdff$295 ($dff) from module secded_serial (D = $procmux$269_Y, Q = \s1, rval = 42'000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$369 ($sdff) from module secded_serial (D = \q1, Q = \s1).
+Adding SRST signal on $procdff$294 ($dff) from module secded_serial (D = $procmux$279_Y, Q = \s0, rval = 42'000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$373 ($sdff) from module secded_serial (D = \q0, Q = \s0).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 14 unused cells and 21 unused wires.
+<suppressed ~17 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~5 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 118 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 111 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 109 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 109 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 92 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 86 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 85 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 84 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 83 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$143.
+    dead port 1/2 on $mux $procmux$173.
+    dead port 1/2 on $mux $procmux$198.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$242.
+Removed 5 multiplexer ports.
+<suppressed ~45 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$328: { $auto$simple.cc:193:make_patterns_logic$311 $auto$simple.cc:193:make_patterns_logic$313 $auto$simple.cc:193:make_patterns_logic$315 $auto$simple.cc:193:make_patterns_logic$319 $auto$simple.cc:193:make_patterns_logic$321 $auto$simple.cc:193:make_patterns_logic$323 $auto$simple.cc:193:make_patterns_logic$325 }
+  Optimizing cells in module \secded_serial.
+Performed a total of 1 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 78 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 1 unused cells and 28 unused wires.
+<suppressed ~12 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~37 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$129.
+    dead port 1/2 on $mux $procmux$160.
+    dead port 2/2 on $mux $procmux$160.
+    dead port 1/5 on $pmux $procmux$284.
+    dead port 2/5 on $pmux $procmux$284.
+    dead port 3/5 on $pmux $procmux$284.
+    dead port 4/5 on $pmux $procmux$284.
+    dead port 5/5 on $pmux $procmux$284.
+    dead port 1/5 on $pmux $procmux$289.
+    dead port 2/5 on $pmux $procmux$289.
+    dead port 3/5 on $pmux $procmux$289.
+    dead port 4/5 on $pmux $procmux$289.
+    dead port 5/5 on $pmux $procmux$289.
+Removed 14 multiplexer ports.
+<suppressed ~12 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New ctrl vector for $pmux cell $procmux$157: { \out_valid $auto$opt_reduce.cc:137:opt_pmux$380 \in_ready }
+    New ctrl vector for $pmux cell $procmux$192: $auto$opt_reduce.cc:137:opt_pmux$382
+  Optimizing cells in module \secded_serial.
+Performed a total of 3 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 38 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 35 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$310 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$310 ($sdffe) from module secded_serial.
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 9 unused cells and 50 unused wires.
+<suppressed ~12 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~4 debug messages>
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$340: { $auto$simple.cc:193:make_patterns_logic$331 $auto$simple.cc:193:make_patterns_logic$333 $auto$simple.cc:193:make_patterns_logic$335 }
+    New ctrl vector for $pmux cell $procmux$214: $auto$opt_reduce.cc:137:opt_pmux$385
+  Optimizing cells in module \secded_serial.
+Performed a total of 2 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 22 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 21 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+5.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+5.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+5.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 21 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+5.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+5.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+5.30. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 21 cells to SAT database.
+Final init constraint equation: { \status \state \location \error_value } = 49'0000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 21 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 21 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 21 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'00
+Import proof-constraint: \location = 3'000
+Import proof-constraint: \error_value = 42'000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status \out_valid } = 48'000000000000000000000000000000000000000000000001
+
+Solving problem with 2820 variables and 7583 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 93 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~11 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~32 debug messages>
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/5 on $pmux $procmux$284.
+    dead port 2/5 on $pmux $procmux$284.
+    dead port 3/5 on $pmux $procmux$284.
+    dead port 4/5 on $pmux $procmux$284.
+    dead port 5/5 on $pmux $procmux$284.
+    dead port 1/5 on $pmux $procmux$289.
+    dead port 2/5 on $pmux $procmux$289.
+    dead port 3/5 on $pmux $procmux$289.
+    dead port 4/5 on $pmux $procmux$289.
+    dead port 5/5 on $pmux $procmux$289.
+Removed 10 multiplexer ports.
+<suppressed ~25 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New ctrl vector for $pmux cell $procmux$134: $procmux$135_CMP
+  Optimizing cells in module \secded_serial.
+Performed a total of 1 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 57 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 55 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 3 unused cells and 35 unused wires.
+<suppressed ~6 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~2 debug messages>
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$328: { $auto$simple.cc:193:make_patterns_logic$311 $auto$simple.cc:193:make_patterns_logic$313 $auto$simple.cc:193:make_patterns_logic$317 $auto$simple.cc:193:make_patterns_logic$321 $auto$simple.cc:193:make_patterns_logic$323 $auto$simple.cc:193:make_patterns_logic$325 }
+  Optimizing cells in module \secded_serial.
+Performed a total of 1 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 51 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+7.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+7.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+7.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 51 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+7.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+7.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+7.30. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000010000000000000001110011111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 51 cells to SAT database.
+Final init constraint equation: { \scan \state \error_value \location \status \s1 [41:21] \s1 [19:5] \s1 [3] \s1 [1:0] } = 90'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000010000000000000001110011111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 51 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 51 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000100000000000000011100111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 51 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 3'101
+Import proof-constraint: \error_value = 42'000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status \out_valid } = 48'000000000000000000000100000000000000010101101011
+
+Solving problem with 10005 variables and 27326 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 93 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~11 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~3 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 89 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 89 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+9.23. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110100011111111111111111111111111100100
+Imported 89 cells to SAT database.
+Final init constraint equation: { \scan \state \error_value \location \status \s1 [41:31] \s0 [30] } = 63'000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110100011111111111111111111111111100100
+Imported 89 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001000
+Imported 89 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001000
+Imported 89 cells to SAT database.
+
+Setting up time step 5:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101000111111111111111111111111111001000
+Imported 89 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 3'000
+Import proof-constraint: \error_value = 42'000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status \out_valid } = 48'000000000001000000000000000000000000000000000011
+
+Solving problem with 28233 variables and 79597 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 93 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~11 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~2 debug messages>
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101000000000000000000000000000000011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 90 cells to SAT database.
+Final init constraint equation: { \scan \state \error_value \location \status \s1 [41:32] \s1 [3] \s0 [41:31] \s0 [2] } = 74'00000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101000000000000000000000000000000011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111100100
+Imported 90 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+
+Setting up time step 5:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+
+Setting up time step 6:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+
+Setting up time step 7:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+
+Setting up time step 8:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101010000000000000000000000000000000111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111001000
+Imported 90 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 3'011
+Import proof-constraint: \error_value = 42'111111111110000000000000000000000000000100
+Final proof equation: { \error_value \location \status \out_valid } = 48'111111111110000000000000000000000000000100011011
+
+Solving problem with 257490 variables and 763721 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~11 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~24 debug messages>
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/5 on $pmux $procmux$284.
+    dead port 2/5 on $pmux $procmux$284.
+    dead port 3/5 on $pmux $procmux$284.
+    dead port 4/5 on $pmux $procmux$284.
+    dead port 5/5 on $pmux $procmux$284.
+    dead port 1/5 on $pmux $procmux$289.
+    dead port 2/5 on $pmux $procmux$289.
+    dead port 3/5 on $pmux $procmux$289.
+    dead port 4/5 on $pmux $procmux$289.
+    dead port 5/5 on $pmux $procmux$289.
+Removed 10 multiplexer ports.
+<suppressed ~28 debug messages>
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New ctrl vector for $pmux cell $procmux$134: $procmux$135_CMP
+  Optimizing cells in module \secded_serial.
+Performed a total of 1 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 69 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 67 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 66 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 3 unused cells and 28 unused wires.
+<suppressed ~6 debug messages>
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~2 debug messages>
+
+13.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+13.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+    New input vector for $reduce_and cell $auto$simple.cc:211:make_patterns_logic$328: { $auto$simple.cc:193:make_patterns_logic$311 $auto$simple.cc:193:make_patterns_logic$313 $auto$simple.cc:193:make_patterns_logic$317 $auto$simple.cc:193:make_patterns_logic$319 $auto$simple.cc:193:make_patterns_logic$321 $auto$simple.cc:193:make_patterns_logic$323 $auto$simple.cc:193:make_patterns_logic$325 }
+  Optimizing cells in module \secded_serial.
+Performed a total of 1 changes.
+
+13.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 62 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+13.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+13.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+13.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+13.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+13.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 62 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+13.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+13.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+13.30. Finished fast OPT passes. (There is nothing left to do.)
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111101000
+Imported 62 cells to SAT database.
+Final init constraint equation: { \error_value \location \status \state \s2 \s1 [41:2] \scan } = 133'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000011111111111111111111111111111111111111010101111111111111111111111111111101111111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111101000
+Imported 62 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010000
+Imported 62 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000000111111111111111111111111111111111111110101011111111111111111111111111111011111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111010000
+Imported 62 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 3'000
+Import proof-constraint: \error_value = 42'000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status \out_valid } = 48'000000000000000000000000000000000000000000000101
+
+Solving problem with 14258 variables and 39149 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+<suppressed ~15 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 94 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 93 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$374 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$370 ($sdffe) from module secded_serial.
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~11 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_serial..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_serial.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_serial'.
+Computing hashes of 90 cells of `\secded_serial'.
+Finding duplicate cells in `\secded_serial'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_serial..
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_serial.
+
+15.16. Finished fast OPT passes. (There is nothing left to do.)
+
+16. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \raw \out_ready \in_valid } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000111011111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111110000
+Imported 90 cells to SAT database.
+Final init constraint equation: { \scan \state \error_value \location \status \s1 [41:4] \s1 [1:0] \s0 [1:0] } = 93'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \raw \out_ready \rst } = 251'10000000000000000000000000000000000000010000000000000000000000000000000000000111011111111111111111111111111111111111010101111111111111111111111111111110011111111111111111111111111111011111111111111111111111111111110101111111111111111111111111111110000
+Imported 90 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+
+Setting up time step 5:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+
+Setting up time step 6:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+
+Setting up time step 7:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+
+Setting up time step 8:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint: \raw = 248'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100
+Final constraint equation: { \raw \out_ready \in_valid \rst } = 251'00000000000000000000000000000000000000100000000000000000000000000000000000001110111111111111111111111111111111111110101011111111111111111111111111111100111111111111111111111111111110111111111111111111111111111111101011111111111111111111111111111100000
+Imported 90 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \status = 2'10
+Import proof-constraint: \location = 3'000
+Import proof-constraint: \error_value = 42'000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status \out_valid } = 48'000000000000000000000000000000000000000000000101
+
+Solving problem with 281932 variables and 836863 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

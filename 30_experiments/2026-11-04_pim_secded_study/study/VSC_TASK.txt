@@ -1,0 +1,299 @@
+PIEC PIM ABFT — VSC 구현·실험 조직 지시문
+작성일: 2026-11-04 (Asia/Seoul)
+상태: 연구·실행 인계. 아래 기존 결과는 기능 MODEL이며 native PIM 결과가 아니다.
+
+이 문서는 사용자가 VSC에서 본 계획의 구현·실행을 요청할 때 사용하는 작업 지시다. 먼저 현재 파일과 실행 상태를 확인하고 검증된 결과를 해시로 재사용한다. 이번 문서 작성 자체가 새 native 실행·GitHub 업로드·scheduler 생성을 시작하지 않는다.
+
+1. 목표와 연구 경계
+
+PIM 기술을 LPDDR6/HBM 중 하나로 아직 확정하지 않는다. 연구 기준은 bank마다 MAC 하나, MAC마다 독립 output accumulator lane 네 개다. lane당 scalar multiplier 수와 한 명령에서 처리하는 내적 항 수는 별도 파라미터다. 예를 들어 LPDDR6 초안 계열의 lane당8곱 구조를 쓰는 MODEL과 단순 scalar-lane MODEL을 같은 native 구성이라고 부르지 않는다.
+
+목표는 PuD에서 쓰던 g/L 표현을 PIM에 적용하고, 최소 그룹 SECDED로 미지의 영구 물리 MAC lane 하나를 보정하는 것이다. 기본 산술은 signed INT8 W/x와 exact integer accumulator/decoder다. group SECDED는 DATA/CHECK 정수 심볼1개 정정, 임의2심볼 오류 검출·거부를 뜻한다. 비트 SECDED, 한 bank 전체 고장, 미리 위치를 아는 erasure와 구분한다.
+
+g = 보호 그룹당 DATA 출력 개수
+r = CHECK 정수 개수
+L = 각 역할이 첫 검사 또는 다음 segment 검사 전에 합치는 완성된 W*x 항 수
+(t,D) = 미지 t심볼 정정과 총 D심볼 오류 검출·거부 보장
+
+주 비교는 r3, (t=1,D=2)다. g13/g29를 우선 후보로, g4/g5를 작은 회로·단순 배치 reference, g61을 큰 그룹 reference로 유지한다. 유일한 최적 g/L 또는 최종 물리 매핑을 이미 선택한 것으로 작성하지 않는다.
+
+전체 workload의 시작점은 W[4096,4096]·x[4096]이다. 실제 모델에서 추출한 정수 W/x를 추가하되, 다른 크기의 실제 layer나 잘라낸 tile은 각 shape/partial의 의미를 기록하여 별도 조건으로 다룬다.
+
+2. 읽기 순서와 현재 재사용 가능한 증거
+
+실행 전에 프로젝트의 최신 AGENT_WORKFLOW.md, RESEARCH_CONTEXT.md, CURRENT.md와 해당 run manifest를 읽는다. active GitHub repo는 SeomgimJeong/PIMABFT_GPT다. 이 연구 패키지에서는 다음을 읽는다.
+
+- coefficients/candidates.json, summary.csv, REPORT_KO.md (있는 경우), permutation_search.json
+- coefficients/validate_study.py, search_compact.py, limb_validation.json
+- mapping/ANALYSIS.md, validate_mapping.py, validation.json
+- mapping/validate_rolebank.py, rolebank_validation.json
+- mapping/full_functional/{README.md,manifest.json,summary.csv,summary.json,envelope.json,used_coefficients.json,cases.jsonl.gz,run.py,analyze_cases.py}
+- hardware/ANALYSIS_KO.md, decoder_cost.json, decoder_cost.py, manifest.json
+- hardware/rtl_trial/ 각 variant의 receipt.json 및 source hash (존재·성공한 범위만 사용)
+
+기존 분석 문서의 초기 '도구 없음/미실행' 문구와 나중에 생성된 실제 receipt가 충돌하면, 해당 source/config를 묶은 최신 receipt를 권위로 사용하고 문서 상태를 정리한다. generic operator count, generic cell 합성, 달성 MHz, PDK 면적은 서로 다른 증거다.
+
+이미 수행한 핵심 기능 gate:
+
+- compact exact integer K의 H=[K|-I3] 임의3열 독립성 및 별도 decoder/limb 검증.
+- 정적 lane ownership과 unsafe mapping 반례. 같은 lane이 다른 독립 그룹에서 재사용되는 것은 허용하지만, 같은 미검사 tuple의 여러 역할을 맡으면 보장이 깨진다.
+- fullrange signedINT8 W4096²/x4096 한 fixture(seed20261104)에 대해 g4/13/29/61·L4096 및 g13/61·L128, 모든64 고장 lane 위치×5 고장 함수의1920 deterministic full-vector 조건.
+- 1920개 최종 DATA 벡터와 영향을 받은 CHECK가 전부 exact 복원됐다. 실제 수치 오염이 있던1880조건과 g4 padding/미배정 lane40조건을 구분한다. DUE0/miscorrection0/max observed q1이다.
+- 이 gate는 8항/명령·signed32 ACC·base128 CHECK limb·whole-bank group cohort·정상 외부 exact merge의 기능 MODEL이다. native 명령 timing, 실제 고장 확률, 실모델 정확도 또는 모든 물리 gate fault의 보장으로 전이하지 않는다.
+
+같은 결과를 재실행하도록 강제하지 않는다. 먼저 source/input/coefficient/graph/width/ownership 계약과 해시가 일치하는지 확인하고 immutable 결과를 재사용한다. 기존 coefficient 전체 파일에는 balancedbase256 metadata가 나중에 추가됐다. numerical manifest의 원래 whole-file hash는 보존되어 있고, envelope.json은 실제 사용 K/source폭/base128 limb를 모든 R 재생성 SHA로 검증한다. 이를 whole-file 해시가 같다고 바꿔 쓰지 않는다.
+
+3. 운영·저장·자원 원칙
+
+진행 중인 PuD gem5, DEC/SEC campaign과 기존 lock/process/output을 수정하거나 중단하지 않는다. git status, branch, origin, CPU affinity, 실행 중 작업과 실제 RAM/free disk를 확인한다. 별도 코드 폴더·고유 run ID·독립 build cache를 사용한다. 전역 pkill, reset --hard, clean, 강제 push, 기존 source/trace 덮어쓰기를 하지 않는다.
+
+현재 정책상 전체/stage wall-time cap은 null이다. 시간 예측만으로 승인된 구성을 임의 제외하지 않는다. 기능 MODEL은 기본1 worker/BLAS·OpenMP thread1부터 시작한다. native simulator도 초기1 process, build2 threads를 기준으로 현재 서버 자원과 사용자의 전역 제한을 확인한다. CPU1개 예약이 가능한 환경에서는 예약한다. MC의63 worker 허용을 native simulator63개 실행 허가로 해석하지 않는다.
+
+이 문서만으로 새 자동 scheduler, 밤 작업, 자동 retry/resume 또는 새 GitHub 업로드를 만들지 않는다. 결과는 새로운 namespace/run 아래 기록하며, 사용자가 요구한 저장 범위에서만 게시한다. 코드·결과가 git repo에 저장되는 경우 같은 대상을 별도 Library 산출물로 중복 관리할 필요는 없다. 파일 배포 방식은 실행 환경의 사용자 지시를 따른다.
+
+4. exact code와 정정 강도 계약
+
+정상 tuple z=(d0..d(g-1),c0,c1,c2), CHECK c=K*d, H=[K|-I3]를 사용한다. R=K*W는 오류가 없는 호스트 exact 전처리로 독립 생성한다. CHECK는 각 역할의 PIM MAC을 통해 계산한다. 오류 있는 DATA 부분합에서 CHECK를 새로 생성하지 않는다.
+
+SECDED 보장의 필수 code gate는 임의3개 augmented H 열이 유리수 위에서 독립이라는 것이다. DATA 열만 검사하거나 Vandermonde라는 이름만으로 CHECK 열까지 보장됐다고 가정하지 않는다. 소스의 signed 정수 계수, H convention, prefix tail code, coefficient 순서·SHA를 고정한다.
+
+현재 compact K는 첫 행이 모두1인 exact integer code다. 나머지 두 계수 행을 a_i,b_i라고 하면
+
+s0 = sum(d_i)-c0
+s1 = sum(a_i*d_i)-c1
+s2 = sum(b_i*d_i)-c2
+
+단일 DATA 오류의 크기는 e=s0이고, 위치 후보 i는 s1=a_i*s0 및 s2=b_i*s0를 둘 다 만족해야 한다. 정확히 하나의 syndrome 성분만 nonzero이면 CHECK singleton 후보를 직접 분류한다. 나눗셈이나 DEC pair-support solver는 필수 구성요소가 아니다. 정상 경로와 alarm 탐색을 분리하고, 병렬·직렬·hybrid locator를 비교한다.
+
+반드시 모든 식·중간 폭·signed extension·patch 표현 가능성과 tuple commit을 검증한다. integer syndrome을 modulo32 또는 GF 연산으로 바꿔 기존 exact 증명을 유지했다고 쓰지 않는다. offline code 구성에 prime/modulo가 사용됐더라도 runtime은 exact integer라는 점을 명시한다.
+
+강도 비교는 이름을 정확히 정한다.
+
+- r2/t1: SEC control. 두 심볼 오류를 오정정할 수 있어 목표 SECDED가 아니다.
+- r3/t1/D2: 주 기준.
+- r4는 decoder radius를1로 제한하면 t1/D3 비교가 가능하고, radius2이면 DEC 비교다. unrestricted DEC에3심볼 검출 보장을 붙이지 않는다.
+- r4 이상을 추가하면 별도의 validated K/H·tail·decoder·폭·회로 variant를 준비한다. r3 행렬 뒤에 임의 row를 붙이고 강화됐다고 가정하지 않는다.
+- 새 강도 sweep은 in-scope 필요성이 있을 때 소규모 control부터 수행한다. 먼저 안전한 lane 매핑을 만들고, 잘못된 매핑을 더 강한 부호로 감추는 것을 기본안으로 채택하지 않는다.
+
+5. 물리 lane ownership gate
+
+각 검사 snapshot에서
+
+q(lane,group,checkpoint) = 그 물리 lane의 고장이 손상시킬 수 있는 서로 다른 DATA/CHECK 역할 수
+
+를 계산한다. 주 SECDED 매핑의 필수 조건은 모든 lane/group/checkpoint에서 q<=1이다. 입력항 수나 fault event 수가 아니라 서로 다른 출력 역할의 수다. 한 lane이4096항 내내 고장이어도 하나의 역할에만 머무르면 한 심볼 오류다. 같은 미검사 그룹에서 DATA와 CHECK 또는 여러 출력을 시간 분할해 맡으면 q가 늘어난다.
+
+trace에는 bank/MAC/lane/role/group/k범위/limb/ACC context/읽기·쓰기/merge/capture/epoch를 남긴다. DATA뿐 아니라 CHECK limb와 최종 집계까지 소유자를 추적한다. fault onset을 시작/중간/끝에 바꾸는 경우도 같은 불변식을 확인한다. 물리 lane이 여러 독립 그룹에서 쓰이는 것은 허용하지만, 그룹 간 stale accumulator/capture 상태가 섞이지 않아야 한다.
+
+현재64lane capacity 예시는 16bank×4lane라는 MODEL 자원 수다. 64lane 동시 명령 발행이나 독립 bank 실행이 실제로 지원된다고 가정하지 않는다. native adapter에서 명령·data path·bank mode·vector broadcast·ACC reset/hold를 확인한다.
+
+비교할 두 g13 배치:
+
+A. Group cohort: 그룹당4개 bank의16lane에13DATA+3CHECK를 배치, 네 그룹 병렬 capacity.
+B. Role-bank interleaving: bank0..12는 DATA D0..D12 역할을 각각 담당하고, bank13/14/15는 CHECK0/1/2. 각 bank의 lane0..3은 서로 다른 네 그룹을 맡는다. 그룹은16bank에 걸쳐 한 lane씩 사용한다.
+
+B는 DATA52+CHECK12라는 같은 capacity에서 DATA/CHECK bank를 분리한다. 단일 lane은 한 그룹의 한 역할만 손상시키고, bank에 국한된 전체lane 고장도 그룹당 한 역할씩으로 분산된다. 뒤의 bank 고장은 추가 정적 비교 결과이며 현재 필수 fault scope를 확대하는 결정이 아니다. B는 tuple capture가16bank에 걸치므로 cross-bank gather·bank access 순서와 추가 비용을 반드시 센다.
+
+g29 두 그룹은 DATA58+CHECK6으로64lane을 사용하지만, bank 전체를 순수 DATA 또는 순수 CHECK로만 쓰려면 ceil(58/4)+ceil(6/4)=17bank가 필요하다.16bank에서 전부 채우려면 mixed bank 또는 mask/hold/capture staging 등의 실제 기구가 필요하다. 이를 공짜로 해결했다고 가정하지 않는다. g13의 단순 bank 분리와 g29의 높은 packing을 실제 scheduling 비용으로 비교한다.
+
+shared x/broadcast/control/reducer 고장은 독립 lane 고장과 다르다. 요구 범위 밖이라면 제외 조건으로 기록한다. native 구조상 한 lane의 결함이 공유 구조를 통해 다른 역할에 영향을 주면 q를 다시 계산하고 매핑 gate를 실패시킨다.
+
+6. L·checkpoint·trusted accumulation
+
+PIM의 영구 한 lane 고장에서는 안전한 role 소유가 N항 전체에 유지되면 L=N도 정정 보장을 만족한다. PuD의 IID MAJ 오류 누적 때문에 쓰던 작은 L을 PIM에 자동 전이하지 않는다.
+
+처음에는 L4096과 이미 실행한 L128 gate를 재사용한다. 주 후보 g13/g29의 비용 비교를 L={64,128,256,512,1024,4096}에서 단계적으로 조직한다. 큰 조합 전체를 무조건 Cartesian sweep하지 말고 code/폭/native feasibility gate와 pilot 비용으로 의사결정에 필요한 조합을 정한다.8항/명령 adapter에서는 L의 command quantum과 tail underfill 비용을 별도로 반영한다.
+
+첫 상태 계약은 이미 기능 MODEL이 검증한 다음 경로다.
+
+- PIM에서 각 역할의 fresh L-term 부분합을 만든다.
+- 전체 DATA/CHECK tuple을 정상 외부 저장부로 capture한다.
+- 외부 exact CHECK limb 재구성·SECDED 검사·정정을 수행한다.
+- commit된 DATA partial을 정상 외부 wide accumulator에 더한다.
+- 다음 segment를 시작한다. 최종 DATA vector와 마지막 drain/출력까지 실행시간에 포함한다.
+
+이 PIM 계약은 PuD의 전체 내부 reduction 정책과 다르며 명시적인 설계 선택이다. 외부 덧셈 g개/segment, buffer·register, capture와 최종 출력 비용을 포함한다. 외부 정상 accumulator를 공짜라고 두지 않는다.
+
+cumulative in-PIM prefix+feedback은 별도 variant다. ACC read/hold/reset/writeback·bank lock·fulltuple commit을 구현하고 gate를 다시 통과한다. 고장 난 ACC가 물리적으로 stuck인 경우 feedback으로 고장이 치유됐다고 가정하지 않는다. 반환한 tuple의 복원과 실제 faulty register의 복원을 구별한다.
+
+DUE 처리 정책은 사용자 요구와 별도로 명시한다. 기능 decoder는 원래 raw tuple을 보존하고 DUE를 낸다. DUE에서 일부 patch만 반영하거나 정상값으로 채우지 않는다. 시스템이 DUE를 받으면 GEMV status를 invalid/rejected로 표시하는 등의 정책을 선언하고, PuD의 raw-return 정책이나 자동 retry를 PIM의 확정 정책으로 가져오지 않는다. 영구 lane에서 같은 연산을 반복하는 것만으로 복구된다는 가정은 금지한다.
+
+7. 실제 W/x 데이터와 정수·scale 경계
+
+synthetic fixture는 corner·대조군으로 유지하고, 실제 INT8 입력은 별도로 검증해 추가한다. 이미 추출한 데이터셋이 있으면 manifest를 읽고 재사용한다. 추출 전이라면 기존 VSC INT8 W/x 추출 지침과 모델의 실제 연산 모듈을 따라 같은 integer GEMV에 들어가는 W와 x를 함께 capture한다.
+
+최소 metadata:
+
+- 모델/checkpoint revision·모듈/layer 이름·실제 W shape·원본 tensor layout과 전치 여부
+- tokenizer/dataset/prompt 또는 token 위치, prefill/decode, batch/sequence 조건
+- W/x integer dtype, signedness, scale·zero-point·per-tensor/per-channel/per-token 방식
+- 입력과 weight가 동일한 quantized operator에서 쓰인 값이라는 근거
+- bias·rescale·dequantize·requantize 전후 중 어느 지점의 결과를 gold로 삼는지
+- 원본 파일 SHA256, shape/endian, exact integer golden 결과 SHA
+
+ABFT는 먼저 raw integer dot product에 적용한다. per-output weight scale이 달라도 integer W와 공유 integer x의 원시 누산에 R=K*W를 만들고 그 도메인에서 검사할 수 있다. 서로 다른 scale의 dequantized 값과 integer CHECK를 섞어 같은 식이라고 쓰지 않는다. MAC 중간 saturation/rescale/rounding이 있다면 선형 관계가 자동으로 유지되지 않는다. exact segment를 정의하거나 별도 부호·오차 모델로 분리한다.
+
+4K² 실모델 fixture의 첫 권장 구성은 서로 다른 layer 몇 개의 square projection W와 각 W에 맞는 여러 token x다. 구체적인 수량은 실제 데이터 가용성과 pilot 비용을 보고 고정한다. 하나의 입력 또는 노드 지연 분포를 전체 모델/토큰 latency tail로 일반화하지 않는다. attention의 동적 K/V 같은 operand를 추가할 때는 R 전처리와 재사용 가능성이 달라지는 별도 workload다.
+
+8. CHECK source 폭·limb·raw materialization
+
+현재 compact r3 후보의 source 폭과 검증한 base128 limb 수:
+
+ g4  : R source10/11/11bit, CHECK limbs2/2/2
+ g5  : R source11/12/12bit, CHECK limbs2/2/2
+ g13 : R source12/14/14bit, CHECK limbs2/2/2
+ g29 : R source13/16/16bit, CHECK limbs2/3/3
+ g61 : R source14/18/18bit, CHECK limbs2/3/3
+
+source 폭과 runtime partial-sum 폭을 구분한다. R은 INT8로 강제 축소하지 않는다. INT8 MAC lowering은 lower digit0..127과 마지막 signed top digit을 사용한 base128 분해가 첫 검증 경로다. 각 digit이 signedINT8에 들어가고 R=sum(digit_j*2^(7j))를 정확히 복원함을 전 범위 또는 엄밀한 interval proof와 독립 구현으로 검증한다.
+
+동일 CHECK의 모든 limb는 같은 물리 lane owner를 유지한다. limb별 MAC ACC32는 L항 동안 반복될 수 있고 각 capture 결과가 물리 fault 후 임의 signed32 값일 수 있다. 보존 경로에서는 two-limb raw CHECK가40bit, three-limb가47bit를 요구한다. 정상 R source14bit 또는 정상 CHECK32bit라는 이유로 faulty raw를 그 폭으로 잘라내지 않는다.
+
+정상 값이 선택한 materialization 폭에 항상 들어간다는 exact bound를 증명한 별도 MOD32 계약은 비교할 수 있다. 하지만 signed32로 CHECK를 materialize하는 것과 syndrome 연산 자체를 modulo32로 하는 것은 다르다. g13/g29/g61에서 L4096을 일반적으로 모두 clean signed32에 넣을 수 있다고 가정하지 않는다. 각 coefficient extrema로 gate를 다시 계산한다.
+
+g29의 balancedbase256는 CHECK를2/2/2 signedINT8 digits로 만드는 별도 최적화 후보다. coefficient 정적 분해·범위 검증이 있어도 기존 base128 4K² 영구 고장 결과가 balancedbase256 결과는 아니다. 실제 signed digit 범위, carry/reconstruction, same-lane ownership과 faulty raw 폭, 다음의 4K² fault gate를 새로 통과한다. 두 signed32 결과를 shift8로 재구성한 raw는 보통41bit가 필요하며, 이를 기본40bit와 혼동하지 않는다. naive ceil(source_bits/8)만으로 signed digit lowering을 정당화하지 않는다.
+
+9. fault campaign과 결정론적 기능 gate
+
+초기 baseline은 한 physical lane이 전체 GEMV에서 같은 함수로 영구 고장이라는 MODEL이다. lane 위치를 매 segment/그룹마다 새로 추첨하지 않는다. DATA 및 CHECK lane을 모두 포함한다. 기존1920 사례와 같은 source/input/ownership/limb 계약은 해시로 재사용하고 추가 validation은 새 variant에만 수행한다.
+
+새 variant의 최소 controls:
+
+- 정상 source·edge 값·tail 및 실제 W/x의 p0 exact GEMV
+- 모든 physical lane 위치의 단일 영구 fault, 고장 시작 시점은 초기/중간/마지막 비교
+- product zero/negate 등 명시적 arithmetic 모델과 ACC bit stuck0/1/sign fault
+- 실제 gate/RTL 모델이 있으면 내부 multiplier/adder/ACC의 lane-local stuck-at를 추가하며, 모델 fault와 실제 defect catalogue의 범위를 구별
+- 두 lane이 각각 다른 역할을 손상시키는 DED 대조군: DUE/raw 보존
+- 두 fault가 같은 하나의 역할에만 집약되면 한 심볼로 정정될 수 있다는 구분
+- 같은 lane을 그룹 내 여러 역할에 재사용하는 unsafe mapping rejection
+- coherent gain 때문에 DATA/CHECK가 함께2배가 되어 다른 valid codeword로 wrong PASS하는 범위 밖 반례
+- three-symbol alias·오정정 반례는 유지하여 r3의 초과 보장을 주장하지 않음
+
+기능 gate 성공은 exact DATA vector, 필요 CHECK 복원, q<=1, source fit, no silent overflow, 부모/다음 segment의 올바른 state, 모든 입력항의 정확한 한 번 포함으로 판정한다. 모든수치의 origin/source 해시와 fault 위치·발생 시각·반환 status를 저장한다. single-lane deterministic theorem, 유한 case 검증, Monte Carlo 확률, physical fault 측정을 분리한다.
+
+10. 정정 회로 구현과 공정한 area/service 비교
+
+정상 syndrome, CHECK-axis 분류, DATA singleton locator, patch/범위 검사, tuple/state storage·제어를 포함한다. alarm datapath만 비교한 수치를 전체 correction subsystem 면적으로 부르지 않는다.
+
+주 후보는 동일 raw width 계약에서 다음 세 가지다.
+
+- normal 가중합·DATA 후보 모두 병렬
+- normal pipeline + shared sequential alarm scan
+- shared add/shift microcoded normal/alarm datapath
+
+같은 입력·코드·폭·최악 지원 크기·목표 clock/합성 제약에서 비교한다. irregular compact 계수의 ROM/mux와 regular moment 계수의 재귀 생성 비용을 모두 센다. 계수 크기가 작다는 사실만으로 회로 전체가 항상 작다고 결론 내리지 않는다. 변형별 generic synthesis·functional/sat 검증 receipt가 이미 있으면 해당 source hash로 재사용한다.
+
+PIM r3 singleton locator에 PuD DEC의 pair 검색 수나 m+3/m+4 cycle calibration을 그대로 적용하지 않는다. 정상 latency/II, alarm CHECK 분류·DATA scan latency/II, materialization/patch cycle을 실제 RTL 또는 명시적 MODEL에서 측정한다. PDK/physical route가 없으면 µm²·timing closure·achieved MHz를 만들지 않는다.
+
+11. 성능 연결부: finite resource와 closed loop
+
+처음부터 functional event와 timing backend를 분리하는 API를 구현한다. 다음 이름은 새 adapter의 제안이며 기존 native simulator에 있다고 가정하지 않는다.
+
+- submit_mac(group,segment,role,limb,owner,operand_addresses,valid_mask)
+- mac_complete(...) -> raw signed32 ACC capture 가능
+- checkpoint_ready(node,tuple_locations,widths,versions)
+- try_capture(...) -> buffer·bank/port 자원 부족이면 backpressure
+- normal_accept / normal_done
+- alarm_accept / alarm_done (정확한 후보·서비스량 포함)
+- commit(...) -> corrected DATA/CHECK의 논리적 원자성
+- trusted_accumulate_done(...) -> 다음 단계와 출력 사용 허용
+- drain_done(...) -> 마지막 응답·buffer·external accumulator 완료
+
+모든 tick/domain/phase를 명시한다. core cycle과 DRAM cycle을 직접 더하지 않는다. native/model clock과 버스·read/write·capture throughput·CDC를 manifest에 기록한다.
+
+finite capture buffer, outstanding ring/queue, normal lane과 alarm engine 수, 외부 partial accumulator port·폭·용량을 구현한다. initial normal1/alarm1/Q16은 하나의 MODEL reference로 사용할 수 있으나 기존 검증된 PIM RTL이라고 부르지 않는다. 가능한 경우 정상 처리와 alarm 서비스를 분리하고 순차 commit/HOL을 초기 기준으로 둔다. 노드별 commit이나 independent bank progress는 실제 ownership/state 증명 뒤 별도 최적화로 비교한다.
+
+faulty lane 하나는 각 wave에서 일부 그룹만 오염시킬 수 있다. 주어진 q trace와 producer DAG에서 실제 alarm을 발생시키며 PuD IID BER×검사수로 임의 alarm 비율을 대입하지 않는다. fixed lane이 사용되지 않는 padding 그룹과 numerically masked error를 구분한다.
+
+closed-loop여야 한다. 정정/외부 accumulation 완료 지연이 다음 MAC segment, ACC context 재사용, capture ready와 bank stall을 바꿔야 한다. fault-free 도착시각을 고정한 채 끝에 평균 정정 시간을 더하는 모델은 전체 contention 평가가 아니다. DATA/CHECK의 추가 limb epoch 때문에 생기는 idle·global reset·x replay·staging을 포함한다.
+
+필수 protocol controls는 Q full, 긴 head alarm 뒤 PASS, 동시 alarm, read/capture 재순서, delayed ACK, 같은 bank의 서로 다른 그룹 요청, tail/취소/epoch mismatch다. 수락 전 raw 보존, exactly-once commit, stale patch 금지, 전체 tuple 또는 해당 계약의 atomic commit, 최종 drain을 확인한다.
+
+12. Timing backend와 플랫폼 비교
+
+우선 architecture-neutral MODEL API에 실제 MAC command quantum, bank issue, input broadcast, ACC register, capture/feedback 및 외부 accumulation 자원을 넣는다. 상정한 parameter는 문헌값/설계값/실측값을 구분하고 sensitivity로 보고한다.
+
+LPDDR6 또는 HBM adapter를 선택할 때는 다음 feature matrix를 작성한다.
+
+- bank당 MAC 개수, lane당 multiplier/ACC 구조와 실제 datatype
+- bank별/전체bank/모드별 MAC 명령·발행 간격·동시성 제약
+- vector x 공급 경로·공유 범위·행/열 fetch 및 bank group 제약
+- lane mask, ACC reset/hold/read/write, 다중 context 지원
+- CHECK mixed-width·추가 epochs·source layout 가능 여부
+- output register capture 경로와 실제 외부 transaction/burst 단위
+- 같은 resource에서 DATA-only baseline과 ABFT 경로의 재현 가능성
+
+지원되지 않는 항목은 확장과 검증을 수행하거나 OPEN/BLOCKED로 표시한다. HBM-PIM의 bank당/shared PU, FP16 SIMD 구조 또는 LP6 Mobile/Edge 초안을 사용자 bankMAC1×4lane 가정과 같은 것으로 강제 해석하지 않는다. native simulator를 개조했다면 upstream pin·patch·설계 변형과 native API 검증을 남긴다.
+
+플랫폼 미정인 상태에서는 논리 lane capacity만으로 실측 throughput을 내지 않는다. 16bank×4lane의64 역할이 모두 같은 cycle에 독립 실행된다는 가정은 별도 검증 대상이다. 여러bank 이동·readback 및 CHECK aggregate를 공짜 gather로 대신하지 않는다.
+
+13. 비교 mode, baseline, 보고 지표
+
+최소 modes:
+
+M0: 같은 총 물리 자원에서 DATA-only GEMV. ABFT 때문에 비워둔 lane을 강제로 그대로 비우는 배치를 유일한 성능 분모로 사용하지 않는다.
+M1: DATA/CHECK의 동일 산술·limb·배치를 유지하되 검사 비용을 우회하는 diagnostic.
+CHECK_ONLY: 동일 경로의 모든 tuple을 실제 capture+normal 처리하는 healthy p0 경로.
+P0: 같은 경로에 지속적 lane fault·alarm·patch·trusted accumulation·finite queue를 포함.
+
+M0와 M1이 서로 다른 진단 목적임을 유지한다. M0대비 총 overhead와 M1대비 정상검사/정정 추가 overhead를 함께 보고한다. 전체 makespan 차이와 alarm service 합계는 다르다.
+
+R=KW 생성과 최초 W/R 적재·packing은 init으로 분리하고, 실행 중 W/R/x 읽기·PIM MAC·추가 CHECK limbs·capture·external add·status/drain은 steady GEMV에 포함한다. W static 재사용 횟수를 선언할 때만 init을 상각한다. cache warm/cold와 host 소프트웨어 실행시간을 하드웨어 latency와 혼동하지 않는다.
+
+필수 지표:
+
+- GEMV 전체 tick/ns, M0/M1대비 추가 지연
+- 실제 bank/MAC command, 유효 scalar product, CHECK limb epoch, x replay·row/read/write·staging
+- 정상 검사 수, alarm/CORRECTED/DUE, 참값 복원·wrong acceptance·masked error
+- data/check capture 논리 payload와 physical transaction bytes, external accumulator와 patch 비용
+- 정상/locator II·latency, 후보 수·서비스 점유, queue/backlog 최대와 time-weighted 분포
+- bank/MAC/port별 busy 및 stall 원인, HOL·capture·외부merge 대기, 최종 drain
+- 전체 correction 회로와 subblock operator/generic cell·register·buffer 비용, source·constraint·tool version
+
+단일fixture에서 나온 노드 latency P99를 전체 GEMV/LLM latency P99로 부르지 않는다. 실제 여러 W/x나 반복 실행을 할 때 표본 수와 집계 단위를 기록한다. 물리 fault count가0이면 physical reliability나FIT를 추정하지 않는다.
+
+14. 단계별 실행과 성공/중단 기준
+
+Stage A — 기존 증거 고정/재사용
+입력·코드·계수·width·lowering·ownership·evidence 해시를 확인한다. immutable 기존 검증과 정확히 일치하면 재실행하지 않고 reuse receipt를 만든다. metadata-only 변화와 실제 수치 contract 변경을 구분한다.
+
+Stage B — 실제 W/x와 새 variant 기능 gate
+실모델 입력을 same-operator integer gold와 대조한다. g13/g29 primary, g4/g5/g61 refs의 code/ownership/width/tail gate를 통과한다. 기존 base128 profile과 다른 입력·L·배치·강도는 명시적 새 variant로 검증한다.
+
+g29 balancedbase256 full4K 영구-lane fault gate는 이 단계의 별도 필요 실험이다. 모든64 lane×정해진 고장 함수, raw width·carry·reset·CHECK limb 소유와 corrected DATA/CHECK 일치를 확인한다. 과거 base1281920개를 balanced256의 표본으로 전이하지 않는다.
+
+Stage C — decoder/queue 서비스·회로 gate
+existing validated core는 hash로 재사용하고 필요한 g13/g29/raw width/serial·parallel 비교만 추가한다. function·정확 정수 bounds·cycle/readyvalid/commit를 검증한 뒤 finite MODEL timing에 연결한다. 새로운 mismatch가 생긴 범위만 재검증한다.
+
+Stage D — architecture-neutral finite timing 비교
+실제 또는 기능 MODEL의 일치하는 trace를 closed-loop로 재생한다. g/L/계수/limb/배치와 normal/alarm/queue/capture/external merge 자원별 sensitivity를 한 축씩 비교한다. 목적은 Pareto 후보와 병목을 찾는 것이며 순수 error-correction 호출 수만으로 성능을 결정하지 않는다.
+
+Stage E — 선정 플랫폼의 adapter/native gate
+플랫폼과 명령 계약이 정해진 뒤 feature matrix와 최소 native MAC/ACC/capture 검증을 수행한다. 실제4K² workload를 실행하고 MODEL과 command/수치/준비·완료 시각을 대조한다. 미지원 datatype/배치/동시성은 명시적 extension이나 별도 reference로 남긴다.
+
+Stage F — 결과 해석
+같은 품질·고장 범위에서 latency/correction area/저장·연산을 비교해 g13와 g29 중 실제로 어떤 조건이 우세한지 보고한다. g4/g5/g61이 더 좋은 경우도 보존한다. 결과를 본 뒤 불리한 lane 위치, DUE, padding 또는 tail을 제거하지 않는다. 이미 수행한 결과의 provenance를 보존하며 새로운 설계 채택은 사용자 검토 후 기록한다.
+
+숫자/주소/상태 gate가 실패하면 최소 재현을 저장하고 수정한다. golden 대입, 누락된 tuple을0/PASS로 채우기, CHECK를 오류 DATA에서 재생성하기, RAW 상위bit 임의절단, 무한 buffer/bandwidth, 지원되지 않는 free bank concurrency로 실패를 숨기지 않는다. 지원이 없으면 정확한 PARTIAL/BLOCKED 상태를 남긴다.
+
+15. 산출물과 인터페이스
+
+기존 code/결과는 원래 경로에 보존하고 새 실험은 고유 output 폴더 아래 기록한다. 최소 산출물:
+
+ manifest.json — status/runID/stage/실제 수행 범위/재사용 범위
+ source_hashes.json, environment.json, command_log.jsonl
+ fixture_manifest.json, input hashes, gold hashes
+ code_variant.json — K/H/t/D/hash/tail/scale/width/limb contract
+ mapping.json, owner_trace 또는 압축 trace, q_validation.json
+ functional_validation.json, counterexamples.json
+ decoder_contract.json, RTL/service receipt, synthesis 조건·tool·report
+ timing_backend.json, feature_matrix.json, platform pin/patch
+ trace/{producer,checkpoint,service,resource_stall}.jsonl.gz
+ summary.csv, traffic.csv, queue_stats.csv, ANALYSIS_KO.md
+ reproduction.sh 또는 검증된 run interface, artifact manifest
+
+큰 원본 데이터·build cache·의존성 폴더를 run마다 복제하지 않는다. lossless 압축·streaming 집계를 사용하며 size/SHA/복구 명령을 남긴다. native binary·대형 trace는 저장 위치와 hash를 참조한다. 기존 tool_deps 전체를 사용자 배포 zip/소스 repo에 무조건 포함하지 않는다.
+
+향후 launcher는 doctor/reuse-audit/validate/model-timing/native-smoke/native-full/report를 구분한다. doctor는 실제 simulator를 시작하지 않는다. 아직 구현되지 않은 run.sh나 native 명령 예시를 이미 실행 가능한 것으로 표시하지 않는다. argument quoting, 실패 returncode, 실경로/cwd/output, atomic stage receipt를 구현한다. 명시적 --resume는 완료ID/source/input hash를 검증하고 별도 증거를 남기며 암묵적 재시작을 하지 않는다.
+
+최종 분석은 “어떤 fault·정수·매핑 계약에서 무엇을 보장하는가 → 그 계약의 실제 비용은 무엇인가 → 어떤 증거가 최적 후보를 바꾸는가” 순서로 쓴다. 오늘의 확정 결론과 미래 native·실모델·balanced256·strongercode 실험을 섞지 않는다.

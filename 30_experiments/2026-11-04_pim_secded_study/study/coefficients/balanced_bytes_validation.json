@@ -1,0 +1,828 @@
+{
+  "schema": "pim_balanced_signed_byte_lowering_v1",
+  "date": "2026-11-04",
+  "status": "PASS_EXHAUSTIVE_SOURCE_RANGES_AND_ARITHMETIC_CONTROLS",
+  "total_source_integers_checked": 866772,
+  "healthy_final_signed32_materialization_cases": 1728,
+  "source_candidates_sha256_before_extension": "c8b38f4542a5121e544d21c58a3f83f1732d01cca81260a4cfceb04ea32ff008",
+  "proof": "n signed8 base256 digits span everyinteger [-128sum256^j,127sum256^j]; centered remainder recurses uniquely; n minimal for declared actualR range",
+  "baseline_preserved": "base128 source-bits-safe route remains originalbaseline, balancedbase256 is separate optimizedproposal",
+  "limitations": "no native MAC lowering, command broadcast, reset/owner/capture timing or hardware area validation",
+  "raw_reconstruction_note": "2base256 arbitraryMAC32 limbs need41bits;3need49bits; explicit narrowing requires healthy exactCHECKfit32 and a definedcontract",
+  "boundary_controls": "fullsigned16[-32768,32767]doesnotfit2balancedbytes; actualg29ranges do",
+  "variants": [
+    {
+      "g": 1,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 1,
+          "actual_R_min": -128,
+          "actual_R_max": 127,
+          "representation_min": -128,
+          "representation_max": 127,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -2147483648,
+          "raw_MAC32_unbounded_reconstruction_max": 2147483647,
+          "raw_MAC32_unbounded_reconstruction_bits": 32,
+          "check_role": 0,
+          "exhaustive_values_checked": 256,
+          "limb_min": [
+            -128
+          ],
+          "limb_max": [
+            127
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 1
+        },
+        {
+          "radix": 256,
+          "n": 1,
+          "actual_R_min": -128,
+          "actual_R_max": 127,
+          "representation_min": -128,
+          "representation_max": 127,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -2147483648,
+          "raw_MAC32_unbounded_reconstruction_max": 2147483647,
+          "raw_MAC32_unbounded_reconstruction_bits": 32,
+          "check_role": 1,
+          "exhaustive_values_checked": 256,
+          "limb_min": [
+            -128
+          ],
+          "limb_max": [
+            127
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 1
+        },
+        {
+          "radix": 256,
+          "n": 1,
+          "actual_R_min": -128,
+          "actual_R_max": 127,
+          "representation_min": -128,
+          "representation_max": 127,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -2147483648,
+          "raw_MAC32_unbounded_reconstruction_max": 2147483647,
+          "raw_MAC32_unbounded_reconstruction_bits": 32,
+          "check_role": 2,
+          "exhaustive_values_checked": 256,
+          "limb_min": [
+            -128
+          ],
+          "limb_max": [
+            127
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 1
+        }
+      ],
+      "compact_base128_limbs": [
+        1,
+        1,
+        1
+      ],
+      "compact_balanced_base256_limbs": [
+        1,
+        1,
+        1
+      ],
+      "common_bank_phase_multiplier_proposal": 1,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 4,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -512,
+          "actual_R_max": 508,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 1021,
+          "limb_min": [
+            -128,
+            -2
+          ],
+          "limb_max": [
+            127,
+            2
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -765,
+          "actual_R_max": 765,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 1531,
+          "limb_min": [
+            -128,
+            -3
+          ],
+          "limb_max": [
+            127,
+            3
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -765,
+          "actual_R_max": 765,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 1531,
+          "limb_min": [
+            -128,
+            -3
+          ],
+          "limb_max": [
+            127,
+            3
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        2,
+        2
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 5,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -640,
+          "actual_R_max": 635,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 1276,
+          "limb_min": [
+            -128,
+            -2
+          ],
+          "limb_max": [
+            127,
+            2
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -1146,
+          "actual_R_max": 1149,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 2296,
+          "limb_min": [
+            -128,
+            -4
+          ],
+          "limb_max": [
+            127,
+            4
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -1146,
+          "actual_R_max": 1149,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 2296,
+          "limb_min": [
+            -128,
+            -4
+          ],
+          "limb_max": [
+            127,
+            4
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        2,
+        2
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 8,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -1024,
+          "actual_R_max": 1016,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 2041,
+          "limb_min": [
+            -128,
+            -4
+          ],
+          "limb_max": [
+            127,
+            4
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -2550,
+          "actual_R_max": 2550,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 5101,
+          "limb_min": [
+            -128,
+            -10
+          ],
+          "limb_max": [
+            127,
+            10
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -2550,
+          "actual_R_max": 2550,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 5101,
+          "limb_min": [
+            -128,
+            -10
+          ],
+          "limb_max": [
+            127,
+            10
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        2,
+        2
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 13,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -1664,
+          "actual_R_max": 1651,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 3316,
+          "limb_min": [
+            -128,
+            -6
+          ],
+          "limb_max": [
+            127,
+            6
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -6244,
+          "actual_R_max": 6251,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 12496,
+          "limb_min": [
+            -128,
+            -24
+          ],
+          "limb_max": [
+            127,
+            24
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -6244,
+          "actual_R_max": 6251,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 12496,
+          "limb_min": [
+            -128,
+            -24
+          ],
+          "limb_max": [
+            127,
+            24
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        2,
+        2
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 16,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -2048,
+          "actual_R_max": 2032,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 4081,
+          "limb_min": [
+            -128,
+            -8
+          ],
+          "limb_max": [
+            127,
+            8
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -9180,
+          "actual_R_max": 9180,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 18361,
+          "limb_min": [
+            -128,
+            -36
+          ],
+          "limb_max": [
+            127,
+            36
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -9180,
+          "actual_R_max": 9180,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 18361,
+          "limb_min": [
+            -128,
+            -36
+          ],
+          "limb_max": [
+            127,
+            36
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        2,
+        2
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 29,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -3712,
+          "actual_R_max": 3683,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 7396,
+          "limb_min": [
+            -128,
+            -14
+          ],
+          "limb_max": [
+            127,
+            14
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -28680,
+          "actual_R_max": 28695,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 1,
+          "exhaustive_values_checked": 57376,
+          "limb_min": [
+            -128,
+            -112
+          ],
+          "limb_max": [
+            127,
+            112
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        },
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -28680,
+          "actual_R_max": 28695,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 2,
+          "exhaustive_values_checked": 57376,
+          "limb_min": [
+            -128,
+            -112
+          ],
+          "limb_max": [
+            127,
+            112
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        3,
+        3
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        2,
+        2
+      ],
+      "common_bank_phase_multiplier_proposal": 2,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 32,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -4096,
+          "actual_R_max": 4064,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 8161,
+          "limb_min": [
+            -128,
+            -16
+          ],
+          "limb_max": [
+            127,
+            16
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 3,
+          "actual_R_min": -34680,
+          "actual_R_max": 34680,
+          "representation_min": -8421504,
+          "representation_max": 8355711,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -141289391652864,
+          "raw_MAC32_unbounded_reconstruction_max": 141289391587071,
+          "raw_MAC32_unbounded_reconstruction_bits": 49,
+          "check_role": 1,
+          "exhaustive_values_checked": 69361,
+          "limb_min": [
+            -128,
+            -128,
+            -1
+          ],
+          "limb_max": [
+            127,
+            127,
+            1
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        },
+        {
+          "radix": 256,
+          "n": 3,
+          "actual_R_min": -34680,
+          "actual_R_max": 34680,
+          "representation_min": -8421504,
+          "representation_max": 8355711,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -141289391652864,
+          "raw_MAC32_unbounded_reconstruction_max": 141289391587071,
+          "raw_MAC32_unbounded_reconstruction_bits": 49,
+          "check_role": 2,
+          "exhaustive_values_checked": 69361,
+          "limb_min": [
+            -128,
+            -128,
+            -1
+          ],
+          "limb_max": [
+            127,
+            127,
+            1
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        3,
+        3
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        3,
+        3
+      ],
+      "common_bank_phase_multiplier_proposal": 3,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    },
+    {
+      "g": 61,
+      "status": "PASS_EXHAUSTIVE_INTEGER_R_RANGE",
+      "roles": [
+        {
+          "radix": 256,
+          "n": 2,
+          "actual_R_min": -7808,
+          "actual_R_max": 7747,
+          "representation_min": -32896,
+          "representation_max": 32639,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -551903297536,
+          "raw_MAC32_unbounded_reconstruction_max": 551903297279,
+          "raw_MAC32_unbounded_reconstruction_bits": 41,
+          "check_role": 0,
+          "exhaustive_values_checked": 15556,
+          "limb_min": [
+            -128,
+            -30
+          ],
+          "limb_max": [
+            127,
+            30
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 2
+        },
+        {
+          "radix": 256,
+          "n": 3,
+          "actual_R_min": -122512,
+          "actual_R_max": 122543,
+          "representation_min": -8421504,
+          "representation_max": 8355711,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -141289391652864,
+          "raw_MAC32_unbounded_reconstruction_max": 141289391587071,
+          "raw_MAC32_unbounded_reconstruction_bits": 49,
+          "check_role": 1,
+          "exhaustive_values_checked": 245056,
+          "limb_min": [
+            -128,
+            -128,
+            -2
+          ],
+          "limb_max": [
+            127,
+            127,
+            2
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        },
+        {
+          "radix": 256,
+          "n": 3,
+          "actual_R_min": -122512,
+          "actual_R_max": 122543,
+          "representation_min": -8421504,
+          "representation_max": 8355711,
+          "representable_all_signed8_digits": true,
+          "raw_MAC32_unbounded_reconstruction_min": -141289391652864,
+          "raw_MAC32_unbounded_reconstruction_max": 141289391587071,
+          "raw_MAC32_unbounded_reconstruction_bits": 49,
+          "check_role": 2,
+          "exhaustive_values_checked": 245056,
+          "limb_min": [
+            -128,
+            -128,
+            -2
+          ],
+          "limb_max": [
+            127,
+            127,
+            2
+          ],
+          "exact_product_controls": 35,
+          "baseline_base128_n": 3
+        }
+      ],
+      "compact_base128_limbs": [
+        2,
+        3,
+        3
+      ],
+      "compact_balanced_base256_limbs": [
+        2,
+        3,
+        3
+      ],
+      "common_bank_phase_multiplier_proposal": 3,
+      "physical_owner_rule": "all limbs of a logical CHECK role retain the same physical lane owner; actual bank schedule separately validated"
+    }
+  ],
+  "seconds": 12.833541570002126
+}

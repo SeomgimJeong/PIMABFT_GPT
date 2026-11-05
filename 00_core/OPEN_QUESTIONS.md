@@ -1,5 +1,16 @@
 # Open Questions
 
+## 2026-11-05 PIM SECDED 후속 판단
+
+[현재 자료와 VSC 지시](../30_experiments/2026-11-04_pim_secded_study/README.md). 사용자 요구는 한 영구 lane의 그룹 SECDED이며 LP6/HBM은 미정이다. g13/g29를 제안 주 비교군으로 두되 실제 ISA·finite service를 보고 고른다.
+
+1. g29 balanced/mixed2/2/2lowering이전체4K영구lane·실제OPT operand·scale계약에서도exact한가? scalar와기존base128결과만으로전이하지않는다.
+2. bank당PU/output ACC수와bankset·lockstep·mask/reset/readout/hold가무엇인가? g13role-bank배치와g29혼합bank의CHECK추가phase를어떻게실행하는가?
+3. full-Nwidecollector와짧은resetsegment/trustedmerge에서g/L별normal·alarm·queue·patch·최종drain비용은얼마인가? 기존genericcore합성에없는비용을포함한다.
+4. 최종corrector위치·공유수·clock/PDK제약과전체area/timing은무엇인가? corecell수만으로정하지않는다.
+
+새실험실행이나scheduler변경은이번게시로승인되지않는다. 기존PuD주질문·완료결과·승인상태를보존한다.
+
 ## 최신 판단 질문 — CS-1 DEC 포함, 2026-11-01
 
 p1.7e-6에서 완전 PUM SEC/DEC/TEC 중 어떤 g,L이1/2/3% 최종 상대L2에99% 성공확률을 만족하면서 추가 지연·정정 횟수·회로 크기를 줄이는가? [신규 인계](../30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/VSC_TASK.md). DEC의2심볼 정정·산술 폭·피드백 통합은 미검증, 큰TEC는 미지원이며 사전 minor 검사와 MC 결과를 구분한다. g/L 최대값 자체는 최적화 결론이 아니다. 물리 CS calibration/native timing/PDK area는 계속 OPEN이다.
@@ -165,5 +176,6 @@ Each entry should include:
 - **Evidence needed:** actual trigger coverage, diagnosis authority and fault-mode coverage, complete recovery graph, metadata/state protection and validity, extra first-observation versus steady-state cost. No diagnosis is provided by a gold fault classifier.
 - **Status:** explanation and candidate design **PROPOSED/OPEN**; not a selected protocol or guaranteed full-lane implementation.
 - **Related:** [detailed conditions and examples](../10_workspace/active/2026-10-21_pum_operations_erasure_abft_handoff.md).
+
 
 

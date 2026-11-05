@@ -1,0 +1,2143 @@
+
+-- Executing script file `current_run.ys' --
+
+1. Executing Verilog-2005 frontend: core.v
+Parsing Verilog input from `core.v' to AST representation.
+Generating RTLIL representation for module `\syndrome'.
+Generating RTLIL representation for module `\secded_comb'.
+Generating RTLIL representation for module `\secded_parallel'.
+Generating RTLIL representation for module `\secded_serial'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \secded_parallel
+Used module:     \secded_comb
+Used module:         \syndrome
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \secded_parallel
+Used module:     \secded_comb
+Used module:         \syndrome
+Removing unused module `\secded_serial'.
+Removed 1 unused modules.
+Mapping positional arguments of cell secded_parallel.comb (secded_comb).
+Mapping positional arguments of cell secded_comb.syn (syndrome).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$core.v:389$946 in module secded_parallel.
+Marked 5 switch rules as full_case in process $proc$core.v:381$919 in module secded_comb.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\secded_parallel.$proc$core.v:389$946'.
+     1/4: $0\out_valid[0:0]
+     2/4: $0\error_value[47:0]
+     3/4: $0\location[5:0]
+     4/4: $0\status[1:0]
+Creating decoders for process `\secded_comb.$proc$core.v:381$919'.
+     1/15: $5\error_value[47:0]
+     2/15: $5\location[5:0]
+     3/15: $5\status[1:0]
+     4/15: $4\error_value[47:0]
+     5/15: $4\location[5:0]
+     6/15: $4\status[1:0]
+     7/15: $3\error_value[47:0]
+     8/15: $3\location[5:0]
+     9/15: $3\status[1:0]
+    10/15: $2\error_value[47:0]
+    11/15: $2\location[5:0]
+    12/15: $2\status[1:0]
+    13/15: $1\status[1:0]
+    14/15: $1\error_value[47:0]
+    15/15: $1\location[5:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\secded_comb.\status' from process `\secded_comb.$proc$core.v:381$919'.
+No latch inferred for signal `\secded_comb.\location' from process `\secded_comb.$proc$core.v:381$919'.
+No latch inferred for signal `\secded_comb.\error_value' from process `\secded_comb.$proc$core.v:381$919'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\secded_parallel.\status' using process `\secded_parallel.$proc$core.v:389$946'.
+  created $dff cell `$procdff$1143' with positive edge clock.
+Creating register for signal `\secded_parallel.\location' using process `\secded_parallel.$proc$core.v:389$946'.
+  created $dff cell `$procdff$1144' with positive edge clock.
+Creating register for signal `\secded_parallel.\error_value' using process `\secded_parallel.$proc$core.v:389$946'.
+  created $dff cell `$procdff$1145' with positive edge clock.
+Creating register for signal `\secded_parallel.\out_valid' using process `\secded_parallel.$proc$core.v:389$946'.
+  created $dff cell `$procdff$1146' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\secded_parallel.$proc$core.v:389$946'.
+Removing empty process `secded_parallel.$proc$core.v:389$946'.
+Found and cleaned up 5 empty switches in `\secded_comb.$proc$core.v:381$919'.
+Removing empty process `secded_comb.$proc$core.v:381$919'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+Optimizing module secded_comb.
+<suppressed ~136 debug messages>
+Optimizing module syndrome.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Checking module secded_comb...
+Checking module syndrome...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module secded_comb.
+Deleting now unused module syndrome.
+<suppressed ~2 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 451 unused wires.
+<suppressed ~1 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 943 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 813 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 812 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~393 debug messages>
+Removed a total of 131 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1093.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1132.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1087.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1084.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1081.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1075.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1072.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1069.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1063.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1060.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1057.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1126.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1051.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1048.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1045.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1042.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1036.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1033.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1120.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1030.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1027.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1021.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1018.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1015.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1012.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1114.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1111.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1105.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1102.
+    dead port 1/2 on $mux $flatten\comb.$procmux$1096.
+Removed 30 multiplexer ports.
+<suppressed ~60 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 782 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 161 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 782 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 47 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:67$2 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:68$3 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:68$3 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:68$3 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:68$4 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:69$5 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:69$5 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:69$5 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:69$6 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:70$7 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:70$7 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:70$7 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:70$8 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:71$9 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:71$9 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:71$9 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:71$10 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:72$11 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:72$11 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:72$11 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:72$12 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:73$13 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:73$13 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:73$13 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:73$14 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:74$15 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:74$15 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:74$15 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:74$16 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:75$17 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:75$17 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:75$17 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:75$18 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:76$19 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:76$19 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:76$19 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:76$20 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:77$21 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:77$21 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:77$21 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:77$22 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:78$23 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:78$23 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:78$23 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:78$24 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:79$25 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:79$25 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:79$25 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:79$26 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:80$27 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:80$27 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:80$27 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:80$28 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:81$29 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:81$29 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:81$29 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:81$30 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:82$31 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:82$31 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:82$31 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:82$32 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:83$33 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:83$33 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:83$33 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:83$34 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:84$35 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:84$35 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:84$35 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:84$36 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:85$37 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:85$37 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:85$37 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:85$38 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:86$39 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:86$39 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:86$39 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:86$40 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:87$41 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:87$41 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:87$41 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:87$42 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:88$43 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:88$43 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:88$43 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:88$44 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:89$45 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:89$45 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:89$45 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:89$46 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:90$47 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:90$47 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:90$47 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:90$48 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:91$49 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:91$49 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:91$49 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:91$50 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:92$51 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:92$51 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:92$51 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:92$52 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:93$53 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:93$53 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:93$53 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:93$54 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:94$55 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:94$55 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:94$55 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:94$56 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:95$57 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:95$57 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:95$57 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:95$58 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:96$59 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:96$59 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:96$59 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:96$60 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:97$61 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:97$61 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:97$61 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:97$62 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:99$65 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:99$65 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:99$65 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:99$66 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:100$67 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:100$67 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:100$67 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:100$68 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:101$69 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:101$69 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:101$69 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:101$70 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:102$71 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:102$71 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:102$71 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:102$72 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:103$73 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:103$73 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:103$73 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:103$74 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:104$75 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:104$75 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:104$75 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:104$76 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:105$77 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:105$77 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:105$77 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:105$78 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:106$79 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:106$79 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:106$79 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:106$80 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:107$81 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:107$81 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:107$81 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:107$82 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:108$83 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:108$83 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:108$83 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:108$84 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:109$85 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:109$85 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:109$85 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:109$86 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:110$87 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:110$87 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:110$87 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:110$88 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:111$89 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:111$89 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:111$89 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:111$90 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:112$91 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:112$91 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:112$91 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:112$92 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:113$93 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:113$93 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:113$93 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:113$94 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:114$95 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:114$95 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:114$95 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:114$96 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:115$97 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:115$97 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:115$97 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:115$98 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:116$99 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:116$99 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:116$99 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:116$100 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:117$101 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:117$101 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:117$101 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:117$102 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:118$103 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:118$103 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:118$103 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:118$104 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:119$105 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:119$105 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:119$105 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:119$106 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:120$107 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:120$107 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:120$107 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:120$108 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:121$109 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:121$109 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:121$109 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:121$110 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:122$111 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:122$111 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:122$111 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:122$112 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:123$113 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:123$113 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:123$113 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:123$114 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:124$115 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:124$115 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:124$115 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:124$116 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:125$117 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:125$117 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:125$117 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:125$118 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:127$121 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:127$121 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:127$121 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:127$122 ($add).
+Removed top 8 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:128$123 ($sub).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:130$124 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:130$124 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:130$124 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:130$124 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:130$125 ($add) from unsigned to signed.
+Removed top 47 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:130$125 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:130$125 ($add).
+Removed top 9 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:130$125 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:131$126 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:131$126 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:131$126 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:131$126 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:131$127 ($add) from unsigned to signed.
+Removed top 9 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:131$127 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:131$127 ($add).
+Removed top 8 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:131$127 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:132$128 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:132$128 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:132$128 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:132$128 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:132$129 ($add) from unsigned to signed.
+Removed top 8 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:132$129 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:132$129 ($add).
+Removed top 7 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:132$129 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:133$130 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:133$130 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:133$130 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:133$130 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:133$131 ($add) from unsigned to signed.
+Removed top 7 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:133$131 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:133$131 ($add).
+Removed top 6 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:133$131 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:134$132 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:134$132 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:134$132 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:134$132 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:134$133 ($add) from unsigned to signed.
+Removed top 6 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:134$133 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:134$133 ($add).
+Removed top 5 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:134$133 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:135$134 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:135$134 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:135$134 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:135$134 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:135$135 ($add) from unsigned to signed.
+Removed top 5 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:135$135 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:135$135 ($add).
+Removed top 4 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:135$135 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:136$136 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:136$136 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:136$136 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:136$136 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:136$137 ($add) from unsigned to signed.
+Removed top 4 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:136$137 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:136$137 ($add).
+Removed top 3 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:136$137 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:137$138 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:137$138 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:137$138 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:137$138 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:137$139 ($add) from unsigned to signed.
+Removed top 3 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:137$139 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:137$139 ($add).
+Removed top 2 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:137$139 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:138$140 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:138$140 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:138$140 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:138$140 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:138$141 ($add) from unsigned to signed.
+Removed top 2 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:138$141 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:138$141 ($add).
+Removed top 1 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:138$141 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:139$142 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:139$142 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:139$142 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:139$142 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:139$143 ($add) from unsigned to signed.
+Removed top 1 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:139$143 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:139$143 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:140$144 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:140$144 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:140$144 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:140$144 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:140$145 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:141$146 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:141$146 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:141$146 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:141$146 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:141$147 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:142$148 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:142$148 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:142$148 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:142$148 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:142$149 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:143$150 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:143$150 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:143$150 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:143$150 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:143$151 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:144$152 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:144$152 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:144$152 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:144$152 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:144$153 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:145$154 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:145$154 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:145$154 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:145$154 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:145$155 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:146$156 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:146$156 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:146$156 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:146$156 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:146$157 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:147$158 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:147$158 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:147$158 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:147$158 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:147$159 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:148$160 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:148$160 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:148$160 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:148$160 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:148$161 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:149$162 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:149$162 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:149$162 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:149$162 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:149$163 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:150$164 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:150$164 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:150$164 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:150$164 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:150$165 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:151$166 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:151$166 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:151$166 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:151$166 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:151$167 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:152$168 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:152$168 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:152$168 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:152$168 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:152$169 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:153$170 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:153$170 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:153$170 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:153$170 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:153$171 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:154$172 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:154$172 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:154$172 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:154$172 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:154$173 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:155$174 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:155$174 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:155$174 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:155$174 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:155$175 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:156$176 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:156$176 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:156$176 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:156$176 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:156$177 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:157$178 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:157$178 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:157$178 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:157$178 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:157$179 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:158$180 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:158$180 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:158$180 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:158$180 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:158$181 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:159$182 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:159$182 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:159$182 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:159$182 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:159$183 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:160$184 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:160$184 ($mul).
+Removed top 47 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:160$184 ($mul).
+Removed top 15 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:160$184 ($mul).
+Removed top 15 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:160$185 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:161$186 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:161$186 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:161$186 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:161$187 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:162$188 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:162$188 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:162$188 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:162$189 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:163$190 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:163$190 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:163$190 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:163$191 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:164$192 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:164$192 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:164$192 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:164$192 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:164$193 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:165$194 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:165$194 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:165$194 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:165$194 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:165$195 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:166$196 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:166$196 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:166$196 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:166$196 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:166$197 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:167$198 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:167$198 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:167$198 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:167$198 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:167$199 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:168$200 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:168$200 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:168$200 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:168$200 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:168$201 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:169$202 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:169$202 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:169$202 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:169$202 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:169$203 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:170$204 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:170$204 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:170$204 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:170$204 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:170$205 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:171$206 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:171$206 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:171$206 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:171$206 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:171$207 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:172$208 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:172$208 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:172$208 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:172$208 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:172$209 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:173$210 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:173$210 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:173$210 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:173$210 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:173$211 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:174$212 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:174$212 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:174$212 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:174$212 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:174$213 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:175$214 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:175$214 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:175$214 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:175$214 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:175$215 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:176$216 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:176$216 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:176$216 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:176$216 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:176$217 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:177$218 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:177$218 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:177$218 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:177$218 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:177$219 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:178$220 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:178$220 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:178$220 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:178$220 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:178$221 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:179$222 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:179$222 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:179$222 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:179$222 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:179$223 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:180$224 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:180$224 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:180$224 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:180$224 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:180$225 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:181$226 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:181$226 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:181$226 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:181$226 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:181$227 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:182$228 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:182$228 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:182$228 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:182$228 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:182$229 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:183$230 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:183$230 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:183$230 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:183$230 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:183$231 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:184$232 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:184$232 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:184$232 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:184$232 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:184$233 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:185$234 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:185$234 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:185$234 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:185$234 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:185$235 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:186$236 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:186$236 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:186$236 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:186$236 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:186$237 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:187$238 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:187$238 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:187$238 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:187$238 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:187$239 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:188$240 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:188$240 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:188$240 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:188$240 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:188$241 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:189$242 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:189$242 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:189$242 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:189$242 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:189$243 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:190$244 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:190$244 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:190$244 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:190$244 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:190$245 ($add).
+Removed top 1 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:191$246 ($sub).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:193$247 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:193$247 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:193$247 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:193$247 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:193$248 ($add) from unsigned to signed.
+Removed top 47 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:193$248 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:193$248 ($add).
+Removed top 9 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:193$248 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:194$249 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:194$249 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:194$249 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:194$249 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:194$250 ($add) from unsigned to signed.
+Removed top 9 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:194$250 ($add).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:194$250 ($add).
+Removed top 8 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:194$250 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:195$251 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:195$251 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:195$251 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:195$251 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:195$252 ($add) from unsigned to signed.
+Removed top 8 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:195$252 ($add).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:195$252 ($add).
+Removed top 7 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:195$252 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:196$253 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:196$253 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:196$253 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:196$253 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:196$254 ($add) from unsigned to signed.
+Removed top 7 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:196$254 ($add).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:196$254 ($add).
+Removed top 6 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:196$254 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:197$255 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:197$255 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:197$255 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:197$255 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:197$256 ($add) from unsigned to signed.
+Removed top 6 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:197$256 ($add).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:197$256 ($add).
+Removed top 5 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:197$256 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:198$257 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:198$257 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:198$257 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:198$257 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:198$258 ($add) from unsigned to signed.
+Removed top 5 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:198$258 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:198$258 ($add).
+Removed top 4 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:198$258 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:199$259 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:199$259 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:199$259 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:199$260 ($add) from unsigned to signed.
+Removed top 4 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:199$260 ($add).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:199$260 ($add).
+Removed top 3 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:199$260 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:200$261 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:200$261 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:200$261 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:200$261 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:200$262 ($add) from unsigned to signed.
+Removed top 3 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:200$262 ($add).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:200$262 ($add).
+Removed top 2 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:200$262 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:201$263 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:201$263 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:201$263 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:201$263 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:201$264 ($add) from unsigned to signed.
+Removed top 2 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:201$264 ($add).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:201$264 ($add).
+Removed top 1 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$add$core.v:201$264 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:202$265 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:202$265 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:202$265 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:202$265 ($mul).
+Converting cell secded_parallel.$flatten\comb.\syn.$add$core.v:202$266 ($add) from unsigned to signed.
+Removed top 1 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$add$core.v:202$266 ($add).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:202$266 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:203$267 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:203$267 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:203$267 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:203$267 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:203$268 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:204$269 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:204$269 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:204$269 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:204$269 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:204$270 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:205$271 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:205$271 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:205$271 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:205$271 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:205$272 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:206$273 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:206$273 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:206$273 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:206$273 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:206$274 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:207$275 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:207$275 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:207$275 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:207$275 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:207$276 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:208$277 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:208$277 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:208$277 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:208$277 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:208$278 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:209$279 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:209$279 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:209$279 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:209$279 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:209$280 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:210$281 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:210$281 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:210$281 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:210$281 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:210$282 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:211$283 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:211$283 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:211$283 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:211$283 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:211$284 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:212$285 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:212$285 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:212$285 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:212$285 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:212$286 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:213$287 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:213$287 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:213$287 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:213$287 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:213$288 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:214$289 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:214$289 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:214$289 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:214$289 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:214$290 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:215$291 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:215$291 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:215$291 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:215$291 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:215$292 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:216$293 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:216$293 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:216$293 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:216$293 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:216$294 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:217$295 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:217$295 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:217$295 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:217$295 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:217$296 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:218$297 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:218$297 ($mul).
+Removed top 47 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:218$297 ($mul).
+Removed top 15 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:218$297 ($mul).
+Removed top 15 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:218$298 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:219$299 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:219$299 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:219$299 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:219$299 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:219$300 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:220$301 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:220$301 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:220$301 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:220$301 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:220$302 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:221$303 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:221$303 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:221$303 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:221$303 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:221$304 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:222$305 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:222$305 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:222$305 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:222$305 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:222$306 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:223$307 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:223$307 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:223$307 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:223$307 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:223$308 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:224$309 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:224$309 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:224$309 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:224$309 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:224$310 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:225$311 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:225$311 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:225$311 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:225$311 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:225$312 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:226$313 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:226$313 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:226$313 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:226$313 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:226$314 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:227$315 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:227$315 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:227$315 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:227$315 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:227$316 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:228$317 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:228$317 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:228$317 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:228$317 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:228$318 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:229$319 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:229$319 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:229$319 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:229$319 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:229$320 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:230$321 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:230$321 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:230$321 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:230$321 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:230$322 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:231$323 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:231$323 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:231$323 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:231$323 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:231$324 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:232$325 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:232$325 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:232$325 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:232$325 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:232$326 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:233$327 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:233$327 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:233$327 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:233$327 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:233$328 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:234$329 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:234$329 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:234$329 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:234$329 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:234$330 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:235$331 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:235$331 ($mul).
+Removed top 13 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:235$331 ($mul).
+Removed top 13 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:235$332 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:236$333 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:236$333 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:236$333 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:236$333 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:236$334 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:237$335 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:237$335 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:237$335 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:237$335 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:237$336 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:238$337 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:238$337 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:238$337 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:238$337 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:238$338 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:239$339 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:239$339 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:239$339 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:239$339 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:239$340 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:240$341 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:240$341 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:240$341 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:240$341 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:240$342 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:241$343 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:241$343 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:241$343 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:241$343 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:241$344 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:242$345 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:242$345 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:242$345 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:242$345 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:242$346 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:243$347 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:243$347 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:243$347 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:243$347 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:243$348 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:244$349 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:244$349 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:244$349 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:244$349 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:244$350 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:245$351 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:245$351 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:245$351 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:245$351 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:245$352 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:246$353 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:246$353 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:246$353 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:246$353 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:246$354 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:247$355 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:247$355 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:247$355 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:247$355 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:247$356 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:248$357 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:248$357 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:248$357 ($mul).
+Removed top 11 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:248$357 ($mul).
+Removed top 11 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:248$358 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:249$359 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:249$359 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:249$359 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:249$359 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:249$360 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:250$361 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:250$361 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:250$361 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:250$361 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:250$362 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:251$363 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:251$363 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:251$363 ($mul).
+Removed top 12 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:251$363 ($mul).
+Removed top 12 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:251$364 ($add).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:252$365 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:252$365 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:252$365 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:252$366 ($add).
+Converting cell secded_parallel.$flatten\comb.\syn.$mul$core.v:253$367 ($mul) from unsigned to signed.
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:253$367 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:253$367 ($mul).
+Removed top 10 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:253$367 ($mul).
+Removed top 10 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:253$368 ($add).
+Removed top 1 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$sub$core.v:254$369 ($sub).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:361$830 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:349$779 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:345$758 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:339$731 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:337$725 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:335$716 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:335$713 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:331$698 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:329$689 ($mul).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:327$677 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:325$671 ($mul).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:325$668 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:322$657 ($or).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:321$650 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:320$648 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:318$639 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:317$635 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:316$630 ($or).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:315$626 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:315$623 ($mul) from unsigned to signed.
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:315$623 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:314$621 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:312$612 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:311$605 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:311$605 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:310$603 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:309$599 ($mul) from unsigned to signed.
+Removed top 47 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:309$599 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:308$594 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:307$590 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:307$590 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:307$587 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:307$587 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:306$585 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:305$581 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:305$578 ($mul) from unsigned to signed.
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:305$578 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:304$576 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:303$572 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:303$569 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:303$569 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:302$567 ($or).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:300$558 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:299$554 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:299$551 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:299$551 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:298$549 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:297$545 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:297$542 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:297$542 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:296$540 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:295$536 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:295$533 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:295$533 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:294$531 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:293$524 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:293$524 ($mul).
+Removed top 1 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:292$522 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:291$518 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:291$515 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:291$515 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:290$513 ($or).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:289$509 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:288$504 ($or).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:286$495 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:285$491 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:285$491 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:285$488 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:285$488 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:284$486 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:283$479 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:283$479 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:282$477 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:281$473 ($mul) from unsigned to signed.
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:281$473 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:281$470 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:281$470 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:280$468 ($or).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:279$464 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:279$461 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:279$461 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:278$459 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:277$455 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:277$452 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:277$452 ($mul).
+Removed top 2 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:276$450 ($or).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:275$446 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:275$443 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:275$443 ($mul).
+Removed top 3 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:274$441 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:273$437 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:273$437 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:273$434 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:273$434 ($mul).
+Removed top 3 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:272$432 ($or).
+Removed top 45 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:271$428 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:271$425 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:271$425 ($mul).
+Removed top 3 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:270$423 ($or).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:269$419 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:269$416 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:269$416 ($mul).
+Removed top 3 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:268$414 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:267$410 ($mul) from unsigned to signed.
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:267$410 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:267$407 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:267$407 ($mul).
+Removed top 4 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:266$405 ($or).
+Removed top 44 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:265$401 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:265$398 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:265$398 ($mul).
+Removed top 5 bits (of 6) from port A of cell secded_parallel.$flatten\comb.$or$core.v:264$396 ($or).
+Removed top 4 bits (of 6) from port B of cell secded_parallel.$flatten\comb.$or$core.v:264$396 ($or).
+Removed top 4 bits (of 6) from port Y of cell secded_parallel.$flatten\comb.$or$core.v:264$396 ($or).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:263$392 ($mul) from unsigned to signed.
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:263$392 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:263$389 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:263$389 ($mul).
+Removed top 43 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:261$383 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:261$380 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:261$380 ($mul).
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:259$374 ($mul).
+Converting cell secded_parallel.$flatten\comb.$mul$core.v:259$371 ($mul) from unsigned to signed.
+Removed top 42 bits (of 48) from port B of cell secded_parallel.$flatten\comb.$mul$core.v:259$371 ($mul).
+Removed top 16 bits (of 48) from port A of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:67$1 ($mul).
+Removed top 46 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:67$1 ($mul).
+Removed top 14 bits (of 48) from port Y of cell secded_parallel.$flatten\comb.\syn.$mul$core.v:67$1 ($mul).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:98$64 ($add).
+Removed top 14 bits (of 48) from port B of cell secded_parallel.$flatten\comb.\syn.$add$core.v:126$120 ($add).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 782 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== secded_parallel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      803 wires
+    31505 wire bits
+      337 public wires
+    19153 public wire bits
+       10 ports
+     2148 port bits
+      782 cells
+      183   $add
+        4   $dff
+      122   $eq
+      129   $logic_and
+        4   $logic_not
+        1   $logic_or
+      242   $mul
+       26   $mux
+        3   $neg
+       59   $or
+        3   $reduce_bool
+        1   $reduce_or
+        2   $scopeinfo
+        3   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module secded_parallel...
+Found and reported 0 problems.
+
+3. Executing OPT pass (performing simple optimizations).
+
+3.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~244 debug messages>
+
+3.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 708 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 705 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+3.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 705 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+3.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1146 ($dff) from module secded_parallel (D = $procmux$982_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1149 ($sdff) from module secded_parallel (D = \in_valid, Q = \out_valid).
+Adding SRST signal on $procdff$1145 ($dff) from module secded_parallel (D = $procmux$989_Y, Q = \error_value, rval = 48'000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1151 ($sdff) from module secded_parallel (D = \er, Q = \error_value).
+Adding SRST signal on $procdff$1144 ($dff) from module secded_parallel (D = $procmux$996_Y, Q = \location, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$1155 ($sdff) from module secded_parallel (D = \loc, Q = \location).
+Adding SRST signal on $procdff$1143 ($dff) from module secded_parallel (D = $procmux$1003_Y, Q = \status, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1159 ($sdff) from module secded_parallel (D = \st, Q = \status).
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 11 unused cells and 90 unused wires.
+<suppressed ~15 debug messages>
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+3.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+3.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+3.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 694 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 692 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+3.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+3.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+3.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 692 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+3.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+3.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+3.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~805 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 42 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 43 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 44 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 45 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 46 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 47 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 1 unused cells and 444 unused wires.
+<suppressed ~69 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 5 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \out_ready \in_valid } = 3'100
+Imported 5 cells to SAT database.
+Final init constraint equation: \out_valid = 1'0
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \out_ready \rst } = 3'100
+Imported 5 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 5 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 5 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \in_ready = 1'0
+Import proof-constraint: \status = 2'00
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status \in_ready \out_valid } = 58'0000000000000000000000000000000000000000000000000000000001
+
+Solving problem with 114 variables and 279 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~805 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 42 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 43 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 44 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 45 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 46 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 47 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 443 unused wires.
+<suppressed ~68 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \out_ready \in_valid } = 3'100
+Imported 9 cells to SAT database.
+Final init constraint equation: { \location [5:1] \error_value [20] \error_value [4] \error_value [2] \error_value [0] \out_valid \status [0] } = 11'00000000000
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \out_ready \rst } = 3'100
+Imported 9 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 9 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 9 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \in_ready = 1'0
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'111110
+Import proof-constraint: \error_value = 48'000000000000000000000000000100000000000000010101
+Final proof equation: { \error_value \location \status \in_ready \out_valid } = 58'0000000000000000000000000001000000000000000101011111100101
+
+Solving problem with 421 variables and 1122 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~683 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 42 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 43 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 44 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 45 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 46 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 47 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 0 unused cells and 443 unused wires.
+<suppressed ~68 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 8 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Computing hashes of 7 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 7 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \out_ready \in_valid } = 3'100
+Imported 7 cells to SAT database.
+Final init constraint equation: { \out_valid \status [0] } = 2'00
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Import set-constraint for this timestep: \in_valid = 1'1
+Final constraint equation: { \in_valid \out_ready \rst } = 3'100
+Imported 7 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 7 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'0
+Import set-constraint: \out_ready = 1'0
+Final constraint equation: { \out_ready \in_valid \rst } = 3'000
+Imported 7 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \in_ready = 1'0
+Import proof-constraint: \status = 2'01
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000001000000000000000000000000000000
+Final proof equation: { \error_value \location \status \in_ready \out_valid } = 58'0000000000000000010000000000000000000000000000000000000101
+
+Solving problem with 160 variables and 402 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+<suppressed ~805 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 9 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1160 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1156 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 32 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 33 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 34 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 35 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 36 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 37 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 38 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 39 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 40 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 41 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 42 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 43 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 44 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 45 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 46 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+Setting constant 0-bit at position 47 on $auto$ff.cc:337:slice$1152 ($sdffe) from module secded_parallel.
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+Removed 1 unused cells and 444 unused wires.
+<suppressed ~69 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \secded_parallel..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \secded_parallel.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\secded_parallel'.
+Computing hashes of 5 cells of `\secded_parallel'.
+Finding duplicate cells in `\secded_parallel'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \secded_parallel..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module secded_parallel.
+
+10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'1
+Import set-constraint: \out_ready = 1'1
+Import set-constraint for this timestep: \rst = 1'1
+Final constraint equation: { \rst \out_ready \in_valid } = 3'111
+Imported 5 cells to SAT database.
+Final init constraint equation: \out_valid = 1'0
+
+Setting up time step 2:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'1
+Import set-constraint: \out_ready = 1'1
+Final constraint equation: { \out_ready \in_valid \rst } = 3'110
+Imported 5 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'1
+Import set-constraint: \out_ready = 1'1
+Final constraint equation: { \out_ready \in_valid \rst } = 3'110
+Imported 5 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \rst = 1'0
+Import set-constraint: \in_valid = 1'1
+Import set-constraint: \out_ready = 1'1
+Final constraint equation: { \out_ready \in_valid \rst } = 3'110
+Imported 5 cells to SAT database.
+Import proof-constraint: \out_valid = 1'1
+Import proof-constraint: \in_ready = 1'1
+Import proof-constraint: \status = 2'00
+Import proof-constraint: \location = 6'000000
+Import proof-constraint: \error_value = 48'000000000000000000000000000000000000000000000000
+Final proof equation: { \error_value \location \status \in_ready \out_valid } = 58'0000000000000000000000000000000000000000000000000000000011
+
+Solving problem with 114 variables and 279 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
