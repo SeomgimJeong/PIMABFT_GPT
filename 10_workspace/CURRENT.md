@@ -1,5 +1,25 @@
 # Current Working Handoff
 
+## 2026-11-06 사용자 요청 — PIM H0/H1 완료 결과 게시
+
+사용자의 “결과 push” 요청으로 원격4커밋을 먼저 pull하고 로컬 결과 인계를 보존·병합했다. [게시 결과·CSV·그림·검증·재현 자료](../30_experiments/publication/2026-11-06_pim_h0_h1_peff_DONE/README.md), [실행 코드](../30_experiments/2026-11-05_pim_h0_h1_peff_mc/README.md). DONE 384+6,000job의 보고서와 seed/job 계획, p0 controls, 원시 결과 SHA inventory를 약61MiB로 정리했다. 게시177개파일의 bytes/원본SHA·동결source15개·보고서SHA·완료분모·coverage·전체6,384job inventory를 검증해PASS다. 원시 MC/WXY/cache/build는tera:8002에 보존한다. 새MC·재시도·scheduler변경0회이며, 새11월6일 요청은PROPOSED로 그대로 유지한다. 이번 명시적 게시 승인만 적용하며 D35를 변경하지 않는다.
+
+## 2026-11-05 21:02 사후 검증 완료 — PIM H0/H1 실제 W/X Monte Carlo DONE
+
+**EXP-20261105-02 DONE_FUNCTIONAL_MC.** [완료 분석·정확한 분모](../30_experiments/2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md). tera:8002에서20:58:15KST에 종료했고21:02 사후 검증 PASS다. Discovery384/384job·129,024설정 outcome, g61/L4096·g13/L512·g29/L512 heldout 확인6,000/6,000job·288,000설정 outcome 완료. 각 nonzeroF/family128/2,000회이며 F0control과H/L/p pairing을 구분한다. 실제 paired base draw는3,072+48,000개다. 최종 M0/M1/M2 vector1,251,072개 독립 감사와 모든6,384job chunk/binding 및 phase별11개 report SHA 검증을 통과했다. source15개와 binary는 동결 hash와 일치하며 입력 원본 hash도 최종 확인했다.
+
+연결 폴더 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/`, `latest_run/`과 `./status.sh`로 확인한다. 결과·그림·CI/tail·module/role/F·normal work는 phase/report에 저장했다.39worker/논리CPU1개예약/시간·고정RAM상한없이 수행했고 native latency·PDKarea·모델PPL은 OPEN이다. 원본·기존PuD·scheduler 보존, 새GitHub게시는 미수행이다. 아래20:50 RUNNING은 당시 기록이며 이 완료 상태가 우선한다.
+
+## 2026-11-05 20:50 KST — PIM H0/H1 실제 W/X Monte Carlo를 tera:8002에서 실행
+
+사용자가 EXP-20261105-02의 구현·실행을 명시적으로 요청했다. [실제 실행기·재현·표본화·검증](../30_experiments/2026-11-05_pim_h0_h1_peff_mc/README.md)을 구성하고 독립 원격 작업 폴더를 만들었다. 컨트롤 서버의 연결 폴더는 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/`이며 `server/`가 동일 이름의 tera8002 폴더를 SSHFS로 연결한다. `./status.sh`로 상태를 읽는다. 기존 PuD 실행·원본·야간 focus와 scheduler는 변경하지 않았다.
+
+**RUNNING_FUNCTIONAL_MC.** run=`campaign_20261105T204411_259231+0900`, 원격 `checkout/30_experiments/runs/EXP-20261105-02_pim_h0_h1_peff/` 아래. 실제 W/X6모듈×1000decode/32prompt를8 discovery·24 confirmation prompt로 고정하고 원본 SHA와24,576,000개 INT64 gold를 재검증했다. 독립 decoder3,201건/상태28,992단계/H3 minors47,184개, 새 full-g tail p0 H1 40,320건+H0 126건, literal/sparse144case의74,173 raw·committed tuple, synthetic12구성/144outcome 및 reporter controls 모두 PASS다.
+
+39one-thread worker/논리CPU39예약/BLAS1, 전체·stage 시간 및 고정 RAM·AS 상한없음이다. source/config/binary/input/split을 동결했다. Discovery **129,024/129,024설정 outcome DONE**(nonzeroF112,896+별도F0control16,128; H0/H/L/p의 중복을 독립 표본으로 합치지 않음). 사전 규칙으로 `(g,L)=(61,4096),(13,512),(29,512)`를 동결한 뒤 confirmation을 시작했다. 확인은 pair·nonzeroF·H family당 fresh2000회이며 최대288,000설정 outcome에F0control36,000이 포함된다. 전체 완료는 원격 manifest/completion이 기준이다. 결과 CSV·그림·CI/tail·모듈/역할/F·coverage는 phase/report에 자동 저장된다. native LP6/HBM latency·PDKarea·모델PPL은 OPEN이다.
+
+아래19:24 게시 snapshot과 원래 PIM 요청의 NOT_STARTED는 당시 기록이다. 원래 요청/config/K는 보존하고 이번 실행 승인은 별도 run config에 기록했다. 이번 사용자는 실행을 요청했으며 GitHub 게시 사전 승인 정책 D35는 유지한다.
+
 ## 2026-11-05 19:24 KST — 완료 MC 게시와 진행 중 실험 보존
 
 사용자가 현재까지의 코드·결과 push를 명시적으로 요청했다. 원격 main 7개 커밋을 먼저 반영하고 [게시 자료·상태·재현·검증](../30_experiments/publication/2026-11-05_execution_update/README.md)을 정리했다. **실제 OPT decode DEC g4 L4/8/12는60,000/60,000 DONE**, 난수 DEC g2/4/8×L1/2/4/8는24,000 DONE, 난수 SEC g2/4×L1/2는8,000 DONE이며 각 최종 검증 receipt를 보존했다. 실제/난수 비교·평균 L2·NMSE와 per-trial metrics를 함께 게시한다. 이 완료 상태가 아래 과거의 미시작/실행 중 설명을 대체한다.

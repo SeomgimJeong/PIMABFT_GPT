@@ -16,7 +16,13 @@
 
 ## EXP-20261105-02 — PIM H0/H1 p_eff1e-12…1e-9 실제 decode W/X g/L 평가 요청
 
-**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** 사용자가 수정된 요청의 GitHub 게시를 명시했다. [전체 요청](2026-11-05_pim_h0_h1_peff_request/README.md), [상세 VSC 지시](2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md), [설정](2026-11-05_pim_h0_h1_peff_request/config.json), [정적 계획 검증](2026-11-05_pim_h0_h1_peff_request/generated/PLAN_VALIDATION.json).
+**2026-11-06 사용자 요청 결과 게시:** [완료 보고서·전체 CSV·그림·검증·seed/job plans·원시 해시](publication/2026-11-06_pim_h0_h1_peff_DONE/README.md). 신규 실행0회, 서버 원본 보존. 아래 “GitHub미게시”는11월5일당시의역사기록이며 이번 명시적요청으로 게시한다. 새11월6일후속제안의승인·실행은변경하지않는다.
+
+**DONE_FUNCTIONAL_MC — 2026-11-05 20:58:15 KST / 사후 검증 PASS.** [완료 분석·분모](2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md). 아래 시작 기록의 RUNNING을 대체한다. Discovery384job·129,024설정 outcome와 g61/L4096·g13/L512·g29/L512의 heldout 확인6,000job·288,000설정 outcome 완료. nonzeroF/family128/2,000회, 별도F0control·H/L/p pairing을 구분한다. 전체 최종 vector1,251,072개 독립 감사 및 source15개·binary·모든 저장 chunk/binding/report SHA PASS. 원격 run의 completion/DONE과POSTRUN_VERIFICATION을 보존했다. native latency·모델PPL은 OPEN, GitHub신규게시는 미수행이다. 아래는 시작 당시와 원래 요청 등록 시점의 기록이다.
+
+**RUNNING_FUNCTIONAL_MC — 2026-11-05 사용자 tera:8002 실행 승인.** [실제 실행 코드·재현·검증](2026-11-05_pim_h0_h1_peff_mc/README.md). 연결 폴더 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/`, `./status.sh`.40logical CPU에서1개 예약/39workers/BLAS1/시간·고정RAM·AS 상한없음. 원본 SHA·24,576,000개 실제 gold, 새 p0 H1 40,320건+H0 126건, 독립 decoder/state·literal tuple·synthetic/reporter gates PASS. Discovery129,024설정 outcome DONE(nonzeroF112,896+F0control16,128). 사전 규칙으로 g61/L4096·g13/L512·g29/L512를 동결한 뒤 heldout24prompt 확인을 진행한다. 각 nonzeroF/family fresh2000이며 여러p/H/L의 pairing을 기록한다. 현재 run은 `campaign_20261105T204411_259231+0900`, 전체 완료는 원격 completion을 확인한다. native latency·모델PPL은 OPEN, 기존PuD/scheduler 보존, 이번 GitHub 신규 게시는 미수행이다.
+
+아래는 원래 요청 등록 당시의 범위·상태 기록이며 실행 상태는 위 문구를 따른다. 원래 요청/config/K를 변경하지 않았다. [전체 요청](2026-11-05_pim_h0_h1_peff_request/README.md), [상세 VSC 지시](2026-11-05_pim_h0_h1_peff_request/VSC_TASK.md), [설정](2026-11-05_pim_h0_h1_peff_request/config.json), [정적 계획 검증](2026-11-05_pim_h0_h1_peff_request/generated/PLAN_VALIDATION.json).
 
 - 질문: 고정 lane 하나가 없는 H0와 whole-GEMV 동일 lane·함수의 H1에서 낮은 통합 p_eff를 더할 때 어떤 g/L이 exact/quality/yield와 정상검사·MAC/저장/정정비용의 균형을 보이는가?
 - 축: g13/29/61(작은 비교군 제외), L64/128/256/512/1024/2048/4096, p_eff1e-12/1e-11/1e-10/1e-9. 원문의10^12는10^-12로해석. p0는별도정확성gate. 168nominal/504mode family.

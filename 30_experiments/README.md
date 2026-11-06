@@ -1,5 +1,11 @@
 # Experiments
 
+**2026-11-06 PIM 결과 게시:** [EXP-20261105-02 완료 CSV·그림·검증·재현 자료](publication/2026-11-06_pim_h0_h1_peff_DONE/README.md). source와384+6,000job의 완료 증거·seed/job plan·원시SHA inventory를 보존했다. 새실행은0회이며 원격의새야간요청은PROPOSED로 유지한다.
+
+**2026-11-05 PIM H0/H1 Monte Carlo DONE:** [완료 분석·분모·검증](2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md). tera:8002에서탐색384job 및 g61/L4096·g13/L512·g29/L512 heldout 확인6,000job 완료. 최종 vector1,251,072개 독립 감사와 모든 저장 chunk/binding/report SHA PASS. 연결 폴더 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/`에 결과·코드·재현 안내를 저장했다. 아래 RUNNING 설명은 실행 시작 당시 기록이다.
+
+**2026-11-05 PIM H0/H1 실제 W/X Monte Carlo 실행:** [EXP-20261105-02 실행기·재현·검증](2026-11-05_pim_h0_h1_peff_mc/README.md). tera:8002 전용 환경과 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/server/` SSHFS 연결. g13/29/61·L64…4096·p_eff1e-12…1e-9, 실제6모듈/32prompt를8/24분리. 새 injector/full-g tail p0 40,446건과 독립 검증 PASS, 탐색 DONE 후 g61/L4096·g13/L512·g29/L512의 heldout 확인 RUNNING. 최대39workers/논리CPU1개예약/시간·고정RAM상한없음. phase/report에 결과·CI/tail·그림 자동 저장, 실제 완료는 원격 manifest/completion 기준이다. 기존 PuD 실행은 보존한다.
+
 **2026-11-05 실행 상태·게시:** [완료 결과와 진행 중 snapshot](publication/2026-11-05_execution_update/README.md). 실제 OPT decode DEC g4 L4/8/12 60,000회, 난수 DEC24,000회·SEC8,000회는 DONE/검증 PASS다. [후속 L1/2 실제·난수44,000회](2026-11-05_dec_g4_L1_L2_random_real/README.md)는 RUNNING(게시 시점11,312회). 코드·고정 config·seed·L2/NMSE·원본 경로/SHA·압축 복원 안내를 함께 보존했다.
 
 - [2026-11-03 gem5-CIMD MAT16 4K² GEMV와 correction-overhead 연동](2026-11-03_gem5_cimd_mat16_gemv/README.md) — Nov4 event 수정 뒤 native controls·15-case smoke DONE, native_full RUNNING. [게시 시점 manifest](publication/2026-11-05_execution_update/GEM5_RUNNING_SNAPSHOT/manifest.json). 전체 native GEMV/throughput 완료를 뜻하지 않는다.
