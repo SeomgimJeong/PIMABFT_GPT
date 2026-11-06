@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## 2026-11-06 로컬 최종 결과와 live gem5 게시
+
+사용자의 “다 push” 요청으로 [최종 결과·CSV·검증·재현·현재상태](publication/2026-11-06_local_L1_L2_and_gem5/README.md)를 추가했다. DEC g4 L1/2 실제/난수44,000회/5,500job는DONE(08:16:17KST), source26개/최종reportSHA/모든job감사receipt·fingerprint와게시bytes검증PASS다. gem5는smoke15case와full L4 대조군3case완료/P0_FULL실행중을live확인해snapshot으로구분한다. 이전MIDRUN기록을덮어완료로오인시키지않고최신완료자료를별도보존한다. 새실험/재시도/진행중프로세스/scheduler변경0이며아래새야간제안의PROPOSED상태는유지한다.
+
 ## 2026-11-05 19:24 KST 실행 결과 게시 — 최신 실행 상태
 
 사용자의 현재 push 요청으로 [완료 결과·중간 기록·코드·재현 안내](publication/2026-11-05_execution_update/README.md)를 정리했다. 아래 항목의 과거 미시작/대기/실행 중 문구보다 이 완료 receipt를 우선한다. 새 PIM 요청은 그대로 미실행이다.

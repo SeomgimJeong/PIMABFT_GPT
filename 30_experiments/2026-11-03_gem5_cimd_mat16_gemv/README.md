@@ -1,5 +1,7 @@
 # EXP-20261103-02 — gem5-CIMD MAT16 GEMV
 
+**2026-11-06 관측 — RUNNING, 전체미완료.** [최신 source/config·결과·live PID 검증 snapshot](../publication/2026-11-06_local_L1_L2_and_gem5/README.md). native smoke15case와full-size L4 M0/M1/CHECK_ONLY_HEALTHY3case가완료했고L4 P0_FULL은실제gem5프로세스가계속실행중이다. PID/start tick으로controller identity를확인했다. 원본·실행을변경하지않았고stage/runtime시간상한을추가하지않았다. 아래이전인계/미실행/실행중설명은각당시기록이며최신상태는원본run manifest와live process를확인한다. 부분case결과를전체완료/완전native corrector구현으로해석하지않는다.
+
 **11월4일 수정 재실행: 실제 native 이동·정정 gate PASS, 작은 GEMV 진행 중.** [수정 및 재검증](../2026-11-04_mat16_event_repair/VALIDATION_20261104.md),[실행 wrapper](../2026-11-04_mat16_event_repair/README.md). 새 run은 `run_20261104T145712_042855+0900`이며 작은15case가 통과하면4096² 본 실험으로 진행한다. 아래 실패 상태는 보존한11월3일 run의 기록이다.
 
 **최신 상태: PARTIAL_OR_FAILED.** 11월3일23:48KST에 native 이동 검증의 event-counter assertion으로 종료했다. 빌드·allocator·signed 산술control은 통과했고4096² GEMV는 아직 실행되지 않았다. [11월4일 사후 분석](../runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261103T232733_782496+0900/postrun_review_20261104/RESULT_ANALYSIS_KO.md)과 [재현 가능한 저장결과 검증](../2026-11-04_mat16_run_review/README.md)을 확인한다. 아래 실행 방법은 원래 gate를 재현하며 결함 수정·재검증은 후속 작업이다.

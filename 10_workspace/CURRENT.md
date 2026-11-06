@@ -1,5 +1,11 @@
 # Current Working Handoff
 
+## 2026-11-06 사용자 “다 push” — 로컬 L1/2 최종 완료와 gem5 최신 기록 게시
+
+[로컬 전체 게시 인덱스·최종 결과·검증](../30_experiments/publication/2026-11-06_local_L1_L2_and_gem5/README.md). **로컬 DEC g4 L1/2 실제·난수44,000/44,000회·5,500/5,500job DONE**,11월6일08:16:17KST 종료. 실제10pair각L2,000회40,000+fresh난수각L2,000회4,000이며모집단분리·policy/L pairing을유지한다. 최종 vector132,000개를감사했고 게시시모든5,500job의audit/execution/config SHA·raw fingerprint가최종보고서와일치했다. report13outputSHA·source26개·게시386파일 검증PASS. 옛11월5일11,312회snapshot은역사기록이며이최종결과가우선한다.
+
+gem5는PID/start tick live 확인상**실행중**이다. native smoke15case와full-size L4 M0/M1/CHECK_ONLY_HEALTHY3case는exit0/golden PASS이며L4 P0_FULL 진행중이다. command/config·result/ROI/lifecycle/stats·관측시점JSON을게시하고원본실행은보존했다. 전체완료가아니다. 기존timing MODEL I/O호환수정에서Git누락source5개도원래before/after receiptSHA와일치하는bytes로보완했다. 모두저장증거의게시이며새MC/build/재실행/scheduler변경0회다. 새야간요청은PROPOSED로유지한다.
+
 ## 2026-11-06 사용자 요청 — PIM H0/H1 완료 결과 게시
 
 사용자의 “결과 push” 요청으로 원격4커밋을 먼저 pull하고 로컬 결과 인계를 보존·병합했다. [게시 결과·CSV·그림·검증·재현 자료](../30_experiments/publication/2026-11-06_pim_h0_h1_peff_DONE/README.md), [실행 코드](../30_experiments/2026-11-05_pim_h0_h1_peff_mc/README.md). DONE 384+6,000job의 보고서와 seed/job 계획, p0 controls, 원시 결과 SHA inventory를 약61MiB로 정리했다. 게시177개파일의 bytes/원본SHA·동결source15개·보고서SHA·완료분모·coverage·전체6,384job inventory를 검증해PASS다. 원시 MC/WXY/cache/build는tera:8002에 보존한다. 새MC·재시도·scheduler변경0회이며, 새11월6일 요청은PROPOSED로 그대로 유지한다. 이번 명시적 게시 승인만 적용하며 D35를 변경하지 않는다.

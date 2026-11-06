@@ -1,5 +1,7 @@
 # DEC g=4, L=1·2: 기존 실제 decode W/x와 새 난수 비교
 
+**DONE — 2026-11-06 08:16:17KST,44,000/44,000회·5,500/5,500job.** [게시한 최종 결과·CSV·그림·검증·원시SHA](../publication/2026-11-06_local_L1_L2_and_gem5/README.md), [완료 요약](RESULTS_KO.md). 최종 vector132,000개 감사 PASS이며 게시 시5,500개 audit/execution/config SHA와raw fingerprint를 재확인했다. 아래11월5일 RUNNING snapshot은 역사적 기록이고 이 완료 상태가 우선한다. source/config·원본은 보존했다.
+
 **RUNNING — 2026-11-05 19:24 KST 게시 snapshot11,312/44,000회.** [게시 자료·검증·고정 source](../publication/2026-11-05_execution_update/README.md), [시점 manifest](../publication/2026-11-05_execution_update/L1_L2_RUNNING_SNAPSHOT/manifest.json). 현재 run은 `runs/campaign_20261105T144849_377131+0900/`이며, 실제 최신 진행은 그 manifest가 기준이다. 게시 작업은 동결 source/config와63 worker 실행을 변경하지 않았다. 중간 결과를 전체 완료 통계로 해석하지 않는다.
 
 사용자 2026-11-05 승인 후 구성한 연속 실험이다. 기존 L4/8/12 소스·입력·완료 결과는 수정하지 않는다. **이번 실험은 C++ 논리 MAJ3 오류 Monte Carlo**이며 native gem5/AP·AAP timing이나 모델 PPL 실험이 아니다.

@@ -1,0 +1,19 @@
+{
+  "definitions": {
+    "checked_merge_inherited_wraps": "Inherited wraps at checked merges, classified by the backend.",
+    "decoder_CORRECTED": "Decoder CORRECTED decisions before the physical-width materialization gate; not a count of true repairs.",
+    "decoder_DUE": "Decoder DUE decisions; the entire received DATA+CHECK tuple is retained, with no retry.",
+    "feedback_unmaterializable": "A CORRECTED candidate does not fit a physical field width; the entire raw tuple is retained.",
+    "full_tuple_feedbacks": "Actual atomic DATA+CHECK correction feedback commits.",
+    "inherited_CHECK_sum_outside_nominal_word": "CHECK-role inherited sums outside their nominal physical signed word.",
+    "inherited_DATA_sum_outside_nominal_word": "DATA-role inherited sums outside their nominal physical signed word.",
+    "inherited_sum_outside_nominal_word": "An exact sum of the actual inherited child words lies outside its nominal parent signed word BEFORE fresh MAJ faults; physical-width arithmetic wraps it. This is a finite-width diagnostic, not a new fault, and is separate from feedback materialization.",
+    "miscorrected": "A CORRECTED candidate differs from the clean evaluation-only tuple; includes inherited wrong state and is scored before materialization.",
+    "physical_raw_fallbacks": "Whole-tuple raw fallbacks caused by DUE or an unmaterializable candidate.",
+    "published_wrong_tuples": "The actual committed/fallback tuple differs from the clean evaluation-only tuple.",
+    "unchecked_reduction_inherited_wraps": "Inherited wraps inside unchecked reductions, classified by the backend.",
+    "wrong_accepted": "A non-DUE decoder candidate differs from the clean evaluation-only tuple; a candidate diagnostic, not necessarily a physical feedback commit."
+  },
+  "scope": "EVENT_TUPLE_COUNTERS_RAW_INTEGER_DOMAIN_BEFORE_BIAS_SCALE",
+  "warning": "CORRECTED is not true repair; candidate counters precede materialization; inherited wraps and unmaterializable feedback are distinct."
+}

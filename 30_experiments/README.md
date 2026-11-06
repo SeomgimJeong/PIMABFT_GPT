@@ -1,5 +1,7 @@
 # Experiments
 
+**2026-11-06 로컬 결과 추가 게시:** [전체 결과 인덱스·최종 CSV·그림·검증](publication/2026-11-06_local_L1_L2_and_gem5/README.md). 실제·난수DEC g4 L1/2는44,000회/5,500job DONE,13만2천개finalvector감사·최종SHA검증PASS다. gem5는full-size3case완료/P0_FULL실행중을live확인해중간snapshot으로게시한다. 기존timing MODEL의빠진source5개도원래SHA에맞춰보완했다. 아래L1/2 RUNNING은이전시점기록이며최종완료자료가우선한다. 원시데이터·현재gem5실행은보존한다.
+
 **2026-11-06 PIM 결과 게시:** [EXP-20261105-02 완료 CSV·그림·검증·재현 자료](publication/2026-11-06_pim_h0_h1_peff_DONE/README.md). source와384+6,000job의 완료 증거·seed/job plan·원시SHA inventory를 보존했다. 새실행은0회이며 원격의새야간요청은PROPOSED로 유지한다.
 
 **2026-11-05 PIM H0/H1 Monte Carlo DONE:** [완료 분석·분모·검증](2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md). tera:8002에서탐색384job 및 g61/L4096·g13/L512·g29/L512 heldout 확인6,000job 완료. 최종 vector1,251,072개 독립 감사와 모든 저장 chunk/binding/report SHA PASS. 연결 폴더 `/home/wjdtjarla4/PIM_ABFT/2026-11-05_pim_h0_h1_peff_tera8002/`에 결과·코드·재현 안내를 저장했다. 아래 RUNNING 설명은 실행 시작 당시 기록이다.
