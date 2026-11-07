@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## 2026-11-07 gem5 완료분 게시 — campaign RUNNING 유지
+
+사용자 요청으로 [완료7구성·분석·CSV·검증·재현](publication/2026-11-07_gem5_completed_cases/README.md)을 게시한다.17:58KST 기준 L4네모드와L8 M0/M1/CHECK_ONLY는PASS, L8 P0실행중·L12/대조미완료다.정상synthetic W/x에서 CHECK_ONLY/M0는L4 2.667051배/L8 2.539813배,검사횟수2,096,128/1,047,552회다.본7+smoke15/동결source50/ELF/전체inputSHA·독립W@x/K@W·게시298파일검증PASS다.기존MC완료게시·실행중프로세스·표본·자원·scheduler를보존했고새simulation0회다.추가야간제안은PROPOSED그대로이며아래이전gem5 snapshot은역사적시점이다.
+
 ## 2026-11-06 로컬 최종 결과와 live gem5 게시
 
 사용자의 “다 push” 요청으로 [최종 결과·CSV·검증·재현·현재상태](publication/2026-11-06_local_L1_L2_and_gem5/README.md)를 추가했다. DEC g4 L1/2 실제/난수44,000회/5,500job는DONE(08:16:17KST), source26개/최종reportSHA/모든job감사receipt·fingerprint와게시bytes검증PASS다. gem5는smoke15case와full L4 대조군3case완료/P0_FULL실행중을live확인해snapshot으로구분한다. 이전MIDRUN기록을덮어완료로오인시키지않고최신완료자료를별도보존한다. 새실험/재시도/진행중프로세스/scheduler변경0이며아래새야간제안의PROPOSED상태는유지한다.

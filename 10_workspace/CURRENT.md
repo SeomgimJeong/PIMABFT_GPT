@@ -1,5 +1,11 @@
 # Current Working Handoff
 
+## 2026-11-07 사용자 요청 — gem5 완료7구성 검증·분석·게시
+
+[최신 완료분·비교 CSV·원본 증거·검증·재현](../30_experiments/publication/2026-11-07_gem5_completed_cases/README.md). **17:58KST 관측: gem54096²12구성 중7개 PASS**, L4 M0/M1/CHECK_ONLY/P0와 L8 M0/M1/CHECK_ONLY 완료. 이전 게시 이후4개가 추가됐다. L8 P0는 matching PID/start tick으로 **실행 중**이며 L12·추가 cancellation/tail은 미완료다. 원래 run/proc/source/config/표본/자원/scheduler는 변경하지 않았다.
+
+정상 synthetic INT8 seed20261103 입력에서 CHECK_ONLY/M0는 L4 **2.667051배**, L8 **2.539813배**다. L4→L8 검사2,096,128→1,047,552회, matched M1 대비 정상 경로 증분66.478525→34.013322초다. 실제 OPT MC·오류 시 정정률과 분리하며 MAT선택·직렬DDR이동·capture/corrector MODEL 경계는 유지한다.7본+15smoke 출력·ROI·native카운터·최종DRAIN,동결source50개/ELF/입력SHA 및 독립 W@x/K@W와 게시298파일 검증PASS다. 전체완료가 아니며 새 simulation0, 야간PROPOSED감사 미실행이다. 아래11월6일 gem53구성/P0 L4 진행 기록은 당시 snapshot이다.
+
 ## 2026-11-06 사용자 “다 push” — 로컬 L1/2 최종 완료와 gem5 최신 기록 게시
 
 [로컬 전체 게시 인덱스·최종 결과·검증](../30_experiments/publication/2026-11-06_local_L1_L2_and_gem5/README.md). **로컬 DEC g4 L1/2 실제·난수44,000/44,000회·5,500/5,500job DONE**,11월6일08:16:17KST 종료. 실제10pair각L2,000회40,000+fresh난수각L2,000회4,000이며모집단분리·policy/L pairing을유지한다. 최종 vector132,000개를감사했고 게시시모든5,500job의audit/execution/config SHA·raw fingerprint가최종보고서와일치했다. report13outputSHA·source26개·게시386파일 검증PASS. 옛11월5일11,312회snapshot은역사기록이며이최종결과가우선한다.
