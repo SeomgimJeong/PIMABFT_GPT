@@ -3292,3 +3292,92 @@ Required future path:
 `30_experiments/runs/EXP-20261108-01_l4_cost_projection/<unique-audit-id>/`
 
 Save config/approval slice, source_input_ELF_ROI_bindings.json, mode_roi_counter_ledger.csv, projection_window_and_coverage.json, command_address_dependency_projection.jsonl.gz OR missing_granularity.json, shared_resource_and_join_constraints.json, capture_eligibility_and_cost_or_OPEN.csv, exact_commutation_and_protocol_controls.json, healthy_faulted_scope_bridge.json, decision_and_missing_fields.md, resource_receipt.json, reproduction command and compact scripts. All listed outputs are future artifacts. Status remains PROPOSED.
+
+
+---
+
+### EXP-20261109-01 — L4 snapshot/writer ledger and bounded capture progress audit
+
+- **Status:** PROPOSED
+- **Priority:** HIGH
+- **Proposed by:** 2026-11-09 nightly Synthesis/Experiment-Planner.
+- **Decision question:** Can immutable two-tuple streaming fanout preserve the original raw snapshots and complete without capture/feedback resource cycles, and is retained reuse worth its additional coherence/residency obligations? Which of the first-two-tuple 83 repeated symbolic reads have a qualified same-version witness?
+- **Why now:** EXP-20261108-01 completed PASS_SCOPED_PROJECTION, exposing 202 charged reads/119 unique symbolic bursts while leaving physical identity, versions and timing UNIDENTIFIABLE. This is a new follow-up contract, not reopening that completed audit or repeating its count extraction.
+- **Executor / approval:** user's VS Code Codex on Linux after daytime approval. One read-only static evidence annotation and small deterministic protocol model; no production cache/controller implementation.
+- **Related:** [Nov9 synthesis](../10_workspace/nightly/2026-11-09_04_summary_immutable_capture_snapshot_gate.md), [completed L4 audit](2026-11-08_l4_cost_projection/RESULTS_KO.md), [execution index](publication/2026-11-08_execution_update/README.md), [VSC baseline](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md), [D31 baseline](../10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md).
+- **Dependencies:** immutable final audit run `runs/EXP-20261108-01_l4_cost_projection/audit_20261108T085456_717951Z/`: its hashes/bindings, bounded command/address projection, capture incidence, coverage and missing-granularity records, plus the source/template bytes pinned by that audit. Follow exact source resolutions to logging-before copies when applicable. Do not substitute current live source/ELF or search all archives for deleted traces.
+- **Scope:** preserve completed EXP-20261108-01, all other proposal statuses, active original L12P0/quiet L1-L2/PIM-retry jobs, samples, sources, caches and scheduler. No live polling, instrumentation, simulator/build/MC/producer replay, W@x/K@W, full-array validation, full-command expansion or automatic retry/resume. Missing data yields PARTIAL/UNKNOWN. Later publication follows D35 unless explicitly included in daytime approval.
+
+#### Frozen reference and exact experiment configuration
+
+M=N4096 signed INT8 GEMV; DEC g4, t2/r4, L4; same synthetic fullrange seed20261103/splitmix64-counter-v1 fixture as the completed audit. No new operand draw. K=[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]], H=[K|-I4]; matrix SHA25672d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083.
+
+Use the completed audit's fixture/guest/native/graph/source/ROI binding inventory, including fixture SHA256f347f083386a61877434f250bb8dc5777f3c8517349e42667327f9b9164c71a1, native ELF SHA2566c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf and upstream f430790813eaefdd092335f1a03c632cb6c53a85. Revalidate bindings from saved files; this proposal does not freshly verify these binary bytes.
+
+Healthy exact host R=KW outside ROI; full products and all reduction in PuD; first L4 frontier and every upper/root merge; exact T0, healthy separate shared corrector, no numerical retry. Candidate fit uses actual signed fields; DUE/unmaterializable retains the entire original raw DATA+CHECK tuple. Atomic actual-state feedback/coherence completion precedes parents and original full-cohort/MAT barrier.
+
+Source DATA8/CHECK10,11,11,11; products DATA16/CHECK18,19,19,19; preserve growing raw/candidate/committed widths, nominal clean root DATA28/CHECK30,31,31,31. Transport eight 40-bit fields=40B/tuple, distinct from operator widths. Use arbitrary-precision integer controls and lossless uint64/address/version parsing.
+
+One chip0/subarray,16MAT×1024rows×512columns; protected MAT0–7 DATA8,8–9 CHECK10,10–15 CHECK11; output16/bundle,128terms/MAT,256/tile,16tiles. M0's fair same-total-MAT baseline has output32/bundle; do not suppress its other16outputs. Q16 remains16 logical tuple credits, not256 descriptor entries.
+
+**Fault model / location / persistence:** reference native records are injection-disabled HEALTHY_P0. Conditional equivalence retains homogeneous IID p1.7e-6 per active-bitline logical MAJ3 output in DATA/CHECK products/adds/upper merges; destructive output is restored consistently to three cells until overwritten. W/x/R storage, MOV/COPY/NOT/INIT, capture/cache metadata/control, external corrector/feedback are healthy and costed. Waiting alone adds no faults. Do not inject p into aggregate native command counts or add persistent-lane/storage/control/time-based faults. Typed raw-checkpoint/protocol mutations below are negative controls, not native MAJ-site reachability or sampled events.
+
+**Trials/seeds:** new Monte Carlo trials=0, new fault draws=0, no new seed namespace. Fixed operand seed20261103 only identifies the existing fixture. Exhaustively enumerate the specified finite protocol controls; report exact state/transition/terminal counts. No probabilistic rate or confidence bound is inferred from scheduler trace counts.
+
+#### A. Annotate the existing bounded evidence, without reconstructing deleted timing
+
+Keep the existing first16output×first256term,787-command/14-template/508-checkpoint/7-wave scope. Use saved first-two-tuple request incidence for the exact202-read window; do not generalize its ratio to all508checkpoints or the whole GEMV.
+
+For each request/destination, record:
+consumer node/group/global term interval/epoch; allocation incarnation and content/repair revision; credit/slot/request generation; source object, symbolic burst and qualified physical address or UNKNOWN; exact required source-bit mask and destination offset; signed field width/sign extension; expected write-version class, producer-complete condition and source lifetime; intervening relevant may-writes and their completion/coherence evidence; seal/ACK/last-consumer dependency.
+
+Account conservatively for destructive AP/AAP, products/adds, carry/scratch aliases, staging, row reuse, full feedback and neighboring-group RMW. A static logical output-write check is not complete physical alias or writer coverage. Missing writer/alias/completion evidence must remain UNKNOWN. Classify repeat candidates INVALID, UNKNOWN, or SAFE with an explicit witness and scope. Symbolic-only witnesses are CONDITIONAL_SAFE under named injectivity/version assumptions and never counted as measured physical hits.
+
+Keep consumer identity separate from source identity: sharing a source line does not require the consumer node to be part of its physical cache key, but every consumer must receive its own intended snapshot. Allocation generation alone cannot represent content changes within an allocation.
+
+Under fixed injective identity, version refinement and cold/no-eviction/read-once assumptions, 119<=Uv<=202, ideal source bytes=64Uv and saved bytes=64(202-Uv). Actual finite-cache misses/warm state/remapping/eviction need their own evidence. Do not substitute symbolic labels or workspace virtual addresses for physical tags. Return exact missing fields rather than synthesizing timing.
+
+#### B. Compare two protocol specifications on the same incidence
+
+**A — immutable streaming fanout, first comparator:** ready batch size b=1 or2; atomically reserve b Q16 credits, b×40B destinations, one64B return scratch and independent/pre-owned writer/feedback completion capacity before protection. If two credits are unavailable, permit a ready single tuple; never hold pins while waiting for another member.
+
+Every conflicting writer participates in a fair admission gate, including AP/ADD/staging, row reuse, repair and neighbor RMW. Close new writer admission and drain already-granted writers while holding no capture pins/ports that they need; a gate waiter cannot hold a lock required by the current owner. Revalidate intended generation/revision, then read one qualified burst at a time and scatter only authorized masks to both private payloads. Include all destination masks' source owners. Do not use a pin on one object's bits to authorize unlocked neighboring bits.
+
+Publish SEALED only after all required masks and eight original signed fields are valid with implementation-appropriate payload-before-valid ordering. Release capture-only protection/gate before decoder/feedback/parent waits; retain allocation/version ownership leases through authorized feedback and last consumption. These leases must allow the owning feedback. Feedback uses fresh/current-version neighbor-preserving RMW or qualified atomic masked writes, not the stale capture as a full-line base. Complete full-tuple visibility/coherence before ACK and parents; preserve whole raw-DUE snapshots.
+
+**B — retained versioned reuse with disciplined admission:** preserve original per-role primitive/fault graph and all the same snapshot/feedback obligations. Compare (B1) deduplicated actual-footprint strongest-mode acquisition in one total physical-resource order, no lock upgrades, and (B2) atomic whole-footprint-or-none grant while holding no burst locks. Include FIFO/reservation-backed wide-request fairness and queue/return dependencies. Retained hits may span windows only with identity/version/invalidation/lifetime evidence. Do not assume ordering alone proves full-system progress.
+
+Report storage separately: A's one-outstanding-read data=64+2×40=144B, excluding metadata, descriptors, masks/offsets, tags/leases, port/return/feedback staging, alignment/ECC and double buffering. Full119-line retained union adds7616B data; same payload+scratch gives7760B illustrative total, not minimum cache size. Charge all202 consumer assembly incidences. Smaller retained residency requires an explicit order/live-set ledger.
+
+#### C. Exact bounded model panels and negative controls
+
+These are model specifications, not current implementation tests. Every state/action, resource owner and fairness assumption must be saved.
+
+1. Reproduce the two-actor/two-burst lock panel. C:R(A),R(B); W:X(B),X(A),hold until complete,actor phases0/1/2/3. Opposite orders have13states/14transitions,2complete and2blocked maximal traces. Both actors A-before-B have12/12,2complete/0blocked. Complete transaction gate0→2→3 has8/8,2complete/0blocked. Trace counts are not event probabilities.
+2. Extend only this small panel with a one-slot shared request queue, one-slot read-return buffer and one independent/pre-owned feedback-return slot; one outstanding read; b1/b2; one already-granted writer; a pending capture and one later writer. One abstract service completion advances a request; decoder and ACK each use either1or2 abstract completion steps. Enumerate both head-writer and head-capture arrivals, and explicit dependencies of every holder. Compare A/B1/B2 plus negative policies that gate an already-granted writer or reserve its only return capacity. Gate close must let granted writers drain. Report terminal blocked states and fair recurrent components separately; do not turn bounded-service assumptions into measured time.
+3. Q16 boundary panels: total pre-admission occupancy0/14/15/16, including any already-granted writer's credit. A b2 enters only with two free credits; occupancy15 permits b1; at16 capture waits with no pin. An already-granted head feedback can drain without waiting for member17 or a complete packet. Background occupied credits are explicit unavailable capacity, not invented actors; report legal external-capacity admission stalls separately from internal cycles. Preserve original all-batch ACK before parents (L1/2 first-wave descriptor1024/512→4/2batches at256 is a compatibility control, not a new Q).
+4. Snapshot/publish controls: whole stale valid tuple, mixed DATA/CHECK versions, 2-bit even sequence ABA0→2→0, delayed response to recycled credit, metadata-valid-before-payload, source reuse before last consumer, capture-read pin held through its own feedback, and stale neighbor RMW0x00/neighbor-current0x10/own-low2 producing wrong0x02 instead of0x12. Require correct candidates to reject/prevent the mutation before publication; do not allege actual bugs.
+5. Exact signed-integer DEC controls, DATA4 then CHECK4:
+z=(1,0,0,0;1,1,3,2); whole stale0 for intendedz gives100% DATA error.
+Mixed u=(1,0,0,0;1,1,6,4) for intended2z has Hu=(0,0,-3,-2),unique candidate e6=3/e7=2,returnsz and50% DATA error.
+Fresh raw r=(1,0,0,0;3,3,3,6) from XOR2 CHECK0/1 and XOR4 CHECK3 has Hr=(-2,-2,0,-4);unique t2 candidate eDATA0=-2/eCHECK2=-6 yields E(3)=(3,0,0,0;3,3,9,6),zero syndrome and200% DATA error. Enumerate8single+28double supports/all4equations/integer divisibility and70nonzero four-column minors. Correct protocol comparators MUST preserve this baseline wrong correction, rather than silently changing DEC.
+For whole-raw-DUE/unmaterializable branch testing, use a labelled forced-outcome decoder stub with arbitrary exact raw input z and supplied DUE/fit-failure status; this is a branch-preservation control, not a claim that z naturally produces DUE. Preserve all eight original fields and neighbor state.
+
+Actual physical mapping/gate implementation, native MAJ reachability, arithmetic propagation rates, all-program liveness, cache upset tolerance and real OPT quality remain outside this bounded model.
+
+#### Metrics, criteria and decision changes
+
+Metrics: binding/coverage; per-repeat classifications with witness/scope and unknown reasons; per-mask writer/version incidence; Uv bounds and conditional traffic; peak ordered live set; complete data+metadata/port/queue inventory; states/transitions/terminal blocked/fair recurrent components by panel; payload/neighbor/full-feedback equivalence; positive and negative controls; unknown gate drain/hold, scatter, setup, shared-resource overlap, cross-window-hit and latency/area fields.
+
+PASS_SCOPED_CONTRACT requires consistent bound inputs, exact reference controls and explicit invariants/counterexamples for the bounded panels. A candidate is excluded under that panel if it publishes wrong snapshots/neighbors, releases ownership early, or deadlocks through an internal capacity/lock cycle. Honest missing physical/version data is PARTIAL/UNKNOWN, not measured zero hits or failure of reuse in general. Integrity contradictions are FAIL with minimal witness.
+
+Favor later A implementation only if all-writer snapshot qualification and the bounded queue/lease closure hold and its charged state/control or priced cost advantage justifies lost overlap/cold-window reads. Favor B only if qualified cross-window reuse or overlap can pay for full coherence/footprint/fairness hardware and buffers. If shared timing/setup/physical coverage is absent, keep both unselected; the audit can finish usefully with no performance winner. No local41.0891%→ROI conversion, no new99% certificate, no new code/L/retry/threshold.
+
+#### Resources and required output
+
+One CPU worker/thread, reserve one logical CPU, BLAS/OMP1, no GPU/model loading. Read the existing sub-MiB audit and pinned bounded templates, avoid source/build/cache/array duplication and full native streams. Exact controls and this small state model are expected seconds–minutes if dependencies exist; state growth/parser I/O and actual RSS are unknown until recorded. Estimates are informational. Overall/stage/tool wall caps=null; no fixed RAM/AS cap; output<=1GiB/free disk>=20GiB guards. Preserve PARTIAL on missing evidence/resource/user cancellation; no automatic retry/resume.
+
+Required future directory:
+`30_experiments/runs/EXP-20261109-01_capture_snapshot_progress/<unique-audit-id>/`
+
+Save approval/config/source-resolution bindings; request_mask_writer_version_ledger.csv; repeat_witness_classification.csv; coverage_and_missing_fields.json; A_B_protocol_and_resource_spec.json; bounded_state_graphs_and_counterexamples.json.gz; snapshot_DEC_neighbor_controls.json; traffic_residency_and_metadata.csv; decision_and_scope.md; resource_receipt.json; exact commands and compact scripts. All listed files are future requirements. Status remains PROPOSED.
