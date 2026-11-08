@@ -1,5 +1,13 @@
 # Experiment Queue
 
+## EXP-20261108-02 — PIM SECDED DUE 1회 재시도 및 비용 평가
+
+**USER_REQUESTED_HANDOFF / READY_FOR_SERVER / ACTUAL_OPT_NOT_STARTED.** [실험 계약·실행기·검증](../30_experiments/2026-11-08_pim_secded_retry/README.md).
+
+- 기존 실제 OPT INT8 4K GEMV 확인 draw 48,000개, g13/29/61 각각 L64/128/256/512/1024/2048/4096, H0와 H1 5종, 기존 p_eff 4점. 최초 시도를 고정해 무재시도와 실패 그룹·구간당 1회 재시도를 비교한다.
+- 같은 lane과 영구 고장을 유지하고 soft 오류를 재표본화한다. 기존 결과에 대한 최초 DUE·통과 정확·SDC parity를 gate로 둔다. 최초/최종 DUE, SDC, 통과 품질, 재발행 그룹·구간 및 wave·구간 수, 추가 B8 MAC 작업량/비율, 재검사 횟수를 남긴다.
+- Synthetic 4K 검증 PASS. 실제 OPT 및 native 성능은 실행 전이다. 사용자 요청의 범위는 실험 재구성과 GitHub 인계다. 실행 방법과 출력 위치는 연결된 README를 따른다.
+
 ## 2026-11-07 gem5 완료분 게시 — campaign RUNNING 유지
 
 사용자 요청으로 [완료7구성·분석·CSV·검증·재현](publication/2026-11-07_gem5_completed_cases/README.md)을 게시한다.17:58KST 기준 L4네모드와L8 M0/M1/CHECK_ONLY는PASS, L8 P0실행중·L12/대조미완료다.정상synthetic W/x에서 CHECK_ONLY/M0는L4 2.667051배/L8 2.539813배,검사횟수2,096,128/1,047,552회다.본7+smoke15/동결source50/ELF/전체inputSHA·독립W@x/K@W·게시298파일검증PASS다.기존MC완료게시·실행중프로세스·표본·자원·scheduler를보존했고새simulation0회다.추가야간제안은PROPOSED그대로이며아래이전gem5 snapshot은역사적시점이다.

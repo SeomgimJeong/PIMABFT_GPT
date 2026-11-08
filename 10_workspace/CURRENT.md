@@ -1,5 +1,11 @@
 # Current Working Handoff
 
+## 2026-11-08 사용자 요청 — PIM SECDED DUE 1회 재시도 및 비용 평가
+
+[EXP-20261108-02 실행기·설정·검증](../30_experiments/2026-11-08_pim_secded_retry/README.md). **READY_FOR_SERVER / SYNTHETIC_PASS / ACTUAL_OPT_NOT_STARTED.** 기존 SECDED 최초 시도를 재현하고 실패한 (출력 그룹, L항 구간)만 같은 물리 lane에서 한 번 다시 계산한다. H1 영구 고장은 유지하고 일시 오류는 독립적으로 다시 표본화한다. g13/29/61 각각 L64…4096의 7설정에서 무재시도와 1회 재시도를 비교한다.
+
+GEMV당 최초·최종 DUE, SDC·통과 품질, 실패 구간·재발행 wave·재검사 횟수, 추가 B8 MAC update를 기록한다. 기존 확인 draw 48,000개를 동결 재사용하며, 과거 세 설정의 무재시도 결과는 기존 보고서와 대조한다. Synthetic 126개 최초 시도 비교와 1,008행 보고서 검증 PASS. native 명령 타이밍·재발행 단위는 OPEN이다.
+
 ## 2026-11-07 사용자 요청 — gem5 완료7구성 검증·분석·게시
 
 [최신 완료분·비교 CSV·원본 증거·검증·재현](../30_experiments/publication/2026-11-07_gem5_completed_cases/README.md). **17:58KST 관측: gem54096²12구성 중7개 PASS**, L4 M0/M1/CHECK_ONLY/P0와 L8 M0/M1/CHECK_ONLY 완료. 이전 게시 이후4개가 추가됐다. L8 P0는 matching PID/start tick으로 **실행 중**이며 L12·추가 cancellation/tail은 미완료다. 원래 run/proc/source/config/표본/자원/scheduler는 변경하지 않았다.
