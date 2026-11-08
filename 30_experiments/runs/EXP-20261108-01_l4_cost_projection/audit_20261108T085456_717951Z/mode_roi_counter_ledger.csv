@@ -1,0 +1,30 @@
+phase,metric,unit,M0,M1,CHECK,M1_minus_M0,CHECK_minus_M1,evidence_field,interpretation
+whole_ROI,ROI ticks,ticks,260218706472000,627538151792750,694016676526000,367319445320750,66478524733250,simTicks,"whole ROI accounting, overlapping work; not disjoint component service time"
+CPU_submit_interpreter,simulated instructions,instructions,3870899721,8458400019,9318070804,4587500298,859670785,simInsts,"whole ROI accounting, overlapping work; not disjoint component service time"
+CPU_instruction_fetch,instruction read bytes,bytes,37937484424,83471836016,91675833648,45534351592,8203997632,system.mem_ctrl.dram.bytesInstRead::cpu.inst,"whole ROI accounting, overlapping work; not disjoint component service time"
+PuD_MAJ,native MAJ3 commands; not active-bitline fault opportunities,commands,35401472,232204032,232204032,196802560,0,system.mem_ctrl.dram.nrMaj3,"whole ROI accounting, overlapping work; not disjoint component service time"
+PuD_AAP,native row-clone commands,commands,176554624,1157771264,1157771264,981216640,0,system.mem_ctrl.dram.nrRowClones,"whole ROI accounting, overlapping work; not disjoint component service time"
+PuD_MUL,signed multiply carriers,commands,2048,12288,12288,10240,0,multiply_commands,"whole ROI accounting, overlapping work; not disjoint component service time"
+PuD_ADD,signed add carriers,commands,264064,1584384,1584384,1320320,0,add_commands,"whole ROI accounting, overlapping work; not disjoint component service time"
+LC_global_IO,LC carriers,commands,264064,1584384,1584384,1320320,0,LC_MOV,"whole ROI accounting, overlapping work; not disjoint component service time"
+GB_global_IO,GB carriers,commands,16384,32768,32768,16384,0,GB_MOV,"whole ROI accounting, overlapping work; not disjoint component service time"
+staging_packing,packed workspace staging bytes,bytes,33554432,72876032,72876032,39321600,0,source_staging_bytes,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,logical checkpoint locations,locations,0,2096128,2096128,2096128,0,checkpoints,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,actually captured/admitted offers,offers,0,0,2096128,0,2096128,system.mem_ctrl.dram.piecCheckpointOffers,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,normal PASS outcomes,tuples,0,0,2096128,0,2096128,PASS,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,full cohort batches,batches,0,0,32512,0,32512,checkpoint_batches,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,capture64B reads,bursts,0,0,222133248,0,222133248,system.mem_ctrl.dram.piecCheckpointCaptureBursts,"whole ROI accounting, overlapping work; not disjoint component service time"
+capture_check,observed ring peak,slots,0,0,2,0,2,system.mem_ctrl.dram.piecCheckpointMaxRing,"whole ROI accounting, overlapping work; not disjoint component service time"
+feedback,feedback64B RMW bursts,bursts,0,0,0,0,0,system.mem_ctrl.dram.piecCheckpointFeedbackBursts,"whole ROI accounting, overlapping work; not disjoint component service time"
+cohort_wait,MODEL HOL accumulator,ticks,0,0,0,0,0,system.mem_ctrl.dram.piecCheckpointHOLTicks,"whole ROI accounting, overlapping work; not disjoint component service time"
+cohort_wait,MODEL ring-full accumulator,ticks,0,0,0,0,0,system.mem_ctrl.dram.piecCheckpointRingFullTicks,"whole ROI accounting, overlapping work; not disjoint component service time"
+final_drain,final ROI drain barriers,barriers,1,1,1,0,0,final_DRAM_DRAIN_barriers,"whole ROI accounting, overlapping work; not disjoint component service time"
+whole_ROI,ROI simulated seconds exact,seconds,32527338309/125000000,2510152607171/4000000000,347008338263/500000000,1469277781283/4000000000,265914098933/4000000000,simTicks / simFreq,whole-program delta; neither isolated setup nor throughput
+staging_packing,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+PuD_MUL_ADD,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+LC_GB,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+CPU_submission_instruction_fetch,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+capture_check,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+cohort_wait_ACK,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+final_drain,isolated causal stage duration,ticks,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,UNIDENTIFIABLE,missing per-stage start/finish/resource/dependency intervals,aggregate totals do not partition causal service or overlap
+R_preparation_and_initialization,host R=K@W and workspace/constants/init drain,ROI inclusion,EXCLUDED,EXCLUDED,EXCLUDED,not measured,not measured,frozen guest constructor/run() and ROI markers,no W@x/K@W or full array validation rerun

@@ -1,5 +1,13 @@
 # PIEC native extension and model boundary
 
+**2026-11-08 logging policy:** native workloads and ordinary controls no longer
+enable HugePage/RowOp debug traces by default. The allocator geometry control
+temporarily captures HugePage output, retains actual mapping statements in
+`allocator_mapping.log`, and removes the per-address trace after extraction.
+`--debug-hugepage` and `--debug-rowop` are explicit diagnostic opt-ins.
+See [cleanup, historical source provenance and validation](../../2026-11-08_gem5_log_cleanup/README.md).
+Already-running processes retain their launch-time logging options.
+
 The source pin is `tud-ccc/gem5-CIMD@f430790813eaefdd092335f1a03c632cb6c53a85`.
 `patches/0001-piec-mat16-research.patch` is the complete research delta. The
 manifest records its hash and every changed source hash. A native binary is

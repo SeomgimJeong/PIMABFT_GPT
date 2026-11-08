@@ -1,0 +1,91 @@
+{
+  "actual_saved_producer_chunk": {
+    "checkpoints": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "compressed_bytes": 38160,
+    "compressed_sha256": "0e4cf53c822b5c93850eb146222ab82c6ab9ac96c0bc8c2b8fde31dcc4f9351c",
+    "differences": {
+      "maximum_absolute": 4.440892098500626e-16,
+      "maximum_scaled": 2.220446049250313e-16
+    },
+    "first_F": [
+      7
+    ],
+    "group_sizes": [
+      13
+    ],
+    "hard_modes": [
+      "ACC_bit0_stuck0",
+      "ACC_bit0_stuck1",
+      "ACC_sign_stuck1",
+      "none",
+      "product_negate",
+      "product_zero"
+    ],
+    "projected_full_reconstruction_seconds": 925.283320248127,
+    "projection_limitation": "Local streamed reconstruction timing only; full audit additionally hashes operands/chunks, checks unique coverage, summarizes and compares legacy cells. Benchmark g/F mix is not a runtime guarantee.",
+    "reconstruction_seconds": 0.15421388670802116,
+    "remote_host": "tera.skku.edu",
+    "remote_path": "/home/wjdtjarla4/PIM_ABFT/2026-11-08_pim_secded_retry_tera8002/validation/actual_gate_20261108/chunks/00000.jsonl.gz",
+    "remote_port": 8002,
+    "rows": 336,
+    "rows_per_second": 2178.792112516827,
+    "ssh_transfer_seconds": 0.017228789627552032,
+    "status": "PASS",
+    "unique_draws": 8
+  },
+  "auditor_schema_correction": {
+    "description": "Python Counter first mapping update preserves bool binary counts for n=1. Auditor now accepts bool only for n=1 binary aggregate fields; cost counts remain strict integers.",
+    "producer_scientific_source_changed": false,
+    "scope": "independent_audit.py only"
+  },
+  "blocking_scientific_defects_found": 0,
+  "conclusions": [
+    "Conditional retry F binomial weighting over the disjoint union of failed checkpoint bit sites, followed by uniform without-replacement site sampling, implements the declared IID Bernoulli model.",
+    "Deterministic retry seed includes namespace, original draw_key, L, mode, F and rep. Original draw_key includes g; shared p comparisons remain paired.",
+    "First-attempt arithmetic/decoder is reused from the frozen historical kernel. Retry ACC initialization resets state and preserves the physical hard lane and mode.",
+    "Only a successful retry replaces the original failed checkpoint delta; a second failure remains DUE.",
+    "Full padded DATA and all CHECK limbs are charged. Wave coordinates use floor(group/groups_per_wave), deduplicate equal segment issues and cap the final wave at existing groups.",
+    "Nested tail mass and stratum outcome partitions support covered estimates with separately stated omitted tails. Retry repetitions do not increase independent GEMV sample count."
+  ],
+  "constructed_checks": {
+    "panels": [
+      "Python source compile without importing producer runner.",
+      "No-failure/F0 exact row: both policies identical, no retry strata, zero retry work.",
+      "One failed g13/L512 checkpoint: reconstructed retry union exposure, 4-group wave cost, nested binomial masses and successful stratum outcomes.",
+      "Negative fixture: changing retry_group_mac_updates by +1 is rejected.",
+      "Negative fixture from actual saved producer: invalid wave coordinate [[999,0]] is rejected.",
+      "Tiny direct binomial population: E=5,p=1/8, all six masses equal comb(5,F)*p**F*(1-p)**(5-F) within 1e-14."
+    ],
+    "status": "PASS"
+  },
+  "created_utc": "2026-11-08T08:46:12.974194+00:00",
+  "experiment_namespace": "EXP-20261108-02_pim_secded_retry",
+  "limitations": [
+    "This review and chunk reconstruction do not independently rerun numerical GEMV/decoder arithmetic. The separate actual-input literal and historical per-draw gate provides that check.",
+    "Saved rows lack raw retry sites/output vectors and complete first root delta; aggregate audit cannot independently reconstruct those numerical outcomes or replay seeds from saved aggregates alone.",
+    "Actual producer chunk validation covers 336 rows only. Full 2,016,000-row postrun audit has not yet run.",
+    "Tail-only upper estimates are not confidence bounds; finite conditional sampling error remains."
+  ],
+  "operational_notes": [
+    "Runner resource cap was separately tightened to min(63, affinity minus one) by the executing agent.",
+    "Independent postrun coverage uses a 42-bit mask per original draw_key and checks all L/mode pairs exactly once.",
+    "No native timing, actual bank masks, physical BER, hardware area or model-accuracy claim follows."
+  ],
+  "review_kind": "read-only independent scientific/code review and reporting-auditor controls",
+  "reviewed_source_sha256": {
+    "config.json": "9978d0a1062a43b5abff7a6b252411886ce02365deced53ef92a455c65fba87a",
+    "independent_audit.py": "2f2a775760dc8456d0a0f57df2298479604d65b65b321dd636563ec7ea735847",
+    "retry_kernel.cpp": "d14d02ee41533d84443bcac6a79db8d5242a71cb36c5c69ba55f736afc76760a",
+    "run.py": "cc364ae3410eb97a64594c520d69f51c89aae5664f57810cabcc0bf0210d9fa6",
+    "smoke.py": "5cb9b1a0acf03522de7c075043958bfe0a7d7b9585538822d6e7574a778500b9"
+  },
+  "status": "PASS"
+}

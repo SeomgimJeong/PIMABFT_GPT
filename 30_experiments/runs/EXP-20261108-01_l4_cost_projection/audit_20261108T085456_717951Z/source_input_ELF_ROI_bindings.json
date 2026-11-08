@@ -1,0 +1,795 @@
+{
+  "ELF_actual_read_only_hashes": [
+    {
+      "PASS": true,
+      "action": "read-only file hash; no execution",
+      "actual_sha256": "6c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf",
+      "expected": "6c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf",
+      "path": "/home/wjdtjarla4/PIM_ABFT/.cache/gem5-CIMD-mat16-f430-upstream/build/X86/gem5.opt"
+    },
+    {
+      "PASS": true,
+      "action": "read-only file hash; no execution",
+      "actual_sha256": "1007c6332db729aee6297aeab7829150faa0955cab44fa0a8dec62eb66050e8e",
+      "expected": "1007c6332db729aee6297aeab7829150faa0955cab44fa0a8dec62eb66050e8e",
+      "path": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/runs/EXP-20261103-02_gem5_cimd_mat16_gemv/run_20261104T145712_042855+0900/native_full/artifacts/guests/piec_gemv"
+    }
+  ],
+  "fixture_manifest": {
+    "K": [
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        2,
+        -2,
+        1
+      ],
+      [
+        3,
+        -2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        -3,
+        -1
+      ]
+    ],
+    "M": 4096,
+    "N": 4096,
+    "R": {
+      "dtype": "signed_int16_little_endian",
+      "file": "R.i16le",
+      "layout": "group_check_column",
+      "shape": [
+        1024,
+        4,
+        4096
+      ]
+    },
+    "RNG": "splitmix64-counter-v1; uint64 masked arithmetic; low8bits two-complement signed",
+    "W": {
+      "dtype": "int8",
+      "file": "W.i8",
+      "layout": "row_major",
+      "shape": [
+        4096,
+        4096
+      ]
+    },
+    "domains": {
+      "W": "seed XOR0x57575757 XOR(row*N+column)",
+      "x": "seed XOR0x58585858 XORcolumn"
+    },
+    "endianness": "little",
+    "family": "fullrange",
+    "files": {
+      "R.i16le": {
+        "bytes": 33554432,
+        "sha256": "6d2e55498483c87888c5dfdf31405e311369aad4427fc53a8a97c20ac16a32f8"
+      },
+      "W.i8": {
+        "bytes": 16777216,
+        "sha256": "5a37a8ae7bc2f81e88005df4a085fa21c44634651bb90432a7649c720aeeccc2"
+      },
+      "golden.i64le": {
+        "bytes": 32768,
+        "sha256": "93e14f2ac5d11bbcc73ecf79a51a71add230e2995624426f6c70fff450b95e22"
+      },
+      "x.i8": {
+        "bytes": 4096,
+        "sha256": "ce2e4ba11b381bcd55df55943da6a1a1d9cbda079cee128a604e08f08f10383d"
+      }
+    },
+    "g": 4,
+    "golden": {
+      "dtype": "signed_int64_little_endian",
+      "file": "golden.i64le",
+      "shape": [
+        4096
+      ]
+    },
+    "groups": 1024,
+    "matrix_sha256": "72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083",
+    "observed_CHECK_extrema": [
+      [
+        -504,
+        504
+      ],
+      [
+        -755,
+        747
+      ],
+      [
+        -996,
+        998
+      ],
+      [
+        -1009,
+        1001
+      ]
+    ],
+    "padded_group_roles": 0,
+    "schema": "piec_portable_fixture_v1",
+    "scope": "HOST_INPUT_PREPROCESS_AND_INDEPENDENT_GOLD_ONLY",
+    "seed": 20261103,
+    "source_role_bits": [
+      8,
+      8,
+      8,
+      8,
+      10,
+      11,
+      11,
+      11
+    ],
+    "source_useful_packed_bits": 314572800,
+    "typed_backing_bytes": 50331648,
+    "valid_outputs": 4096,
+    "x": {
+      "dtype": "int8",
+      "file": "x.i8",
+      "shape": [
+        4096
+      ]
+    }
+  },
+  "frozen_sources": [
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-10-31_architecture_sec_tec_frontier/pilot/original_kernel.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "23c798239493fd649607d814815bbcb8ce8eb151deeb0027e9455d1a9276c882",
+      "read_path": "30_experiments/2026-10-31_architecture_sec_tec_frontier/pilot/original_kernel.cpp",
+      "sha256": "23c798239493fd649607d814815bbcb8ce8eb151deeb0027e9455d1a9276c882"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/codes.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "fa349813d3e6b8fb5018cf08957e708f55c7f1a5653e9bb5d615af5c41aab7a1",
+      "read_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/codes.py",
+      "sha256": "fa349813d3e6b8fb5018cf08957e708f55c7f1a5653e9bb5d615af5c41aab7a1"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/rtl/generate.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "68c080ead7171edd7fdf12ebfea42cb8b0ad3c2e95e304cc4b4f6b1b576b2c29",
+      "read_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/rtl/generate.py",
+      "sha256": "68c080ead7171edd7fdf12ebfea42cb8b0ad3c2e95e304cc4b4f6b1b576b2c29"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/rtl/run.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "5d2da52658eaf435c399f677de0cfe6297cd534c64ec1ebf2c1af5d4ab5dc0ec",
+      "read_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/rtl/run.py",
+      "sha256": "5d2da52658eaf435c399f677de0cfe6297cd534c64ec1ebf2c1af5d4ab5dc0ec"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/codegen.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "5756b5fa8a654bf3b84f7a908eeb7131557918b6c8ef6abd5ae037574439490c",
+      "read_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/codegen.py",
+      "sha256": "5756b5fa8a654bf3b84f7a908eeb7131557918b6c8ef6abd5ae037574439490c"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/core.hpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "a281afc557215c2768e0b141824c0c7365ba69c77555a2f680302082bba24c4d",
+      "read_path": "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/core.hpp",
+      "sha256": "a281afc557215c2768e0b141824c0c7365ba69c77555a2f680302082bba24c4d"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/experiment_spec.json",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "0b4c0faad2e203f8083df028f09c3be375c151998dfe97dce9315af0b009e87d",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/experiment_spec.json",
+      "sha256": "0b4c0faad2e203f8083df028f09c3be375c151998dfe97dce9315af0b009e87d"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/build-requirements.txt",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "59b6814376e522cb8355e05120cf3e05c33f11a2155b787e74b4f0f2c8a38ef5",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/build-requirements.txt",
+      "sha256": "59b6814376e522cb8355e05120cf3e05c33f11a2155b787e74b4f0f2c8a38ef5"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/configs/piec_gemv.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "ed2a3745c11aaeada971eb47c09e0fb0887d18c29802bd48309b9eb9121760fd",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/configs/piec_gemv.py",
+      "sha256": "ed2a3745c11aaeada971eb47c09e0fb0887d18c29802bd48309b9eb9121760fd"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/export_patch.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "813c0ce817f666e9f743ac9d2435a587d44d6e4f64d6f7231387ec81d170101d",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/export_patch.py",
+      "sha256": "813c0ce817f666e9f743ac9d2435a587d44d6e4f64d6f7231387ec81d170101d"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/geometry_validation.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "dad0c198aabb35280f459329095d74f10d9f84249314cd4bf0799066797513a4",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/geometry_validation.py",
+      "sha256": "dad0c198aabb35280f459329095d74f10d9f84249314cd4bf0799066797513a4"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_checkpoint_state.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "4d7d9f151570277838133cf7f491998c3be7920601c65d9b7ed1c71a784b8290",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_checkpoint_state.hh",
+      "sha256": "4d7d9f151570277838133cf7f491998c3be7920601c65d9b7ed1c71a784b8290"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_event_counter.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "35dafb41b35768dc4b4fbfd42cee67dbacf6eeb2e0a9f55d99a81e745498a093",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_event_counter.hh",
+      "sha256": "35dafb41b35768dc4b4fbfd42cee67dbacf6eeb2e0a9f55d99a81e745498a093"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_primitive.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "c93b9286bcd7dc2e9927b8dafd97abe6c5c2e2d90825f2797498fac89ea6aba1",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_primitive.hh",
+      "sha256": "c93b9286bcd7dc2e9927b8dafd97abe6c5c2e2d90825f2797498fac89ea6aba1"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_rowop.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "406660a8d4f11c45d71e525499cd40b1d043219588aa1516f38337fd3d397459",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_rowop.hh",
+      "sha256": "406660a8d4f11c45d71e525499cd40b1d043219588aa1516f38337fd3d397459"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native_driver.py",
+      "historical_source_alias": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native_driver.py",
+      "published_inventory_sha256": "d6bbf308e384cd831ad4be20777130073b714c1ca46758a1620f51a4f35049af",
+      "read_path": "30_experiments/2026-11-08_gem5_log_cleanup/source_before/gem5_native_driver.py.txt",
+      "sha256": "d6bbf308e384cd831ad4be20777130073b714c1ca46758a1620f51a4f35049af"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/patches/0001-piec-mat16-research.patch",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/patches/0001-piec-mat16-research.patch",
+      "sha256": "ae11577aa1e59d63c1c812a63a78485f14544313d9b90c140b51a8d965cb2e81"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/patches/manifest.json",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "9376df7fc1fb9f4de54d02eb0c3e49680680b9f5a347d92815983ddf9505f814",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/patches/manifest.json",
+      "sha256": "9376df7fc1fb9f4de54d02eb0c3e49680680b9f5a347d92815983ddf9505f814"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/piec_checkpoint.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "6ee505e642c340f65f91c076200dbbb90341b35f73d2328ecba58918eeafa43f",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/piec_checkpoint.hh",
+      "sha256": "6ee505e642c340f65f91c076200dbbb90341b35f73d2328ecba58918eeafa43f"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/piec_movement.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "a51de379f8e4afc3c33e07c588b328f1bbc764fa9fa163587195291a21b283dc",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/piec_movement.hh",
+      "sha256": "a51de379f8e4afc3c33e07c588b328f1bbc764fa9fa163587195291a21b283dc"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "94e6a5efb2770e733a6d960f925b2132c28e300ac298b85ad04dd82e877debe7",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/preflight.py",
+      "sha256": "94e6a5efb2770e733a6d960f925b2132c28e300ac298b85ad04dd82e877debe7"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/report.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "c2a740cd7a54cc15a813a85dc8d622bd61d0b03348cbbd1fdc6ba6e24b453415",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/report.py",
+      "sha256": "c2a740cd7a54cc15a813a85dc8d622bd61d0b03348cbbd1fdc6ba6e24b453415"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/run.sh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "667c910c69c7bc0e5b54a77e3291dcb5efdd5e8db2afcb3645c35c03dde89c55",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/run.sh",
+      "sha256": "667c910c69c7bc0e5b54a77e3291dcb5efdd5e8db2afcb3645c35c03dde89c55"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/runner.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "ff66eb77ec11fb66b88fd205d851af32f3033effc50f75e700f89d89a1008dc7",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/runner.py",
+      "sha256": "ff66eb77ec11fb66b88fd205d851af32f3033effc50f75e700f89d89a1008dc7"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_checkpoint.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "9cfc6af425357858e8a2c75432ce6346328ed75143eee763de7be882c648e510",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_checkpoint.py",
+      "sha256": "9cfc6af425357858e8a2c75432ce6346328ed75143eee763de7be882c648e510"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_dag.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "330e90e72c089ed48397565ce144933e6107bab295d5628e5d22d09eb9fefed6",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_dag.py",
+      "sha256": "330e90e72c089ed48397565ce144933e6107bab295d5628e5d22d09eb9fefed6"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_fixture.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "2899d037be3a5de36b92bcad4258ea8083e691e2770af62502560619969c084f",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_fixture.py",
+      "sha256": "2899d037be3a5de36b92bcad4258ea8083e691e2770af62502560619969c084f"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_layout.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "1fedc997b7863b23426ecf07ce0cd25ea89c9d63747885f1fdb0b3e59a974004",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_layout.py",
+      "sha256": "1fedc997b7863b23426ecf07ce0cd25ea89c9d63747885f1fdb0b3e59a974004"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_primitive.hpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "c93b9286bcd7dc2e9927b8dafd97abe6c5c2e2d90825f2797498fac89ea6aba1",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_primitive.hpp",
+      "sha256": "c93b9286bcd7dc2e9927b8dafd97abe6c5c2e2d90825f2797498fac89ea6aba1"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_reference.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "ee1f4ec4ee0221383ed5105f13983a15ba839bced37dd43435e1a740a7977c71",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/piec_reference.py",
+      "sha256": "ee1f4ec4ee0221383ed5105f13983a15ba839bced37dd43435e1a740a7977c71"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/primitive_probe.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "ae51e6cc70100bff02205b683bcfc30075a72cb1552e00380aac822d0de223fc",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/src/primitive_probe.cpp",
+      "sha256": "ae51e6cc70100bff02205b683bcfc30075a72cb1552e00380aac822d0de223fc"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/tools/reference_contract.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "51aa4eefb8474ed70473fd529fe13556750475578ec53c0afed79495a7957a45",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/tools/reference_contract.py",
+      "sha256": "51aa4eefb8474ed70473fd529fe13556750475578ec53c0afed79495a7957a45"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/upstream.lock.json",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "43509a1fd6e4911c4cae8851c9dd0ca8c22efef00d492333f114ed637d40f8d0",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/upstream.lock.json",
+      "sha256": "43509a1fd6e4911c4cae8851c9dd0ca8c22efef00d492333f114ed637d40f8d0"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/checkpoint_probe.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "252e1577216f361a4bc016fc4b488cd03b7ee282d2cd8e80451a6ac9d5539d0b",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/checkpoint_probe.cpp",
+      "sha256": "252e1577216f361a4bc016fc4b488cd03b7ee282d2cd8e80451a6ac9d5539d0b"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/movement_probe.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "b7c58bd6675cb02e5127b01288214172a55332308116fcfc492c00fec75abc1e",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/movement_probe.cpp",
+      "sha256": "b7c58bd6675cb02e5127b01288214172a55332308116fcfc492c00fec75abc1e"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/native_extension_test.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "8ea3796271cfa63f49fba6fe30afbb5941e2e6763cc0a40798a87e7a897c71ad",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/native_extension_test.cpp",
+      "sha256": "8ea3796271cfa63f49fba6fe30afbb5941e2e6763cc0a40798a87e7a897c71ad"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/piec_event_regression.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "0d81b3048e66f155428e3712c43305e306e4a294a06c7ba7ed11908ab2c3de32",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/piec_event_regression.cpp",
+      "sha256": "0d81b3048e66f155428e3712c43305e306e4a294a06c7ba7ed11908ab2c3de32"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/piec_sequence_backend.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "56ac5107acf9a6095cab6356d46fa814413b4718244740b85666f06f8c6fdb13",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/piec_sequence_backend.hh",
+      "sha256": "56ac5107acf9a6095cab6356d46fa814413b4718244740b85666f06f8c6fdb13"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/static_preflight.json",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "793f2fd74b154615e0ff61364180191475999c67ffcdab37f70e09b014b7e71e",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/static_preflight.json",
+      "sha256": "793f2fd74b154615e0ff61364180191475999c67ffcdab37f70e09b014b7e71e"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_guest_sequence.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "e38dc434677780431ee20135cef48fd09a9c20bdddef64d7b1794dda677f9d1b",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_guest_sequence.py",
+      "sha256": "e38dc434677780431ee20135cef48fd09a9c20bdddef64d7b1794dda677f9d1b"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_launcher.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "548aa1e12c0e5184cdc8339373a976c8efa342bd1c76dcb405bc8fc3547d846b",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_launcher.py",
+      "sha256": "548aa1e12c0e5184cdc8339373a976c8efa342bd1c76dcb405bc8fc3547d846b"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_native_driver.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "1fb8173d7c3267e8f52335b9471ed772c8c02e86c4d1a0778be21482af26c46e",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_native_driver.py",
+      "sha256": "1fb8173d7c3267e8f52335b9471ed772c8c02e86c4d1a0778be21482af26c46e"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_reference.py",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "e790a423cc8733bc149759ae4ecc15b99576c28c1e3d339aac2842b4a0e13079",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/validation/test_reference.py",
+      "sha256": "e790a423cc8733bc149759ae4ecc15b99576c28c1e3d339aac2842b4a0e13079"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_allocator_validation.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "1279f310924c64e99b68761b1e3a10a8d4656cfc484dab58c9651a41f5d99ad4",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_allocator_validation.cpp",
+      "sha256": "1279f310924c64e99b68761b1e3a10a8d4656cfc484dab58c9651a41f5d99ad4"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_arithmetic.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "f5ee8b1a435865c18c6e56d9aaa0f8fc4dca624806d50da59ec3a9cd237211c8",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_arithmetic.cpp",
+      "sha256": "f5ee8b1a435865c18c6e56d9aaa0f8fc4dca624806d50da59ec3a9cd237211c8"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_checkpoint.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "8ca298be8343cc0b48a05c54a4f902679753063a4694a8a6ea6feaecdab83b34",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_checkpoint.cpp",
+      "sha256": "8ca298be8343cc0b48a05c54a4f902679753063a4694a8a6ea6feaecdab83b34"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_gemv.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "9dc62e2c82fa8c650b19f39f5c5eff1a39e46939be0e40463e92935456960964",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_gemv.cpp",
+      "sha256": "9dc62e2c82fa8c650b19f39f5c5eff1a39e46939be0e40463e92935456960964"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_movement.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "16d58a7ccfac0084cf8e3e391d95b79e7a9c05816cf9004710136761a2947f63",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_movement.cpp",
+      "sha256": "16d58a7ccfac0084cf8e3e391d95b79e7a9c05816cf9004710136761a2947f63"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_op.hh",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "f87485cd5dbf233db41643617ad23e025b1370bc2049c73a0946dc41f25dd7e9",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_op.hh",
+      "sha256": "f87485cd5dbf233db41643617ad23e025b1370bc2049c73a0946dc41f25dd7e9"
+    },
+    {
+      "PASS": true,
+      "historical_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/upstream_control.cpp",
+      "historical_source_alias": null,
+      "published_inventory_sha256": "3956fc399ed1736e45ed02c35035d52e3e2641938f354cbaf19487a62d6a3461",
+      "read_path": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/upstream_control.cpp",
+      "sha256": "3956fc399ed1736e45ed02c35035d52e3e2641938f354cbaf19487a62d6a3461"
+    }
+  ],
+  "input_bytes": "not reread; exact original manifest SHA and prior independently validated input SHA receipt reused",
+  "logging_transition_path": "30_experiments/2026-11-08_gem5_log_cleanup/logging_policy_transition.json",
+  "logging_transition_sha256": "7ca3144216d0894ef46170f5e91ff38a3147f8f29a85a50b836e709738da821f",
+  "modes": [
+    {
+      "MAT_budget": 16,
+      "ROI_end_ns": 260439989802,
+      "ROI_section": 0,
+      "ROI_selection": "first explicit post-reset guest ROI dump",
+      "ROI_start_ns": 221283330,
+      "ROI_tick_end": 260439990015500,
+      "ROI_tick_start_derived": 221283543500,
+      "ROI_ticks": 260218706472000,
+      "final_drain": {
+        "piecDrainChecks": 1,
+        "piecDrainCommands": 1,
+        "piecDrainInternalReadPending": 0,
+        "piecDrainLedgerBalance": 0,
+        "piecDrainOutstandingDataEvents": 0,
+        "piecDrainReadEntries": 0,
+        "piecDrainWriteEntries": 0,
+        "piecEventCompleted": 6159206529,
+        "piecEventCreated": 6159206529,
+        "piecEventPeak": 706,
+        "snapshot": "final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions"
+      },
+      "graph_sha256": "e0a3756be7c49346db6c1c6f7f1b0b27f8fca28ffb68a6251c30bbd9f4e6acbb",
+      "guest_ns_duration": 260218706472,
+      "guest_sha256": "1007c6332db729aee6297aeab7829150faa0955cab44fa0a8dec62eb66050e8e",
+      "mode": "M0_DATA_ONLY",
+      "native_ELF_sha256": "6c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf",
+      "outputs_per_bundle": 32,
+      "tick_vs_guest_ns_note": "markers have instruction/fence timing skew; raw selected simTicks is exact ROI reference",
+      "timebase_ticks_per_second": 1000000000000
+    },
+    {
+      "MAT_budget": 16,
+      "ROI_end_ns": 628020477693,
+      "ROI_section": 0,
+      "ROI_selection": "first explicit post-reset guest ROI dump",
+      "ROI_start_ns": 482325901,
+      "ROI_tick_end": 628020477906500,
+      "ROI_tick_start_derived": 482326113750,
+      "ROI_ticks": 627538151792750,
+      "final_drain": {
+        "piecDrainChecks": 1,
+        "piecDrainCommands": 1,
+        "piecDrainInternalReadPending": 0,
+        "piecDrainLedgerBalance": 0,
+        "piecDrainOutstandingDataEvents": 0,
+        "piecDrainReadEntries": 0,
+        "piecDrainWriteEntries": 0,
+        "piecEventCompleted": 13709522321,
+        "piecEventCreated": 13709522321,
+        "piecEventPeak": 354,
+        "snapshot": "final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions"
+      },
+      "graph_sha256": "e0a3756be7c49346db6c1c6f7f1b0b27f8fca28ffb68a6251c30bbd9f4e6acbb",
+      "guest_ns_duration": 627538151792,
+      "guest_sha256": "1007c6332db729aee6297aeab7829150faa0955cab44fa0a8dec62eb66050e8e",
+      "mode": "M1_MATCHED_CHECK_COMPUTE_BYPASS",
+      "native_ELF_sha256": "6c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf",
+      "outputs_per_bundle": 16,
+      "tick_vs_guest_ns_note": "markers have instruction/fence timing skew; raw selected simTicks is exact ROI reference",
+      "timebase_ticks_per_second": 1000000000000
+    },
+    {
+      "MAT_budget": 16,
+      "ROI_end_ns": 694499050598,
+      "ROI_section": 0,
+      "ROI_selection": "first explicit post-reset guest ROI dump",
+      "ROI_start_ns": 482374072,
+      "ROI_tick_end": 694499050811250,
+      "ROI_tick_start_derived": 482374285250,
+      "ROI_ticks": 694016676526000,
+      "final_drain": {
+        "piecDrainChecks": 1,
+        "piecDrainCommands": 1,
+        "piecDrainInternalReadPending": 0,
+        "piecDrainLedgerBalance": 0,
+        "piecDrainOutstandingDataEvents": 0,
+        "piecDrainReadEntries": 0,
+        "piecDrainWriteEntries": 0,
+        "piecEventCompleted": 15421711403,
+        "piecEventCreated": 15421711403,
+        "piecEventPeak": 26340,
+        "snapshot": "final DRAIN ACK; background refresh and later CPU traffic are excluded from zero-data assertions"
+      },
+      "graph_sha256": "e0a3756be7c49346db6c1c6f7f1b0b27f8fca28ffb68a6251c30bbd9f4e6acbb",
+      "guest_ns_duration": 694016676526,
+      "guest_sha256": "1007c6332db729aee6297aeab7829150faa0955cab44fa0a8dec62eb66050e8e",
+      "mode": "CHECK_ONLY_HEALTHY",
+      "native_ELF_sha256": "6c14d1fe2cd860103a71c738ebc13dff2f9fd36023a6acc6b81419bb11c522cf",
+      "outputs_per_bundle": 16,
+      "tick_vs_guest_ns_note": "markers have instruction/fence timing skew; raw selected simTicks is exact ROI reference",
+      "timebase_ticks_per_second": 1000000000000
+    }
+  ],
+  "mutation_count": 0,
+  "prior_input_audit_path": "30_experiments/publication/2026-11-07_gem5_completed_cases/INPUT_AND_SOURCE_AUDIT.json",
+  "prior_input_audit_sha256": "e16175fe84e1ca177e7da32b5f1e9d7263e00ef21256bb10e07ed0e5020be458",
+  "prior_input_verification_date": "2026-11-07T17:58:18.256449+09:00",
+  "published_export_manifest_sha256": "e561f92c95a90a954e2ac4546d612f8d1f77e7146ac9e541297e4464f3777a7b",
+  "published_files_checked": {
+    "fixtures/fullrange/fixture_manifest.json": {
+      "PASS_manifest": true,
+      "bytes": 2164,
+      "sha256": "f347f083386a61877434f250bb8dc5777f3c8517349e42667327f9b9164c71a1"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/command.json": {
+      "PASS_manifest": true,
+      "bytes": 1160,
+      "sha256": "c5c4d076d82b0017f79d64ab5f8998d74801c7ef54d3a83ce3014ebea2463070"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/config.ini": {
+      "PASS_manifest": true,
+      "bytes": 8876,
+      "sha256": "b97c0c3bcabdf9277372c3de5c734b8e02ae4701319f6acd8479fe7b82768e58"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/config.json": {
+      "PASS_manifest": true,
+      "bytes": 22915,
+      "sha256": "ec1fee5f1d41ad3ecdfc40b4f7d8d37df85c32e004cd4859ae70d4b14e2abf02"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/geometry_config.json": {
+      "PASS_manifest": true,
+      "bytes": 1888,
+      "sha256": "d71c2c7533f0af2890ced04f6a87a4d87ef6e8ab3ca3406f06a85681b7a22ecf"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/lifecycle_validation.json": {
+      "PASS_manifest": true,
+      "bytes": 431,
+      "sha256": "15e279f66e9bb640a030440e3d36af25bd9dd482cd1414a85e06eaa8b9d1049f"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/result.json": {
+      "PASS_manifest": true,
+      "bytes": 145156,
+      "sha256": "f5e253e9bfd18ad0277ae37570e6693be22ef1afbdb60efe2133bba6e74e6237"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/roi_stats.json": {
+      "PASS_manifest": true,
+      "bytes": 26050,
+      "sha256": "cfa7049befef67bdf0002d9887afdc9aa1d61c608ddbd9607e91ce29e09adae5"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/stats.txt": {
+      "PASS_manifest": true,
+      "bytes": 176800,
+      "sha256": "55ecfb053bccb8266c1b6219b24c63cfc23832480374b3c7d8414268c69fde0c"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_CHECK_ONLY_HEALTHY/stdout.log": {
+      "PASS_manifest": true,
+      "bytes": 53597,
+      "sha256": "9b66cb107cada4ffc40abe09fc5d49bf18f47115613ecc8509a9032c54eaf66b"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/command.json": {
+      "PASS_manifest": true,
+      "bytes": 1143,
+      "sha256": "3b08b742c744b4aad8a6db3d4eb227ba11ab1c27a73ed5cbff9b0b57042d9b6a"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/config.ini": {
+      "PASS_manifest": true,
+      "bytes": 8870,
+      "sha256": "0bff47bfc8c2754d00f6e94febca405aa4c2a25148d838e05a7e59cd412186e2"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/config.json": {
+      "PASS_manifest": true,
+      "bytes": 22909,
+      "sha256": "956d7a8bb6a7bf55324faf49aba63027887d0ec89a712d4c675e300e6a057669"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/geometry_config.json": {
+      "PASS_manifest": true,
+      "bytes": 1882,
+      "sha256": "c01e4c764c53a832756817d27b809caa4ad557ed91e18c4052d2ac45b0602969"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/lifecycle_validation.json": {
+      "PASS_manifest": true,
+      "bytes": 427,
+      "sha256": "db20a99d027b22f80f14c56e6e50b2191b6a516669487ae5c6f1e89dda31cbfa"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/result.json": {
+      "PASS_manifest": true,
+      "bytes": 61096,
+      "sha256": "12c4d18006a3e3bbf67a985b7a664c7e545ab538932f7f0e389a5e40a22242a7"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/roi_stats.json": {
+      "PASS_manifest": true,
+      "bytes": 25830,
+      "sha256": "df3aa5a46c18ffd30b05467e5ae415eaae88f12454ea561d935ab471dc117dcc"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/stats.txt": {
+      "PASS_manifest": true,
+      "bytes": 169695,
+      "sha256": "489a5049276a35254f1cc215fb750e424a74ac16cd90e3c9cc3d89af44f6ce64"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M0_DATA_ONLY/stdout.log": {
+      "PASS_manifest": true,
+      "bytes": 35086,
+      "sha256": "c1f24b9dd6f2b50e19eeff9a804998c63545021b4c2ca7cd91a65c4ef2e31b66"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/command.json": {
+      "PASS_manifest": true,
+      "bytes": 1200,
+      "sha256": "9053d5167fc952a3c0ef1827cb14055ea987f5b8f22f0c82d8edeaaf78712ac5"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/config.ini": {
+      "PASS_manifest": true,
+      "bytes": 8889,
+      "sha256": "be32611e3412ab0deb73798958ec38b0269bddd757286c9219bfff446afd95d6"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/config.json": {
+      "PASS_manifest": true,
+      "bytes": 22928,
+      "sha256": "8b402d836e91daee675a7d49b974e6e8ffb7ec7c7ba0e1bc99697a3349ba4177"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/geometry_config.json": {
+      "PASS_manifest": true,
+      "bytes": 1901,
+      "sha256": "46e478f69cb0e0aac73c73583fea3a6da9456602cc16d8c0eb1aa15c84aba0be"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/lifecycle_validation.json": {
+      "PASS_manifest": true,
+      "bytes": 429,
+      "sha256": "05618f48692cdc623da5c4019e8559a69e9320ea461efaac631b65bf4c6ccf8f"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/result.json": {
+      "PASS_manifest": true,
+      "bytes": 145120,
+      "sha256": "a8efbee6f6a7763700df0561fe8a6398ed2f8e78ca909323f0467a9e714e5b8c"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/roi_stats.json": {
+      "PASS_manifest": true,
+      "bytes": 25933,
+      "sha256": "3a5e2e66f2a55fe18d886b89ff25ca3da422467a748575ff855573f81c2a011a"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/stats.txt": {
+      "PASS_manifest": true,
+      "bytes": 174261,
+      "sha256": "809ae7089e34148e41162c4f1babd777228d981f3cacacb9631c2454be4fe3c3"
+    },
+    "native_full/artifacts/gemv_fullrange_L4_M1_MATCHED_CHECK_COMPUTE_BYPASS/stdout.log": {
+      "PASS_manifest": true,
+      "bytes": 53614,
+      "sha256": "6e4e22a1902b4c84f116f1b102bc591eac07ff0b5af519c02d0ccb0398e57059"
+    }
+  },
+  "published_source_inventory_sha256": "b9ccfffbde5428fd85666afd5e6c1d53c0421c81ef9862a9c1d91d480cf5917a",
+  "source_count": 50,
+  "status": "PASS_CURRENT_SAVED_BYTES_AND_FROZEN_BINDINGS",
+  "upstream_pin": "f430790813eaefdd092335f1a03c632cb6c53a85"
+}

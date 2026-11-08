@@ -1,6 +1,30 @@
 # Experiment Queue
 
+## 2026-11-08 새 요청 수행·완료 결과 게시
+
+사용자명시적요청으로main4147453의두과제를수행했다. **EXP-20261108-01완료/PASS_SCOPED_PROJECTION**,최종audit_20261108T085456_717951Z·source/ELF/ROI/정확control5760/독립검증/20outputSHA PASS이며실측분해·physical주소/가격·speedup은PARTIAL/UNIDENTIFIABLE로남긴다. [결론](2026-11-08_l4_cost_projection/RESULTS_KO.md).
+
+**EXP-20261108-02_pim_secded_retry RUNNING**,tera8002의별도checkout/output에서39worker(CPU0..38,39예약)·동결48000actualdraw/2,016,000pairedrow·1008집계계획,actual378+archived54+literal432 및fullgoldgate PASS다. 전체결과/독립postrunaudit미완료,raw원격보존·소형gate/시작증거게시. [실행·분모·재현](2026-11-08_pim_secded_retry/EXECUTION.md).
+
+[완료15gem5결과·CSV·검증](publication/2026-11-08_gem5_completed_update/README.md)과로그정리/quiet설정/역사source/local재실행코드도검증해함께게시한다. 현재원래L12P0와quietL1/2네process는계속진행중이다. 이전상태는역사기록이며다른PROPOSEDaudit·baseline·scheduler는보존한다. [전체게시인덱스](publication/2026-11-08_execution_update/README.md).
+
+## gem5 L1/2 local continuation — 사용자 승인 CHECK_ONLY·P0 네 구성 병렬 재실행
+
+**RUNNING_FULL / 2026-11-08 17:31KST 네native process확인.** [실행·재현·선택정책](2026-11-08_gem5_L1_L2_resume/README.md), [시작receipt](2026-11-08_gem5_L1_L2_resume/runs/run_20261108T172957_215935+0900/LAUNCH_VERIFICATION.json). CPU0/1/2/3에한구성씩고정/CPU63예약,동일guest/native ELF·input·MAT16/DEC/Q16을재사용한다. 기존M0/M1네완료result보존·입력/ROI/ELF/source59SHA·기존14native gate와current quiet qualification재확인·선택검증4PASS후미완료네구성만새output에서처음부터실행했다. 상세debug옵션OFF·시간/고정RAM상한없음,완료event로집계한다. 기존L12P0 PID2912054유지·새MC/주입/GitHub게시/scheduler변경0이다.
+
+## 2026-11-08 사용자 승인 로그 정리·기본 디버그 OFF — 완료
+
+[삭제명세·설정·실제재검증·source전환](2026-11-08_gem5_log_cleanup/README.md). 닫힌대형debug64개/214.45GiB삭제,결과264SHA보존,입력·source·수치표본·재사용build및live L12P0유지. 이후GEMV/일반control의HugePage/RowOp로그는default OFF이고allocator mapping만1705bytes로보존한다. unit9/native5와동일ELF·physical mapping검증PASS다. 원래source를기록된logging-only경로로전환했으며과거SHA/사본을보존한다. 본실험은기존11/12완료+L12P0실행중,L1/2네구성완료+네구성disk guard중단이다. 이번정리에서본실험재시작·MC·GitHub게시·scheduler변경0이다.
+
+## EXP-20261107-01 — 사용자 요청 gem5 L1/2, 8구성 병렬 실행
+
+**RUNNING_FULL / 2026-11-07 18:33KST 실제8process 확인.** [실행·재현·정확한변경·현재상태](2026-11-07_gem5_mat16_L1_L2_parallel/README.md), [시작receipt](2026-11-07_gem5_mat16_L1_L2_parallel/runs/run_20261107T182534_844537+0900/LAUNCH_VERIFICATION.json). L1/L2×M0/M1/CHECK_ONLY/P0,동일4096²synthetic seed20261103 W/x·MAT16/g4/DEC·기존native ELF/config를재사용한다. 8개서로다른physical core의CPU0/1/2/3/5/6/7/8에한process씩고정,CPU63예약/BLAS1/시간·고정RAM상한없음이다. 기존L4/8/12실행·source50개·공유cache qualification·입출력·자원/scheduler를변경하지않았다.
+
+L1/2허용과최대256개descriptor batch분할만별도guest로확장했다. 큰wave의MAT payload와전체ACK후부모진행/Q16은유지한다. host12/native14·기존L4네모드회귀검증과source/input SHA·독립gold PASS후본8구성을동시에시작했다. 최초statusCLI준비중단은본실험0개로별도보존했다. 새MC/무작위오류삽입0,본결과미완료/GitHub신규게시없음이며아래야간감사제안의승인·실행상태는변경하지않는다.
+
 ## EXP-20261108-02 — PIM SECDED DUE 1회 재시도 및 비용 평가
+
+**2026-11-08 사용자 승인 실행 RUNNING:** [39-worker 원격 실행·검증·정확한 분모](2026-11-08_pim_secded_retry/EXECUTION.md). 신규 실제 입력 gate와 전체 data/gold 검증을 통과했고6,000/6,000 raw chunk를 생성했다. 요약·기존72셀 parity 및 독립 postrun 감사의 최종 완료를 기다린다. 아래 READY/NOT_STARTED는 원래 인계 시점이다.
 
 **USER_REQUESTED_HANDOFF / READY_FOR_SERVER / ACTUAL_OPT_NOT_STARTED.** [실험 계약·실행기·검증](../30_experiments/2026-11-08_pim_secded_retry/README.md).
 
@@ -3135,7 +3159,7 @@ Same one-worker/CPU-reservation,streaming,no-GPU/no-new-MC,no fixedRAM/AS cap,wa
 
 ### EXP-20261108-01 — Completed L4 command/address/dependency cost projection
 
-- **Status:** PROPOSED
+- **Status:** PASS_SCOPED_PROJECTION — 2026-11-08 사용자 승인 실행 완료. [결과·독립 검증](2026-11-08_l4_cost_projection/RESULTS_KO.md). 실제 causal timing·physical mapping·가격·speedup은 PARTIAL/UNIDENTIFIABLE. 아래 제안/미실행 표현은 원래 승인 계약이다.
 - **Priority:** HIGH — one smallest existing-evidence task shared by the 2026-11-08 passes.
 - **Proposed by:** 2026-11-08 nightly Synthesis/Experiment-Planner.
 - **Decision question:** What do the completed L4 M0/M1/CHECK mode differences contain, and do preserved command/address/dependency records show legal width-context overlap or immutable capture runs worth a later implementation? Which causal stage times or faulted costs remain UNIDENTIFIABLE?

@@ -1,0 +1,126 @@
+{
+  "schema": "piec_portable_fixture_v1",
+  "scope": "HOST_INPUT_PREPROCESS_AND_INDEPENDENT_GOLD_ONLY",
+  "M": 4096,
+  "N": 4096,
+  "g": 4,
+  "groups": 1024,
+  "family": "fullrange",
+  "seed": 20261103,
+  "RNG": "splitmix64-counter-v1; uint64 masked arithmetic; low8bits two-complement signed",
+  "domains": {
+    "W": "seed XOR0x57575757 XOR(row*N+column)",
+    "x": "seed XOR0x58585858 XORcolumn"
+  },
+  "endianness": "little",
+  "W": {
+    "file": "W.i8",
+    "dtype": "int8",
+    "shape": [
+      4096,
+      4096
+    ],
+    "layout": "row_major"
+  },
+  "x": {
+    "file": "x.i8",
+    "dtype": "int8",
+    "shape": [
+      4096
+    ]
+  },
+  "R": {
+    "file": "R.i16le",
+    "dtype": "signed_int16_little_endian",
+    "shape": [
+      1024,
+      4,
+      4096
+    ],
+    "layout": "group_check_column"
+  },
+  "golden": {
+    "file": "golden.i64le",
+    "dtype": "signed_int64_little_endian",
+    "shape": [
+      4096
+    ]
+  },
+  "K": [
+    [
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      2,
+      -2,
+      1
+    ],
+    [
+      3,
+      -2,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      -3,
+      -1
+    ]
+  ],
+  "matrix_sha256": "72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083",
+  "source_role_bits": [
+    8,
+    8,
+    8,
+    8,
+    10,
+    11,
+    11,
+    11
+  ],
+  "observed_CHECK_extrema": [
+    [
+      -504,
+      504
+    ],
+    [
+      -755,
+      747
+    ],
+    [
+      -996,
+      998
+    ],
+    [
+      -1009,
+      1001
+    ]
+  ],
+  "source_useful_packed_bits": 314572800,
+  "typed_backing_bytes": 50331648,
+  "valid_outputs": 4096,
+  "padded_group_roles": 0,
+  "files": {
+    "W.i8": {
+      "bytes": 16777216,
+      "sha256": "5a37a8ae7bc2f81e88005df4a085fa21c44634651bb90432a7649c720aeeccc2"
+    },
+    "x.i8": {
+      "bytes": 4096,
+      "sha256": "ce2e4ba11b381bcd55df55943da6a1a1d9cbda079cee128a604e08f08f10383d"
+    },
+    "R.i16le": {
+      "bytes": 33554432,
+      "sha256": "6d2e55498483c87888c5dfdf31405e311369aad4427fc53a8a97c20ac16a32f8"
+    },
+    "golden.i64le": {
+      "bytes": 32768,
+      "sha256": "93e14f2ac5d11bbcc73ecf79a51a71add230e2995624426f6c70fff450b95e22"
+    }
+  }
+}

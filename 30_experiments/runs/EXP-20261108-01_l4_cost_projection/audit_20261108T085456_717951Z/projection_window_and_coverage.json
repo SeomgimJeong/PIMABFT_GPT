@@ -1,0 +1,140 @@
+{
+  "actual_command_timing_coverage": 0,
+  "actual_physical_base_coverage": 0,
+  "actual_version_ledger_coverage": 0,
+  "command_kinds": {
+    "ADD": 384,
+    "CAPTURE_CHECK_FULL_COHORT_ACK": 7,
+    "GB": 8,
+    "LC": 384,
+    "MUL": 3,
+    "STAGING_PACKING_SELECTED_TILE_ONLY": 1
+  },
+  "epochs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "expanded_native_demand_in_window": {
+    "AAP": 279959,
+    "AP": 56151
+  },
+  "kernel_templates": 14,
+  "kind": "STATIC literal frozen CHECK/P0 source templates, not measured reconstruction",
+  "known_symbolic_address_coverage": "every projected arithmetic operand/MAT/column, scratch/carry/T0-T2/DCC0, LC/GB destination/source, capture field plane; base UNKNOWN",
+  "logical_checkpoint_members": 508,
+  "logical_coverage": {
+    "MATs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "first_L4_frontier_and_parent_L8_join": true,
+    "full_first_tile_root_terms": 256,
+    "groups": 4,
+    "inner_tiles": 1,
+    "of_total_outputs": 4096,
+    "of_total_terms": 4096,
+    "output_bundles": 1,
+    "outputs": 16,
+    "terms": 256
+  },
+  "not_covered": [
+    "other255 output bundles",
+    "later15 tiles and inter-tile frontier/root commands as address/version projection",
+    "L8/L12 and tail/L12 uneven-term behavior",
+    "faulted numerical outcomes",
+    "measured command arrival/finish/bank occupancy/overlap",
+    "dynamic ACT/PRE/refresh events",
+    "physical mapping no longer retained"
+  ],
+  "ordered_native_primitives_in_unique_templates": 28843,
+  "pinned_output_ownership_checks": 779,
+  "pinned_raw_write_conflicts": 0,
+  "preselection": {
+    "dependent_parent_join": [
+      0,
+      8
+    ],
+    "first_L4_frontier": true,
+    "outputs": [
+      0,
+      16
+    ],
+    "terms": [
+      0,
+      256
+    ],
+    "tile": 0
+  },
+  "projected_commands": 787,
+  "source_map": {
+    "capture_owner_Q_ACK": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/piec_checkpoint.hh",
+    "guest": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/workloads/piec_gemv.cpp",
+    "literal_lowerer": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_primitive.hh",
+    "native_mapping": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/native/piec_rowop.hh",
+    "native_order_and_transport": "30_experiments/2026-11-03_gem5_cimd_mat16_gemv/gem5/patches/0001-piec-mat16-research.patch"
+  },
+  "static_semantic_versions": "all per-node/role raw locations and wave epochs modeled from literal first-bundle traversal; not observed runtime versions",
+  "status": "PASS_SCOPED_PROJECTION",
+  "wave_sizes": [
+    256,
+    128,
+    64,
+    32,
+    16,
+    8,
+    4
+  ],
+  "widths": {
+    "candidate_arithmetic": "__int128 exact host decoder then fit to original raw physical widths; no candidate values executed",
+    "clean_full4096_tuple": [
+      28,
+      28,
+      28,
+      28,
+      30,
+      31,
+      31,
+      31
+    ],
+    "first_L4_tuple": [
+      18,
+      18,
+      18,
+      18,
+      20,
+      21,
+      21,
+      21
+    ],
+    "tile256_tuple": [
+      24,
+      24,
+      24,
+      24,
+      26,
+      27,
+      27,
+      27
+    ],
+    "transport_bits_per_tuple": 320
+  }
+}

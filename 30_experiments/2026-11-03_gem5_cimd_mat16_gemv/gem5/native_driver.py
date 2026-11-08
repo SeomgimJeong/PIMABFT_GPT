@@ -242,12 +242,30 @@ class Driver:
         folder=self.out/name;folder.mkdir(parents=True,exist_ok=True)
         simbin=self.sim/('.piec/upstream-gem5.opt' if upstream else 'build/X86/gem5.opt')
         config=self.sim/'configs/cim/cim.py' if upstream else HERE/'configs/piec_gemv.py'
-        # HugePage is required allocator evidence. RowOp traces can exceed1GB
-        # in controls; enable them only for a requested diagnostic run.
-        debug='HugePage,RowOp' if getattr(self.a,'debug_rowop',False) else 'HugePage'
-        command=[simbin,'-d',folder,'--debug-flags='+debug,'--debug-file=native_debug.log',
-            config,'--cmd',shlex.join([str(binary),*map(str,args)])]
-        return self.command(name,command,self.sim,marker)
+        # Full HugePage traces include every address translation. Keep them off
+        # in workloads. Only the allocator control needs actual mapping evidence.
+        rowop=getattr(self.a,'debug_rowop',False)
+        hugepage=getattr(self.a,'debug_hugepage',False) or rowop
+        mapping=name=='geometry_control'
+        flags=(['HugePage'] if hugepage or mapping else [])+(['RowOp'] if rowop else [])
+        trace=['--debug-flags='+','.join(flags),'--debug-file=native_debug.log'] if flags else []
+        command=[simbin,'-d',folder,*trace,config,'--cmd',shlex.join([str(binary),*map(str,args)])]
+        out=self.command(name,command,self.sim,marker)
+        if mapping and not hugepage:
+            raw=out/'native_debug.log';compact=out/'allocator_mapping.log'
+            kept=[]
+            with raw.open(errors='replace') as stream:
+                for line in stream:
+                    if any(s in line for s in ('Inserting entry for huge page','HugePagePoolRange','Mapped huge page pool')):
+                        kept.append(line)
+            if not any('Inserting entry for huge page' in line for line in kept):
+                raise RuntimeError('actual allocator mapping evidence absent')
+            compact.write_text(''.join(kept))
+            save(out/'logging_policy.json',dict(policy='COMPACT_ALLOCATOR_MAPPING_ONLY',
+                discarded_verbose_bytes=raw.stat().st_size,discarded_verbose_sha256=digest(raw),
+                retained_file=compact.name,retained_bytes=compact.stat().st_size,retained_sha256=digest(compact)))
+            raw.unlink()
+        return out
 
     def validate(self):
         self.doctor()
@@ -274,7 +292,7 @@ class Driver:
         allocator=self.compile_guest('piec_allocator_validation',allocator_source)
         out=self.native('geometry_control',allocator,'PIEC_ALLOCATOR_PASS')
         self.command('validate_geometry',[sys.executable,HERE/'geometry_validation.py','validate-native',
-            '--stdout',out/'stdout.log','--mapping-log',out/'native_debug.log',
+            '--stdout',out/'stdout.log','--mapping-log',out/('allocator_mapping.log' if (out/'allocator_mapping.log').exists() else 'native_debug.log'),
             '--geometry-config',out/'geometry_config.json','--output',out/'validated'])
         arithmetic=self.compile_guest('piec_arithmetic',CAMPAIGN/'workloads/piec_arithmetic.cpp')
         self.native('arithmetic_control',arithmetic,'PIEC_ARITHMETIC_PASS')
@@ -492,7 +510,8 @@ def main():
     p.add_argument('--output',type=Path,required=True);p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--build-jobs',type=int,default=2)
     p.add_argument('--fixtures',type=Path,default=Path(os.environ.get('PIEC_FIXTURE_ROOT',CAMPAIGN/'fixtures')))
-    p.add_argument('--debug-rowop',action='store_true',help='opt-in verbose diagnostic trace; default retains HugePage mapping evidence only')
+    p.add_argument('--debug-rowop',action='store_true',help='opt-in verbose RowOp and HugePage diagnostic traces; disabled by default')
+    p.add_argument('--debug-hugepage',action='store_true',help='opt-in per-address HugePage trace; workloads are quiet by default')
     a=p.parse_args()
     if not 1<=a.build_jobs<=63:p.error('build-jobs must be1..63')
     d=Driver(a);start=time.time();rc=0;error=None

@@ -1,5 +1,37 @@
 # Current Working Handoff
 
+## 2026-11-08 사용자 승인 — GitHub 새 두 요청 수행·완료 결과 게시
+
+[전체 인덱스·상태·재현](../30_experiments/publication/2026-11-08_execution_update/README.md). main4147453의새요청을먼저pull했고localhandoff/로그정책source변경을보존했다. **EXP-20261108-01 L4비용/주소/의존성감사완료(PASS_SCOPED_PROJECTION)**: 최종audit_20261108T085456_717951Z,787명령/14literaltemplate/508checkpoint/5760정확control·독립검증·20outputSHA PASS. actual stage timing/physical mapping·실측speedup/구현가격은PARTIAL·UNIDENTIFIABLE이며새native/MC/producer0이다. [결과](../30_experiments/2026-11-08_l4_cost_projection/RESULTS_KO.md).
+
+**EXP-20261108-02_pim_secded_retry RUNNING**: tera8002별도루트`2026-11-08_pim_secded_retry_tera8002`,controller11304/start4614487570,main11307/start4614487586,39worker/CPU0..38고정·39예약이다. 기존48000actualOPT draw를고정해2,016,000paired replay/1008집계row를계획했다. firstdraw/legacy378셀·기존raw54셀·literal432checkpoint와full46파일SHA/24,576,000gold gate PASS,초기702/6000chunk·후속4253chunk관측. 전체완료/독립postrun감사는아직미완료이며자동추가sampling·retry/resume/scheduler변경은없다. 이실험의정책상한번재시도와실행기자동재시작을구분한다. [계약·실행·표본/비용분모·한계](../30_experiments/2026-11-08_pim_secded_retry/EXECUTION.md).
+
+**완료gem515구성검증·게시자료정리:** 원래L4/8네모드+L12 M0/M1/CHECK와L1/2M0/M1네구성,207파일/7.15MiB의무손실bytes·정답·source/ELF·첫ROI·nativecount·DRAIN검증과독립review PASS다. [결과·CSV·원본](../30_experiments/publication/2026-11-08_gem5_completed_update/README.md). 원래L12P0와quietL1/2네process는계속실행중이며미완료값을채우지않았다. 로그정리64개/214.45GiB와quietdefault·검증·역사source사본,local재실행코드/시작증거도게시대상이다. 원래데이터·실패·baseline·livegem55개를보존하며PIMretry의같은번호와localgem5continuation의기존내부ID는fullslug/runnamespace로구분한다. 다른PROPOSEDaudit는실행하지않았다.
+
+## 2026-11-08 사용자 승인 — L1/2 미완료 CHECK_ONLY/P0 네 구성 재실행
+
+[선택 재실행·재현·상태](../30_experiments/2026-11-08_gem5_L1_L2_resume/README.md), [실제 시작 검증](../30_experiments/2026-11-08_gem5_L1_L2_resume/runs/run_20261108T172957_215935+0900/LAUNCH_VERIFICATION.json). **17:31KST RUNNING_FULL / L1 CHECK_ONLY·P0, L2 CHECK_ONLY·P0 실제4process 확인**, CPU0/1/2/3의서로다른physical core에각1개고정,CPU63예약이다. Controller2946316/start1988103898. 이전M0/M1완료네구성은그대로재사용하고source·실패·부분결과를덮어쓰지않는다. 디스크중단네구성은각각처음부터수동재실행하며자동retry/resume은없다.
+
+동일guest/native ELF SHA·4096²synthetic W/x/R/gold·seed20261103·g4/DEC/MAT16/Q16을유지한다. 이전host12/native14의source/guest binding,직전quiet nativequalification,전체inputSHA·독립4096dot·기존완료result/ROI SHA를재검증했다. 새선택검증4개PASS,원래source포함59SHA동결,본실행의HugePage/RowOp로그옵션0·대형debug파일0을확인했다. 전체/stage시간·RAM/AS상한없음/BLAS1/free20GiB guard유지다. 기존L12P0 PID2912054/start1986416255도실행중이며변경없다.
+
+새폴더`runs/run_20261108T172957_215935+0900/`에output만생성하며source/배열/ELF복제·rebuild0이다. 완료시이전baseline4+새CHECK/P0 4구성의CSV/요약을자동저장하고origin/receipt SHA를구분한다. 새MC0·오류삽입0·GitHub게시0·scheduler변경0이다. 아래08:20중단상태는원래run의기록이며이네구성은이번명시적승인으로재실행됐다.
+
+## 2026-11-08 사용자 승인 — gem5 대형 디버그 로그 삭제·기본 출력 축소 완료
+
+[정리·설정·검증·보존 source](../30_experiments/2026-11-08_gem5_log_cleanup/README.md), [최종 검증](../30_experiments/2026-11-08_gem5_log_cleanup/verification.json). **닫힌 미추적 native_debug.log64개/약214.45GiB 삭제**, 결과·ROI·lifecycle·command·stats264파일 SHA 일치, 배열·수치표본·source/config/실행파일/build cache보존. 여유공간약13→227GiB. 재생성가능bytecode166KB도정리했다. 현재L12 P0가쓰는열린로그와Git보존작은upstream로그는제외했다.
+
+새실행은HugePage/RowOp상세로그가default OFF다. geometry control만actual mapping문장을1705bytes로남기고임시주소변환trace를삭제한다. unit9/native5 controls와physical bases16개검증PASS, simulator ELF·산술/데이터/오류모델변경0이다. native qualification을현재caller로재검증했고새L1/2 launcher는기록된logging-only source전환만허용한다. 과거source inventory는수정하지않고변경전driver/runner SHA사본을보존했다. 기존live L12P0(PID2912054)는중단/재시작/ptrace하지않아launch당시로그옵션을유지한다.
+
+**실제본실험상태:** 기존L4/8/12는11/12완료/L12 P0실행중이며outercontroller2636389는종료·native child만남은상태다. L1/2는M0/M1네구성완료,CHECK_ONLY/P0네구성은11월8일08:20disk guard로중단/PARTIAL이다. 이번작업은로그정리와검증이며중단본실험재시작0·새MC0·GitHub게시0·scheduler변경0이다. 아래11월7일RUNNING8개및옛미완료snapshot은당시기록이다.
+
+## 2026-11-07 사용자 요청 — gem5 L1/2 네 모드, 8코어 병렬 본 실험 시작
+
+[실행·재현·변경 범위](../30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/README.md), [시작 검증](../30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/runs/run_20261107T182534_844537+0900/LAUNCH_VERIFICATION.json). **18:33KST live 확인 RUNNING_FULL: L1/L2×M0/M1/CHECK_ONLY/P0 총8개 실제 gem5 프로세스**, CPU0/1/2/3/5/6/7/8에 하나씩 고정했다. 서로 다른physical core, logicalCPU63예약, BLAS1, 전체/stage시간·고정RAM/AS상한없음. 기존L4/8/12 controller2636389/start1952627375와 frozen50source·ELF·입력·출력·자원은보존했다.
+
+새실험은기존4096²synthetic signedINT8 seed20261103 W/x/R/gold와동일한MAT16/g4/DEC·native ELF/config/Q16·controller MODEL을재사용한다. 실제OPT MC·BER실험이아니며본8구성오류삽입0/MC표본0이다. 기존source를수정하지않고 L1/2허용과1024/512개의pending descriptor를256개이하batch로분할하는wrapper만별도guest에추가했다. 각wave의모든MAT payload·ACK를유지한뒤부모를진행한다. capture buffer를늘리지않았다.
+
+host12/native14 control과기존L4 native네모드의값·DAG·명령/이동/검사batch회귀검증PASS, 원래source포함56개SHA변경0/전체inputSHA·독립W@x확인이다. 첫준비run182332는status CLI가log파일을선택하는문제를발견해검증중수동중단했고본실험0개상태로보존했다. 수정후현재run182534에서검증부터통과했다. Controller2875304/start1979797661, 8nativePID/affinity/실행인자는시작receipt에저장했다. 완료시report/RESULTS.md·CSV·summary와DONE/FAILED를자동저장한다. 실행결과확률/지연완료를아직주장하지않으며GitHub신규게시·자동retry/resume·scheduler변경은없다.
+
 ## 2026-11-08 사용자 요청 — PIM SECDED DUE 1회 재시도 및 비용 평가
 
 [EXP-20261108-02 실행기·설정·검증](../30_experiments/2026-11-08_pim_secded_retry/README.md). **READY_FOR_SERVER / SYNTHETIC_PASS / ACTUAL_OPT_NOT_STARTED.** 기존 SECDED 최초 시도를 재현하고 실패한 (출력 그룹, L항 구간)만 같은 물리 lane에서 한 번 다시 계산한다. H1 영구 고장은 유지하고 일시 오류는 독립적으로 다시 표본화한다. g13/29/61 각각 L64…4096의 7설정에서 무재시도와 1회 재시도를 비교한다.

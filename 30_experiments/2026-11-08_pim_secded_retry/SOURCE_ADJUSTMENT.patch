@@ -1,0 +1,14 @@
+--- published_request/run.py
++++ executed/run.py
+@@ -283,9 +283,9 @@
+     parser.add_argument('--workers', type=int, default=1)
+     args = parser.parse_args()
+     affinity = sorted(os.sched_getaffinity(0))
+-    workers = min(args.workers, len(affinity) - 1)
++    workers = min(args.workers, len(affinity) - 1, 63)
+     if workers < 1 or args.workers != workers:
+-        parser.error('choose 1..available CPUs minus one reserved CPU')
++        parser.error('choose 1..min(63, available CPUs minus one reserved CPU)')
+     draws_path, data, output = (p.resolve() for p in (args.draws, args.data, args.output))
+     if base.sha_file(draws_path) != FROZEN_DRAWS_SHA:
+         parser.error('first-attempt confirmation draws do not match the published SHA256')

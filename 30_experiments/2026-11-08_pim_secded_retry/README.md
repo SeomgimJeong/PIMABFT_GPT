@@ -1,6 +1,6 @@
 # EXP-20261108-02 — PIM SECDED 재시도 비용 평가
 
-**상태** · 실행기와 synthetic 검증 완료. 실제 OPT 확인 실험은 서버에서 실행할 준비 상태다. 기존 [EXP-20261105-02 결과](../2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md)는 재시도 이전 기준으로 보존한다.
+**상태 · RUNNING — 2026-11-08 17:46:57 KST.** Synthetic 검증, 실제 OPT 최초 시도378셀·기존 완료 raw54셀 대조, 독립 literal ACC32/decoder432 checkpoint gate가 PASS했다. tera8002의 새 전용 checkout에서39 worker 전체 실행을 시작했고, 완료 후 독립 감사를 수행한다. [실행·재현·한계](EXECUTION.md), [사전 검증](VALIDATION.json), [실행 영수증](execution_artifacts/FULL_LAUNCH.json). 전체 결과 및 감사 완료 전이다. 기존 [EXP-20261105-02 결과](../2026-11-05_pim_h0_h1_peff_mc/RESULTS_KO.md)는 재시도 이전 기준으로 보존한다.
 
 ## 비교 설정
 
