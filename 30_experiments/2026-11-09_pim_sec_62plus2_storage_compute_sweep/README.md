@@ -1,5 +1,7 @@
 # EXP-20261109-02 — PIM 62+2 SEC 및 저장·연산 혼합 오류 실험 요청
 
+**완료 현황: DONE / 독립 감사 PASS — 2026-11-09 22:27:31 KST.** 총4분56초,독립 root8,000개/500 chunk,전체1,008행·저장 범주 포함5,040행을 완료했다. [전체 결과·Korean 요약·검증](../publication/2026-11-09_pim_highp_and_sec62_DONE/README.md), [실행 코드·표본·재현](EXECUTION.md). 아래 NOT_STARTED는 원래 요청을 게시한 시점의 기록이며 요청 내용은 보존한다.
+
 2026-11-09 KST · **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED**
 
 기존 4K×4K signed INT8 PIM 신뢰성 실험을 바탕으로, 두 물리 MAC lane을 CHECK 전용으로 사용하는 SEC 설계와 저장·연산 혼합 오류를 평가한다.

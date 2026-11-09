@@ -1,5 +1,25 @@
 # Current Working Handoff
 
+## 2026-11-09 완료 PIM 두 실험 결과 게시
+
+사용자 “결과 push” 요청으로 [전체 CSV·Korean 요약·검증·재현](../../30_experiments/publication/2026-11-09_pim_highp_and_sec62_DONE/README.md)을 게시한다. **g61/L4096 high-p 재시도는17:26:40 KST DONE,31분24초,294000 최초 draw/9261 chunk/54행**, **62+2 SEC 저장·연산은22:27:31 DONE,4분56초,8000 독립 root/500 chunk/전체1008행·범주 포함5040행**이다. 둘 다 원래 전체 raw 수치 감사 PASS와 completion/report SHA를 확인했고, 게시 시 전체 coverage·L2 분모·저장 범주 가중 집계를 재검증했다. 큰 raw/W/x는 원격에 보존한다. H0/H1 조건부 결과, 정정 OFF DUE N/A, 전체 DUE 진단 mean과 반환조건부 mean, cluster SE/tail과 CI의 차이를 명시한다. 높은 p에서 재시도 후에도 높은 DUE와 SDC가 남으므로 정상 신뢰성이나 최적 g/L로 단정하지 않는다.
+
+진행 중인 **로컬 PuM g8 및 gem5 두 프로세스는 보존**했으며, 관련 동결 source27/59개가 일치했다. 이번 게시 범위는 완료된 PIM 두 실험의 코드·결과·검증 자료다. PuM/gem5 실행 source·중간 출력은 포함하지 않고 새 simulation·자동 재시작·scheduler 변경도 없다. 아래 PIM RUNNING/NOT_STARTED는 당시 기록이다.
+
+## 2026-11-09 22:22KST — 새 PIM 62+2 SEC 저장·연산 실험 실행
+
+**EXP-20261109-02_pim_sec_62plus2_storage_compute_sweep RUNNING.** 기존 변경을 보존하며 최신 main d44becd를 반영하고, 사용자의 새 PIM 실험 실행 요청을 수행했다. [계약·표본·지표·재현·검증](../30_experiments/2026-11-09_pim_sec_62plus2_storage_compute_sweep/EXECUTION.md). DATA 62개와 전용 CHECK owner 2개, CHECK limb 2/3개를 사용한다. L=64…4096의 7점, p_storage=1e-9의 지속 W/x bit flip, p_op=1e-12…1e-6과 저장 오류 전용 p_op=0, H0/H1 다섯 고장 함수에서 M0/RAW/SEC를 무재시도로 비교한다. 실제 OPT 확인 입력, clean R, 공유 손상 x, 실제 DATA 4개의 tail과 활성 padding 58개를 고정한다. 저장 오류 네 범주에 각 2,000개, 총 8,000개 독립 root를 사용한다. root마다 F0/F1/F≥2의 조건부 compute node 9개를 이항 확률로 가중해 전체 1,008행과 범주별 4,032행을 기록한다.
+
+로컬·원격의 rank 2,016쌍, 독립 decoder 258개, literal/NumPy 1,104셀과 재검증 actual 16,128개 복구 조건, 독립 36셀, 전체 pipeline 9,072 leaf 감사가 PASS다. 초기 분산 감사의 반올림 차이와 수정 증거도 보존했다. tera:8002의 별도 루트 `/home/wjdtjarla4/PIM_ABFT/2026-11-09_pim_sec62_tera8002`에서 controller 16462/start4624781381로 시작했다. **22:24:32 KST에 실제 worker 39개, CPU39 제외, 234/500 chunk와 오류 없음**을 확인했다. 시간·고정 RAM·AS 상한은 없고 여유 디스크 20 GiB를 지킨다. 기존 gem5와 완료 run을 보존하며, source/모델의 run별 복제, 자동 resume, scheduler 변경, GitHub 게시는 하지 않는다. 전체 완료와 postrun 감사는 아직 미확인이다.
+
+직전 별도 high-p SECDED run은 11월9일 17:26:40 KST에 **DONE/독립 감사 PASS**(9,261 chunk, 294,000개 최초 draw, 54행)임을 원격 completion/audit에서 확인했다. 아래 그 run의 RUNNING과 새 SEC 요청의 NOT_STARTED는 당시 기록이다. 두 실험의 짧은 ID가 같으므로 전체 slug로 구분한다.
+
+## 2026-11-09 16:55KST — LP6 g61/L4096 높은 p_eff 실험 실행
+
+**EXP-20261109-02 RUNNING.** [설정·표본·지표·재현·검증](../30_experiments/2026-11-09_pim_lp6_g61_highp/README.md). 사용자 확인에 따라 **정정 OFF / SECDED 최대1회 / 최대2회 재시도만** 비교한다. p_eff=1e-8/1e-7/1e-6, g61/L4096, 기존 actual OPT decode 확인 split과 H0/H1 6모드를 유지한다. OFF는 정정 전 DATA이며 DUE는 N/A다. F별2000회, 최대F146/총294000최초draw/54최종행이며 높은p에 맞춘 zero/positive 조건부 binomial 재시도 estimator를 사용한다. 이전F0..7의16000최초draw 재현·로컬/원격 synthetic·actual24셀/840수치·source/input preflight PASS다.
+
+tera:8002의 별도루트 `/home/wjdtjarla4/PIM_ABFT/2026-11-09_pim_lp6_highp_tera8002`에서 controller12657/start4622817481,39실제workers/CPU39예약을 확인했다. 16:56:01KST에151/9261chunk 관측, 전체완료/최종독립감사는아직미완료다. 시간/고정RAM/AS상한없음·free20GiBguard·단회status·실패증거보존이다. source/모델은run마다복제하지않고shared RAM fixture cache는성공후제거한다. 실제LPDDR6 native timing이아닌B8/ACC32기능모델이다. 기존완료run과로컬gem5는보존하며이번GitHub게시는승인범위에포함하지않는다.
+
 ## 2026-11-09 사용자 요청 — PuM DEC g8 실제 OPT 비교
 
 [EXP-20261109-03 실험 인계](../30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/README.md) · **NOT_STARTED**. 기존 실제 OPT 10쌍으로 DEC g8/L1·2·4를 쌍·L당 2,000회씩 조직했다. p=1.7e−6, 기존 PuM 트리·검사·정정 정책을 유지한다. 실제 입력·g8 decoder 통합과 독립 gate 후 기존 g4의 같은 L과 비교한다.

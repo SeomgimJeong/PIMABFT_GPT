@@ -1,0 +1,91 @@
+--- 2026-11-08_pim_secded_retry/retry_kernel.cpp
++++ 2026-11-09_pim_lp6_g61_highp/kernel.cpp
+@@ -6,7 +6,7 @@
+ using Events = std::map<int, std::vector<Event>>;
+ struct Checkpoint {
+     int state;
+-    std::vector<i64> delta;
++    std::vector<i64> delta, raw_delta;
+ };
+ 
+ static void add_site(Events& events, int channel, int update, int bit) {
+@@ -32,11 +32,15 @@
+         if (role < f.g) data[role] = value;
+         else checks[role - f.g] += value * (i64(1) << (7 * (local - f.offset[role - f.g])));
+     }
++    auto raw = data;
+     const int state = decode(f, data, checks);
+     data.resize(std::min(f.g, f.M - group * f.g));
+-    for (int r = 0; r < int(data.size()); ++r)
+-        data[r] -= f.clean(group * f.C + r, begin, end);
+-    return {state, std::move(data)};
++    raw.resize(data.size());
++    for (int r = 0; r < int(data.size()); ++r) {
++        const auto clean = f.clean(group * f.C + r, begin, end);
++        data[r] -= clean; raw[r] -= clean;
++    }
++    return {state, std::move(data), std::move(raw)};
+ }
+ 
+ static void first(const Fixture& f, const Events& events, int L, int mode, int lane) {
+@@ -51,7 +55,7 @@
+         for (auto event : entry.second)
+             touched.emplace(entry.first / f.C, event.update / (L / 8));
+ 
+-    std::vector<i64> delta(f.M);
++    std::vector<i64> delta(f.M), raw_delta(f.M);
+     int corrected = 0;
+     bool comma = false;
+     std::cout << "{\"failed\":[";
+@@ -60,6 +64,8 @@
+         const auto tuple = check(f, events, L, mode, lane, group, segment, false);
+         for (int r = 0; r < int(tuple.delta.size()); ++r)
+             delta[group * f.g + r] += tuple.delta[r];
++        for (int r = 0; r < int(tuple.raw_delta.size()); ++r)
++            raw_delta[group * f.g + r] += tuple.raw_delta[r];
+         corrected += tuple.state == 1;
+         if (tuple.state >= 2) {
+             if (comma) std::cout << ',';
+@@ -71,6 +77,7 @@
+     }
+     std::cout << "],\"corrected\":" << corrected << ",\"delta\":";
+     deltas(std::cout, delta);
++    std::cout << ",\"raw_delta\":"; deltas(std::cout, raw_delta);
+     std::cout << "}\n" << std::flush;
+ }
+ 
+@@ -86,6 +93,34 @@
+             if (!(command >> operation >> L >> mode >> lane) || L < 64 || L > 4096 ||
+                 (L & (L - 1)) || mode < 0 || mode > 5 || lane < 0 || lane >= 64)
+                 throw std::runtime_error("invalid replay command header");
++            if (operation == "many") {
++                int literal, count;
++                if (!(command >> literal >> count) || literal < 0 || literal > 1 || count < 0 || count > fixture.G)
++                    throw std::runtime_error("invalid batch header");
++                std::cout << '[';
++                for (int i = 0; i < count; ++i) {
++                    int group, segment, n;
++                    if (!(command >> group >> segment >> n) || group < 0 || group >= fixture.G ||
++                        segment < 0 || segment >= fixture.N / L || n < 0)
++                        throw std::runtime_error("invalid batch checkpoint");
++                    Events events; int prior = -1;
++                    for (int j = 0; j < n; ++j) {
++                        int site;
++                        if (!(command >> site) || site <= prior || site >= fixture.C * (L / 8) * 32)
++                            throw std::runtime_error("invalid batch sites");
++                        prior = site;
++                        add_site(events, group * fixture.C + site / ((L / 8) * 32),
++                                 segment * (L / 8) + (site / 32) % (L / 8), site % 32);
++                    }
++                    const auto tuple = check(fixture, events, L, mode, lane, group, segment, literal);
++                    if (i) std::cout << ',';
++                    std::cout << "{\"state\":" << tuple.state << ",\"delta\":";
++                    deltas(std::cout, tuple.delta); std::cout << '}';
++                }
++                std::string extra;
++                if (command >> extra) throw std::runtime_error("extra batch fields");
++                std::cout << "]\n" << std::flush; continue;
++            }
+             int group = 0, segment = 0, literal = 0;
+             if (operation == "retry") {
+                 if (!(command >> group >> segment >> literal) || group < 0 || group >= fixture.G ||

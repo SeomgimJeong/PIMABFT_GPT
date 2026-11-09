@@ -1,5 +1,19 @@
 # Experiment Queue
 
+## 2026-11-09 사용자 승인 — 완료 PIM 두 실험 결과 게시
+
+[완료표·분석·검증·재현](publication/2026-11-09_pim_highp_and_sec62_DONE/README.md). **g61/L4096 high-p 실험 DONE/독립 감사 PASS:294000 최초 draw,9261 chunk,54행. 62+2 SEC 저장·연산 실험 DONE/독립 감사 PASS:8000 독립 root,500 chunk,전체1008행/범주 포함5040행.** 원래 output/report SHA와 완료 receipt, 모든 셀·분모·가중 집계를 검증해 결과와 재현 코드를 게시한다. 대형 raw와 입력은 서버에 유지한다. PuM g8와 gem5는 계속 실행 중인 별도 작업이며 source/출력을 보존한다. 새 simulation·자동 resume·scheduler 변경은 없다. 아래 두 PIM의 RUNNING/NOT_STARTED는 원래 실행·요청 당시 기록이다.
+
+## EXP-20261109-02_pim_sec_62plus2_storage_compute_sweep — 승인 실행
+
+**USER_APPROVED / RUNNING — 2026-11-09 22:22:35 KST, tera:8002, 39 workers/CPU39 예약.** 최신 main d44becd의 요청을 [코드·재현·검증·지표](2026-11-09_pim_sec_62plus2_storage_compute_sweep/EXECUTION.md)로 구현했다. SEC62+2의 owner·limb·폭, 공유 x의 SDC, W/x 중첩, SEC 오정정과 tail을 검증했다. Synthetic 1,104셀, decoder 258개, actual 16,128개 복구 조건과 독립 36셀, 9,072-leaf pipeline 감사 PASS 후 시작했다. p_storage=1e-9, p_op 7점+0, L 7점, H0/H1에서 M0/RAW/SEC를 무재시도로 비교한다. 저장 오류 4범주에 각 2,000개, 총 8,000개 독립 root와 root별 조건부 compute node 9개를 사용한다. 전체 요약 1,008행, 범주별 요약을 포함하면 5,040행이다.
+
+Controller16462/start4624781381이며 **22:24:32 KST에 실제 39 workers와 234/500 chunk, 오류 없음**을 확인했다. 전체 chunk 후 독립 audit와 CSV를 자동 생성하며, 전체 완료는 아직 미확인이다. 시간·고정 RAM 상한 없이 여유 디스크 20 GiB를 지키고 기존 run/gem5를 보존한다. 자동 resume, scheduler 변경, GitHub 게시는 없다. 이전 NOT_STARTED는 원래 요청 시점이다. 같은 날 짧은 번호를 공유하는 g61 high-p 실험은 17:26:40 DONE/감사 PASS이며 전체 slug로 구분한다.
+
+## EXP-20261109-02 — LP6 g61/L4096 p_eff1e-8/1e-7/1e-6
+
+**USER_APPROVED / RUNNING — 2026-11-09 16:55:16KST, tera:8002 39workers.** [전체계약·실행·재현·검증](2026-11-09_pim_lp6_g61_highp/README.md). 명시적답변“정정 OFF·1회·2회만 비교”를적용한다. OFF는실제정정전DATA/DUE N/A이며이전SECDED무재시도와다르다. actual OPT 확인입력/g61/L4096/H0+H1다섯모드/p3점/정책3개/54최종행, F별2000회·Fmax13/34/146·총294000최초draw를사용한다. retry는zero질량정확적분+covered positive조건부4표본/단계tail1e-12 estimator다. synthetic/actual24셀840수치/기존16000최초draw재현·source/input preflight 및39실제worker/CPU39예약PASS,초기151/9261chunk관측이다. 완료후전체numeric독립감사와DUE·wrong-return·분모별L2/NMSE·재발행비용CSV자동생성,현재완료미확인이다. 시간/고정RAM상한없음/free20GiBguard·단회status·기존run/gem5보존·GitHub별도승인정책을유지한다.
+
 ## EXP-20261109-03 — PuM DEC g8 실제 OPT L1·L2·L4
 
 **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [상세 계약](2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/README.md) · [고정 입력·조건](2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/config.json). 기존 실제 OPT W/x 10쌍과 MAJ3 p=1.7e−6을 유지한다. DEC g8, L1/2/4, 30조건 × 2,000회 = 60,000 시행이다. 실제 fixture 경로와 검증된 g8 DEC를 통합한 후 g4 동일 L과 품질·검사·정정·feedback을 비교한다. 실제 OPT 입력만 배정한다.
