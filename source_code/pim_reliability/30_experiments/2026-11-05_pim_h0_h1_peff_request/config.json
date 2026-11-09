@@ -1,0 +1,275 @@
+{
+  "schema": "PIEC_PIM_H0_H1_peff_experiment_request_v2",
+  "date_KST": "2026-11-05",
+  "status": "USER_REQUESTED_VSC_HANDOFF_NOT_STARTED",
+  "execution_authorized": false,
+  "publication": {
+    "github_write_authorized": true,
+    "scope": "this revised experiment request and related current-state/policy reconciliation only",
+    "future_policy": "obtain user approval BEFORE each future GitHub recording; prior automatic publication revoked"
+  },
+  "workload": {
+    "M": 4096,
+    "N": 4096,
+    "W": "signed_INT8",
+    "x": "signed_INT8",
+    "gold": "raw_INT64_GEMV_before_bias_scale_requantization"
+  },
+  "inputs": {
+    "primary": "REAL_OPT67B_W8A8_DECODE",
+    "modules": [
+      "layer0_q_proj",
+      "layer0_out_proj",
+      "layer15_q_proj",
+      "layer15_out_proj",
+      "layer31_q_proj",
+      "layer31_out_proj"
+    ],
+    "vectors_per_module": 1000,
+    "shared_decode_steps": 1000,
+    "prompt_count": 32,
+    "split_unit": "prompt_id",
+    "discovery_prompts": 8,
+    "confirmation_prompts": 24,
+    "split_seed": 20261105,
+    "draw_rule": "IID uniform module then uniform retained decode record within selected cohort; all modules share prompt split",
+    "server_data_root_env": "PIM_ABFT_DECODE_DATA",
+    "data_root": null,
+    "existing_run": "capture_decode_full_20261104T105323_489142Z",
+    "producer_manifest_sha256": "6aa9763807d5be22c04bd1aebf2f8f787d950253cb6a2b741d1be0b5095718ae",
+    "record_actual_file_hashes": true,
+    "synthetic_role": "separate deterministic controls only; never replace real primary silently"
+  },
+  "execution_model": {
+    "model": "bank_MAC_functional_reference",
+    "native_backend": "UNDECIDED_LP6_OR_HBM",
+    "banks": 16,
+    "MAC_per_bank": 1,
+    "output_lanes_per_MAC": 4,
+    "physical_lanes": 64,
+    "B": 8,
+    "ACC_bits": 32,
+    "B_status": "reference model, not confirmed final native ISA",
+    "mapping": "whole_bank_group_cohorts",
+    "ownership": "one physical lane owns at most one DATA/CHECK role per group across every term/window/limb",
+    "padding": "issue full-g tail DATA and CHECK roles; allocated unused lanes stay idle",
+    "normal_overflow": "forbid and assert",
+    "faulty_ACC_word": "explicit two-complement32 wrap",
+    "CHECK_raw": "preserve all raw32 base128 limbs and exact wide assembly",
+    "checker": "trusted exact integer",
+    "tail_difference_from_old_gate": "old full_functional gate decodes only actual tailDATA and skips paddedDATA faults; this request explicitly issues/decode fullg zero-padded roles, so must rerun actual p0 gate and account phantom-role activity",
+    "patch_fit": "correctedDATA signed32; correctedCHECK signed40/47 as configured; residual zero and atomic commit; no clean-bound clipping of faultyraw"
+  },
+  "code": {
+    "catalog": "frozen_codes.json",
+    "r": 3,
+    "t_correct": 1,
+    "D_detect_total": 2,
+    "T": 0,
+    "family": "frozen_compact_firstrow1",
+    "primary_lowering": "base128_signed8",
+    "g29_mixed_lowering": "OUT_OF_THIS_REQUEST; primary uniformbase128 only; any representation ablation needs separate scope"
+  },
+  "checkpoint": {
+    "policy": "independent_reset_segments_then_trusted_external_merge",
+    "L_unit": "logical completed dot-product terms",
+    "L_alignment": "multiple of B8",
+    "full_N_reference": 4096,
+    "normal_calls": "ceil(M/g)*ceil(N/L)",
+    "PIM_feedback_restore": "not assumed"
+  },
+  "faults": {
+    "p_eff": {
+      "unit": "per_bit_after_each_active_ACC32_update",
+      "distribution": "independent Bernoulli candidate flip on all32bits",
+      "upstream_interpretation": "aggregate cell-to-output effective model; not physical source calibration",
+      "sites": "issued DATA and CHECK limb updates including issued tail jobs; exclude idle hold slots",
+      "accumulation": "carry corrupted ACC into next update within segment",
+      "shared_x_and_control": "healthy/separatelyprotected boundary, not covered by independent role-local flips"
+    },
+    "hard": {
+      "H0": "none",
+      "H1": "one fixed physical lane for whole GEMV across all groups/segments/CHECKlimbs",
+      "modes": [
+        "product_zero",
+        "product_negate",
+        "ACC_bit0_stuck0",
+        "ACC_bit0_stuck1",
+        "ACC_sign_stuck1"
+      ],
+      "reset_semantics": "ACC stuck constraints apply duringreset and every update",
+      "soft_order": "generate candidate mask; permanent ACC constraints dominate same clamped bit; log candidate and effective flips separately",
+      "primary_distribution": "uniform over actually used lanes of the configuration",
+      "secondary_distribution": "uniform64 sites via explicit active/idle mixture; do not count idle cases as active-fault protection",
+      "report_by_role": [
+        "DATA",
+        "CHECK",
+        "inactive_padding_or_unassigned"
+      ],
+      "physical_fault_prevalence": "not specified or inferred"
+    }
+  },
+  "grid": {
+    "main": {
+      "g": [
+        13,
+        29,
+        61
+      ],
+      "L": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "p_eff": [
+        1e-12,
+        1e-11,
+        1e-10,
+        1e-09
+      ]
+    },
+    "gate_p_eff": 0,
+    "removed_g": [
+      1,
+      4,
+      5,
+      8,
+      16,
+      32
+    ],
+    "no_automatic_grid_expansion": true
+  },
+  "controls": {
+    "M0": "true unprotected DATA-only64lane model, same p_eff and input",
+    "M1": "same protected job/fault stream and raw segment outputs, no correction; numerical control, not M0 timing baseline",
+    "M2": "SECDED check/correct with real outcomes",
+    "no_fault_H0_p0": "every corrected and uncorrected output exact to gold",
+    "H1_p0": "all active owners exact corrected under q<=1; retain masking/idle distinctions",
+    "beyond_radius": "deterministic2symbolDUE and3symbolmiscorrection boundary controls only, no added probability population",
+    "p0_gate_minimum": {
+      "H0": "at least1 real discovery input/module for everyg/L plus clean input-loader/gold coverage",
+      "H1": "at least1 real discovery input/module ×64lanes ×5modes ×everyg/L; structural proof supplies general claim boundary",
+      "H1_expected_cases": 40320,
+      "H0_expected_cases": 126,
+      "reuse": "prior synthetic1920 is provenance only; changedtail/injector/gL/realdataset must qualify anew"
+    }
+  },
+  "DUE": {
+    "functional_policy": "flag_DUE_preserve_raw_tuple_DATA_continue_fixed_workload_no_retry",
+    "acceptance": "any DUE makes final vector not accepted; numerical quality still computed on raw-pass-through completion",
+    "downstream_system_recovery": "OPEN_separate_from_eval_policy"
+  },
+  "sampling": {
+    "root_seeds": [
+      2026110501,
+      2026110502,
+      2026110503,
+      2026110504,
+      2026110505
+    ],
+    "discovery_trials_per_nonzero_F_family": 128,
+    "conditional_method": "uniform distinct issued(bit,update,role,limb) sites conditioned on F; no retry-until-error",
+    "conditional_p_weight": "Binomial(E,p), Decimal60 computation, omitted mass included in bounds",
+    "tail_mass_limit": 1e-12,
+    "tail_reason": "tighten prior draft1e-6 because it can hide H0 multi-error probabilities over the narrowed low-p range",
+    "reuse": "same conditional-F trial shared across p and paired H/L within g; do not duplicate denominator",
+    "H1_distribution": "IID uniform active physical lane; all64 active in these whole-bank cohort configurations",
+    "H0_denominator": "one unique set per g/L/F, shared across all5hardmode comparisons",
+    "input_distribution": "IID uniform module then uniform retained empirical record within prompt cohort, with replacement",
+    "F0": "formal code/owner/width/state proof plus actual p0 gate; separately count controls; never pretend a finite spot gate proves all unseen inputs",
+    "conditional_CI": "simultaneous stratum CI within each weighted estimate plus explicit tail; pointwise across g/L/p cells",
+    "pairing": "direct DATA event keys use true row/global B8 update/bit withoutL/H; conditionalF space pairs acrossH/L withing, not across differingg"
+  },
+  "confirmation": {
+    "status": "AFTER_DISCOVERY_PREREGISTRATION",
+    "max_initial_finalist_gL_pairs": 3,
+    "cohort": "heldout24prompt cohort",
+    "selection": "deduplicated Pareto low cost/high quality/balanced; freeze before opening heldout outcomes; no adopted99pct target",
+    "trials_per_nonzero_F_family": 2000,
+    "H0_denominator": "count once across5H1modes",
+    "fresh_keys": true,
+    "CI": "pointwise95 ClopperPearson byF with simultaneous-stratum coverage for weighted sum; empirical-corpus conditional",
+    "optional_direct_check": "small explicitly recorded validation subset only; not a new high-p sweep"
+  },
+  "metrics": {
+    "correctness": [
+      "exact_accepted",
+      "DUE_any",
+      "wrong_accepted",
+      "raw_numeric_corruption",
+      "conditional_exact_recovery_given_raw_corruption",
+      "active_vs_masked_hard"
+    ],
+    "quality": [
+      "raw_relativeL2",
+      "post_correction_relativeL2",
+      "Pr(E2<=1pct)",
+      "Pr(E2<=2pct)",
+      "Pr(E2<=3pct)",
+      "Pr(accepted AND E2<=epsilon)",
+      "zero_gold_norm:0ifexact_elseinfinity",
+      "max_absolute_error"
+    ],
+    "cost": [
+      "normal_check_calls",
+      "alarm_calls",
+      "actual_patch_calls",
+      "DUE_calls",
+      "DATA_CHECK_MAC_updates",
+      "bit_sites",
+      "R_storage_bytes",
+      "capture_raw_bits",
+      "trusted_merge_ops",
+      "queue_stall_MODEL",
+      "final_drain_MODEL"
+    ],
+    "native_latency": "OPEN_do_not_use_python_walltime"
+  },
+  "performance": {
+    "first_phase": "operation/storage/check counts and labelled serviceMODEL sensitivity",
+    "native_required_before_measured_latency": [
+      "chosen LP6/HBM backend and actual bank/PU/outputACC ratio",
+      "MAC block/clock/command/readout/reset semantics",
+      "corrector location/normalII/alarmlatency/queue/bandwidth/feedback"
+    ],
+    "generic_RTL_prior": "use only matching inputwidth/top/throughput receipts; mixedg29 is not base128g29 calibration",
+    "host_runtime": "resource profiling only"
+  },
+  "resources": {
+    "launch_policy": "handoff only in this ChatGPT turn; VSC user invocation triggers implement/gate/discovery/confirmation; no autonomous scheduler or implicit retries",
+    "wall_time_caps": null,
+    "default_workers_after_authorization": 1,
+    "BLAS_threads_per_worker": 1,
+    "do_not_modify_existing_runs": true,
+    "scheduler_changes": false
+  },
+  "needs_user_review": {
+    "checkpoint_default": "resetsegments+trustedexternalmerge proposed",
+    "DUE_default": "raw-preserving continued evaluation with no retry proposed",
+    "native_backend": "needed only before native performance stage",
+    "quality_probability_target": "OPEN; report curves/CIs, do not invent99pct acceptance requirement",
+    "confirmation_size": "proposed128 discovery/2000 confirmation pernonzeroF/family; not executed"
+  },
+  "experiment_id": "EXP-20261105-02",
+  "input_interpretation": {
+    "p_literal": "10^12에서 10^-9",
+    "resolved_p_eff": [
+      1e-12,
+      1e-11,
+      1e-10,
+      1e-09
+    ],
+    "reason": "probability cannot be 10^12; context is previous10^-12...10^-6 proposal",
+    "g_selection_status": "assistant implementation subset for user small-g exclusion; no claim g<13 mathematically cannot correct a lane",
+    "fixed_user_axes": [
+      "p range",
+      "exclude small nonqualifying groups",
+      "exclude L<=32",
+      "use previously captured real W/X"
+    ]
+  }
+}
