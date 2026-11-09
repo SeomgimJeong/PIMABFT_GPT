@@ -1,0 +1,141 @@
+{
+  "schema": "pum_dec_g4_fixed_opt_mixed_fault_plan_v1",
+  "experiment_id": "EXP-20261110-01",
+  "status": "NOT_STARTED",
+  "M": 4096,
+  "N": 4096,
+  "dtype": "signed_int8",
+  "input": {
+    "family": "actual_decode_fixed",
+    "pairs": 10,
+    "manifest": "../2026-11-05_real_decode_dec_g4_mc/planning/input_manifest.json",
+    "git_blob_sha": "f40d49e632859e915030615d86203b42093b316b",
+    "manifest_identity_sha256": "f699623443720d289db463e5bcaeb5ce3fa27fcd9a3175a2630b51edeb48f907"
+  },
+  "code": {
+    "scheme": "DEC",
+    "g": 4,
+    "t": 2,
+    "check_symbols": 4,
+    "K": [
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        2,
+        -2,
+        1
+      ],
+      [
+        3,
+        -2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        -3,
+        -1
+      ]
+    ],
+    "source_bits": [
+      10,
+      11,
+      11,
+      11
+    ],
+    "threshold": 0,
+    "external_corrector": "healthy",
+    "feedback": "healthy_atomic",
+    "retry_limit": 0,
+    "DUE": "preserve_original_raw_data_check_tuple"
+  },
+  "geometry": {
+    "mats": 16,
+    "columns_per_mat": 512,
+    "terms_per_mat": 128,
+    "terms_per_tile": 256
+  },
+  "L": [
+    1,
+    2
+  ],
+  "logical_checkpoints_per_protected_GEMV": {
+    "1": 8387584,
+    "2": 4193280
+  },
+  "faults": {
+    "independence": "iid_within_each_site_family_and_independent_between_families",
+    "initial_W": {
+      "p": 1e-9,
+      "unit": "per_stored_bit_once_per_gemv_trial",
+      "sites": 134217728,
+      "method": "xor_mask_persists_for_trial",
+      "apply_to": "W_only"
+    },
+    "MAJ3": {
+      "p": 0.0000017,
+      "unit": "per_logical_MAJ_result_bit"
+    },
+    "AAP": {
+      "p": 1e-10,
+      "unit": "per_effective_copy_destination_bit"
+    },
+    "LC_MOV": {
+      "p": 1e-10,
+      "unit": "per_moved_destination_bit"
+    },
+    "GB_MOV": {
+      "p": 1e-10,
+      "unit": "per_moved_destination_bit"
+    },
+    "initial_x": "healthy",
+    "initial_R": "healthy_precomputed_from_clean_W",
+    "permanent_faults": false
+  },
+  "main_profile": "mixed",
+  "reference_profile": {
+    "id": "maj_only",
+    "p_MAJ3": 0.0000017,
+    "p_initial_W": 0,
+    "p_AAP": 0,
+    "p_LC_MOV": 0,
+    "p_GB_MOV": 0,
+    "completed_baseline_reuse_requires_exact_common_MAJ_site_mapping_and_replay_parity": true
+  },
+  "policies": [
+    "M0",
+    "M1",
+    "P0"
+  ],
+  "sampling": {
+    "trials_per_fixture_L": 2000,
+    "base_fixture_rep_draws": 20000,
+    "mixed_fixture_L_evaluations": 40000,
+    "reference_fixture_L_evaluations_if_replay_required": 40000,
+    "legacy_MAJ_seed_namespace": "real_decode_dec_g4_main_20261105_v1",
+    "new_fault_seed_namespace": "real_decode_dec_g4_mixed_fault_20261110_v1",
+    "new_fault_streams": [
+      "W_INIT",
+      "AAP",
+      "LC_MOV",
+      "GB_MOV"
+    ],
+    "paired_only_on_verified_common_sites": true
+  },
+  "resources": {
+    "overall_wall_time_cap_s": null,
+    "stage_wall_time_cap_s": null,
+    "maximum_single_thread_workers": 63,
+    "reserved_logical_cpus": 1,
+    "minimum_free_disk_bytes": 21474836480,
+    "maximum_run_output_bytes": 68719476736,
+    "auto_resume": false
+  },
+  "run_root": "../runs/EXP-20261110-01_pum_dec_g4_L1_L2_mixed_faults/"
+}

@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261110-01 — PuM DEC g4 L1·L2의 MAJ·AAP·MOV·W 저장 오류
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [실험 명세](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json). 실제 OPT INT8 W/x 10쌍, DEC g4, L=1·2, 무재시도. 시행 시작 W 저장 비트 1e−9, 기존 MAJ3 결과 비트 1.7e−6, AAP·LC-MOV·GB-MOV 목적지 비트 각 1e−10. 혼합 오류 40,000개 입력쌍·L·반복 조합을 MAJ-only와 비교한다. 새 주입기 0에서의 기준 재현과 오류 전파 검증 후 실행한다.
+
 ## 2026-11-09 사용자 승인 — 완료 PIM 두 실험 결과 게시
 
 [완료표·분석·검증·재현](publication/2026-11-09_pim_highp_and_sec62_DONE/README.md). **g61/L4096 high-p 실험 DONE/독립 감사 PASS:294000 최초 draw,9261 chunk,54행. 62+2 SEC 저장·연산 실험 DONE/독립 감사 PASS:8000 독립 root,500 chunk,전체1008행/범주 포함5040행.** 원래 output/report SHA와 완료 receipt, 모든 셀·분모·가중 집계를 검증해 결과와 재현 코드를 게시한다. 대형 raw와 입력은 서버에 유지한다. PuM g8와 gem5는 계속 실행 중인 별도 작업이며 source/출력을 보존한다. 새 simulation·자동 resume·scheduler 변경은 없다. 아래 두 PIM의 RUNNING/NOT_STARTED는 원래 실행·요청 당시 기록이다.

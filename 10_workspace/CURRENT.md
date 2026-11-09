@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-10 사용자 요청 — PuM DEC g4 L1·L2 혼합 오류
+
+[EXP-20261110-01 실험 인계](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json) · **NOT_STARTED**. 기존 실제 OPT 10쌍과 DEC g4를 사용한다. L=1·2, W에만 시행 시작 저장 bit flip 1e−9, AAP와 LC/GB-MOV 목적지 bit flip 각 1e−10, 기존 MAJ3 1.7e−6이다. 혼합 오류 40,000개 조합을 MAJ-only 기준과 비교하고 상대 L2와 오류원별 노출을 기록한다.
+
 ## 2026-11-09 완료 PIM 두 실험 결과 게시
 
 사용자 “결과 push” 요청으로 [전체 CSV·Korean 요약·검증·재현](../../30_experiments/publication/2026-11-09_pim_highp_and_sec62_DONE/README.md)을 게시한다. **g61/L4096 high-p 재시도는17:26:40 KST DONE,31분24초,294000 최초 draw/9261 chunk/54행**, **62+2 SEC 저장·연산은22:27:31 DONE,4분56초,8000 독립 root/500 chunk/전체1008행·범주 포함5040행**이다. 둘 다 원래 전체 raw 수치 감사 PASS와 completion/report SHA를 확인했고, 게시 시 전체 coverage·L2 분모·저장 범주 가중 집계를 재검증했다. 큰 raw/W/x는 원격에 보존한다. H0/H1 조건부 결과, 정정 OFF DUE N/A, 전체 DUE 진단 mean과 반환조건부 mean, cluster SE/tail과 CI의 차이를 명시한다. 높은 p에서 재시도 후에도 높은 DUE와 SDC가 남으므로 정상 신뢰성이나 최적 g/L로 단정하지 않는다.
