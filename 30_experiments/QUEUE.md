@@ -1,5 +1,17 @@
 # Experiment Queue
 
+## 2026-11-09 사용자 승인 PIM 최종 결과 게시
+
+[연속L2·DUE·비용 최종 분석과1512행·paired504행·Excel·그림](2026-11-09_pim_retry_l2_mc/RESULTS_KO.md). EXP-20261109-01은DONE/결과검증PASS이며최대1회·2회측정과무재시도기준을게시한다. 실행source15개와보고서/완료receipt·전체coverage·L2분모분해검증,기존1008셀parity및원격6000chunk수치검증을보존한다. 최신요청은게시승인범위이고새simulation/재시작0이다. 아래RUNNING·미게시문구는당시기록이며대형raw와gem5출력은별도유지한다.
+
+## 2026-11-09 14:57:52KST 완료 — EXP-20261109-01 PIM retry L2
+
+**DONE / 결과검증PASS**,39분52초,6000/6000chunk·1512행,무재시도/최대1회/최대2회paired결과와연속SSE/L2/NMSE전체저장. [최종결과·수치분모·재현·검증](2026-11-09_pim_retry_l2_mc/README.md). 전체raw수치·가중summary재구성및기존1008셀parity검증PASS,소형완료결과SHA확인후로컬보존·대형raw원격유지. 아래RUNNING은시작시점이다. gem5 L1두구성은아직실행중이며GitHub게시정책은별도유지한다.
+
+## EXP-20261109-01 — 사용자 승인 PIM 최대1회·2회 재시도와 연속 L2 전체 측정
+
+**RUNNING / 2026-11-09 14:18KST / tera:8002 39workers,CPU39예약.** [별도측정코드·실행·검증·재현](2026-11-09_pim_retry_l2_mc/README.md). 아래최대2회요청을기반으로사용자가1회·2회모두의L2/DUE측정을명시적으로승인했다. 최초draw48000/1차seed/기존kernel을동결하며무재시도기준도동일산술에서기록한다. 전체1512행에연속SSE·absolute/relativeL2·NMSE·Linf와수락/거부분모,각roundMAC비용을저장한다. synthetic104164leaf및actual27셀/1232leaf·기존1회와upstream2회parityPASS후실행했고39실제worker/1073chunk를관측했다. 완료·독립postrun감사는미완료,시간/RAM/AS상한없음/free20GiBguard·단회status·기존gem5와원본보존·GitHub별도승인정책을유지한다.
+
 ## EXP-20261109 — PIM SECDED DUE 최대 2회 재시도
 
 **USER_REQUESTED_HANDOFF / READY_FOR_SERVER / SYNTHETIC_PASS.** [실행기·검증·재현](2026-11-09_pim_secded_retry_twice/README.md). 완료된 1회 재시도 캠페인의 동결 최초 draw와 raw chunk를 재사용한다. 같은 lane의 영구 고장을 유지하고, 1차 재시도 뒤 남은 DUE 구간만 새 일시 오류로 한 번 더 계산한다. 기존 1,008행과 새 504행의 최종 DUE·L2·두 라운드 재발행 비용을 비교한다. 새 실제 OPT 결과는 실행 후 기록한다.

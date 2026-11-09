@@ -1,5 +1,19 @@
 # Current Working Handoff
 
+## 2026-11-09 사용자 승인 — PIM 재시도 최종 분석·코드·결과 게시
+
+[최신 PIM 결과와 전체표·Excel·그림](../30_experiments/2026-11-09_pim_retry_l2_mc/RESULTS_KO.md). 사용자“PIM실험정리하고push”요청으로최신main을먼저확인하고동결실행source/완료receipt/보고서SHA·1512셀coverage·분모별moment를검증해게시한다. p_eff1e-9,g61/L4096의최악DUE는1회0.00839238%→2회0.00000932636%,최악재시도waveMAC추가분은원래보호연산대비0.110873%→0.110996%다. 전체L2에는DUE진단raw가포함되고반환조건부L2와별도다. 2차재시도에서SDC가추가될수있으며극소pointestimate를CI/확률보증으로해석하지않는다. 기존미기록평균은과거분석으로표시하고새연속L2측정자료를우선한다. 대형원격raw·캐시·입력·기존gem5를보존하고새simulation0회다.
+
+## 2026-11-09 14:57:52KST — PIM 1회·2회 재시도 연속 L2 완료
+
+**EXP-20261109-01 DONE / 결과검증PASS**,39분52초,6000chunk/1512행. [최종결과·CSV·검증·재현](../30_experiments/2026-11-09_pim_retry_l2_mc/README.md). 정확SSE/Q/sparse delta와absolute/relativeL2·NMSE의전체/반환/거부분모별평균을저장했다. 전체raw수치·독립Decimal가중재구성과기존1008셀parityPASS다. 최종보고서SHA를검증해소형결과를로컬보존하고대형raw는원격유지한다. 아래RUNNING은당시기록이다. gem5 L2의CHECK/P0는모두PASS,L1의두process는14:58관측시계속실행중이다. 이번GitHub신규게시는없다.
+
+## 2026-11-09 사용자 승인 — PIM 1회·2회 재시도와 연속 L2 전체 측정 실행
+
+[실행·수치 정의·검증·재현](../30_experiments/2026-11-09_pim_retry_l2_mc/README.md). **RUNNING / 14:18:00KST tera:8002에서39workers 시작**, controller3324/start4621873902,CPU0..38/39예약(20physical cores/40logicalCPU),시간·고정RAM/AS상한없음이다. 기존48000actualOPT draw와1차seed를동결해최대1회·2회정책을paired비교하고추가난수없는무재시도기준도기록한다. 3g×7L×6mode×3policy×4p=1512행이다. raw마다exact SSE/Q/sparse delta와absolute/relativeL2·NMSE·Linf를저장하고전체DUE진단벡터포함평균/반환조건부평균/거부조건부평균을구분한다.
+
+로컬·원격synthetic104164개leaf/1512행,actual27셀/1232leaf의기존1회·upstream2회binary parity와독립Decimal/numeric재구성PASS후시작했다. 새별도루트`/home/wjdtjarla4/PIM_ABFT/2026-11-09_pim_retry_l2_tera8002`의`server/`SSHFS와`status.sh`로단회상태를읽는다. **39개실제worker/예약CPU제외·1073/6000chunk관측**,완료/전체사후감사는아직미완료다. 전체후자동독립audit와RESULTS/지표별CSV를생성하며실패는FAILED로보존한다. source/모델을run마다복제하지않고기존데이터/ELF를재사용한다. 기존run·로컬gem5동결59SHA변경0이다. samplingCI·native성능은주장하지않고이번GitHub게시는별도승인정책을유지한다.
+
 ## 2026-11-09 사용자 요청 — PIM SECDED DUE 최대 2회 재시도
 
 [실행기·검증·재현](../30_experiments/2026-11-09_pim_secded_retry_twice/README.md). **READY_FOR_SERVER / SYNTHETIC_PASS.** 기존 완료 캠페인과 동일한 실제 OPT 최초 draw·1차 재시도를 바탕으로, 여전히 DUE인 그룹·구간에 한해 2차 재시도를 추가한다. 최종 DUE·통과 출력의 L2와 두 라운드의 재발행 횟수·MAC 작업량을 집계한다. 모의 커널에서 최종 판정·누적 비용·기존 행 보존 및 총 1,512행을 검증했다. 실제 OPT 2회 재시도 본 실행은 대기 중이다.

@@ -1,5 +1,7 @@
 # PIM SECDED DUE 재시도 최대 2회
 
+**2026-11-09 실제 OPT 확장 측정 완료:** [최대1회·2회 재시도와 연속 L2 결과](../2026-11-09_pim_retry_l2_mc/RESULTS_KO.md). 이 요청의 정책·seed를 별도 측정 캠페인에서 실행하고, 아래 실행기와의 parity 및 전체 수치 결과 검증을 통과했다. 기존 무재시도·1회 결과와 총1,512행,평균L2/NMSE 및 DUE·비용을 저장했다. 아래 READY_FOR_SERVER는 원래 인계 시점 기록이다.
+
 **상태 · READY_FOR_SERVER.** 기존 [무재시도·1회 재시도 완료 결과](../publication/2026-11-09_completed_results/README.md)에 `SECDED_RETRY_TWICE`를 추가한다. 아래 명령으로 새 실제 OPT 캠페인을 실행할 수 있다.
 
 | 항목 | 비교 조건 |
