@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-09 사용자 요청 — PIM SECDED DUE 최대 2회 재시도
+
+[실행기·검증·재현](../30_experiments/2026-11-09_pim_secded_retry_twice/README.md). **READY_FOR_SERVER / SYNTHETIC_PASS.** 기존 완료 캠페인과 동일한 실제 OPT 최초 draw·1차 재시도를 바탕으로, 여전히 DUE인 그룹·구간에 한해 2차 재시도를 추가한다. 최종 DUE·통과 출력의 L2와 두 라운드의 재발행 횟수·MAC 작업량을 집계한다. 모의 커널에서 최종 판정·누적 비용·기존 행 보존 및 총 1,512행을 검증했다. 실제 OPT 2회 재시도 본 실행은 대기 중이다.
+
 ## 2026-11-09 완료 확인·게시 — PIM retry DONE, gem5 L4/8/12 완료
 
 [최신 완료 결과·CSV·검증·재현](../30_experiments/publication/2026-11-09_completed_results/README.md). 사용자 승인된 완료분 게시의 후속으로 main bf35c1d까지 먼저 pull했다. **EXP-20261108-02_pim_secded_retry DONE:** 11월8일18:32:55KST 독립 감사까지 PASS, 6,000chunk/48,000동결 first draw/2,016,000paired outcome/1,008집계행, 기존72셀 parity PASS다. 각 정책/p/내부retry는 독립 최초 GEMV 수에 더하지 않는다. covered estimate와 tail-only upper는 통계 신뢰구간이 아니며 native timing/물리 BER/모델 품질 주장은 없다.

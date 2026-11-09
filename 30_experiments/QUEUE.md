@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261109 — PIM SECDED DUE 최대 2회 재시도
+
+**USER_REQUESTED_HANDOFF / READY_FOR_SERVER / SYNTHETIC_PASS.** [실행기·검증·재현](2026-11-09_pim_secded_retry_twice/README.md). 완료된 1회 재시도 캠페인의 동결 최초 draw와 raw chunk를 재사용한다. 같은 lane의 영구 고장을 유지하고, 1차 재시도 뒤 남은 DUE 구간만 새 일시 오류로 한 번 더 계산한다. 기존 1,008행과 새 504행의 최종 DUE·L2·두 라운드 재발행 비용을 비교한다. 새 실제 OPT 결과는 실행 후 기록한다.
+
 ## 2026-11-09 완료분 확인·게시
 
 [최신 결과·CSV·검증·재현](publication/2026-11-09_completed_results/README.md). 이전 사용자 요청의 완료분 게시를 수행한다. **EXP-20261108-02_pim_secded_retry DONE/독립 감사 PASS(11월8일18:32:55KST)**: 6,000chunk,48,000고정 first draw,2,016,000paired outcome,1,008집계행 및기존72셀parity PASS다. **기존 gem5 L4/8/12 네 모드12개와 cancellation/tail대조6개 모두PASS.** L12P0와6대조가새완료분이며이전15개와합쳐4096²본구성16개+대조6개를검증했다. L1/2 CHECK_ONLY/P0네개는11:49KST계속실행중이다. 과거stale root manifest와실패·중간snapshot을보존하고실제stage receipt를완료근거로쓴다. 새실험/추가sampling/재시작0이며아래야간제안의PROPOSED상태는그대로다.
