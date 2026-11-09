@@ -1,0 +1,64 @@
+{
+  "auditor_sha256": "2f2a775760dc8456d0a0f57df2298479604d65b65b321dd636563ec7ea735847",
+  "binary_sha256": "7c438b4819ce0da1346a472b98237005550af84c8ef2bb4c4ad574ac57bbfca7",
+  "chunks": 6000,
+  "chunks_manifest_sha256": "affae784b69c692d57fd428cac3b2fb43328df97ceef2b84edd17d46795897ea",
+  "dataset_gate_sha256": "43096a42d2a44f21357e355c5f274f2f63f14100962e5b4acbb9de210519708a",
+  "expected_draws_per_g_F": 2000,
+  "experiment_namespace": "EXP-20261108-02_pim_secded_retry",
+  "finished_utc": "2026-11-08T09:32:55.111260+00:00",
+  "first_failed_group_segments": 3014953,
+  "fixture_bindings_checked": 13393,
+  "frozen_codes_sha256": "d03095156bcefe7bf89ea083d53c9550b4e7781512a18d8878ae1e5da59ebc7f",
+  "frozen_draws_sha256": "691b7509ff990cc8720746ca16c67ea6bc9f3536846791cf8371a7edb854c0da",
+  "independent_checks": [
+    "streamed compressed chunk and sidecar hashes",
+    "unique complete first-draw x L x mode Cartesian coverage",
+    "original input/lane binding and consistent fixture hashes",
+    "failed checkpoint coordinates, DATA tails and wave deduplication",
+    "full padded DATA and CHECK limb work/capture/exposure accounting",
+    "retry stratum integer partitions and hard-only no-DUE gate",
+    "independent Decimal binomial recurrence at both stages",
+    "reconstructed saved estimates and all summary probabilities/cost moments",
+    "nested probability mass and original no-retry finalist parity",
+    "source, binary, frozen draws and operand end hashes"
+  ],
+  "legacy_cells": 72,
+  "legacy_summary_sha256": "a61f04d8adf2d66c2ccc3396a88f72b5b66240d4b1b317c5170712e975812d5b",
+  "limitations": [
+    "Reporting audit uses saved numerical outcome aggregates; it does not independently execute the decoder or GEMV.",
+    "Raw retry sites and retry output vectors are not saved; this audit cannot independently replay retry seeds from aggregate strata.",
+    "The complete initial root delta is not saved; no-retry exactness and numerical-quality flags are checked for consistency and legacy parity, not reconstructed from output vectors.",
+    "Separate actual-input literal arithmetic/decoder and per-draw historical parity gates provide numerical validation.",
+    "Probability estimates retain sampling error. Tail-only upper values are not confidence bounds, and internal retry repetitions are not independent GEMV samples.",
+    "No native timing, physical BER, hardware correctness or model-quality claim is established."
+  ],
+  "numerical_comparison": {
+    "maximum_absolute": 3.774758283725532e-15,
+    "maximum_scaled": 3.774758283725532e-15
+  },
+  "operand_bytes_rehashed": 335326900,
+  "operand_files_rehashed": 46,
+  "run_receipt_sha256": "c13e395f77d1065bce254440b541f5e0dd2a7c6ec7284e72a4b0ee95c42e4aa5",
+  "saved_retry_strata": 4124328,
+  "source_files_rehashed": 7,
+  "source_sha256": {
+    "30_experiments/2026-11-05_pim_h0_h1_peff_mc/common.py": "25b772a12daf72f103674001790ed99ad4d4812f83a9090aa94995a1c3df33e7",
+    "30_experiments/2026-11-05_pim_h0_h1_peff_mc/qualification.py": "608399deaa0e1984da5c9c93a8bfe50f94e945b769e13830126b0fbb54f5a3c5",
+    "30_experiments/2026-11-05_pim_h0_h1_peff_mc/src/kernel.cpp": "a21a7379f3a3ddd4f10a5e828176c00be51642ff007a220a96bbdec52217c63a",
+    "30_experiments/2026-11-05_pim_h0_h1_peff_request/frozen_codes.json": "d03095156bcefe7bf89ea083d53c9550b4e7781512a18d8878ae1e5da59ebc7f",
+    "30_experiments/2026-11-08_pim_secded_retry/config.json": "9978d0a1062a43b5abff7a6b252411886ce02365deced53ef92a455c65fba87a",
+    "30_experiments/2026-11-08_pim_secded_retry/retry_kernel.cpp": "d14d02ee41533d84443bcac6a79db8d5242a71cb36c5c69ba55f736afc76760a",
+    "30_experiments/2026-11-08_pim_secded_retry/run.py": "cc364ae3410eb97a64594c520d69f51c89aae5664f57810cabcc0bf0210d9fa6"
+  },
+  "started_utc": "2026-11-08T09:03:58.833304+00:00",
+  "status": "PASS",
+  "summary_rows": 1008,
+  "summary_sha256": "db5b2529687b2aabf2fecc42af4c51ecf3175468262d13397e9935234e50a650",
+  "tolerances": {
+    "abs_tol": 2e-12,
+    "rel_tol": 2e-10
+  },
+  "unique_first_draws": 48000,
+  "unique_outcomes": 2016000
+}

@@ -1,5 +1,11 @@
 # Current Working Handoff
 
+## 2026-11-09 완료 확인·게시 — PIM retry DONE, gem5 L4/8/12 완료
+
+[최신 완료 결과·CSV·검증·재현](../30_experiments/publication/2026-11-09_completed_results/README.md). 사용자 승인된 완료분 게시의 후속으로 main bf35c1d까지 먼저 pull했다. **EXP-20261108-02_pim_secded_retry DONE:** 11월8일18:32:55KST 독립 감사까지 PASS, 6,000chunk/48,000동결 first draw/2,016,000paired outcome/1,008집계행, 기존72셀 parity PASS다. 각 정책/p/내부retry는 독립 최초 GEMV 수에 더하지 않는다. covered estimate와 tail-only upper는 통계 신뢰구간이 아니며 native timing/물리 BER/모델 품질 주장은 없다.
+
+**기존 gem5 L4/8/12 본 구성12개+대조6개 전부 PASS.** 새 완료는 L12P0(ROI644.9991493625s)와 cancellation/tail 각3개다. 이전15개를 재검증하고 신규7개를 보존해 본 구성16개+대조6개=22개를 구분했다. 원래 외부 manifest의RUNNING은 stale이며 실제 native stage receipt는PASS다. full A-to-F 연구 계약은OPEN이다. **L1/2 CHECK_ONLY/P0 네 process는11:49KST 실행 중**, CPU0..3에서 기존 continuation을 유지한다. 완료된L1/2 M0/M1은 재사용한다. 동결 실행source SHA·정답·ROI·native counter·DRAIN·게시bytes 검증PASS, 대형원본은서버보존이며새 simulation/MC0이다. 아래11월8일의RUNNING은당시snapshot이다.
+
 ## 2026-11-08 사용자 승인 — GitHub 새 두 요청 수행·완료 결과 게시
 
 [전체 인덱스·상태·재현](../30_experiments/publication/2026-11-08_execution_update/README.md). main4147453의새요청을먼저pull했고localhandoff/로그정책source변경을보존했다. **EXP-20261108-01 L4비용/주소/의존성감사완료(PASS_SCOPED_PROJECTION)**: 최종audit_20261108T085456_717951Z,787명령/14literaltemplate/508checkpoint/5760정확control·독립검증·20outputSHA PASS. actual stage timing/physical mapping·실측speedup/구현가격은PARTIAL·UNIDENTIFIABLE이며새native/MC/producer0이다. [결과](../30_experiments/2026-11-08_l4_cost_projection/RESULTS_KO.md).

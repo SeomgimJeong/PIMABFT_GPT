@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## 2026-11-09 완료분 확인·게시
+
+[최신 결과·CSV·검증·재현](publication/2026-11-09_completed_results/README.md). 이전 사용자 요청의 완료분 게시를 수행한다. **EXP-20261108-02_pim_secded_retry DONE/독립 감사 PASS(11월8일18:32:55KST)**: 6,000chunk,48,000고정 first draw,2,016,000paired outcome,1,008집계행 및기존72셀parity PASS다. **기존 gem5 L4/8/12 네 모드12개와 cancellation/tail대조6개 모두PASS.** L12P0와6대조가새완료분이며이전15개와합쳐4096²본구성16개+대조6개를검증했다. L1/2 CHECK_ONLY/P0네개는11:49KST계속실행중이다. 과거stale root manifest와실패·중간snapshot을보존하고실제stage receipt를완료근거로쓴다. 새실험/추가sampling/재시작0이며아래야간제안의PROPOSED상태는그대로다.
+
 ## 2026-11-08 새 요청 수행·완료 결과 게시
 
 사용자명시적요청으로main4147453의두과제를수행했다. **EXP-20261108-01완료/PASS_SCOPED_PROJECTION**,최종audit_20261108T085456_717951Z·source/ELF/ROI/정확control5760/독립검증/20outputSHA PASS이며실측분해·physical주소/가격·speedup은PARTIAL/UNIDENTIFIABLE로남긴다. [결론](2026-11-08_l4_cost_projection/RESULTS_KO.md).
@@ -24,7 +28,7 @@ L1/2허용과최대256개descriptor batch분할만별도guest로확장했다. �
 
 ## EXP-20261108-02 — PIM SECDED DUE 1회 재시도 및 비용 평가
 
-**2026-11-08 사용자 승인 실행 RUNNING:** [39-worker 원격 실행·검증·정확한 분모](2026-11-08_pim_secded_retry/EXECUTION.md). 신규 실제 입력 gate와 전체 data/gold 검증을 통과했고6,000/6,000 raw chunk를 생성했다. 요약·기존72셀 parity 및 독립 postrun 감사의 최종 완료를 기다린다. 아래 READY/NOT_STARTED는 원래 인계 시점이다.
+**2026-11-09 확인 DONE / 독립 postrun 감사 PASS:** [최종 결과·1,008행 CSV·감사](publication/2026-11-09_completed_results/README.md), [39-worker 원격 실행·검증·정확한 분모](2026-11-08_pim_secded_retry/EXECUTION.md). 실제 입력 gate와 전체 data/gold 검증,6,000/6,000raw chunk,요약·기존72셀 parity 및 독립 postrun 감사까지11월8일18:32:55KST완료했다. 아래 READY/NOT_STARTED는 원래 인계 시점이다.
 
 **USER_REQUESTED_HANDOFF / READY_FOR_SERVER / ACTUAL_OPT_NOT_STARTED.** [실험 계약·실행기·검증](../30_experiments/2026-11-08_pim_secded_retry/README.md).
 
