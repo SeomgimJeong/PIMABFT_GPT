@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-09 사용자 요청 — PuM DEC g8 실제 OPT 비교
+
+[EXP-20261109-03 실험 인계](../30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/README.md) · **NOT_STARTED**. 기존 실제 OPT 10쌍으로 DEC g8/L1·2·4를 쌍·L당 2,000회씩 조직했다. p=1.7e−6, 기존 PuM 트리·검사·정정 정책을 유지한다. 실제 입력·g8 decoder 통합과 독립 gate 후 기존 g4의 같은 L과 비교한다.
+
 ## 2026-11-09 사용자 요청 — PIM 62+2 SEC와 저장·연산 혼합 오류
 
 [EXP-20261109-02 상세 설정](../30_experiments/2026-11-09_pim_sec_62plus2_storage_compute_sweep/README.md) · **NOT_STARTED**. 64 physical lane에서 DATA 62 + CHECK 전용 2로 SEC를 검증한다. 같은 CHECK의 limb는 동일 owner lane에서 시간 분할한다. 기존 L=64…4096, 실제 OPT INT8 W/x 및 H0/H1로 비교하고, W/x 저장 bit p=1e−9와 ACC32 비트/update p=1e−12…1e−6을 독립적으로 주입한다. SEC 다중 심볼 오정정, x 공통 오류, L2·DUE·SDC와 CHECK 비용을 보고한다.

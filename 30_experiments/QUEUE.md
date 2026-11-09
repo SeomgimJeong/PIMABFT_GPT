@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261109-03 — PuM DEC g8 실제 OPT L1·L2·L4
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [상세 계약](2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/README.md) · [고정 입력·조건](2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/config.json). 기존 실제 OPT W/x 10쌍과 MAJ3 p=1.7e−6을 유지한다. DEC g8, L1/2/4, 30조건 × 2,000회 = 60,000 시행이다. 실제 fixture 경로와 검증된 g8 DEC를 통합한 후 g4 동일 L과 품질·검사·정정·feedback을 비교한다. 실제 OPT 입력만 배정한다.
+
 ## EXP-20261109-02 — PIM 62+2 SEC 및 저장·연산 오류 sweep
 
 **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [상세 계약](2026-11-09_pim_sec_62plus2_storage_compute_sweep/README.md). 62 DATA + 2 전용 CHECK lane의 SEC, 기존 L 7점, 실제 OPT INT8 W/x, H0/H1. W/x 저장 bit당 p_storage=1e−9 고정, B8 ACC32 update/bit당 p_op=1e−12…1e−6 sweep. 64-lane 소유권·CHECK limb 정수 폭·tail·저장 오류 지속성 gate 후 DATA-only 대비 L2·DUE·SDC·오정정과 작업량을 측정한다.
