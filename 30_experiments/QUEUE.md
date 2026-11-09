@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261109-02 — PIM 62+2 SEC 및 저장·연산 오류 sweep
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [상세 계약](2026-11-09_pim_sec_62plus2_storage_compute_sweep/README.md). 62 DATA + 2 전용 CHECK lane의 SEC, 기존 L 7점, 실제 OPT INT8 W/x, H0/H1. W/x 저장 bit당 p_storage=1e−9 고정, B8 ACC32 update/bit당 p_op=1e−12…1e−6 sweep. 64-lane 소유권·CHECK limb 정수 폭·tail·저장 오류 지속성 gate 후 DATA-only 대비 L2·DUE·SDC·오정정과 작업량을 측정한다.
+
 ## 2026-11-09 사용자 승인 PIM 최종 결과 게시
 
 [연속L2·DUE·비용 최종 분석과1512행·paired504행·Excel·그림](2026-11-09_pim_retry_l2_mc/RESULTS_KO.md). EXP-20261109-01은DONE/결과검증PASS이며최대1회·2회측정과무재시도기준을게시한다. 실행source15개와보고서/완료receipt·전체coverage·L2분모분해검증,기존1008셀parity및원격6000chunk수치검증을보존한다. 최신요청은게시승인범위이고새simulation/재시작0이다. 아래RUNNING·미게시문구는당시기록이며대형raw와gem5출력은별도유지한다.

@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-09 사용자 요청 — PIM 62+2 SEC와 저장·연산 혼합 오류
+
+[EXP-20261109-02 상세 설정](../30_experiments/2026-11-09_pim_sec_62plus2_storage_compute_sweep/README.md) · **NOT_STARTED**. 64 physical lane에서 DATA 62 + CHECK 전용 2로 SEC를 검증한다. 같은 CHECK의 limb는 동일 owner lane에서 시간 분할한다. 기존 L=64…4096, 실제 OPT INT8 W/x 및 H0/H1로 비교하고, W/x 저장 bit p=1e−9와 ACC32 비트/update p=1e−12…1e−6을 독립적으로 주입한다. SEC 다중 심볼 오정정, x 공통 오류, L2·DUE·SDC와 CHECK 비용을 보고한다.
+
 ## 2026-11-09 사용자 요청 — PIEC 대화 논의 정리 게시
 
 [PIEC 연구 논의 및 실험 인계](active/2026-11-09_piec_discussion_recap.md)에 확인 가능한 프로젝트 논의와 기존 증거를 연결했다. PIM의 DATA-only 기준, H0/H1, ACC32 비트당 일시 오류, 그룹·구간별 재시도, g61/L4096/p_eff=1e−9의 L2와 최종 DUE를 기록한다. PuM MAT16과 실제·난수 입력 비교, LPDDR6-PIM 서버 성능 측정의 미확인 항목도 정리했다.
