@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-09 사용자 요청 — PIEC 대화 논의 정리 게시
+
+[PIEC 연구 논의 및 실험 인계](active/2026-11-09_piec_discussion_recap.md)에 확인 가능한 프로젝트 논의와 기존 증거를 연결했다. PIM의 DATA-only 기준, H0/H1, ACC32 비트당 일시 오류, 그룹·구간별 재시도, g61/L4096/p_eff=1e−9의 L2와 최종 DUE를 기록한다. PuM MAT16과 실제·난수 입력 비교, LPDDR6-PIM 서버 성능 측정의 미확인 항목도 정리했다.
+
 ## 2026-11-09 사용자 승인 — PIM 재시도 최종 분석·코드·결과 게시
 
 [최신 PIM 결과와 전체표·Excel·그림](../30_experiments/2026-11-09_pim_retry_l2_mc/RESULTS_KO.md). 사용자“PIM실험정리하고push”요청으로최신main을먼저확인하고동결실행source/완료receipt/보고서SHA·1512셀coverage·분모별moment를검증해게시한다. p_eff1e-9,g61/L4096의최악DUE는1회0.00839238%→2회0.00000932636%,최악재시도waveMAC추가분은원래보호연산대비0.110873%→0.110996%다. 전체L2에는DUE진단raw가포함되고반환조건부L2와별도다. 2차재시도에서SDC가추가될수있으며극소pointestimate를CI/확률보증으로해석하지않는다. 기존미기록평균은과거분석으로표시하고새연속L2측정자료를우선한다. 대형원격raw·캐시·입력·기존gem5를보존하고새simulation0회다.
