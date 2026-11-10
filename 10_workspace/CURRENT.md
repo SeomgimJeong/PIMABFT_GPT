@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-10 사용자 요청 — PIM 60+2 SEC 네 오류원 동시 sweep
+
+[EXP-20261110-02 실험 인계](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · **NOT_STARTED**. 원래 실제 OPT/C++ 62+2 실험을 바탕으로 60 DATA + 2 논리 CHECK(물리 4 CHECK lane)를 평가한다. W 저장·곱 결과·ACC32 덧셈·레지스터/Bank I/O 통합 출력 오류를 모두 켜고 독립 확률을 교차한다. L 7점 포함 1,008조건, M0/RAW/SEC에서 최종 BER·SDC/DUE·상대 L2를 보고한다.
+
 ## 2026-11-10 사용자 요청 — PuM DEC g4 L1·L2 혼합 오류
 
 [EXP-20261110-01 실험 인계](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json) · **NOT_STARTED**. 기존 실제 OPT 10쌍과 DEC g4를 사용한다. L=1·2, W에만 시행 시작 저장 bit flip 1e−9, AAP와 LC/GB-MOV 목적지 bit flip 각 1e−10, 기존 MAJ3 1.7e−6이다. 혼합 오류 40,000개 조합을 MAJ-only 기준과 비교하고 상대 L2와 오류원별 노출을 기록한다.

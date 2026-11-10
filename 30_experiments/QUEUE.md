@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261110-02 — PIM 60+2 SEC의 네 오류원 동시 sweep
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [실험 명세](2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · [고정 설정](2026-11-10_pim_sec60_mixed_fault_sweep/config.json). 원래 62+2 C++ 실험과 실제 OPT 입력을 재사용한다. H0, 물리 60 DATA + CHECK당 2 lane. W 저장 1e−11…1e−9, 곱 결과·ACC32 덧셈 각각 1e−12…1e−9, 통합 출력 1e−12…1e−10. 네 축을 교차하고 L 7점을 넣어 1,008조건에서 M0/RAW/SEC를 비교한다. 출력 BER·GEMV당 SDC/DUE·상대 L2를 보고한다.
+
 ## EXP-20261110-01 — PuM DEC g4 L1·L2의 MAJ·AAP·MOV·W 저장 오류
 
 **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [실험 명세](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json). 실제 OPT INT8 W/x 10쌍, DEC g4, L=1·2, 무재시도. 시행 시작 W 저장 비트 1e−9, 기존 MAJ3 결과 비트 1.7e−6, AAP·LC-MOV·GB-MOV 목적지 비트 각 1e−10. 혼합 오류 40,000개 입력쌍·L·반복 조합을 MAJ-only와 비교한다. 새 주입기 0에서의 기준 재현과 오류 전파 검증 후 실행한다.
