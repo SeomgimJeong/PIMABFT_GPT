@@ -1,0 +1,68 @@
+{
+  "schema": "KJH_PIM_SEC59_H0_v1",
+  "status": "LOCAL_VALIDATION_FIRST",
+  "source": "source_code/pim_reliability/baseline (functional reference)",
+  "architecture": {
+    "banks": 16,
+    "MAC_per_bank": 1,
+    "lanes_per_MAC": 4,
+    "physical_lanes": 64,
+    "data_lanes": 59,
+    "logical_checks": 2,
+    "check_limb_lanes": [2, 3],
+    "checksum_base": 128,
+    "MAC_accumulator_bits": 32,
+    "MAC_products_per_update": 8,
+    "no_lane_time_multiplexing": true
+  },
+  "workload": {
+    "M": 4096,
+    "N": 4096,
+    "W_dtype": "int8",
+    "x_dtype": "int8",
+    "source": "real OPT-6.7B SmoothQuant decode capture when --data is supplied"
+  },
+  "code": {
+    "name": "integer_ABFT_SEC",
+    "C0_coefficients": "all_ones",
+    "C1_coefficients": "-29_to_-1_and_1_to_30",
+    "correction": "at most one erroneous logical DATA/CHECK symbol per codeword",
+    "two_error_detection": "NOT_GUARANTEED"
+  },
+  "faults": {
+    "H": "H0_only_no_hard_MAC_lane_fault",
+    "storage": {
+      "p_per_stored_W_bit": 1e-9,
+      "injection": "one_time_before_MAC_per_trial",
+      "target": "DATA_bank_W_only",
+      "checksum_R": "trusted_precomputed_from_clean_W",
+      "x": "healthy_shared_input"
+    },
+    "computation": {
+      "probabilities": [1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6],
+      "unit": "per_bit_after_each_ACC32_B8_update",
+      "sites": "all_64_physical_lanes_including_5_CHECK_limbs",
+      "within_segment": "flip_then_propagate_into_subsequent_ACC_updates"
+    }
+  },
+  "checkpoint": {
+    "Ls": [64, 128, 256, 512, 1024, 2048, 4096],
+    "policy": "independent_reset_segments_trusted_external_int64_merge"
+  },
+  "metrics": [
+    "CE_checkpoint_count",
+    "DUE_checkpoint_count",
+    "SDC_checkpoint_count",
+    "CE_any_vector",
+    "DUE_any_vector",
+    "SDC_any_vector",
+    "corrected_relative_L2",
+    "raw_relative_L2"
+  ],
+  "reporting": {
+    "sampling": "conditional_F_over_computation_errors_with_binomial_weights",
+    "default_trials_per_F": 128,
+    "probability_tail_limit": 1e-12,
+    "results_are_functional_model_not_cycle_latency": true
+  }
+}
