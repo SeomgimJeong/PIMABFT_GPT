@@ -127,7 +127,9 @@ tmpfs에 생성한다. 성공 후 제거하고 실패 시 보존한다. 원본 �
 - `summary.csv`3024행, `error_rates.csv`, `l2_errors.csv`, `costs.csv`, `RESULTS.md`
 - `independent_audit.json` 및 최종 `completion.json`/`DONE`
 
-SEC DUE가 있으면 그 GEMV는 반환하지 않는 정책이다. SDC는 전체 GEMV 시도당
+이 완료 캠페인은 SEC DUE가 발생한 GEMV를 반환 지표에서 제외했다. 현행 60+4 설계안의 [DUE 처리 (TBD)](../../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md#2-정확한-정수-sec-코드-modulo-사용-안-함)는 DUE 상태를 별도로 보고하고 정정 전 DATA를 반환한다. 아래 지표 정의는 완료 캠페인의 평가 조건을 따른다.
+
+SDC는 전체 GEMV 시도당
 wrong returned event로, BER는 반환된 최종 DATA의 비트 mismatch/반환 비트 수로
 계산한다. 최종 L2/NMSE는 DUE raw를 포함한 진단 평균과 반환조건부 평균을 구분한다.
 오정정은 checkpoint에서 clean gold codeword와 비교한 잘못된 패치이며 최종 SDC와
