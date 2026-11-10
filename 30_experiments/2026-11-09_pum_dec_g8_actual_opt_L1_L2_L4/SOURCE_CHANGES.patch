@@ -1,0 +1,364 @@
+--- predecessor/src/run.inc
++++ g8/src/run.inc
+@@ -22,7 +22,7 @@
+ }
+ inline Result run(const Profile&p,const Fixture&f,const Options&o,const EventSink&sink){
+     if(p.architecture!="wx_pud_hierarchical_checked_tree"||p.reduction!="balanced_tree_growing_level_width"||
+-       o.graph!="native_mat16_checkpoint_tree_small_L_v2"||p.g!=4||p.t!=2)throw std::runtime_error("new producer requires native MAT16 topology, DEC g4, growing balanced-tree words");
++       o.graph!="native_mat16_checkpoint_tree_small_L_v2"||p.g!=8||p.t!=2)throw std::runtime_error("new producer requires native MAT16 topology, DEC g8, growing balanced-tree words");
+     NativeDAG dag=make_dag(f.N,p.L);Result result;auto&rr=result.run;
+     for(const auto&label:{"M0","M1","P0"})rr.outputs[label].assign(f.M,0);
+     rr.policy_stats["M1"].counters["verification_retained_without_correction"]=1;
+--- predecessor/src/kernel.cpp
++++ g8/src/kernel.cpp
+@@ -78,7 +78,7 @@
+     if(argc<3)throw std::runtime_error("kernel CODE_TABLE COMMAND [INPUTTXT W_BIN X_BIN YREF_BIN]");
+     f31::load_codes(argv[1]);std::string command=argv[2];
+     if(command=="capabilities"){
+-        std::cout<<"{\"DEC\":[4],\"L\":[1,2,4,8,12],\"graphs\":[\"native_mat16_checkpoint_tree_small_L_v2\"],\"input\":\"fixed signed INT8 column-major W, INT8 x, INT64LE raw y_ref\",\"fault_model\":\"logical MAJ3 output IID proxy, not AP/AAP native\",\"word_contract\":\"nominal signed wrap plus exact integer DEC and full-tuple materializability gate\"}\n";return 0;
++        std::cout<<"{\"DEC\":[8],\"L\":[1,2,4,8,12],\"graphs\":[\"native_mat16_checkpoint_tree_small_L_v2\"],\"input\":\"fixed signed INT8 column-major W, INT8 x, INT64LE raw y_ref\",\"fault_model\":\"logical MAJ3 output IID proxy, not AP/AAP native\",\"word_contract\":\"nominal signed wrap plus exact integer DEC and full-tuple materializability gate\"}\n";return 0;
+     }
+     if(command=="decode"||command=="materialize"){
+         int parent,t,actual;while(std::cin>>parent>>t>>actual){const auto&c=f31::get_code(parent,t,actual);Word raw(c.g+c.r);
+@@ -105,7 +105,7 @@
+     bool row_major=argc==8&&std::string(argv[7])=="--row-major";if(argc==8&&!row_major)throw std::runtime_error("unknown fixed input layout option");
+     std::ifstream input(argv[3]);std::string line;std::getline(input,line);std::istringstream header(line);Profile p;Options o;int attempts,scalar,trace,events=0,ancestry=0,all=0;
+     header>>p.architecture>>p.reduction>>p.M>>p.N>>p.g>>p.t>>p.L>>p.B>>p.input_family>>p.p>>scalar>>trace>>attempts;
+-    if(!header||p.M<1||p.N<1||p.M>4096||p.N>4096||p.g!=4||p.t!=2||(p.L!=1&&p.L!=2&&p.L!=4&&p.L!=8&&p.L!=12)||attempts<1||p.p<0||p.p>1)throw std::runtime_error("invalid fixed real-input DECg4 profile");
++    if(!header||p.M<1||p.N<1||p.M>4096||p.N>4096||p.g!=8||p.t!=2||(p.L!=1&&p.L!=2&&p.L!=4&&p.L!=8&&p.L!=12)||attempts<1||p.p<0||p.p>1)throw std::runtime_error("invalid fixed real-input DECg8 profile");
+     if(header>>o.graph>>events>>ancestry>>o.profile_id){header>>o.codec;if(header>>all)o.all_checkpoints=all;}
+     if(o.graph!="native_mat16_checkpoint_tree_small_L_v2")throw std::runtime_error("new graph identity required");p.scalar=scalar;p.trace=trace;o.events=events;o.ancestry=ancestry;
+     if(random_mode&&p.input_family!="synthetic_fullrange")throw std::runtime_error("random mode requires fresh uniform signed INT8");
+--- predecessor/src/backend.py
++++ g8/src/backend.py
+@@ -1,4 +1,4 @@
+-"""Immutable-input DEC g4 Monte Carlo adapter; no implicit execution policy."""
++"""Immutable-input DEC g8 Monte Carlo adapter; no implicit execution policy."""
+ from __future__ import annotations
+ from collections import Counter
+ from datetime import datetime
+@@ -69,7 +69,7 @@
+     return _load('_real_decode_declared_codes', OLD / 'codes.py')
+ 
+ def _generate(path):
+-    # Use the exact frozen generator equations, with only qualified g4 DEC
++    # Use the exact frozen generator equations, with only qualified g8 DEC
+     # parent/tails emitted. K and solver ordering are identical to Nov1.
+     definition = code_definition()
+     saved = sys.modules.get('codes')
+@@ -85,21 +85,21 @@
+         else: sys.modules['codes'] = saved
+     cg.design = definition
+     lines, profiles = [], []
+-    for actual in range(1, 5):
+-        K = tuple(tuple(row[:actual]) for row in definition.coefficients(4, 2))
++    for actual in range(1, 9):
++        K = tuple(tuple(row[:actual]) for row in definition.coefficients(8, 2))
+         solvers = cg.exact_solvers(K, 2)
+-        lines.append(f'4 2 {actual} 4 {len(solvers)}')
++        lines.append(f'8 2 {actual} 4 {len(solvers)}')
+         lines.extend(' '.join(map(str, row)) for row in K)
+         for support, pivots, adj, determinant in solvers:
+             lines.append(' '.join(map(str, [len(support), *support, *pivots,
+                                            determinant, *[x for row in adj for x in row]])))
+-        profiles.append(dict(parent_g=4, actual_g=actual, t=2, r=4, K=K,
++        profiles.append(dict(parent_g=8, actual_g=actual, t=2, r=4, K=K,
+                              matrix_sha256=cg.digest(K), solver_count=len(solvers),
+                              runtime_bounds=cg.runtime_bounds(K, 2),
+-                             code_variant=cg.code_variant(4, 2)))
++                             code_variant=cg.code_variant(8, 2)))
+     Path(path).write_text('\n'.join(lines) + '\n')
+-    return dict(status='PASS_EXACT_FROZEN_G4_DEC_TAILS', profiles=profiles,
+-                code_profiles=4, solver_records=sum(p['solver_count'] for p in profiles),
++    return dict(status='PASS_EXACT_FROZEN_G8_DEC_TAILS', profiles=profiles,
++                code_profiles=8, solver_records=sum(p['solver_count'] for p in profiles),
+                 sha256=digest(path))
+ 
+ def prepare(build_dir=None):
+@@ -122,7 +122,7 @@
+     receipt = dict(status='PASS', binary=str(binary), binary_sha256=digest(binary),
+                    code_table=str(table), solver_file=str(table), solver_sha256=digest(table),
+                    code_generation=generated, source_hashes=sources, source_signature=signature,
+-                   supported_DEC_parents=[4], graph_versions=[GRAPH], capabilities=capabilities,
++                   supported_DEC_parents=[8], graph_versions=[GRAPH], capabilities=capabilities,
+                    command=command, compiler_log_sha256=digest(build / 'compiler.log'),
+                    compiler=subprocess.check_output(['g++', '--version'], text=True).splitlines()[0],
+                    created_at=stamp(), predecessor_pins=PINS)
+@@ -139,17 +139,17 @@
+ 
+ def kernel_input(profile, trial_ids, seeds, config=None):
+     config = config or {}
+-    if (profile.get('g') != 4 or profile.get('t') != 2 or profile.get('L') not in (1, 2, 4, 8, 12)
++    if (profile.get('g') != 8 or profile.get('t') != 2 or profile.get('L') not in (1, 2, 4, 8, 12)
+             or profile.get('graph_version', GRAPH) != GRAPH):
+-        raise ValueError('only new fixed real-input native-DAG DECg4 profiles supported')
+-    if profile.get('code_hash') and profile['code_hash'] != object_hash(code_definition().coefficients(4, 2)):
+-        raise ValueError('wrong frozen DECg4 matrix hash')
++        raise ValueError('only new fixed real-input native-DAG DECg8 profiles supported')
++    if profile.get('code_hash') and profile['code_hash'] != object_hash(code_definition().coefficients(8, 2)):
++        raise ValueError('wrong frozen DECg8 matrix hash')
+     if not (1 <= profile['M'] <= 4096 and 1 <= profile['N'] <= 4096):
+         raise ValueError('bounded INT8 GEMV geometry required')
+     if len(trial_ids) != len(seeds) or len(set(trial_ids)) != len(trial_ids) or not trial_ids:
+         raise ValueError('exact trial identities required')
+     header = [profile['architecture'], profile.get('schedule', 'balanced_tree_growing_level_width'),
+-              profile['M'], profile['N'], 4, 2, profile['L'], profile.get('B') or 0,
++              profile['M'], profile['N'], 8, 2, profile['L'], profile.get('B') or 0,
+               profile.get('input_family', 'real_opt_decode_int8'), format(float(profile['p']), '.17g'),
+               int(profile.get('scalar', False)), int(profile.get('trace', False)), len(trial_ids), GRAPH,
+               int(config.get('events_enabled', False)), int(config.get('attribution_vectors', False)),
+@@ -194,8 +194,8 @@
+ 
+ def graph_descriptor(profile, build):
+     dag = dag_descriptor(profile['N'], profile['L'], build)
+-    code = next(p for p in build['code_generation']['profiles'] if p['actual_g'] == 4)
+-    return dict(graph_version=GRAPH, M=profile['M'], N=profile['N'], g=4, t=2, L=profile['L'],
++    code = next(p for p in build['code_generation']['profiles'] if p['actual_g'] == 8)
++    return dict(graph_version=GRAPH, M=profile['M'], N=profile['N'], g=8, t=2, L=profile['L'],
+                 code_hash=code['matrix_sha256'], code_variant=code['code_variant'],
+                 arithmetic_graph_sha256=dag['arithmetic_graph_sha256'],
+                 checked_graph_sha256=dag['graph_shape_sha256'],
+--- predecessor/validate_campaign.py
++++ g8/validate_campaign.py
+@@ -36,8 +36,8 @@
+ HERE=Path(__file__).resolve().parent
+ OLD=HERE.parent/'2026-11-01_cs1_sec_dec_tec_frontier'
+ GRAPH='native_mat16_checkpoint_tree_small_L_v2'
+-K=((1,-1,-1,-1),(1,2,-2,1),(3,-2,1,2),(2,2,-3,-1))
+-FULL_BITS=(8,8,8,8,10,11,11,11)
++K=((1, -1, -1, -1, -6, 4, -6, 2), (1, 2, -2, 1, 3, -3, -5, 6), (3, -2, 1, 2, 4, 6, -5, 2), (2, 2, -3, -1, 1, 5, 2, 3))
++FULL_BITS=(8,)*8+(13,)*4
+ REFERENCE_SHA='d96a21c2c533d90bcd708c1d55a20e4947b99066082d6b4afe509c4d4b4d7882'
+ PINS={
+  'src/core.hpp':'a281afc557215c2768e0b141824c0c7365ba69c77555a2f680302082bba24c4d',
+@@ -70,7 +70,7 @@
+     require(sha(path)==REFERENCE_SHA,'independent literal reference changed')
+     spec=importlib.util.spec_from_file_location('real_decode_independent_literal',path)
+     result=importlib.util.module_from_spec(spec);spec.loader.exec_module(result)
+-    require(result.coefficients(4,2)==K,'transcribed DEC matrix differs')
++    require(result.coefficients(8,2)==K,'transcribed DEC matrix differs')
+     return result
+ 
+ 
+@@ -156,7 +156,7 @@
+ def header(M,N,L,p=0,scalar=False,events=True,trace=True,seed=0,graph=GRAPH):
+     # Seeds W/x remain uint64 identity fields; operands are external fixed bytes.
+     return ('wx_pud_hierarchical_checked_tree balanced_tree_growing_level_width '
+-            f'{M} {N} 4 2 {L} 0 actual_decode_fixed {p:.17g} {int(scalar)} {int(trace)} 1 '
++            f'{M} {N} 8 2 {L} 0 actual_decode_fixed {p:.17g} {int(scalar)} {int(trace)} 1 '
+             f'{graph} {int(events)} 1 qualification full_v1 1\n'
+             f'0 0 0 {15111065706836454659+seed} {10289002321143579190+seed}\n')
+ 
+@@ -197,8 +197,8 @@
+     """Independently form every R coefficient in signed INT64, never INT8."""
+     M,N=W.shape;require(W.dtype==np.int8,'W signedness')
+     sources=[];aggregate=14695981039346656037;K64=np.asarray(K,dtype=np.int64)
+-    for first in range(0,M,4):
+-        actual=min(4,M-first);R=K64[:,:actual]@np.asarray(W[first:first+actual],dtype=np.int64)
++    for first in range(0,M,8):
++        actual=min(8,M-first);R=K64[:,:actual]@np.asarray(W[first:first+actual],dtype=np.int64)
+         widths=role_bits(actual)
+         for role,row in enumerate(R):
+             b=widths[actual+role];lo=int(row.min());hi=int(row.max())
+@@ -302,9 +302,9 @@
+             # R*x == K*(W*x) is an independent source relation, separate from
+             # any damaged producer state or accepted correction candidate.
+             require(int(np.max(np.abs(expected)))<=4096*16384,'gold healthy INT8 bound')
+-            for first in range(0,4096,4):
+-                R=np.asarray(K,dtype=np.int64)@W[first:first+4].astype(np.int64)
+-                require(np.array_equal(R@x.astype(np.int64),np.asarray(K,dtype=np.int64)@expected[first:first+4]),'R*x != K*(W*x)')
++            for first in range(0,4096,8):
++                R=np.asarray(K,dtype=np.int64)@W[first:first+8].astype(np.int64)
++                require(np.array_equal(R@x.astype(np.int64),np.asarray(K,dtype=np.int64)@expected[first:first+8]),'R*x != K*(W*x)')
+             sample=arrays['samples'][index]
+             for key in ('sample_id','prompt_id','input_token_id','decode_step_index','decode_step_number','absolute_position','forward_id'):
+                 if key in pair:require(pair[key]==sample[key],'selected sample identity '+key)
+@@ -339,8 +339,8 @@
+     r=reference();arithmetic,checked,root=independent_dag(len(x),L);M=len(W)
+     outputs={p:[0]*M for p in ('M0','M1','P0')};checkpoints={};stats=Counter()
+     ordered=sorted(arithmetic,key=lambda key:key[1])
+-    for first in range(0,M,4):
+-        actual=min(4,M-first);bits=role_bits(actual);roles=actual+4
++    for first in range(0,M,8):
++        actual=min(8,M-first);bits=role_bits(actual);roles=actual+4
+         source=[list(map(int,W[first+i])) for i in range(actual)]
+         source += [[sum(K[a][i]*source[i][k] for i in range(actual)) for k in range(len(x))] for a in range(4)]
+         machines={p:[r.LiteralRows(all_faults=all_faults) for j in range(roles)] for p in ('M1','P0')}
+@@ -354,7 +354,7 @@
+                     a,b=n['children'];raw=tuple(machines[policy][role].add_word(values[policy][a][role],values[policy][b][role],widths[role]) for role in range(roles))
+                 published=raw
+                 if key in checked:
+-                    decoded=r.decode(raw,actual,2,4) if policy=='P0' else dict(status='NO_CORRECTION',published=raw,changed=())
++                    decoded=r.decode(raw,actual,2,8) if policy=='P0' else dict(status='NO_CORRECTION',published=raw,changed=())
+                     if policy=='P0':published,overflow=r.feedback_materialization(raw,decoded,widths)
+                     else:overflow=False
+                     checkpoints[(policy,first,key[0],key[1])]=dict(raw=list(raw),candidate=list(decoded['published']),committed=list(published),
+@@ -403,7 +403,7 @@
+     rawgold=struct.pack('<'+'q'*4096,*gold);require(hashlib.sha256(rawgold).hexdigest()==pair['gold_sha256'],'saved all4096 gold differs from original selected pair')
+     require(set(row['outputs'])=={'M0','M1','P0'},'saved output policy set differs')
+     require(row['outputs']['M0']==row['outputs']['M1'],'matched correction-off DATA differs from M0')
+-    arithmetic,checked,root=independent_dag(4096,L);groups=1024;tuples=groups*len(checked)
++    arithmetic,checked,root=independent_dag(4096,L);groups=512;tuples=groups*len(checked)
+     capture_bits=groups*sum(sum(b+8+(n-1).bit_length() for b in FULL_BITS) for s,n in checked)
+     capture_bytes=groups*sum(sum((b+8+(n-1).bit_length()+7)//8 for b in FULL_BITS) for s,n in checked)
+     require(row['checked_nodes']==tuples,'saved full-tree checkpoint count differs')
+@@ -421,13 +421,13 @@
+         require(cost['useful_MN_terms']==4096**2,'saved useful work differs')
+         if policy!='M0':
+             require(c['tuples']==tuples and cost['capture_bits']==capture_bits and cost['capture_field_bytes']==capture_bytes,'saved full parent-check traffic differs')
+-            require(cost['normal_verification_terms']==16*tuples,'saved normal verification work differs')
++            require(cost['normal_verification_terms']==32*tuples,'saved normal verification work differs')
+             if policy=='P0':
+                 due=c['decoder_DUE'];corrected=c['decoder_CORRECTED'];unfit=c['feedback_unmaterializable'];commits=c['full_tuple_feedbacks'];steps=c['solver_steps']
+                 require(0<=due+corrected<=tuples and 0<=unfit<=corrected and commits==corrected-unfit,'saved atomic fit/commit accounting differs')
+                 require(c.get('physical_raw_fallbacks',0)==due+unfit,'saved DUE/unmaterializable fallback accounting differs')
+-                require(36*due<=steps<=36*(due+corrected),'saved exact decoder support-work bounds differ')
+-                require(cost['postrepair_verification_terms']==16*corrected,'saved corrected recheck work differs')
++                require(78*due<=steps<=78*(due+corrected),'saved exact decoder support-work bounds differ')
++                require(cost['postrepair_verification_terms']==32*corrected,'saved corrected recheck work differs')
+             attribution=row['attribution'][policy]
+             require(attribution['telescoping_verified'] and attribution['energy_reconciliation_verified'] and attribution['root_squared_error']==E,'saved root attribution identity differs')
+             energy=sum(v['xi_squared_norm'] for v in attribution['levels'])+sum(v['signed_cross_energy'] for v in attribution['cross_terms'])
+@@ -469,10 +469,10 @@
+ 
+ def decoder_controls(binary,table):
+     r=reference();lines=[];expected=[]
+-    for actual in (1,2,3,4):
+-        clean=r.encode(tuple(91-17*j for j in range(actual)),2,4)
++    for actual in range(1,9):
++        clean=r.encode(tuple(91-17*j for j in range(actual)),2,8)
+         cases=[clean,(0,)*(actual+4)]
+-        for support,maps in r.elimination_maps(actual,2,4):
++        for support,maps in r.elimination_maps(actual,2,8):
+             for sign in (-1,1):
+                 raw=list(clean)
+                 for j,location in enumerate(support):raw[location]+=sign*(2**(17+13*j)+17*j+1)
+@@ -481,9 +481,9 @@
+             raw=list(clean)
+             for j in range(3):raw[(shift+j)%len(raw)]+=43*(j+1)+shift
+             cases.append(tuple(raw))
+-        cases.append(r.encode(tuple(v+1 for v in clean[:actual]),2,4))
++        cases.append(r.encode(tuple(v+1 for v in clean[:actual]),2,8))
+         for raw in cases:
+-            lines.append(' '.join(map(str,[4,2,actual,*raw])));expected.append(r.decode(raw,actual,2,4))
++            lines.append(' '.join(map(str,[8,2,actual,*raw])));expected.append(r.decode(raw,actual,2,8))
+     done=subprocess.run([str(binary),str(table),'decode'],input='\n'.join(lines)+'\n',text=True,capture_output=True)
+     require(done.returncode==0,'actual decoder control failed')
+     rows=[json.loads(line) for line in done.stdout.splitlines()];require(len(rows)==len(expected),'decoder controls incomplete')
+@@ -492,11 +492,11 @@
+     # Received physical tuple fits; nearest valid candidate does not. All raw
+     # fields, including unchanged checks, must remain atomically unchanged.
+     material=[];outcomes=[]
+-    for actual in (2,3,4):
++    for actual in range(2,9):
+         widths=[b+8+12 for b in role_bits(actual)]
+-        data=(1<<(widths[0]-1),)+(0,)*(actual-1);candidate=r.encode(data,2,4);raw=list(candidate);raw[0]-=1
++        data=(1<<(widths[0]-1),)+(0,)*(actual-1);candidate=r.encode(data,2,8);raw=list(candidate);raw[0]-=1
+         require(all(-(1<<(b-1))<=v<(1<<(b-1)) for v,b in zip(raw,widths)),'physical fallback fixture')
+-        material.append(' '.join(map(str,[4,2,actual,*raw,*widths])));outcomes.append(raw)
++        material.append(' '.join(map(str,[8,2,actual,*raw,*widths])));outcomes.append(raw)
+     got=subprocess.run([str(binary),str(table),'materialize'],input='\n'.join(material)+'\n',text=True,capture_output=True)
+     require(got.returncode==0,'materialize controls failed')
+     for row,raw in zip(map(json.loads,got.stdout.splitlines()),outcomes):
+@@ -505,7 +505,7 @@
+ 
+ 
+ def validate_solver_table(path):
+-    """Exact inverse and signed128 proof for every DEC g4/tail table record.
++    """Exact inverse and signed128 proof for every DEC g8/tail table record.
+ 
+     Physical received words range over their entire signed domains, including
+     values that could never be healthy products. Candidate bounds are checked
+@@ -515,7 +515,7 @@
+     while True:
+         try:parent=next(tokens)
+         except StopIteration:break
+-        t,g,r,count=[next(tokens) for j in range(4)];require(parent==4 and t==2 and 1<=g<=4 and r==4 and g not in seen,'DEC-only table geometry')
++        t,g,r,count=[next(tokens) for j in range(4)];require(parent==8 and t==2 and 1<=g<=8 and r==4 and g not in seen,'DEC-only table geometry')
+         seen.add(g);matrix=tuple(tuple(next(tokens) for j in range(g)) for a in range(4));require(matrix==tuple(row[:g] for row in K),'table declared K differs')
+         H=tuple(row+tuple(-int(a==j) for j in range(4)) for a,row in enumerate(matrix));widths=role_bits(g)
+         raw=[1<<(b+20-1) for b in widths];syndrome=[sum(abs(h)*v for h,v in zip(row,raw)) for row in H]
+@@ -539,7 +539,7 @@
+         require(max(local)<2**127,'arbitrary physical received decoder can overflow signed128')
+         profiles.append(dict(actual_g=g,solver_records=count,physical_source_bits=list(widths),root_bits=[b+20 for b in widths],max_abs_intermediate=max(local),signed_bits=1+max(local).bit_length()))
+         all_bounds.extend(local)
+-    require(seen=={1,2,3,4},'DEC full/tail table incomplete')
++    require(seen==set(range(1,9)),'DEC full/tail table incomplete')
+     return dict(status='PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128',profiles=profiles,solver_records=records,
+                 max_signed_bits=1+max(all_bounds).bit_length(),division='nonzero determinant and numerator absolute value<2^127 excludes signed MIN/-1',
+                 feedback='all candidate fields proved before physical-fit fallback; atomic committed fields fit<63bits before child ADD cast')
+@@ -564,7 +564,7 @@
+         summary['decoder']=decoder_controls(binary,code_table)
+         controls=[]
+         for N in (1,3,17):
+-            M=5;W=np.array([[(-128,-1,0,1,127)[(3*i+2*k)%5] for k in range(N)] for i in range(M)],dtype=np.int8)
++            M=9;W=np.array([[(-128,-1,0,1,127)[(3*i+2*k)%5] for k in range(N)] for i in range(M)],dtype=np.int8)
+             x=np.array([(-128,127,-1,0,1)[k%5] for k in range(N)],dtype=np.int8)
+             fixture,gold=write_fixture(out/f'signed_{M}x{N}',W,x)
+             for L in (1,2,4,8,12):
+@@ -586,23 +586,23 @@
+                         key=(event['policy'],event['first'],event['start'],event['terms']);expected=literal['checkpoints'][key]
+                         for field,value in expected.items():require(event[field]==value,'literal checkpoint '+field)
+                         require(key not in seen,'duplicate saved checkpoint control');seen.add(key)
+-                        interval=key[2:];actual=min(4,M-key[1]);identity=lambda k:f'g{key[1]}:n{k[0]}:{k[1]}'
++                        interval=key[2:];actual=min(8,M-key[1]);identity=lambda k:f'g{key[1]}:n{k[0]}:{k[1]}'
+                         require(event['level']==levels[interval] and event['parent_id']==(identity(parents[interval]) if interval in parents else '') and event['child_ids']==[identity(c) for c in checked[interval]['children']],'independent full checkpoint ancestry differs')
+                         clean=encode(tuple(sum(int(W[key[1]+i,k])*int(x[k]) for k in range(interval[0],sum(interval))) for i in range(actual)))
+                         require(event['clean_evaluation_only']==list(clean),'clean tuple evaluator differs from source operands')
+-                        require(event['syndrome']==list(reference().syndrome(event['raw'],actual,2,4)),'independent received syndrome differs')
++                        require(event['syndrome']==list(reference().syndrome(event['raw'],actual,2,8)),'independent received syndrome differs')
+                         require(event['full_commit']==(event['decoder_state']==1 and not event['unmaterializable']),'atomic fulltuple commit flags differ')
+                         expected_children=[]
+                         for c in checked[interval]['children']:expected_children.extend(literal['checkpoints'][(key[0],key[1],*c)]['committed'])
+                         require(event['children_committed']==expected_children,'actual inherited committed children differ')
+                         count+=1
+-                    require(count==2*((M+3)//4)*len(checked),'qualification control must save every checkpoint')
++                    require(count==2*((M+7)//8)*len(checked),'qualification control must save every checkpoint')
+                     controls.append(dict(M=M,N=N,L=L,p=probability,status='PASS',saved_events_compared=count))
+         summary['literal_endpoints']=controls
+         parity=[]
+         # N4096 with M5 exercises every upper merge and a one-DATA tail group.
+         for N in (17,4096):
+-            M=5;W=np.array([[(17*i+13*k+11)%256-128 for k in range(N)] for i in range(M)],dtype=np.int8)
++            M=9;W=np.array([[(17*i+13*k+11)%256-128 for k in range(N)] for i in range(M)],dtype=np.int8)
+             x=np.array([(7*k+3)%256-128 for k in range(N)],dtype=np.int8);fixture,_=write_fixture(out/f'parity_{M}x{N}',W,x)
+             for L in (1,2,4,8):
+                 for p in (0.,0.0037):
+--- predecessor/report.py
++++ g8/report.py
+@@ -413,12 +413,12 @@
+ 
+ 
+ def _report_markdown(summary):
+-    lines=['# DEC g4 L1/L2: fixed actual decode and fresh-random inputs','',
++    lines=['# PuM DEC g8 L1/L2/L4: fixed actual OPT inputs','',
+            f"Status: **{summary['status']}**; {summary['completed_trials']:,}/{summary['expected_trials']:,} completed trials.",'',
+-           'Ten identical actual decode pairs each receive 2,000 fault repetitions per L. The random cohort receives 2,000 fresh uniform signed INT8 W/x pairs per L. These populations are never pooled. M0/M1/P0 and L comparisons are paired by their frozen seeds; 44,000 condition trials are not 44,000 independent error draws. Original L4/8/12 results remain separate.','',
++           'Ten fixed actual OPT decode pairs each receive 2,000 fault repetitions at L1/L2/L4, for60,000 condition trials and180,000 policy outputs. No random-W/x campaign is added. M0/M1/P0 and L comparisons are paired by their frozen seeds; condition/output counts are not independent-population counts. DATA seeds match g4; CHECK has a separate g8 namespace.','',
+            'All raw integer outputs are before bias/scales/requantization/model integration. The fault model is logical MAJ3 IID p=1.7e-6, not calibrated native MIMDRAM/AP/AAP faults. T=0, no retry, whole raw DATA+CHECK fallback on DUE/unmaterializable correction.','',
+            'For each trial: E=sum(output-gold)^2; Q=sum(gold^2); relative L2=sqrt(E/Q); energy NMSE=E/Q. Reported means are arithmetic means of per-trial values, not sqrt(mean NMSE) or the pooled ratio sum(E)/sum(Q). The latter is labelled separately. Q=0 is undefined for relative cuts; exactness is separately counted.','',
+-           'Each confidence bound is separately pointwise one-sided95% Clopper-Pearson, conditional on one fixed real input or on the fresh-random joint population. Cross-real-input aggregates are descriptive. A statement about every input simultaneously needs separate multiplicity treatment.','',
++           'Each confidence bound is separately pointwise one-sided95% Clopper-Pearson, conditional on one fixed real input. Cross-real-input aggregates are descriptive. A statement about every input simultaneously needs separate multiplicity treatment.','',
+            '## Per-cohort quality','',
+            '| Input cohort | L | Policy | n | Exact | mean relative L2 | mean NMSE | P99 relative L2 | <=1% | <=2% | <=3% |',
+            '|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+@@ -429,7 +429,7 @@
+         lines.append('| '+' | '.join([q['fixture_key'],str(q['L']),q['policy'],str(q['n']),str(q['exact_count']),
+             fmt(q['relative_L2_mean']),fmt(q['mean_normalized_squared_error']),fmt(q['relative_L2_P99']),
+             *[f"{r['successes']}/{r['denominator']}" for r in success]])+' |')
+-    lines.extend(['','Only audited DONE/returncode0 jobs with the exact planned IDs/seeds enter a report. All final vectors are retained gzip; original operands are shared or regenerated from recorded random seeds. Native node events are saved only for small qualification controls. Decoder/CORRECTED/DUE/miscorrection counters are tuple/node events, not full-GEMV probabilities.','',
++    lines.extend(['','Only audited DONE/returncode0 jobs with the exact planned IDs/seeds enter a report. All final vectors are retained gzip; original fixed operands are shared. Node events are saved only for small qualification controls. Decoder/CORRECTED/DUE/miscorrection counters are tuple/node events. The final DUE_and_SDC_rates.csv distinguishes whole-GEMV diagnostic flag rates; outputs are returned even after raw fallback. Final comparison_g4_g8.csv gives paired quality differences and discordances, with full same-ID M0 parity.','',
+                   f"Completed jobs: {summary['completed_jobs']}/{summary['expected_jobs']}; pending {len(summary['pending_jobs'])}; errors {len(summary['errors'])}.",
+                   'Tables: quality.csv, cuts.csv, counters.csv, policy_costs.csv, paired.csv, overall_descriptive.csv, coverage.csv, trial_metrics.csv.gz. Input/source/raw SHA and audit receipts are retained.'])
+     if summary['errors']:lines+=['','Rejected inputs:']+[str(v) for v in summary['errors']]
+--- predecessor/qualify_reporting.py
++++ g8/qualify_reporting.py
+@@ -36,7 +36,7 @@
+                 ys=dict(M0=[g+5,0],M1=[g+5,0],P0=[g+patch,0])
+                 r=dict(record_type='trial',trial_id=rep,fixture_key=key,L=L,seeds=s,gold=gold,outputs=ys,
+                        fixture_W_hash=f'w{rep if random else 0}',fixture_x_hash=f'x{rep if random else 0}',
+-                       check_source_hash=f'r{rep if random else 0}',source_role_bits=[8]*4+[10,11,11,11],
++                       check_source_hash=f'r{rep if random else 0}',source_role_bits=[8]*8+[13]*4,
+                        build_source_signature='SYNTHETIC_REPORT_CONTROL',counters={p:{} for p in ys},policy_costs={p:{} for p in ys})
+                 r['exact_quality']={}
+                 for p,y in ys.items():

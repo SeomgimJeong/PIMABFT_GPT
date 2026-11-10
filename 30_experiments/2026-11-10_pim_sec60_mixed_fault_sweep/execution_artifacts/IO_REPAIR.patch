@@ -1,0 +1,24 @@
+--- before/common.py
++++ after/common.py
+@@ -24,7 +24,8 @@
+ PROBS=tuple(product(*GRIDS));EMAX=(M*N*8,GROUPS*CHANNELS*N*16,GROUPS*CHANNELS*(N//8)*32,GROUPS*CHANNELS*(N//64)*32)
+ NROOTS=2000;CHUNK=10;TAIL='1e-12';NAMESPACE='pim_sec60_mixed4_20261110_v1'
+ PUBLISHED=HERE.parent/'publication/2026-11-09_completed_results/PIM_RETRY_DONE'
+-DEFAULT_DATA=Path('/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z')
++DEFAULT_SOURCE=Path('/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z')
++DEFAULT_DATA=Path('/home/wjdtjarla4/PIM_ABFT/datasets/opt_decode_full_20261104_verified')
+ 
+ 
+ def now():return datetime.now(timezone(timedelta(hours=9))).isoformat()
+--- before/run.sh
++++ after/run.sh
+@@ -5,6 +5,9 @@
+ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+ if [[ "${1:-full}" == validate ]]; then
+   shift
++  if [[ " $* " != *" --data "* ]]; then
++    python3 -B prepare_data.py
++  fi
+   exec python3 -B validate.py --actual "$@"
+ fi
+ exec python3 -B campaign.py "$@"

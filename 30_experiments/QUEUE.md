@@ -2,11 +2,15 @@
 
 ## EXP-20261110-02 — PIM 60+2 SEC의 네 오류원 동시 sweep
 
-**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [실험 명세](2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · [고정 설정](2026-11-10_pim_sec60_mixed_fault_sweep/config.json). 원래 62+2 C++ 실험과 실제 OPT 입력을 재사용한다. H0, 물리 60 DATA + CHECK당 2 lane. W 저장 1e−11…1e−9, 곱 결과·ACC32 덧셈 각각 1e−12…1e−9, 통합 출력 1e−12…1e−10. 네 축을 교차하고 L 7점을 넣어 1,008조건에서 M0/RAW/SEC를 비교한다. 출력 BER·GEMV당 SDC/DUE·상대 L2를 보고한다.
+**USER_APPROVED / DONE / 독립 감사 PASS — 2026-11-10 16:22KST.** [명세](2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · [재현·가중 추정량](2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md) · [완료3024행](2026-11-10_pim_sec60_mixed_fault_sweep/results/campaign_20261110T162126_577856+0900/RESULTS.md). H0, 실제 OPT/24-prompt split, 60 DATA+CHECK당2전용lane, W/mul/ACC/readout144조합×L7=1008조건이다. 2000독립root/160000조건부node/3360000수치leaf를63worker로 수행하고 모든 raw 수치·BER·가중치·root moment·분모·SHA 감사를 통과했다. 원격 read EPERM으로 중단한 첫940완료root는 보존하며 새 통계에 합치지 않는다. 원본 SHA 공용 로컬 cache/63동시읽기/1680leaf재현 후 새 run을 완료했다. 자동 재개/재시도·scheduler·GitHub 게시는 없다. config의 NOT_STARTED는 원래 요청 상태다.
 
 ## EXP-20261110-01 — PuM DEC g4 L1·L2의 MAJ·AAP·MOV·W 저장 오류
 
-**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** [실험 명세](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json). 실제 OPT INT8 W/x 10쌍, DEC g4, L=1·2, 무재시도. 시행 시작 W 저장 비트 1e−9, 기존 MAJ3 결과 비트 1.7e−6, AAP·LC-MOV·GB-MOV 목적지 비트 각 1e−10. 혼합 오류 40,000개 입력쌍·L·반복 조합을 MAJ-only와 비교한다. 새 주입기 0에서의 기준 재현과 오류 전파 검증 후 실행한다.
+**CANCELLED_BY_USER — 2026-11-10 15:39KST.** 사용자 지시로 실행 중인 mixed campaign과 one-shot 후속 관리자를 종료했다. 완료4512회/564chunk와63중단chunk 증거를 보존했다. g8는 이미60000회 DONE으로 유지했다. 현재 PuM 실행0개이며 자동 재개/재시도는 없다. [중단 기록](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/execution_artifacts/USER_CANCELLATION_20261110.json). 아래 QUEUED/WAITING은 이전 기록이다.
+
+**USER_APPROVED / QUEUED_AFTER_G8 — 2026-11-10 01:02KST.** [실험 명세](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json) · [구현·검증·재현·모델 범위](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/EXECUTION.md). 실제 OPT INT8 W/x 10쌍, DEC g4, L=1·2, 무재시도. 최초 W 저장 1e−9, MAJ3 1.7e−6, AAP·LC/GB-MOV 목적지 각1e−10, 혼합40000조건이다. 독립 literal 전파·기존 MAJ parity/decoder/DAG·보고서·one-shot 제어 PASS 후 대기 PID3790325/start1999460451을 띄웠다. `WAITING_G8`이며, g8의 pidfd 종료 알림과 60000회 DONE/최종 감사/source SHA 확인 후 실제 입력·대조60개 gate를 거쳐 본 배정한다. 아직 후속 본 표본은 시작하지 않았다.
+
+source30개 동결, worker최대63/CPU1개 예약/기존gem5 CPU0·1 보존 시61개, 시간·RAM 상한 없음/디스크 guard다. 완료 후 CSV·DUE 포함/조건부 L2/NMSE·paired MAJ-only/L 비교·노출을 자동 생성한다. 실패 시 원인 보존·중단하며 자동 재시도·재개·정기 스케줄·git 게시는 없다. `./run.sh queue-status`로 확인하며 대화는 종료해도 된다. 원래 config의 NOT_STARTED는 요청 당시 기록이다.
 
 
 ---
@@ -65,6 +69,12 @@ Save approval/config/source/input/seed bindings; event_eligibility_and_consumer_
 ## 2026-11-09 사용자 승인 — 완료 PIM 두 실험 결과 게시
 
 [완료표·분석·검증·재현](publication/2026-11-09_pim_highp_and_sec62_DONE/README.md). **g61/L4096 high-p 실험 DONE/독립 감사 PASS:294000 최초 draw,9261 chunk,54행. 62+2 SEC 저장·연산 실험 DONE/독립 감사 PASS:8000 독립 root,500 chunk,전체1008행/범주 포함5040행.** 원래 output/report SHA와 완료 receipt, 모든 셀·분모·가중 집계를 검증해 결과와 재현 코드를 게시한다. 대형 raw와 입력은 서버에 유지한다. PuM g8와 gem5는 계속 실행 중인 별도 작업이며 source/출력을 보존한다. 새 simulation·자동 resume·scheduler 변경은 없다. 아래 두 PIM의 RUNNING/NOT_STARTED는 원래 실행·요청 당시 기록이다.
+
+## EXP-20261109-03 — PuM g8 actual OPT 승인 실행
+
+**USER_APPROVED / RUNNING — 2026-11-09 22:46:12KST 본 배정 시작.** [구현·재현·검증·시작 증거](2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/EXECUTION.md). 이 서버에서 기존 실제10쌍×L1/2/4×2000=60000회, M0/M1/P0=180000출력을 수행한다. g8 compact DEC/check4, p1.7e-6, T0/no retry/전체 raw fallback을 유지한다. 독립 decoder·DAG·literal·폭/fit/rank 및 전체 실제 입력/R 검증과 actual benchmark60개 PASS, 기존g4 DATA seed40000행 확인 후 실행했다. 같은 시행 ID의 M0 최종4096좌표와 DATA stream을 기존g4와 매번 대조한다.
+
+Controller3680776/start1998633716, run=`campaign_20261109T224455_496090+0900`; 22:47:28KST 실제61 worker를 CPU2…62에 각1개 고정하고 기존gem5 CPU0/1·예약CPU63을 보존했음을 확인했다. 총7500chunk, source27개 동결, 시간/고정RAM/AS 상한 없음/free20GiB·output64GiB guard다. 완료후 L2/NMSE·CI·DUE/root flag·정정/feedback비용·paired g4차이를 자동 정리한다. 본 전체 완료/최종 감사는 아직 미확인이다. 새 난수 입력·native gem5·자동 resume·scheduler·GitHub 게시는 없다. 아래 원래 NOT_STARTED는 이번 실행으로 대체한다.
 
 ## EXP-20261109-02_pim_sec_62plus2_storage_compute_sweep — 승인 실행
 

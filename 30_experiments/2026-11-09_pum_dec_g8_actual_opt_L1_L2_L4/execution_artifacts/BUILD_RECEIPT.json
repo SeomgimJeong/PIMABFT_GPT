@@ -1,0 +1,931 @@
+{
+  "binary": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/build/native/kernel",
+  "binary_sha256": "90e165b2991c857cc7a583d3c6389f328ba92e2d7b5108019e8c57f1595f6021",
+  "capabilities": {
+    "DEC": [
+      8
+    ],
+    "L": [
+      1,
+      2,
+      4,
+      8,
+      12
+    ],
+    "fault_model": "logical MAJ3 output IID proxy, not AP/AAP native",
+    "graphs": [
+      "native_mat16_checkpoint_tree_small_L_v2"
+    ],
+    "input": "fixed signed INT8 column-major W, INT8 x, INT64LE raw y_ref",
+    "word_contract": "nominal signed wrap plus exact integer DEC and full-tuple materializability gate"
+  },
+  "code_generation": {
+    "code_profiles": 8,
+    "profiles": [
+      {
+        "K": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ]
+        ],
+        "actual_g": 1,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "7c3037a96a2ec163df87d693cacffc5c28f44e6bc5bd3d1b0485f32b19e43399",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            402653184,
+            671088640,
+            671088640,
+            2281701376,
+            1342177280
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 3,
+          "max_abs_adjugate": 3,
+          "max_abs_adjugate_times_syndrome": 939524096,
+          "max_abs_candidate": 2281701376,
+          "max_abs_candidate_recheck": 3489660928,
+          "max_abs_determinant": 1,
+          "max_abs_error": 1744830464,
+          "max_abs_numerator": 1744830464,
+          "max_abs_support_consistency_sum": 2550136832,
+          "max_abs_syndrome": 939524096,
+          "max_runtime_abs": 3489660928,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 32,
+          "required_signed_bits": 33,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            536870912,
+            268435456
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            30,
+            29
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            10,
+            9
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            268435456,
+            268435456,
+            939524096,
+            536870912
+          ]
+        },
+        "solver_count": 15,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            -2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "actual_g": 2,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "554b6348e52e3dc099930427aee198a2877a03c9e439e975a6dbbf549df1597c",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            1073741824,
+            671088640,
+            1744830464,
+            2550136832,
+            4429185024,
+            2684354560
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 3,
+          "max_abs_adjugate": 3,
+          "max_abs_adjugate_times_syndrome": 1744830464,
+          "max_abs_candidate": 4429185024,
+          "max_abs_candidate_recheck": 8992587776,
+          "max_abs_determinant": 3,
+          "max_abs_error": 3355443200,
+          "max_abs_numerator": 3355443200,
+          "max_abs_support_consistency_sum": 7247757312,
+          "max_abs_syndrome": 1744830464,
+          "max_runtime_abs": 8992587776,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 34,
+          "required_signed_bits": 35,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            268435456,
+            536870912,
+            1073741824,
+            536870912
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            29,
+            30,
+            31,
+            30
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            9,
+            10,
+            11,
+            10
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            536870912,
+            939524096,
+            1744830464,
+            1073741824
+          ]
+        },
+        "solver_count": 21,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            2,
+            -2
+          ],
+          [
+            3,
+            -2,
+            1
+          ],
+          [
+            2,
+            2,
+            -3
+          ]
+        ],
+        "actual_g": 3,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "82343e9330f5c98fc592240544fb8ca46a9fd9e3582b33a24580e7cf4ead15e3",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            3758096384,
+            1073741824,
+            2818572288,
+            3221225472,
+            4697620480,
+            5771362304,
+            5905580032
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 3,
+          "max_abs_adjugate": 3,
+          "max_abs_adjugate_times_syndrome": 2818572288,
+          "max_abs_candidate": 5905580032,
+          "max_abs_candidate_recheck": 24024973312,
+          "max_abs_determinant": 4,
+          "max_abs_error": 4831838208,
+          "max_abs_numerator": 4831838208,
+          "max_abs_support_consistency_sum": 22011707392,
+          "max_abs_syndrome": 2013265920,
+          "max_runtime_abs": 24024973312,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 35,
+          "required_signed_bits": 36,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            536870912,
+            1073741824,
+            1073741824,
+            1073741824
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            30,
+            31,
+            31,
+            31
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            10,
+            11,
+            11,
+            11
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            939524096,
+            1744830464,
+            1879048192,
+            2013265920
+          ]
+        },
+        "solver_count": 28,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            2,
+            -2,
+            1
+          ],
+          [
+            3,
+            -2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            -3,
+            -1
+          ]
+        ],
+        "actual_g": 4,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "72d5c7539b992c79eeef7e9b1b9795970e7aec5084731f740fa4ff73e9bd9083",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            4160749568,
+            3087007744,
+            3087007744,
+            4160749568,
+            3489660928,
+            5100273664,
+            6442450944,
+            6442450944
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 3,
+          "max_abs_adjugate": 3,
+          "max_abs_adjugate_times_syndrome": 3221225472,
+          "max_abs_candidate": 6442450944,
+          "max_abs_candidate_recheck": 36507222016,
+          "max_abs_determinant": 4,
+          "max_abs_error": 5368709120,
+          "max_abs_numerator": 5368709120,
+          "max_abs_support_consistency_sum": 34359738368,
+          "max_abs_syndrome": 2147483648,
+          "max_runtime_abs": 36507222016,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 36,
+          "required_signed_bits": 37,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            536870912,
+            1073741824,
+            1073741824,
+            1073741824
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            28,
+            30,
+            31,
+            31,
+            31
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            8,
+            10,
+            11,
+            11,
+            11
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            1073741824,
+            1879048192,
+            2147483648,
+            2147483648
+          ]
+        },
+        "solver_count": 36,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            -6
+          ],
+          [
+            1,
+            2,
+            -2,
+            1,
+            3
+          ],
+          [
+            3,
+            -2,
+            1,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            -3,
+            -1,
+            1
+          ]
+        ],
+        "actual_g": 5,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "597d20c517f619bf57a7054998b7e957d93f9644d655864c3048cba15de6d2b6",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            10468982784,
+            6979321856,
+            6979321856,
+            10468982784,
+            2415919104,
+            12348030976,
+            12482248704,
+            16374562816,
+            15971909632
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 6,
+          "max_abs_adjugate": 6,
+          "max_abs_adjugate_times_syndrome": 22548578304,
+          "max_abs_candidate": 16374562816,
+          "max_abs_candidate_recheck": 99321118720,
+          "max_abs_determinant": 15,
+          "max_abs_error": 14227079168,
+          "max_abs_numerator": 36507222016,
+          "max_abs_support_consistency_sum": 95563022336,
+          "max_abs_syndrome": 3758096384,
+          "max_runtime_abs": 99321118720,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 37,
+          "required_signed_bits": 38,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            2147483648,
+            2147483648,
+            2147483648,
+            2147483648
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            32,
+            32,
+            32,
+            32
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            12,
+            12,
+            12,
+            12
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            3489660928,
+            3355443200,
+            3758096384,
+            3355443200
+          ]
+        },
+        "solver_count": 45,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            -6,
+            4
+          ],
+          [
+            1,
+            2,
+            -2,
+            1,
+            3,
+            -3
+          ],
+          [
+            3,
+            -2,
+            1,
+            2,
+            4,
+            6
+          ],
+          [
+            2,
+            2,
+            -3,
+            -1,
+            1,
+            5
+          ]
+        ],
+        "actual_g": 6,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "717b229af2ef5718c0d5c429bffe4818f6c01a05ffb60141731552737e6d7336",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            11945377792,
+            7918845952,
+            7918845952,
+            27246198784,
+            4652881237,
+            7918845952,
+            13690208256,
+            13958643712,
+            23085449216,
+            18253611008
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 6,
+          "max_abs_adjugate": 6,
+          "max_abs_adjugate_times_syndrome": 40265318400,
+          "max_abs_candidate": 27246198784,
+          "max_abs_candidate_recheck": 203295118676,
+          "max_abs_determinant": 15,
+          "max_abs_error": 27111981056,
+          "max_abs_numerator": 56371445760,
+          "max_abs_support_consistency_sum": 196584232276,
+          "max_abs_syndrome": 6710886400,
+          "max_runtime_abs": 203295118676,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 38,
+          "required_signed_bits": 39,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            2147483648,
+            2147483648,
+            4294967296,
+            2147483648
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            32,
+            32,
+            33,
+            32
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            12,
+            12,
+            13,
+            12
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            4026531840,
+            3758096384,
+            6710886400,
+            4026531840
+          ]
+        },
+        "solver_count": 55,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            -6,
+            4,
+            -6
+          ],
+          [
+            1,
+            2,
+            -2,
+            1,
+            3,
+            -3,
+            -5
+          ],
+          [
+            3,
+            -2,
+            1,
+            2,
+            4,
+            6,
+            -5
+          ],
+          [
+            2,
+            2,
+            -3,
+            -1,
+            1,
+            5,
+            2
+          ]
+        ],
+        "actual_g": 7,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "38d3a94ceb48f3b39bc77f8f0e5de75334014b089fb087f6763d4ad960a1936f",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            74490839040,
+            13690208256,
+            13690208256,
+            47378857984,
+            8008324437,
+            13690208256,
+            13690208256,
+            24427626496,
+            24830279680,
+            32614907904,
+            27380416512
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 6,
+          "max_abs_adjugate": 6,
+          "max_abs_adjugate_times_syndrome": 44291850240,
+          "max_abs_candidate": 74490839040,
+          "max_abs_candidate_recheck": 574541354324,
+          "max_abs_determinant": 48,
+          "max_abs_error": 74356621312,
+          "max_abs_numerator": 79188459520,
+          "max_abs_support_consistency_sum": 567159379284,
+          "max_abs_syndrome": 7381975040,
+          "max_runtime_abs": 574541354324,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 40,
+          "required_signed_bits": 41,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            4294967296,
+            4294967296,
+            4294967296,
+            2147483648
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            33,
+            33,
+            33,
+            32
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            13,
+            13,
+            13,
+            12
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            6979321856,
+            6576668672,
+            7381975040,
+            4294967296
+          ]
+        },
+        "solver_count": 66,
+        "t": 2
+      },
+      {
+        "K": [
+          [
+            1,
+            -1,
+            -1,
+            -1,
+            -6,
+            4,
+            -6,
+            2
+          ],
+          [
+            1,
+            2,
+            -2,
+            1,
+            3,
+            -3,
+            -5,
+            6
+          ],
+          [
+            3,
+            -2,
+            1,
+            2,
+            4,
+            6,
+            -5,
+            2
+          ],
+          [
+            2,
+            2,
+            -3,
+            -1,
+            1,
+            5,
+            2,
+            3
+          ]
+        ],
+        "actual_g": 8,
+        "code_variant": "dec_compact_prefix4_v1",
+        "matrix_sha256": "840f3fa7798e18ab4cdc7319064cbb22c366c574f93ad0a608c1307629d8e708",
+        "parent_g": 8,
+        "r": 4,
+        "runtime_bounds": {
+          "candidate_abs_by_role": [
+            80664854528,
+            14763950080,
+            29259464704,
+            51405389824,
+            8679413077,
+            14763950080,
+            14763950080,
+            11072962560,
+            26306674688,
+            33420214272,
+            33688649728,
+            32883343360
+          ],
+          "division_safety": "nonzero determinants; numerator abs<2^127 excludes INT128_MIN/-1",
+          "feedback_safety": "full candidate atomic only after every field fits its physical signed width; committed words<63bits before int64 child ADD",
+          "generation": "Python arbitrary precision",
+          "max_abs_K": 6,
+          "max_abs_adjugate": 6,
+          "max_abs_adjugate_times_syndrome": 45902462976,
+          "max_abs_candidate": 80664854528,
+          "max_abs_candidate_recheck": 656548386132,
+          "max_abs_determinant": 48,
+          "max_abs_error": 80530636800,
+          "max_abs_numerator": 82141249536,
+          "max_abs_support_consistency_sum": 648897975636,
+          "max_abs_syndrome": 7650410496,
+          "max_runtime_abs": 656548386132,
+          "max_terms": 4096,
+          "maximum_unsigned_magnitude_bits": 40,
+          "required_signed_bits": 41,
+          "root_abs_by_role": [
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            134217728,
+            4294967296,
+            4294967296,
+            4294967296,
+            4294967296
+          ],
+          "root_role_bits": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            33,
+            33,
+            33,
+            33
+          ],
+          "runtime": "checked signed128 add/mul; exact integral remainder/division",
+          "runtime_safe": true,
+          "source_role_bits": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            13,
+            13,
+            13,
+            13
+          ],
+          "status": "PASS_ARBITRARY_PHYSICAL_RECEIVED_SIGNED128",
+          "syndrome_abs_by_row": [
+            7247757312,
+            7381975040,
+            7650410496,
+            6845104128
+          ]
+        },
+        "solver_count": 78,
+        "t": 2
+      }
+    ],
+    "sha256": "f9fc0d85cbd4423f8afe11142c45c61654bfb7a34511bb3b3da546026f4a984a",
+    "solver_records": 344,
+    "status": "PASS_EXACT_FROZEN_G8_DEC_TAILS"
+  },
+  "code_table": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/build/native/codes.txt",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/kernel.cpp",
+    "-o",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/build/native/kernel.compiling"
+  ],
+  "compiler": "g++ (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0",
+  "compiler_log_sha256": "bc323a6b77b9eecb9c73d0cbe42db29971ee7a30b3c27462cc1851a8cbfefb65",
+  "created_at": "2026-11-09T22:44:55.509500+09:00",
+  "graph_versions": [
+    "native_mat16_checkpoint_tree_small_L_v2"
+  ],
+  "predecessor_pins": {
+    "30_experiments/2026-10-31_architecture_sec_tec_frontier/pilot/original_kernel.cpp": "23c798239493fd649607d814815bbcb8ce8eb151deeb0027e9455d1a9276c882",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/codes.py": "fa349813d3e6b8fb5018cf08957e708f55c7f1a5653e9bb5d615af5c41aab7a1",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/codegen.py": "5756b5fa8a654bf3b84f7a908eeb7131557918b6c8ef6abd5ae037574439490c",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/core.hpp": "a281afc557215c2768e0b141824c0c7365ba69c77555a2f680302082bba24c4d",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/wx.hpp": "66987c2401f470eba29675f596d9afb65e046854be855979ad3c7c5d8e7cb535"
+  },
+  "solver_file": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/build/native/codes.txt",
+  "solver_sha256": "f9fc0d85cbd4423f8afe11142c45c61654bfb7a34511bb3b3da546026f4a984a",
+  "source_hashes": {
+    "30_experiments/2026-10-31_architecture_sec_tec_frontier/pilot/original_kernel.cpp": "23c798239493fd649607d814815bbcb8ce8eb151deeb0027e9455d1a9276c882",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/codes.py": "fa349813d3e6b8fb5018cf08957e708f55c7f1a5653e9bb5d615af5c41aab7a1",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/codegen.py": "5756b5fa8a654bf3b84f7a908eeb7131557918b6c8ef6abd5ae037574439490c",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/core.hpp": "a281afc557215c2768e0b141824c0c7365ba69c77555a2f680302082bba24c4d",
+    "30_experiments/2026-11-01_cs1_sec_dec_tec_frontier/src/wx.hpp": "66987c2401f470eba29675f596d9afb65e046854be855979ad3c7c5d8e7cb535",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/__init__.py": "ac50717105a4774b31f75bab5ed778f0bcacf0975bb3e01befd24f34cc1ee2e7",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/backend.py": "082b1d4c5963523ba0a5caf1b437f5f29eeee6d3fb20fa372e96d388b4c95c66",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/dag.inc": "ce3d3d22c7ec7da44f9d825727bb49a78af0d2a9058cd70141b897a6e8687415",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/fixture.hpp": "bb718666b3fc0f9be7729c275c8b3ce46c78f91e03d782e91d58885562b0ea1e",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/hierarchy.hpp": "924b40a627bd2a128aff05983bb0f5ad3f87352ce14b67e8b4ca692d44dc32fd",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/kernel.cpp": "4e3ec5e3f14c96cc13469a17233191631b15e2b48c3f8a2025fc0f675009449a",
+    "30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/src/run.inc": "8cad97c1f2274974178c4bae33f7b667db9bcbd0db7da2960fe856fdf628beda"
+  },
+  "source_signature": "bfffff43209eb40c6151fbf98c3037bd5d690bc204a37e7aebcf75dcd635a803",
+  "status": "PASS",
+  "supported_DEC_parents": [
+    8
+  ]
+}

@@ -1,5 +1,8 @@
 # EXP-20261110-02 — PIM 60+2 SEC의 저장·곱셈·누산 덧셈·출력 혼합 오류
 
+**DONE / 독립 감사 PASS — 2026-11-10 16:22KST.** 사용자 지시로 전체 sweep을 수행했다. 2000개 독립 root cluster, 160000조건부 node, 3360000수치 leaf, 1008조건/3024행이다. 63개 실제 worker, CPU63 예약, 무시간/RAM 상한으로 실행했고 완료 후 모든 저장 수치·가중치·분모·해시 감사를 통과했다. [완료 결과](results/campaign_20261110T162126_577856+0900/RESULTS.md) · [전체 CSV](results/campaign_20261110T162126_577856+0900/summary.csv) · [재현/추정량/출력 포맷](EXECUTION.md). 원격 입력 read EPERM으로 중단한 초기 run/940완료root와 수정 검증은 보존하고 새 통계에 합치지 않았다. 공용 로컬 cache는 원본47파일의 SHA를 확인해 한 번 생성한다. 아래 NOT_STARTED는 원래 GitHub 명세의 상태다.
+
+
 2026-11-10 KST · **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED**
 
 기존 [62+2 SEC C++ 실험](../2026-11-09_pim_sec_62plus2_storage_compute_sweep/EXECUTION.md)의 실제 OPT 데이터·실행 흐름·독립 감사를 기반으로, **60 DATA + 논리 CHECK 2개의 SEC**에서 네 오류원을 동시에 평가한다. 기존 C++ 커널과 [캠페인 실행기](../2026-11-09_pim_sec_62plus2_storage_compute_sweep/campaign.py)를 출발점으로 새 실험 경로를 구성한다.

@@ -1,18 +1,43 @@
 # Current Working Handoff
 
+## 2026-11-10 사용자 push 승인 — PIM 완료·PuM 완료/중단 기록
+
+사용자 명시적 push 지시에 따라 PIM60+2 코드·검증·3024행 완료 결과, PuM g8 코드·60000회 완료 요약/paired 비교, PuM g4 mixed 재현 코드·4512회 보존/사용자 중단 기록을 게시한다. 원격 최신 main을 먼저 확인하고 관련 파일만 반영한다. 대형 raw·입력·cache와 별도 gem5 작업 파일은 서버에 보존한다. 아래 “git 게시 없음”은 실행 당시의 자동 게시 금지이며 이번 승인은 이 게시 작업에 한정된다.
+
+
 ## 2026-11-10 사용자 요청 — PIM 60+2 SEC 네 오류원 동시 sweep
 
-[EXP-20261110-02 실험 인계](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · **NOT_STARTED**. 원래 실제 OPT/C++ 62+2 실험을 바탕으로 60 DATA + 2 논리 CHECK(물리 4 CHECK lane)를 평가한다. W 저장·곱 결과·ACC32 덧셈·레지스터/Bank I/O 통합 출력 오류를 모두 켜고 독립 확률을 교차한다. L 7점 포함 1,008조건, M0/RAW/SEC에서 최종 BER·SDC/DUE·상대 L2를 보고한다.
+**DONE / 독립 감사 PASS — 2026-11-10 16:22KST.** 사용자 “GitHub에 올라온 실험 수행, 돌아가는 PuM 모두 종료”에 따라 최신 main a83158d를 반영했다. 실제 OPT/24-prompt held-out split, H0, 60 DATA+논리 CHECK2/전용 limb lane4에서 W 저장·signed16 곱·B8 ACC32·32bit readout 오류를 독립 교차했다. 144확률조합×L7=1008조건, M0/RAW/SEC3024행이다. **2000독립 root cluster/160000조건부 node/3360000수치 leaf**이며 leaf를 독립 표본 수로 세지 않는다. [완료 결과](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/results/campaign_20261110T162126_577856+0900/RESULTS.md) · [재현·추정량·출력 포맷](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md).
+
+1891minor·107612limb정수·기존SEC62 H0회귀32·Cpp/literal/NumPy/Fraction78셀·실제gold42조건/전체update6·독립count법칙과pipeline gate가 PASS다. 첫 run은 원격 SSHFS activation read EPERM으로 중단돼 완료940root/94chunk와 실패 증거를 보존했다. 원본 SHA와 같은47파일/340156087byte 공용 로컬 캐시를 한 번 만들고63동시읽기·기존root1680leaf동일 재현을 확인한 뒤 새 run에서 전체2000root를 완료했다. 실패 run은 새 통계에 합치지 않는다.
+
+Run=`campaign_20261110T162126_577856+0900`; controller PID65958/start2004972834, 63개 실제 worker/CPU0…62·예약63, elapsed33.76초다. 모든 saved leaf의 W 전파·정확 수치/BER·가중치·root moment·반환/DUE 분모와 source/input/report SHA 감사 PASS다. 시간/RAM 상한 없음·디스크 guard 유지·자동 재시도/재개·scheduler·git 게시는 없다. [완료·실행 증거](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/execution_artifacts/COMPLETION_VERIFICATION.json).
+
+**PuM 종료 지시 이행:** g8는12:37:36에60000회 DONE/최종감사를 이미 완료했으므로 보존했다. 진행 중이던 g4 mixed와 후속 관리 PID3790325/controller4099938의 PID/start tick·고유 group을 확인해 종료했다. 완료4512회/564chunk와 미완료63chunk 증거는 CANCELLED_BY_USER로 보존한다. 살아 있는 PuM0개를 확인했다. 아래 PuM QUEUED/RUNNING은 이전 시점 기록이며 자동 후속 실행은 종료됐다. 기존 gem5 완료 source59개와 결과도 유지한다.
 
 ## 2026-11-10 사용자 요청 — PuM DEC g4 L1·L2 혼합 오류
 
-[EXP-20261110-01 실험 인계](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json) · **NOT_STARTED**. 기존 실제 OPT 10쌍과 DEC g4를 사용한다. L=1·2, W에만 시행 시작 저장 bit flip 1e−9, AAP와 LC/GB-MOV 목적지 bit flip 각 1e−10, 기존 MAJ3 1.7e−6이다. 혼합 오류 40,000개 조합을 MAJ-only 기준과 비교하고 상대 L2와 오류원별 노출을 기록한다.
+**현재 CANCELLED_BY_USER — 2026-11-10 15:39KST.** 진행 중인 g4와 후속 관리 프로세스는 사용자 지시로 모두 종료했고 완료4512회/부분 증거를 보존했다. 아래01:02KST QUEUED 설명은 당시 기록이며 재개하지 않는다.
+
+[EXP-20261110-01 실험 인계](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md) · [고정 설정](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json) · **USER_APPROVED / QUEUED_AFTER_G8 — 2026-11-10 01:02KST**. 사용자 “그 실험이 끝나면 … PuM 실험을 이어서 수행” 요청으로 main 5d058a8을 반영했다. 기존 실제 OPT 10쌍과 DEC g4, L=1·2, 최초 W 저장 1e−9, AAP·LC/GB-MOV 각 1e−10, MAJ3 1.7e−6의 혼합 오류 40,000개 조건을 구성했다. [실행·재현·기능 모델 범위](../30_experiments/2026-11-10_pum_dec_g4_L1_L2_mixed_faults/EXECUTION.md).
+
+작은 addressed-row 독립 재생·개별 AAP/carry/MOV·W 지속성·정정 순서·큰 geometric gap·기존 canonical MAJ parity/DAG/decoder·보고서 known-answer 및 one-shot 큐 제어가 PASS다. **대기 PID3790325/start1999460451, 상태 WAITING_G8**을 확인했다. 기존 g8 controller3680776/start1998633716의 pidfd 종료 알림과 60000회 DONE/최종 보고/독립 parity/source SHA를 모두 확인한 뒤 후속 캠페인을 딱 한 번 실행한다. 실제 입력 10쌍의 capture/gold/R 재검증과 healthy/MAJ-only/mixed 대조60개는 g8 종료 후 수행하고 통과해야 본 표본을 배정한다. 현재 본 표본은 아직 시작하지 않았다.
+
+g8는 확인 시9568/60000회·실패0이며 기존 source27개, gem5 source59개와 CPU0/1 두 프로세스를 보존했다. 후속은 최대63 단일스레드 worker/논리 CPU1개 예약이며 기존 gem5가 유지되면 CPU2…62의61개를 사용한다. 시간/RAM 상한은 없고 디스크 guard는 유지한다. 실패 시 사유를 보존하고 자동 재시도/재개·추가 정기 작업·git 게시를 하지 않는다. 새 source30개를 고정했으며 대화 종료와 독립적으로 대기/실행/완료 보고를 수행한다. `./run.sh queue-status`로 상태를 확인한다.
 
 ## 2026-11-09 완료 PIM 두 실험 결과 게시
 
 사용자 “결과 push” 요청으로 [전체 CSV·Korean 요약·검증·재현](../../30_experiments/publication/2026-11-09_pim_highp_and_sec62_DONE/README.md)을 게시한다. **g61/L4096 high-p 재시도는17:26:40 KST DONE,31분24초,294000 최초 draw/9261 chunk/54행**, **62+2 SEC 저장·연산은22:27:31 DONE,4분56초,8000 독립 root/500 chunk/전체1008행·범주 포함5040행**이다. 둘 다 원래 전체 raw 수치 감사 PASS와 completion/report SHA를 확인했고, 게시 시 전체 coverage·L2 분모·저장 범주 가중 집계를 재검증했다. 큰 raw/W/x는 원격에 보존한다. H0/H1 조건부 결과, 정정 OFF DUE N/A, 전체 DUE 진단 mean과 반환조건부 mean, cluster SE/tail과 CI의 차이를 명시한다. 높은 p에서 재시도 후에도 높은 DUE와 SDC가 남으므로 정상 신뢰성이나 최적 g/L로 단정하지 않는다.
 
 진행 중인 **로컬 PuM g8 및 gem5 두 프로세스는 보존**했으며, 관련 동결 source27/59개가 일치했다. 이번 게시 범위는 완료된 PIM 두 실험의 코드·결과·검증 자료다. PuM/gem5 실행 source·중간 출력은 포함하지 않고 새 simulation·자동 재시작·scheduler 변경도 없다. 아래 PIM RUNNING/NOT_STARTED는 당시 기록이다.
+
+## 2026-11-09 22:46KST — PuM DEC g8 실제 OPT 본 실험 실행
+
+**EXP-20261109-03 RUNNING.** 사용자 “이 서버에서 수행” 요청에 따라 main b95735b의 [요청·실행·재현·지표](../30_experiments/2026-11-09_pum_dec_g8_actual_opt_L1_L2_L4/EXECUTION.md)를 구성했다. 실제 OPT의 기존10쌍, g8 DEC/check4, L1/2/4, p=1.7e-6, 쌍·L당2000회로 총60000회/180000출력이다. 난수 W/x 캠페인·gem5/RTL 실행은 추가하지 않는다. DATA는 기존 g4 namespace, CHECK는 새 g8 namespace를 사용한다. 기존 g4 완료 raw를 참조해 같은 ID의 M0 전체 벡터·DATA stream을 매번 확인하며 paired 품질 차이를 기록한다.
+
+독립 Fraction/literal/DAG·signed128/fit proof·495 minor·actual40960 gold 좌표/전체 R 계수·report 제어 PASS, DATA seed40000행/고유20000쌍 확인, 실제 p0·오류 대조60개 PASS 후 본 배정을 시작했다. 최초 list/tuple 비교 오류의 사전 중단은 본0회이며 실패 증거를 보존했다. Controller3680776/start1998633716, run=`campaign_20261109T224455_496090+0900`; **22:47:28KST 실제61 workers/CPU2…62 고정**과 기존 gem5 CPU0/1·예약63을 확인했다. source27개와 기존 gem559개 SHA를 보존한다. 실행 중 source/config를 수정하거나 rebuild하지 않는다. 전체 완료와 최종 감사는 아직 미확인이다.
+
+시간·고정 RAM/AS 상한 없음, free20GiB/output64GiB guard와 worker당1thread를 유지한다. 완료 chunk는 독립 최종 벡터/지표/카운터/에너지 감사를 통과해야 DONE이다. 이후 L2/NMSE·cuts/CI·DUE/root flag·오정정 관측·feedback 비용과 g4 paired 표를 자동 생성한다. PuM DUE는 raw DATA를 반환하므로 PIM의 전체 거부와 구분한다. source/모델의 run별 복제·자동 resume·scheduler 변경·GitHub 게시는 없다. 아래 같은 요청의 NOT_STARTED는 원래 인계 시점이다.
 
 ## 2026-11-09 22:22KST — 새 PIM 62+2 SEC 저장·연산 실험 실행
 

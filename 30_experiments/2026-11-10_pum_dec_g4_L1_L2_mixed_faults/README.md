@@ -1,6 +1,16 @@
 # EXP-20261110-01 — PuM DEC g=4, L=1·2의 MAJ·AAP·MOV·W 저장 오류
 
-2026-11-10 KST · **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED**
+**2026-11-10 사용자 중단: CANCELLED_BY_USER.** g8 정상 완료 뒤 자동 시작한 본 run은 사용자 지시로 종료했다. 완료 판정된4,512회/564chunk와 미완료63chunk의 부분 증거를 보존했다. 후속 실행 관리 PID3790325 및 campaign4099938의 소유 process group을 PID/start tick으로 확인해 종료했고, 살아 있는 PuM 실험 프로세스0개를 확인했다. 자동 재시도·재개는 없다. [중단 기록](execution_artifacts/USER_CANCELLATION_20261110.json). 아래 QUEUED/NOT_STARTED는 이전 시점 기록이다.
+
+
+2026-11-10 01:02 KST · **USER_APPROVED / QUEUED_AFTER_G8**
+
+사용자 지시로 구현·빌드·작은 독립 전파 및 기존 MAJ 재현/보고 검증을 완료하고,
+기존 g8의 정상 종료 뒤 딱 한 번 이어서 실행하는 대기 프로세스를 시작했다.
+PID3790325/start1999460451, 확인 상태 `WAITING_G8`. g8의 DONE·최종 감사·소스
+해시를 확인한 뒤 실제 입력 검증/대조60개를 수행하고, 통과하면 본40000조건을
+시작한다. 아직 본 표본은 시작하지 않았다. [실행·재현·정확한 기능 모델 범위](EXECUTION.md).
+`config.json`의 NOT_STARTED는 원래 GitHub 요청의 상태로 보존한다.
 
 기존 MAJ3 오류 실험에 AAP, LC-MOV, GB-MOV와 최초 W 저장 오류를 함께 넣는다. 실제 OPT 입력에서 L=1과 L=2의 최종 상대 L2 오차 및 검사·정정 부담을 비교한다. [고정 설정](config.json)과 [기존 실제 OPT L1/L2 실험](../2026-11-05_dec_g4_L1_L2_random_real/README.md)을 사용한다.
 

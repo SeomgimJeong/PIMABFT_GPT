@@ -1,0 +1,32 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 246, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/campaign.py", line 42, in run_chunk
+    record,score=root_record(data,cache,split,rep,binary);reps.append(rep);delta=score-mean;mean+=delta/len(reps);m2+=delta*(score-mean)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/campaign.py", line 19, in root_record
+    selected=draw(data,split,rep);fp,mpath,binding=fixture(str(data),str(cache),selected['module'],selected['array_row'])
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/common.py", line 182, in fixture
+    w,x,y=arrays(str(data),module);tmp=p.with_suffix('.tmp.'+str(os.getpid()));write_fixture(tmp,w,x[row],y[row],d);os.replace(tmp,p)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/common.py", line 127, in arrays
+    return tuple(np.load(str(path/name),mmap_mode='r') for name in ('W_int8.npy','X_int8.npy','Y_ref_int64.npy'))
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/common.py", line 127, in <genexpr>
+    return tuple(np.load(str(path/name),mmap_mode='r') for name in ('W_int8.npy','X_int8.npy','Y_ref_int64.npy'))
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py", line 453, in load
+    return format.open_memmap(file, mode=mmap_mode,
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/format.py", line 924, in open_memmap
+    with open(os_fspath(filename), 'rb') as fp:
+PermissionError: [Errno 1] Operation not permitted: '/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z/modules/layer31_out_proj/X_int8.npy'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/campaign.py", line 110, in execute
+    pending.pop(future);r=future.result();done.append(r);written+=(output/'chunks'/r['file']).stat().st_size
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+PermissionError: [Errno 1] Operation not permitted: '/home/wjdtjarla4/PIM_ABFT/2026-11-04_real_int8_wx_capture/server/data/capture_decode_full_20261104T105323_489142Z/modules/layer31_out_proj/X_int8.npy'

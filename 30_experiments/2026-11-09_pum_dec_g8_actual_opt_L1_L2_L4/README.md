@@ -1,5 +1,13 @@
 # EXP-20261109-03 — PuM DEC g=8 실제 OPT 입력 L1·L2·L4
 
+2026-11-10 사용자 push 지시에 따라 [완료60,000회 결과](results/campaign_20261109T224455_496090+0900/report.md)와 [paired g4/g8 비교](results/campaign_20261109T224455_496090+0900/comparison_g4_g8.csv), 완료·검증 receipt를 게시한다. 큰 raw 벡터·per-trial/cache는 서버에 보존한다. 아래 RUNNING은 실행 당시 기록이다.
+
+
+**DONE — 2026-11-10T12:37:36.661397+09:00**. 본60000회와 최종 보고/독립 비교가 완료됐다. 11월10일 PuM 종료 지시 시 이미 정상 종료된 run이므로 완료 결과를 그대로 보존했다. 아래 RUNNING은 실행 당시 기록이다.
+
+
+**실행 현황: RUNNING — 2026-11-09 22:46:12 KST 본 60,000회 배정 시작.** 이 서버에서 61 workers, CPU2…62를 사용하고 CPU63과 기존 gem5 CPU0/1을 보존한다. actual benchmark60개·독립 연산/decoder·실제 입력 검증 PASS 후 시작했다. [실행·검증·지표·재현](EXECUTION.md), [시작 증거](execution_artifacts/LAUNCH_VERIFICATION.json). 아래 NOT_STARTED는 원래 인계 당시 기록이다.
+
 2026-11-09 KST · **USER_REQUESTED_VSC_HANDOFF / NOT_STARTED**
 
 기존 PuM DEC g=4 실제 OPT 실험을 같은 입력으로 확장한다. 이번 모집단은 기존에 고정한 실제 OPT 입력 10쌍이다.
