@@ -1,5 +1,10 @@
 # Current Working Handoff
 
+## 2026-11-10 논의 — PIM 60+4 소형 정수계수 exact SEC (모듈러 없음)
+
+[전체 설계·계수·검증 범위](../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md) · **PROPOSED / 정수 rank·폭 정적 검토 완료 / 실제 RTL·성능·새 MC 미실행**. 16 bank × 4 lanes = 64 물리 MAC에서 **60 DATA + 논리 CHECK 2개×기존 INT8 MAC 2개 = 4 CHECK lane**을 쓰는 설계다. gcd=1인 작은 정수계수 K(2×60), 64열의 1,891개 모든 쌍 독립, 정상 W로 만든 두 CHECK R의 signed radix-256 2+2 limb 표현, L≤4096 ACC32 및 신뢰된 INT64 재구성을 정리했다. 모듈러 alias는 피하지만 62+2 시간분할이나 모듈러 후보 대비 PPA 우위는 미확정이다. 최신 [EXP-20261110-02](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md)의 계수를 문서화한 것이며 **기존 설정·시행 상태를 변경하지 않았다**.
+
+
 ## 2026-11-10 사용자 요청 — PIM 60+2 SEC 네 오류원 동시 sweep
 
 [EXP-20261110-02 실험 인계](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · **NOT_STARTED**. 원래 실제 OPT/C++ 62+2 실험을 바탕으로 60 DATA + 2 논리 CHECK(물리 4 CHECK lane)를 평가한다. W 저장·곱 결과·ACC32 덧셈·레지스터/Bank I/O 통합 출력 오류를 모두 켜고 독립 확률을 교차한다. L 7점 포함 1,008조건, M0/RAW/SEC에서 최종 BER·SDC/DUE·상대 L2를 보고한다.
