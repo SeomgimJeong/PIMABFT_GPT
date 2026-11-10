@@ -7,6 +7,8 @@
 
 기존 [62+2 SEC C++ 실험](../2026-11-09_pim_sec_62plus2_storage_compute_sweep/EXECUTION.md)의 실제 OPT 데이터·실행 흐름·독립 감사를 기반으로, **60 DATA + 논리 CHECK 2개의 SEC**에서 네 오류원을 동시에 평가한다. 기존 C++ 커널과 [캠페인 실행기](../2026-11-09_pim_sec_62plus2_storage_compute_sweep/campaign.py)를 출발점으로 새 실험 경로를 구성한다.
 
+**체크섬 산술 설계 근거:** [모듈러 없이 작은 정수 계수로 논리 CHECK당 기존 INT8 MAC 2개를 사용하는 60 DATA + 4 물리 CHECK 구상](../../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md). 정수 rank·signed8 2-limb 폭은 정적 검토했으며, 실제 LPDDR6-PIM 동시 실행 및 PPA는 미검증이다. 이 링크는 현 실험 명세의 상태(NOT_STARTED)·오류 확률·코드를 변경하지 않는다.
+
 ## 본 실험 설정
 
 | 항목 | 고정 설정 |
