@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-10 사용자 요청 — PIM 60+4 max-8 on-die SEC RTL과 fetch sweep
+
+**USER_REQUESTED / NOT_STARTED.** [VS Code Codex 구현 지시](../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). max-8 권장형 K를 기본으로 고정한다. LOCAL4 기준과 뱅크마다 2워드씩 두 beat에서 읽는 LOCAL2를 우선 비교하고, 공유 경로 16/8/4워드 per beat를 추가 비교한다. DUE는 정정 전 DATA와 상태를 반환하는 잠정 정책을 구현한다. 기존 혼합 오류 실험 결과는 당시 설정을 따른다.
+
 ## 2026-11-10 논의 — PIM 60+4 소형 정수계수 exact SEC (모듈러 없음)
 
 [전체 설계·계수·검증 범위](../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md) · **PROPOSED / 정수 rank·폭 정적 검토 완료 / 실제 RTL·성능 미실행; 기능 MC 완료는 아래 실행 기록 참조**. 16 bank × 4 lanes = 64 물리 MAC에서 **60 DATA + 논리 CHECK 2개×기존 INT8 MAC 2개 = 4 CHECK lane**을 쓰는 설계다. gcd=1인 작은 정수계수 K(2×60), H의 62개 논리 열에 대한 1,891개 모든 쌍 독립, 정상 W로 만든 두 CHECK R의 signed radix-256 2+2 limb 표현, L≤4096 ACC32 및 신뢰된 INT64 재구성을 정리했다. 모듈러 alias는 피하지만 62+2 시간분할이나 모듈러 후보 대비 PPA 우위는 미확정이다. 최신 [EXP-20261110-02](../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md)의 계수를 문서화한 것이며 **기존 설정·시행 상태를 변경하지 않았다**.

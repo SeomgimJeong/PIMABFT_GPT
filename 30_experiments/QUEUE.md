@@ -1,5 +1,9 @@
 # Experiment Queue
 
+## EXP-20261110-03 — PIM 60+4 max-8 on-die SEC RTL과 fetch sweep
+
+**USER_REQUESTED / NOT_STARTED.** [VS Code Codex 구현 지시](2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). 실제 RTL·독립 정수 대조·합성을 수행해 LOCAL4/LOCAL2 및 공유 경로의 전체 면적, 정상·오류 지연, 지속 II를 비교한다. 산술·매핑·판정·성공 기준과 결과 경로는 지시문을 따른다.
+
 ## EXP-20261110-02 — PIM 60+2 SEC의 네 오류원 동시 sweep
 
 **USER_APPROVED / DONE / 독립 감사 PASS — 2026-11-10 16:22KST.** [명세](2026-11-10_pim_sec60_mixed_fault_sweep/README.md) · [재현·가중 추정량](2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md) · [완료3024행](2026-11-10_pim_sec60_mixed_fault_sweep/results/campaign_20261110T162126_577856+0900/RESULTS.md). H0, 실제 OPT/24-prompt split, 60 DATA+CHECK당2전용lane, W/mul/ACC/readout144조합×L7=1008조건이다. 2000독립root/160000조건부node/3360000수치leaf를63worker로 수행하고 모든 raw 수치·BER·가중치·root moment·분모·SHA 감사를 통과했다. 원격 read EPERM으로 중단한 첫940완료root는 보존하며 새 통계에 합치지 않는다. 원본 SHA 공용 로컬 cache/63동시읽기/1680leaf재현 후 새 run을 완료했다. 자동 재개/재시도·scheduler·GitHub 게시는 없다. config의 NOT_STARTED는 원래 요청 상태다.
