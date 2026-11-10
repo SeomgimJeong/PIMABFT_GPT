@@ -3499,3 +3499,86 @@ Required future directory:
 `30_experiments/runs/EXP-20261109-01_capture_snapshot_progress/<unique-audit-id>/`
 
 Save approval/config/source-resolution bindings; request_mask_writer_version_ledger.csv; repeat_witness_classification.csv; coverage_and_missing_fields.json; A_B_protocol_and_resource_spec.json; bounded_state_graphs_and_counterexamples.json.gz; snapshot_DEC_neighbor_controls.json; traffic_residency_and_metadata.csv; decision_and_scope.md; resource_receipt.json; exact commands and compact scripts. All listed files are future requirements. Status remains PROPOSED.
+
+
+---
+
+### EXP-20261111-01 — Final root-to-consumer coverage, static saved-evidence audit only
+
+- **Status:** PROPOSED
+- **Priority:** HIGH
+- **Proposed by:** 2026-11-11 nightly Synthesis/Experiment-Planner.
+- **Decision question:** Which exact DATA bits/version does the epilogue consume after the last root decision, and can an owned decision payload be retired directly? If a later eligible copy is unavoidable, what representation and interval would terminal transport protection actually cover?
+- **Why now:** the compact mixed EXECUTION contract explicitly puts frontier LC after node correction, including root. Tonight's conditional terminal-copy floor and nonmonotone DEC controls make this boundary decision-relevant, but do not bind the actual returned route.
+- **Related:** [Nov11 synthesis](../10_workspace/nightly/2026-11-11_04_summary_root_retirement_and_terminal_coverage.md), [mixed EXECUTION](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/EXECUTION.md), [cancellation/status header](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/README.md), [fixed historical config](2026-11-10_pum_dec_g4_L1_L2_mixed_faults/config.json), [native mapping reference](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md).
+- **Executor/approval:** user's VS Code Codex on Linux after explicit daytime approval of this new static audit. It is separate from cancelled EXP-20261110-01, whose state remains CANCELLED_BY_USER. This does not authorize its resumption, a replacement campaign or activation of the historical SMALL proposal.
+- **Dependencies:** the saved compact-program source/hash inventory and static return/representation definitions associated with the cancelled run, plus already saved closed root/commit metadata if any. Resolve exact frozen source identities rather than current live files. The input manifest is a binding reference only; actual W/x arrays and partial raw vectors are not needed for this task. Missing source/metadata produces OPEN, not a search of unrelated archives.
+- **Hard boundary:** read-only static inspection and source-independent analytical receipts. Do not invoke producer, replay, validate/full/report/queue/status launchers, forced-fault gates, MC, native/gem5, build, RTL/synthesis, server process queries, retries/resume, instrumentation or scheduler work. Do not alter source/config/results, cancel receipts, the 4,512 completed evaluations/564 chunks, or 63 unfinished-chunk records. Existing g8 DONE and other PIM/gem5 work remain unchanged.
+
+#### Exact reference configuration and fault interpretation
+
+M=N4096 signed INT8 fixed actual OPT 10-pair input family; compact DEC g4/t2/r4, L1 and L2, K=[[1,-1,-1,-1],[1,2,-2,1],[3,-2,1,2],[2,2,-3,-1]], H=[K|-I4]. Healthy exact host R0=KW0 and gold are prepared before W overlay. All products/reduction occur in PuM; first L-term check and every upper/root merge remain. Exact T0, healthy separate corrector/capture/atomic feedback, no numerical retry; DUE/unmaterializable correction retains the original entire raw DATA+CHECK tuple.
+
+Source DATA8/CHECK10,11,11,11; preserve actual growing signed product/raw/candidate/committed representations and fit guards. Nominal clean roots DATA28/CHECK30,31,31,31 and common 40-bit transport are different quantities. Neither proves the final consumed width. Keep MAT16,512columns/MAT,128terms/MAT,256terms/tile, Q16 and original cohort/parent rules. The compact 3-MAJ full adder is not native gem5's 7-MAJ sequence. Compact M0 uses the same DATA layout as M1 without CHECK work; it is not the native optimized M0 throughput baseline.
+
+Historical fault inputs: W_INIT1e-9/stored INT8 bit once per trial, persistent XOR overlay for all reads; MAJ1.7e-6/logical result bit, one destructive result consistently propagated to its recipients; AAP/LC_MOV/GB_MOV each1e-10 per eligible destination-bit write. Use current source then destination XOR; track that state until actual overwrite/repair. Initial x/R storage, capture, feedback and corrector are healthy; runtime operand/preservation copies remain eligible by phase/purpose. No permanent lane, address/control, retention or correlated physical channel is added. These are functional probabilities, not calibrated BERs.
+
+**Trials/seeds:** new statistical trials=0, new fault draws=0, new fixture/RNG namespace=none. Preserve historical 20,000 fixture/rep base draws shared across 40,000 planned fixture-L combinations; do not turn 4,512 partial completions into balanced or independent coverage. Keep the historical legacy/new channel namespaces only as source-binding metadata, not as an instruction to replay them. All numerical controls below are paper/analytical reference receipts, not executable fault gates on repository programs.
+
+#### A. Bind one final root route, not a full dynamic trace
+
+Preselect one full g4 root group, logical DATA indices0..3, for each L1/L2 if the saved source distinguishes the paths. Trace only the frozen statements/templates needed from root capture through the actual return/epilogue consumer. Record applicability across other roots only when a common static template is proved; do not scale one group to all4096outputs without that evidence.
+
+For every stage record:
+- source/destination object or address type, group/node/epoch, allocation and value version;
+- DATA/CHECK role, actual signed bit planes, semantic-to-transport mapping, masks, sign extension/truncation and packing;
+- operation and purpose, eligibility, actual post-check XOR opportunities/multiplicity, overwritten/discarded bits;
+- raw checked tuple, selected candidate/fit or whole-raw fallback, actual published decision tuple and ACK scope;
+- preserve LC, any later AAP/GB/copy/selection, actual returned source and final consumer acceptance;
+- sticky prior DUE/fit history versus current root decision versus transport indication.
+
+Label entries DOCUMENT_ONLY, STATIC_BOUND, OBSERVED_METADATA or OPEN with exact file/hash/location witnesses. A logical workspace address is not physical mapping. If metadata is absent, do not reconstruct deleted traces, invent a dynamic instruction time, infer payload health from an ACK, or read raw arrays to manufacture binding.
+
+Success of this stage means every returned bit in the selected scope is traced to the last numerical observation plus an explicitly healthy closing path, or to a precisely specified eligible post-check transformation. If that cannot be shown, preserve exact missing edges/fields. A correct version can still carry a newly flipped payload.
+
+#### B. Compare only the two conditional return-source specifications
+
+1. **Owned root-decision retirement.** Let z be exactly the tuple selected by the unchanged root DEC/fit policy: original PASS, actual fitted correction, or whole raw DUE/fit fallback. Determine whether z is retained, or can be reconstructed from the still-owned raw tuple plus the actual committed patch once. Do not decode again or substitute gold. After required original feedback ACK, can the epilogue consume DATA(z) from that exact stable version?
+
+Identify source selection, output ports/bursts, export slot/lease, status history and release at actual consumer acceptance. Keep required frontier LC if any other consumer needs it; its eligible writes still count. Omit it only with proof of no remaining use and label the result an explicit new fault graph. An in-memory functional value does not prove a physical corrector-to-epilogue route exists.
+
+Reserve/drain output capacity without holding all Q16 roots until all1024groups arrive; preserve feedback/drain escape capacity under backpressure. Full tuple40B, Q16payload640B, all1024tuple retention40KiB, packed28bit DATA14KiB or int32 DATA16KiB are alternative illustrations, not free existing capacity. Count tags/ports/alignment/status and any extra storage. A qualified closing path is still required. The identity goal is yret=DATA(z), not gold correctness for every z.
+
+2. **Terminal binary SECDED when copying is unavoidable.** Identify where a healthy external encoder could encode actual DATA(z) before every eligible terminal movement and a healthy receiver could decode after the last one, then own the decoded version through consumer acceptance. Charge new parity-bit writes/exposures and encoder/decoder/path cost; do not treat existing numerical CHECKs as a reference for this code. Preserve numerical status history. A separate sticky transport indication and explicit diagnostic/raw-return behavior are proposed comparison semantics, not a silently adopted reject/retry policy.
+
+Only after representation binding, compare standard shortened extended-Hamming word [35,28,4] versus group [120,112,4]; if four full40bit fields are consumed, use the appropriate k160/[169,160,4] accounting instead. No truncation justified solely by clean root bounds. Word blocks localize correction; group blocks reduce parity but detect rather than repair two faults in different words of that group. No production implementation, alternate arithmetic code or RTL is requested.
+
+#### C. Reuse the analytical controls with their exact scope
+
+The nightly synthesis already verifies these independent small mathematical receipts; they are not saved-run observations:
+- For fixed independent one-copy U-bit XOR noise p<=1/2, injective common encoding and unconditional consumption, P(return gold|v,y)=p^h(1-p)^(U-h)<=(1-p)^U. Thus exact mismatch>=1-(1-p)^U for arbitrary pre-copy states. With U4096×28,p1e-10, q=1.1468734234138e-5. It is not an additive failure increment or an unconditional 1/2/3%quality floor. The actual audit may apply this number only after all route/encoding/noise premises bind.
+- If a copied destination is unused, bits are discarded/reconstructed, noise depends on pre-state, correlations exist, or several XOR opportunities propagate into one consumed bit, the one-copy formula is not the correct model. Record the actual route/multiplicity or leave the numerical endpoint OPEN.
+- Moving root DEC after a late DATA1-bit0 flip: gold(100,0,0,0;100,100,300,200), typed pre-root(107,0,5,0;100,100,300,200). Original DEC then LC returns DATA(100,1,0,0),E2=1%. Relocated DEC selects DATA3=-1/CHECK2=-26 and returns(107,1,5,1),E2=sqrt76/100=8.7177978871%. Do not assert primitive-site reachability or average inferiority.
+- Appended DEC after late CHECK XOR2/XOR2/XOR4 can change published DATA1→3, whereas without that new decode the DATA is exact. More checks are not a universal monotonic improvement.
+- Direct retirement can preserve a wrong z that the old terminal XOR would accidentally heal: gold0,published1,tailXOR1. Its invariant is equality with z, not pathwise gold-quality dominance.
+- Zero-word transport-code controls verify35singles/595doubles and120singles/7140doubles. Parity positions1,2,4 cause syndrome7/odd parity and a wrong correction at data position7; payload1can become9. Do not hide the >=3bit boundary.
+- For the qualified IID encoded-copy model, block union bounds on discrepancy from z / unflagged wrong DATA are2.43712e-14/2.680832e-23(word35,4096blocks) and7.31136e-14/2.8758016e-22(group120,1024blocks). These are conditional bounds including new parity bits, not system SDC or gold-quality rates.
+
+The static audit need only preserve/reproduce compact source-independent calculations as documentation. No forced terminal flips, new fault sampling, cancelled-program replay, or exhaustive physical/RTL test is permitted by this item.
+
+#### Metrics and decisions
+
+Required metrics: selected-route coverage and witnesses; returned semantic/transport-bit mapping; actual post-check eligibility/multiplicity or OPEN; root/status/ACK versus consumer binding; existence of owned z/export route; output buffering/lease/Q16/drain dependencies; code-unit/data/parity exposure inventory when applicable; known versus unknown capture/output/hold/port/service costs; unchanged prior failure/cancellation states.
+
+PASS_SCOPED_LEDGER means an internally consistent, fully scoped binding or a precise missing-edge result, not that either design wins. Missing frozen evidence is PARTIAL/OPEN. Contradictory identity/width/status/source evidence is FAIL with a minimal witness. Do not fabricate endpoint rate, stage timing, physical address or measured improvement.
+
+A bound unused preservation destination invalidates use of its bits as returned exposure. A bound one-copy route can qualify the matching model; another route requires its own formula. Favor later owned-retirement design work only if a real source/closing path and incremental buffer/port costs are feasible. If not, a fully coverable unavoidable transfer can motivate later terminal-code work. Missing route or cost keeps both unselected. Relocated/appended DEC is not assumed reliability-equivalent. No g/L winner, new99%certificate or parent resumption follows.
+
+#### Resources and required future output
+
+One CPU worker/thread, reserve one logical CPU, BLAS/OMP1, no GPU/model load. A few saved source/metadata files and one static route should be seconds–minutes if available; actual parser/I/O/RSS remain recorded/unknown. Overall/stage/tool wall caps=null,no fixed RAM/AS cap. Output<=1GiB/free disk>=20GiB guards. Do not duplicate source/build/cache/arrays or scan all raw chunks; preserve PARTIAL if unavailable. No automatic retry/resume.
+
+Required directory:
+`30_experiments/runs/EXP-20261111-01_root_return_coverage/<unique-audit-id>/`
+
+Save approval/config/source-resolution bindings,selected_route_stage_coverage.csv,returned_bit_mapping_and_multiplicity.json,root_status_and_consumer_contract.json,owned_retirement_or_OPEN.json,terminal_code_units_and_cost_or_OPEN.csv,analytical_scope_receipts.json,coverage_and_missing_edges.json,decision.md,resource_receipt.json and exact read-only commands/compact scripts. All are future artifacts. Publication follows D35's explicit task scope. Status remains PROPOSED.
