@@ -3582,3 +3582,19 @@ Required directory:
 `30_experiments/runs/EXP-20261111-01_root_return_coverage/<unique-audit-id>/`
 
 Save approval/config/source-resolution bindings,selected_route_stage_coverage.csv,returned_bit_mapping_and_multiplicity.json,root_status_and_consumer_contract.json,owned_retirement_or_OPEN.json,terminal_code_units_and_cost_or_OPEN.csv,analytical_scope_receipts.json,coverage_and_missing_edges.json,decision.md,resource_receipt.json and exact read-only commands/compact scripts. All are future artifacts. Publication follows D35's explicit task scope. Status remains PROPOSED.
+
+### EXP-20261111-02 — MC-buffer full-group SEC60 RTL
+
+**Status: DONE_FUNCTIONAL_AND_REFERENCE_PPA.** 사용자 직접 승인: MC에 한 그룹이
+준비된 경우의 별도 단순 RTL, 기존 SEC60 flow의 새 사본, 검증 후 GitHub 게시.
+[소스/계약](../source_code/pim_sec60_mc_buffer_rtl/README.md),
+[결과](../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),
+[재현/compact evidence](2026-11-11_pim_sec60_mc_buffer_rtl/README.md).
+
+검증: 독립 RTL 및 실제 UMC mapped graph 각4890 fixture, 정상128그룹/reset12상황,
+두 전체 cycle CSV byte parity, 정확 signed32 구간 증명, 두 native 합성 비교와
+최종 DDC 재로딩/수동 설치 보존 PASS. UMC28 SSGWC0.9V125C/5ns,
+41.2887kGE, setup slack+1.985234ns, 정상3cycle·II4, 빠른 MC 후보 응답에서
+단일 DATA 정정9..17cycle. 같은 MC-core에서 산술 enable만 제거해7.7966%절감.
+MC 저장소/포트/gather/patch/출력과 post-check 보호·물리 signoff는 포함하지 않는다.
+수동 폴더: `/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER`.

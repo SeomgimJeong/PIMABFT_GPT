@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Direct use from dc/ or the installed SEC60_MC_BUFFER/SYN workspace.
+set -euo pipefail
+ENTRY_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REAL_SCRIPT="$(realpath -- "${BASH_SOURCE[0]}")"
+CANONICAL_DC="$(dirname -- "$REAL_SCRIPT")"
+export SEC60MC_SOURCE_ROOT="$(cd -- "$CANONICAL_DC/.." && pwd)"
+if [[ -d "$ENTRY_DIR/../RTL" ]]; then
+    export SEC60MC_RTL_DIR="$(cd -- "$ENTRY_DIR/../RTL" && pwd)"
+    export SEC60MC_GENERATED_DIR="$(cd -- "$ENTRY_DIR/../generated" && pwd)"
+else
+    export SEC60MC_RTL_DIR="$SEC60MC_SOURCE_ROOT/rtl"
+    export SEC60MC_GENERATED_DIR="$SEC60MC_SOURCE_ROOT/generated"
+fi
+export SEC60MC_MODE=full
+while (($#)); do
+    case "$1" in
+        --check) export SEC60MC_MODE=check; shift ;;
+        --period) [[ $# -ge 2 ]] || exit 2; export SEC60MC_PERIOD_NS="$2"; shift 2 ;;
+        -h|--help)
+            printf '%s\n' 'Usage: ./run.synthesis [--check] [--period NS]' \
+                'Default: config.tcl, 5 ns, UMC 28nm SSGWC 0.9V 125C.' \
+                '--check stops after analyze/elaborate/link and constraints.'
+            exit 0 ;;
+        *) printf 'Unknown argument: %s\n' "$1" >&2; exit 2 ;;
+    esac
+done
+DC_CMD="${DC_CMD:-dc_shell-xg-t}"
+command -v "$DC_CMD" >/dev/null || { printf 'DC unavailable: %s\n' "$DC_CMD" >&2; exit 1; }
+mkdir -p "$ENTRY_DIR/OUTPUT"
+SEC60MC_RUN_DIR="$(mktemp -d "$ENTRY_DIR/OUTPUT/$(date -u +%Y%m%dT%H%M%SZ)_${SEC60MC_MODE}_XXXXXX")"
+export SEC60MC_RUN_DIR
+mkdir "$SEC60MC_RUN_DIR/scripts"
+cp "$ENTRY_DIR/config.tcl" "$CANONICAL_DC/script.tcl" "$CANONICAL_DC/run.synthesis" \
+   "$CANONICAL_DC/record_run.py" "$CANONICAL_DC/open_design.tcl" "$CANONICAL_DC/run.open" \
+   "$SEC60MC_RUN_DIR/scripts/"
+export SEC60MC_CONFIG_TCL="$SEC60MC_RUN_DIR/scripts/config.tcl"
+python3 "$CANONICAL_DC/record_run.py" begin "$SEC60MC_RUN_DIR"
+ln -sfn "$SEC60MC_RUN_DIR" "$ENTRY_DIR/LATEST_RUN"
+printf 'Mode: %s\nResults: %s\n' "$SEC60MC_MODE" "$SEC60MC_RUN_DIR"
+cd -- "$SEC60MC_RUN_DIR"
+set +e
+"$DC_CMD" -f "$SEC60MC_RUN_DIR/scripts/script.tcl" 2>&1 | tee dc_shell.log
+pipeline_status=("${PIPESTATUS[@]}")
+set -e
+python3 "$CANONICAL_DC/record_run.py" finish "$SEC60MC_RUN_DIR" "${pipeline_status[0]}" "${pipeline_status[1]}"
+if [[ "$SEC60MC_MODE" == check ]]; then
+    ln -sfn "$SEC60MC_RUN_DIR" "$ENTRY_DIR/LATEST_CHECK"
+else
+    ln -sfn "$SEC60MC_RUN_DIR" "$ENTRY_DIR/LATEST_COMPLETED"
+fi
+printf '\nCompleted: %s\n' "$SEC60MC_RUN_DIR"

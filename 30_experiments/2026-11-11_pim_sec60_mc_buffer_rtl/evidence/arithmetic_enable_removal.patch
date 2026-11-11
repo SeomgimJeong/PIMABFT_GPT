@@ -1,0 +1,16 @@
+--- a/rtl/sec60_mc_syndrome.sv
++++ b/rtl/sec60_mc_syndrome.sv
+@@ -12,0 +13 @@
++// Arithmetic registers run every cycle, avoiding clock-enable feedback MUXes.
+@@ -72 +73 @@
+-        always @(posedge clk) if (in_valid) begin
++        always @(posedge clk) begin
+@@ -82 +83 @@
+-    always @(posedge clk) if (in_valid) begin
++    always @(posedge clk) begin
+@@ -89 +90 @@
+-        always @(posedge clk) if (leaf_valid) begin
++        always @(posedge clk) begin
+@@ -97 +98 @@
+-    always @(posedge clk) if (quarter_valid) begin
++    always @(posedge clk) begin

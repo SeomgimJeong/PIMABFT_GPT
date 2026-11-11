@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ENTRY_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CANONICAL_DC="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
+export SEC60MC_VIEW_RUN="$(realpath -- "${1:-$ENTRY_DIR/LATEST_COMPLETED}")"
+[[ -f "$SEC60MC_VIEW_RUN/sec60_mc_top.ddc" ]] || { printf 'No completed DDC: %s\n' "$SEC60MC_VIEW_RUN" >&2; exit 1; }
+cd -- "$SEC60MC_VIEW_RUN"
+exec design_vision -f "$CANONICAL_DC/open_design.tcl"

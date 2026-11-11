@@ -1,5 +1,22 @@
 # Current Working Handoff
 
+## 2026-11-11 — MC read-buffer SEC60 RTL 완료
+
+**EXP-20261111-02 DONE_FUNCTIONAL_AND_REFERENCE_PPA.** 사용자 요청으로 MC의 기존
+완성 그룹 버퍼를 참조하는 별도 단순 RTL과 UMC 수동 flow를 만들었다.
+[구조/계약/재현](../source_code/pim_sec60_mc_buffer_rtl/README.md),
+[결과](../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),
+[작업 기록](active/2026-11-11_mc_buffer_sec60_rtl.md).
+
+MC-core 단일 outstanding, full2048bit 입력, 공유 정정기와 외부 후보 read,
+status/patch 반환만 포함한다. 최종 UMC28 SSGWC/5ns 결과41.2887kGE,
+setup slack+1.985234ns, 정상 판정3cycle/15ns·II4/20ns·빠른 후보 응답 모델의
+단일 DATA 정정9..17cycle/45..85ns다. 독립 RTL과 실제 최종 mapped graph 각4890건,
+정상 turnover128그룹/reset12상황, 전체 cycle CSV parity·구간 증명·DDC 재로딩 PASS다.
+새 폴더는 `Decoder_design/STEP2/SEC60_MC_BUFFER`, 원본 SEC60과 기존 실험은 보존했다.
+MC buffer/포트/gather/patch/출력 비용과 이후 이동 보호 및 물리 signoff는 별도다.
+이번 새 설계와 compact 결과에 한해 사용자가 GitHub 게시를 명시 승인했다.
+
 ## 2026-11-10 사용자 요청 — PIM 60+4 max-8 on-die SEC RTL과 fetch sweep
 
 **USER_REQUESTED / NOT_STARTED.** [VS Code Codex 구현 지시](../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). max-8 권장형 K를 기본으로 고정한다. LOCAL4 기준과 뱅크마다 2워드씩 두 beat에서 읽는 LOCAL2를 우선 비교하고, 공유 경로 16/8/4워드 per beat를 추가 비교한다. DUE는 정정 전 DATA와 상태를 반환하는 잠정 정책을 구현한다. 기존 혼합 오류 실험 결과는 당시 설정을 따른다.
