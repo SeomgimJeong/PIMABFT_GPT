@@ -1,0 +1,188 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : sec60_1g_top
+Version: V-2023.12-SP5
+Date   : Wed Nov 11 22:19:53 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SSGWC0P9V125C   Library: um28nchllogl35hsl140f_ssgwc0p9v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: syndrome/out_s1_reg_40_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: rsp_valid (output port clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/out_s1_reg_40_/CK (STQ_FDPQ_V2_1)          0.000000000 #
+                                                                 0.000000000 r
+  syndrome/out_s1_reg_40_/Q (STQ_FDPQ_V2_1)           0.192245901
+                                                                 0.192245901 f
+  syndrome/U10/X (STQ_NR4B_1)                         0.047531202
+                                                                 0.239777103 r
+  syndrome/U1360/X (STQ_AN4_L_1)                      0.044952676
+                                                                 0.284729779 r
+  syndrome/out_zero1 (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.284729779 r
+  U438/X (STQ_NR2_G_1)                                0.014726192
+                                                                 0.299455971 f
+  U434/X (STQ_NR2_G_1)                                0.125635117
+                                                                 0.425091088 r
+  U433/X (STQ_INV_1)                                  0.063366532
+                                                                 0.488457620 f
+  U431/X (STQ_BUF_U_1)                                0.091875315
+                                                                 0.580332935 f
+  U622/X (STQ_OAI211_V3_1)                            0.021279573
+                                                                 0.601612508 r
+  U621/X (STQ_AN2_1)                                  0.032241344
+                                                                 0.633853853 r
+  rsp_valid (out)                                     0.000000000
+                                                                 0.633853853 r
+  data arrival time                                              0.633853853
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  output external delay                               -0.100000001
+                                                                 0.899999976
+  data required time                                             0.899999976
+  --------------------------------------------------------------------------
+  data required time                                             0.899999976
+  data arrival time                                              -0.633853853
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.266146123
+
+
+  Startpoint: syndrome/out_s1_reg_40_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: rsp_status[0]
+            (output port clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/out_s1_reg_40_/CK (STQ_FDPQ_V2_1)          0.000000000 #
+                                                                 0.000000000 r
+  syndrome/out_s1_reg_40_/Q (STQ_FDPQ_V2_1)           0.192245901
+                                                                 0.192245901 f
+  syndrome/U10/X (STQ_NR4B_1)                         0.047531202
+                                                                 0.239777103 r
+  syndrome/U1360/X (STQ_AN4_L_1)                      0.044952676
+                                                                 0.284729779 r
+  syndrome/out_zero1 (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.284729779 r
+  U438/X (STQ_NR2_G_1)                                0.014726192
+                                                                 0.299455971 f
+  U434/X (STQ_NR2_G_1)                                0.125635117
+                                                                 0.425091088 r
+  U433/X (STQ_INV_1)                                  0.063366532
+                                                                 0.488457620 f
+  U431/X (STQ_BUF_U_1)                                0.091875315
+                                                                 0.580332935 f
+  U643/X (STQ_OAI22_V3S_1)                            0.036707044
+                                                                 0.617039979 r
+  rsp_status[0] (out)                                 0.000000000
+                                                                 0.617039979 r
+  data arrival time                                              0.617039979
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  output external delay                               -0.100000001
+                                                                 0.899999976
+  data required time                                             0.899999976
+  --------------------------------------------------------------------------
+  data required time                                             0.899999976
+  data arrival time                                              -0.617039979
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.282959998
+
+
+  Startpoint: syndrome/out_s1_reg_40_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: rsp_status[1]
+            (output port clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/out_s1_reg_40_/CK (STQ_FDPQ_V2_1)          0.000000000 #
+                                                                 0.000000000 r
+  syndrome/out_s1_reg_40_/Q (STQ_FDPQ_V2_1)           0.192245901
+                                                                 0.192245901 f
+  syndrome/U10/X (STQ_NR4B_1)                         0.047531202
+                                                                 0.239777103 r
+  syndrome/U1360/X (STQ_AN4_L_1)                      0.044952676
+                                                                 0.284729779 r
+  syndrome/out_zero1 (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.284729779 r
+  U438/X (STQ_NR2_G_1)                                0.014726192
+                                                                 0.299455971 f
+  U434/X (STQ_NR2_G_1)                                0.125635117
+                                                                 0.425091088 r
+  U645/X (STQ_NR2_G_1)                                0.028049231
+                                                                 0.453140318 f
+  rsp_status[1] (out)                                 0.000000000
+                                                                 0.453140318 f
+  data arrival time                                              0.453140318
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  output external delay                               -0.100000001
+                                                                 0.899999976
+  data required time                                             0.899999976
+  --------------------------------------------------------------------------
+  data required time                                             0.899999976
+  data arrival time                                              -0.453140318
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.446859658
+
+
+1

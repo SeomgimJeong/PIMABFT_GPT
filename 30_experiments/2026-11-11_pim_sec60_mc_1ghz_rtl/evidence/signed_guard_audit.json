@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "guard": "abs(S)>=2^35 from original signed41 bits",
+  "accepted_interval_open": [
+    -34359738368,
+    34359738368
+  ],
+  "reduced_width_exhaustive_checks": 81920,
+  "signed41_checks": 100009,
+  "guard_has_no_carry_dependency": true,
+  "accepted_magnitude_bits": 35,
+  "error_representation": "unsigned32 magnitude and sign; signed33 mathematical range",
+  "patch_arithmetic": "raw + (negative_error ? magnitude : ~magnitude) + !negative_error, signed34",
+  "source_sha256": "0825901cb8a07f2d4fd0f77247c020465ef75ac5222c4f57b690b1e13331ea40",
+  "scope": "integer/bit identities, not full RTL or timing evidence"
+}

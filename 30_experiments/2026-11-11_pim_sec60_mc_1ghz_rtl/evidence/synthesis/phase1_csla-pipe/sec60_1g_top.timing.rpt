@@ -1,0 +1,1088 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : sec60_1g_top
+Version: V-2023.12-SP5
+Date   : Wed Nov 11 21:58:07 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SSGWC0P9V125C   Library: um28nchllogl35hsl140f_ssgwc0p9v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_21_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U30/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_21_/D (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_21_/CK (STQ_FDPRBQ_V2_1)  0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_8_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U20/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_8_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_8_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_1_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U19/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_1_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_1_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_2_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U18/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_2_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_2_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_3_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U17/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_3_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_3_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_4_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U16/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_4_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_4_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_5_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U15/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_5_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_5_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_6_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U14/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_6_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_6_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_7_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U13/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_7_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_7_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+  Startpoint: corrector/negative_q_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/patch_value_reg_0_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_corrector_ADDER_KIND1_ADDER_BLOCK6_MATCH_PIPE1_EARLY_READ1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/negative_q_reg/CK (STQ_FDPRBQ_V2_1)       0.000000000 #
+                                                                 0.000000000 r
+  corrector/negative_q_reg/Q (STQ_FDPRBQ_V2_1)        0.058484077
+                                                                 0.058484077 f
+  corrector/U42/X (STQ_INV_1)                         0.044910550
+                                                                 0.103394628 r
+  corrector/U10/X (STQ_INV_S_1)                       0.066522062
+                                                                 0.169916689 f
+  corrector/U292/X (STQ_EN2_0P5)                      0.064306915
+                                                                 0.234223604 f
+  corrector/patch_add/b[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/B[0] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.234223604 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1/X (STQ_OR2_1)
+                                                      0.033521831
+                                                                 0.267745435 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_1/CO (STQ_ADDF_V1_0P5)
+                                                      0.041656792
+                                                                 0.309402227 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_2/CO (STQ_ADDF_V1_0P5)
+                                                      0.043731570
+                                                                 0.353133798 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_3/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.396871388 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_4/CO (STQ_ADDF_V1_0P5)
+                                                      0.043737590
+                                                                 0.440608978 f
+  corrector/patch_add/add_1_root_add_29_2_G2/U1_5/CO (STQ_ADDF_V1_0P5)
+                                                      0.041354656
+                                                                 0.481963634 f
+  corrector/patch_add/add_1_root_add_29_2_G2/SUM[6] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0_DW01_add_8)
+                                                      0.000000000
+                                                                 0.481963634 f
+  corrector/patch_add/U34/X (STQ_AOI22_V3_1)          0.030148864
+                                                                 0.512112498 r
+  corrector/patch_add/U5/X (STQ_INV_1)                0.024833798
+                                                                 0.536946297 f
+  corrector/patch_add/U33/X (STQ_AOI22_V3_1)          0.040560365
+                                                                 0.577506661 r
+  corrector/patch_add/U8/X (STQ_INV_1)                0.030048788
+                                                                 0.607555449 f
+  corrector/patch_add/U30/X (STQ_AOI22_0P75)          0.039045334
+                                                                 0.646600783 r
+  corrector/patch_add/U7/X (STQ_AOI22_V3_1)           0.037976563
+                                                                 0.684577346 f
+  corrector/patch_add/U9/X (STQ_AO22_0P5)             0.054148793
+                                                                 0.738726139 f
+  corrector/patch_add/sum[33] (sec60_1g_adder_WIDTH34_KIND1_BLOCK6_0)
+                                                      0.000000000
+                                                                 0.738726139 f
+  corrector/U5/X (STQ_EN2_0P5)                        0.042285144
+                                                                 0.781011283 r
+  corrector/U4/X (STQ_ND2_1)                          0.017730236
+                                                                 0.798741519 f
+  corrector/U41/X (STQ_OA21B_1)                       0.030037224
+                                                                 0.828778744 f
+  corrector/U8/X (STQ_BUF_D_1)                        0.065673113
+                                                                 0.894451857 f
+  corrector/U12/X (STQ_AO22_DG_1)                     0.059544683
+                                                                 0.953996539 f
+  corrector/patch_value_reg_0_/D (STQ_FDPRBQ_V2_1)    0.000000000
+                                                                 0.953996539 f
+  data arrival time                                              0.953996539
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  corrector/patch_value_reg_0_/CK (STQ_FDPRBQ_V2_1)   0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.027336307
+                                                                 0.972663701
+  data required time                                             0.972663701
+  --------------------------------------------------------------------------
+  data required time                                             0.972663701
+  data arrival time                                              -0.953996539
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.018667161
+
+
+1

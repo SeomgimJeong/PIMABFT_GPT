@@ -1,5 +1,19 @@
 # Current Working Handoff
 
+## 2026-11-11 — SEC60 MC 1GHz RTL 완료
+
+사용자 요청으로 새1GHz RTL과 날짜·시간 STEP2 독립 사본을 만들고 게시했다.
+최종 native-flat은 정상1cycle/1ns·DATA 정정5cycle/5ns·정상 II2cycle/2ns다.
+UMC28 SSGWC0.9V125C,0.9ns 최적화→실제1ns STA에서66.688kGE·WNS+0.100ns·TNS0.
+최종12개 구성 전체 회귀·선택 Icarus/VCS·실제 vendor mapped 검증과 STEP2 사본
+재검증·재합성·mapped 검증 PASS. 기존 RTL의1GHz 재합성 대조군도 통과했음을
+공개하고, 초기 비교 소스는 c7f30fd에 고정했다. 추가 파이프라인은 선택안에 불필요했다.
+
+[소스/실행](../source_code/pim_sec60_mc_1ghz_rtl/README.md) ·
+[전체 결과](../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md) ·
+[작업 기록](active/2026-11-11_mc_sec60_1ghz_rtl.md).
+
+
 ## 2026-11-11 — SEC60 MC 500MHz 저지연 RTL 완료
 
 사용자 요청으로 새 `short38` RTL과 날짜·시간 STEP2 독립 사본을 구성하고 게시했다.

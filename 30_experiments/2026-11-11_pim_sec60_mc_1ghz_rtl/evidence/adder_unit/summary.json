@@ -1,0 +1,582 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-11T12:49:47.369639+00:00",
+  "source_sha256": {
+    "rtl/sec60_1g_adder.sv": "387715bc54dd77db1d046a5acb3bd753b060e9c886f93d0f1d0073ce6691b4f7",
+    "verification/tb_sec60_adders.sv": "975d7be44238c7ba81c8d436b844af29b58f94cd09d501b8feb465334198942c",
+    "tools/verify_adders.py": "532f66a6544a01f309ee8f2a1c98d7714b32a77ee18c95b9d660e612edb9afb8"
+  },
+  "wall_time_limit": null,
+  "workers": 2,
+  "random_vectors_per_wide_width": 4000,
+  "scope": "Combinational function/carry equivalence; no timing/frequency claim",
+  "kinds": {
+    "0": "native",
+    "1": "carry-select",
+    "2": "parallel-prefix"
+  },
+  "carry_select_blocks": [
+    1,
+    4,
+    6,
+    8
+  ],
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    16,
+    17,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    41,
+    43,
+    44,
+    65
+  ],
+  "results": [
+    {
+      "width": 1,
+      "status": "PASS",
+      "operand_vectors": 8,
+      "implementation_comparisons": 96,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=1",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w1/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w1/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=1 vectors=8 comparisons=96 implementations=12"
+    },
+    {
+      "width": 2,
+      "status": "PASS",
+      "operand_vectors": 32,
+      "implementation_comparisons": 384,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=2",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w2/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w2/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=2 vectors=32 comparisons=384 implementations=12"
+    },
+    {
+      "width": 3,
+      "status": "PASS",
+      "operand_vectors": 128,
+      "implementation_comparisons": 1536,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=3",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w3/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w3/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=3 vectors=128 comparisons=1536 implementations=12"
+    },
+    {
+      "width": 4,
+      "status": "PASS",
+      "operand_vectors": 512,
+      "implementation_comparisons": 6144,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=4",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w4/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w4/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=4 vectors=512 comparisons=6144 implementations=12"
+    },
+    {
+      "width": 5,
+      "status": "PASS",
+      "operand_vectors": 2048,
+      "implementation_comparisons": 24576,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=5",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w5/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w5/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=5 vectors=2048 comparisons=24576 implementations=12"
+    },
+    {
+      "width": 6,
+      "status": "PASS",
+      "operand_vectors": 8192,
+      "implementation_comparisons": 98304,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=6",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w6/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w6/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=6 vectors=8192 comparisons=98304 implementations=12"
+    },
+    {
+      "width": 7,
+      "status": "PASS",
+      "operand_vectors": 32768,
+      "implementation_comparisons": 393216,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=7",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w7/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w7/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=7 vectors=32768 comparisons=393216 implementations=12"
+    },
+    {
+      "width": 8,
+      "status": "PASS",
+      "operand_vectors": 131072,
+      "implementation_comparisons": 1572864,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=8",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w8/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w8/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=8 vectors=131072 comparisons=1572864 implementations=12"
+    },
+    {
+      "width": 9,
+      "status": "PASS",
+      "operand_vectors": 8468,
+      "implementation_comparisons": 101616,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=9",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w9/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w9/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=9 vectors=8468 comparisons=101616 implementations=12"
+    },
+    {
+      "width": 16,
+      "status": "PASS",
+      "operand_vectors": 8496,
+      "implementation_comparisons": 101952,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=16",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w16/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w16/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=16 vectors=8496 comparisons=101952 implementations=12"
+    },
+    {
+      "width": 17,
+      "status": "PASS",
+      "operand_vectors": 8500,
+      "implementation_comparisons": 102000,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=17",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w17/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w17/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=17 vectors=8500 comparisons=102000 implementations=12"
+    },
+    {
+      "width": 32,
+      "status": "PASS",
+      "operand_vectors": 8560,
+      "implementation_comparisons": 102720,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=32",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w32/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w32/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=32 vectors=8560 comparisons=102720 implementations=12"
+    },
+    {
+      "width": 33,
+      "status": "PASS",
+      "operand_vectors": 8564,
+      "implementation_comparisons": 102768,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=33",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w33/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w33/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=33 vectors=8564 comparisons=102768 implementations=12"
+    },
+    {
+      "width": 34,
+      "status": "PASS",
+      "operand_vectors": 8568,
+      "implementation_comparisons": 102816,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=34",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w34/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w34/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=34 vectors=8568 comparisons=102816 implementations=12"
+    },
+    {
+      "width": 35,
+      "status": "PASS",
+      "operand_vectors": 8572,
+      "implementation_comparisons": 102864,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=35",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w35/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w35/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=35 vectors=8572 comparisons=102864 implementations=12"
+    },
+    {
+      "width": 36,
+      "status": "PASS",
+      "operand_vectors": 8576,
+      "implementation_comparisons": 102912,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=36",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w36/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w36/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=36 vectors=8576 comparisons=102912 implementations=12"
+    },
+    {
+      "width": 37,
+      "status": "PASS",
+      "operand_vectors": 8580,
+      "implementation_comparisons": 102960,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=37",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w37/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w37/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=37 vectors=8580 comparisons=102960 implementations=12"
+    },
+    {
+      "width": 38,
+      "status": "PASS",
+      "operand_vectors": 8584,
+      "implementation_comparisons": 103008,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=38",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w38/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w38/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=38 vectors=8584 comparisons=103008 implementations=12"
+    },
+    {
+      "width": 41,
+      "status": "PASS",
+      "operand_vectors": 8596,
+      "implementation_comparisons": 103152,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=41",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w41/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w41/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=41 vectors=8596 comparisons=103152 implementations=12"
+    },
+    {
+      "width": 43,
+      "status": "PASS",
+      "operand_vectors": 8604,
+      "implementation_comparisons": 103248,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=43",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w43/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w43/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=43 vectors=8604 comparisons=103248 implementations=12"
+    },
+    {
+      "width": 44,
+      "status": "PASS",
+      "operand_vectors": 8608,
+      "implementation_comparisons": 103296,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=44",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w44/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w44/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=44 vectors=8608 comparisons=103296 implementations=12"
+    },
+    {
+      "width": 65,
+      "status": "PASS",
+      "operand_vectors": 8692,
+      "implementation_comparisons": 104304,
+      "compile_command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "tb_sec60_adders",
+        "-Ptb_sec60_adders.WIDTH=65",
+        "-Ptb_sec60_adders.RANDOM_VECTORS=4000",
+        "-o",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w65/adders.vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_adder.sv",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_1ghz_rtl/verification/tb_sec60_adders.sv"
+      ],
+      "simulation_command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/adders_fixed/w65/adders.vvp"
+      ],
+      "stdout": "ADDER_UNIT PASS width=65 vectors=8692 comparisons=104304 implementations=12"
+    }
+  ],
+  "source_unchanged": true,
+  "total_operand_vectors": 294728,
+  "total_implementation_comparisons": 3536736,
+  "finished_utc": "2026-11-11T12:59:11.372751+00:00"
+}

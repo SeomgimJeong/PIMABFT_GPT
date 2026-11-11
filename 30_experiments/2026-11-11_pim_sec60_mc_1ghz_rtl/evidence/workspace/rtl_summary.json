@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "variant": "native-flat",
+  "parameters": {
+    "ADDER_KIND": 0,
+    "ADDER_BLOCK": 6,
+    "LEAF_PIPE": 0,
+    "REDUCE_PIPE": 0,
+    "MATCH_PIPE": 0,
+    "EARLY_READ": 1
+  },
+  "seed": 20261111,
+  "started_utc": "2026-11-11T13:43:37.102671+00:00",
+  "source_sha256": {
+    "rtl/sec60_1g_adder.sv": "387715bc54dd77db1d046a5acb3bd753b060e9c886f93d0f1d0073ce6691b4f7",
+    "rtl/sec60_1g_corrector.sv": "0825901cb8a07f2d4fd0f77247c020465ef75ac5222c4f57b690b1e13331ea40",
+    "rtl/sec60_1g_syndrome.sv": "18ce702d0b0f16e8435f00ac390bc79dd27c914c36ddbfac830615537bb431e0",
+    "rtl/sec60_1g_top.sv": "62b971b7ab742370d2d7fb051232a686e3246b673914cdbe643aed61bc32fb8c",
+    "generated/sec60_coeffs.vh": "1e826a44dfb643993f8ac0f068f44b92563f8b90a1b0c5a009985450d4f28d50",
+    "coefficients.json": "0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa",
+    "verification/reference.py": "a3103d060c744bd331c120f27addd0c3ddb6c31c64d5acb10d13afaaed2a0a32",
+    "verification/tb_sec60_mc.sv": "e60bf8dcdbf8d912bf104c974c225a18032f082eefcba252896663c455660f0c",
+    "tools/variants.py": "6ae5b6617fd07afd4f24e92b46281dc7297faaeeae2aaaba4a0829772b3f5823",
+    "tools/verify.py": "1c5e58c549c43ed5921a5f8756561a30ab736f5a5f54879671d2c4188f70397d",
+    "tools/verify_vcs.py": "efe6635525a30edd94c099bf8d24cfd49b327a0cec492284f3ed7af3bb5e0d19"
+  },
+  "simulator": "Synopsys VCS V-2023.12-SP2 Full64",
+  "vcs_path": "/usr/synopsys/vcs/V-2023.12-SP2/bin/vcs",
+  "wall_time_limit": null,
+  "simulation_clock_period_ns": 10,
+  "timing_verified_in_simulation": false,
+  "compile_jobs": 4,
+  "independent_simulation_workers": 2,
+  "vectors_per_mode": 2937,
+  "vectors_sha256": "fd2a78fbcbd0ae13108f57d38e093b05628a8a0a5d5d90515df96d8978b1b411",
+  "reference": null,
+  "compile_command": [
+    "/usr/synopsys/vcs/V-2023.12-SP2/bin/vcs",
+    "-full64",
+    "-sverilog",
+    "-timescale=1ns/1ps",
+    "-j4",
+    "+incdir+/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/generated",
+    "-top",
+    "tb_sec60_mc",
+    "-pvalue+tb_sec60_mc.ADDER_KIND=0",
+    "-pvalue+tb_sec60_mc.ADDER_BLOCK=6",
+    "-pvalue+tb_sec60_mc.LEAF_PIPE=0",
+    "-pvalue+tb_sec60_mc.REDUCE_PIPE=0",
+    "-pvalue+tb_sec60_mc.MATCH_PIPE=0",
+    "-pvalue+tb_sec60_mc.EARLY_READ=1",
+    "-o",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/simv",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/rtl/sec60_1g_adder.sv",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/rtl/sec60_1g_corrector.sv",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/rtl/sec60_1g_syndrome.sv",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/rtl/sec60_1g_top.sv",
+    "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/verification/tb_sec60_mc.sv"
+  ],
+  "runs": [
+    {
+      "stalls": 0,
+      "status": "PASS",
+      "command": [
+        "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/simv",
+        "+VECTORS=/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/vectors.txt",
+        "+TRACE=/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/trace_stalls0.csv",
+        "+STALLS=0"
+      ],
+      "stdout": "Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.\nPlease use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.\nChronologic VCS simulator copyright 1991-2023\nContains Synopsys proprietary information.\nCompiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Nov 11 22:43 2026\nMC_SEC60 PASS stalls=0 vectors=2937 resets=32 healthy_turnovers=64 mixed_turnovers=64 raw_reads=1289 raw_request_stalls=0 early_response_stalls=1289 response_stalls=0\n$finish called from file \"/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/verification/tb_sec60_mc.sv\", line 376.\n$finish at simulation time            217080000\n           V C S   S i m u l a t i o n   R e p o r t \nTime: 217080000 ps\nCPU Time:      0.290 seconds;       Data structure size:   0.0Mb\nWed Nov 11 22:43:39 2026",
+      "trace_sha256": "8cbc4064a2eff7c0dd8294b08ab7b2c74c090906d9a39f900f237c788a4860ae",
+      "protocol_counts": {
+        "stalls": 0,
+        "vectors": 2937,
+        "resets": 32,
+        "healthy_turnovers": 64,
+        "mixed_turnovers": 64,
+        "raw_reads": 1289,
+        "raw_request_stalls": 0,
+        "early_response_stalls": 1289,
+        "response_stalls": 0
+      }
+    },
+    {
+      "stalls": 1,
+      "status": "PASS",
+      "command": [
+        "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/simv",
+        "+VECTORS=/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/vectors.txt",
+        "+TRACE=/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/RUNS/default_verify/trace_stalls1.csv",
+        "+STALLS=1"
+      ],
+      "stdout": "Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.\nPlease use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.\nChronologic VCS simulator copyright 1991-2023\nContains Synopsys proprietary information.\nCompiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Nov 11 22:43 2026\nMC_SEC60 PASS stalls=1 vectors=2937 resets=32 healthy_turnovers=64 mixed_turnovers=64 raw_reads=1289 raw_request_stalls=401 early_response_stalls=767 response_stalls=12459\n$finish called from file \"/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/2026-11-11_224304_SEC60_MC_1GHz/verification/tb_sec60_mc.sv\", line 376.\n$finish at simulation time            366720000\n           V C S   S i m u l a t i o n   R e p o r t \nTime: 366720000 ps\nCPU Time:      0.310 seconds;       Data structure size:   0.0Mb\nWed Nov 11 22:43:39 2026",
+      "trace_sha256": "50863e7c5f3c06cf15396e5c9e5fd3ae16af51aed6412807c4ff2d62bad49cd6",
+      "protocol_counts": {
+        "stalls": 1,
+        "vectors": 2937,
+        "resets": 32,
+        "healthy_turnovers": 64,
+        "mixed_turnovers": 64,
+        "raw_reads": 1289,
+        "raw_request_stalls": 401,
+        "early_response_stalls": 767,
+        "response_stalls": 12459
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "checked_transactions": 5874,
+  "total_completed_transactions_including_turnover": 6130,
+  "normal_verdict_cycles": 1,
+  "healthy_ii_cycles": 2,
+  "single_data_verdict_latency_min_cycles": 5,
+  "single_data_verdict_latency_max_cycles": 5,
+  "single_data_verdict_latency_histogram_cycles": {
+    "5": 480
+  },
+  "reset_sequences": 64,
+  "reset_inflight_cancellations": 58,
+  "scope": "All independent exact fixtures, poisoned inputs, mixed turnover, reset and stall protocol; no timing claim",
+  "finished_utc": "2026-11-11T13:43:39.212911+00:00"
+}

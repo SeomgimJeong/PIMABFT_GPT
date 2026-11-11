@@ -1,0 +1,1575 @@
+
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -nworst 10
+        -max_paths 10
+Design : sec60_1g_top
+Version: V-2023.12-SP5
+Date   : Wed Nov 11 22:24:04 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SSGWC0P9V125C   Library: um28nchllogl35hsl140f_ssgwc0p9v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: req_data[1281]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf1_reg_10__36_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J6_1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J7_1
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_82
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 f
+  req_data[1281] (in)                                 0.000000000
+                                                                 0.100000001 f
+  syndrome/in_data[1281] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 f
+  syndrome/sub_110_G11/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J6_1)
+                                                      0.000000000
+                                                                 0.100000001 f
+  syndrome/sub_110_G11/U165/X (STQ_INV_1)             0.009980083
+                                                                 0.109980084 r
+  syndrome/sub_110_G11/U42/X (STQ_ND2_S_1)            0.021724813
+                                                                 0.131704897 f
+  syndrome/sub_110_G11/U32/X (STQ_INV_1)              0.012336671
+                                                                 0.144041568 r
+  syndrome/sub_110_G11/U31/X (STQ_OAI211_V3_1)        0.024541140
+                                                                 0.168582708 f
+  syndrome/sub_110_G11/U33/X (STQ_INV_1)              0.011627316
+                                                                 0.180210024 r
+  syndrome/sub_110_G11/U60/X (STQ_OAI21_1)            0.015697598
+                                                                 0.195907623 f
+  syndrome/sub_110_G11/U4/X (STQ_NR2B_1)              0.022165179
+                                                                 0.218072802 r
+  syndrome/sub_110_G11/U49/X (STQ_OAI21_1)            0.021600187
+                                                                 0.239672989 f
+  syndrome/sub_110_G11/U29/X (STQ_AO21B_1)            0.031329989
+                                                                 0.271002978 f
+  syndrome/sub_110_G11/U20/X (STQ_AO21B_1)            0.027855456
+                                                                 0.298858434 f
+  syndrome/sub_110_G11/U9/X (STQ_AO21B_1)             0.025394976
+                                                                 0.324253410 f
+  syndrome/sub_110_G11/U71/X (STQ_EN2_0P5)            0.066628993
+                                                                 0.390882403 r
+  syndrome/sub_110_G11/DIFF[11] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J6_1)
+                                                      0.000000000
+                                                                 0.390882403 r
+  syndrome/sub_1_root_add_135_G11/B[11] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J7_1)
+                                                      0.000000000
+                                                                 0.390882403 r
+  syndrome/sub_1_root_add_135_G11/U49/X (STQ_ND2B_MM_0P5)
+                                                      0.038043201
+                                                                 0.428925604 r
+  syndrome/sub_1_root_add_135_G11/U26/X (STQ_AN2_1)   0.027421236
+                                                                 0.456346840 r
+  syndrome/sub_1_root_add_135_G11/U82/X (STQ_AN3B_1)  0.026498139
+                                                                 0.482844979 r
+  syndrome/sub_1_root_add_135_G11/U4/X (STQ_OAI211_V3_1)
+                                                      0.023426622
+                                                                 0.506271601 f
+  syndrome/sub_1_root_add_135_G11/U5/X (STQ_INV_1)    0.011774242
+                                                                 0.518045843 r
+  syndrome/sub_1_root_add_135_G11/U74/X (STQ_OAI21_1) 0.014365077
+                                                                 0.532410920 f
+  syndrome/sub_1_root_add_135_G11/U78/X (STQ_OR4B_1)  0.014447868
+                                                                 0.546858788 r
+  syndrome/sub_1_root_add_135_G11/U58/X (STQ_OR3B_1)  0.021321654
+                                                                 0.568180442 f
+  syndrome/sub_1_root_add_135_G11/U77/X (STQ_ND2_1)   0.011946797
+                                                                 0.580127239 r
+  syndrome/sub_1_root_add_135_G11/U25/X (STQ_AN4B_1)  0.010276735
+                                                                 0.590403974 f
+  syndrome/sub_1_root_add_135_G11/U76/X (STQ_AN3B_1)  0.018793643
+                                                                 0.609197617 r
+  syndrome/sub_1_root_add_135_G11/U73/X (STQ_OAI21_1) 0.025261462
+                                                                 0.634459078 f
+  syndrome/sub_1_root_add_135_G11/U83/X (STQ_AOI21B_1)
+                                                      0.019481838
+                                                                 0.653940916 r
+  syndrome/sub_1_root_add_135_G11/U86/X (STQ_OAI21_1) 0.019446731
+                                                                 0.673387647 f
+  syndrome/sub_1_root_add_135_G11/U84/X (STQ_EN2_0P5) 0.044670939
+                                                                 0.718058586 r
+  syndrome/sub_1_root_add_135_G11/DIFF[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_J7_1)
+                                                      0.000000000
+                                                                 0.718058586 r
+  syndrome/add_0_root_add_135_G11/B[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_82)
+                                                      0.000000000
+                                                                 0.718058586 r
+  syndrome/add_0_root_add_135_G11/U126/X (STQ_OR2_1)  0.024802685
+                                                                 0.742861271 r
+  syndrome/add_0_root_add_135_G11/U121/X (STQ_ND4_1)  0.036603153
+                                                                 0.779464424 f
+  syndrome/add_0_root_add_135_G11/U66/X (STQ_NR3_G_1) 0.022612035
+                                                                 0.802076459 r
+  syndrome/add_0_root_add_135_G11/U34/X (STQ_OAOI211_1)
+                                                      0.011808336
+                                                                 0.813884795 f
+  syndrome/add_0_root_add_135_G11/U65/X (STQ_AOI21_1) 0.012860835
+                                                                 0.826745629 r
+  syndrome/add_0_root_add_135_G11/U39/X (STQ_AN3B_1)  0.010356665
+                                                                 0.837102294 f
+  syndrome/add_0_root_add_135_G11/U63/X (STQ_OAI21_1) 0.015076637
+                                                                 0.852178931 r
+  syndrome/add_0_root_add_135_G11/U32/X (STQ_AOI21B_1)
+                                                      0.017760277
+                                                                 0.869939208 f
+  syndrome/add_0_root_add_135_G11/U122/X (STQ_OA21_1) 0.030665576
+                                                                 0.900604784 f
+  syndrome/add_0_root_add_135_G11/U36/X (STQ_OA21_1)  0.031969070
+                                                                 0.932573855 f
+  syndrome/add_0_root_add_135_G11/U35/X (STQ_OAI21_1) 0.016184330
+                                                                 0.948758185 r
+  syndrome/add_0_root_add_135_G11/U49/X (STQ_EO2_S_1) 0.033256292
+                                                                 0.982014477 f
+  syndrome/add_0_root_add_135_G11/SUM[36] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_82)
+                                                      0.000000000
+                                                                 0.982014477 f
+  syndrome/leaf1_reg_10__36_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.982014477 f
+  data arrival time                                              0.982014477
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf1_reg_10__36_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.017485376
+                                                                 0.982514620
+  data required time                                             0.982514620
+  --------------------------------------------------------------------------
+  data required time                                             0.982514620
+  data arrival time                                              -0.982014477
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000500143
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__40_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784097
+                                                                 0.318582922 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089855 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833282 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014313 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720201 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272904 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601316 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587797 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529425 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400486 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311417 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510781050 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827727 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149186 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043551 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828929 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660285
+                                                                 0.622489214 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043770909
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221290
+                                                                 0.677481413 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436074
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021812
+                                                                 0.723939300 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345126
+                                                                 0.746284425 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338532 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920251 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596526 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946352 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280578 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891570 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482149
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170460
+                                                                 0.913544178 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011587024
+                                                                 0.925131202 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978831112 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978831112 f
+  syndrome/leaf0_reg_13__40_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978831112 f
+  data arrival time                                              0.978831112
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__40_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978831112
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000583529
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__39_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784097
+                                                                 0.318582922 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089855 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833282 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014313 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720201 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272904 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601316 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587797 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529425 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400486 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311417 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510781050 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827727 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149186 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043551 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828929 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660285
+                                                                 0.622489214 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043770909
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221290
+                                                                 0.677481413 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436074
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021812
+                                                                 0.723939300 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345126
+                                                                 0.746284425 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338532 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920251 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596526 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946352 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280578 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891570 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482149
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170460
+                                                                 0.913544178 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011587024
+                                                                 0.925131202 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978831112 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978831112 f
+  syndrome/leaf0_reg_13__39_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978831112 f
+  data arrival time                                              0.978831112
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__39_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978831112
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000583529
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__37_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784097
+                                                                 0.318582922 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089855 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833282 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014313 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720201 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272904 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601316 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587797 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529425 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400486 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311417 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510781050 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827727 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149186 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043551 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828929 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660285
+                                                                 0.622489214 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043770909
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221290
+                                                                 0.677481413 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436074
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021812
+                                                                 0.723939300 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345126
+                                                                 0.746284425 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338532 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920251 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596526 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946352 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280578 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891570 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482149
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170460
+                                                                 0.913544178 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011587024
+                                                                 0.925131202 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978831112 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978831112 f
+  syndrome/leaf0_reg_13__37_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978831112 f
+  data arrival time                                              0.978831112
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__37_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978831112
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000583529
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__38_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784097
+                                                                 0.318582922 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089855 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833282 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014313 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720201 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272904 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601316 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587797 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529425 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400486 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311417 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510781050 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827727 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149186 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043551 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828929 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660285
+                                                                 0.622489214 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043770909
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221290
+                                                                 0.677481413 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436074
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021812
+                                                                 0.723939300 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345126
+                                                                 0.746284425 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338532 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920251 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596526 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946352 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280578 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891570 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482149
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170460
+                                                                 0.913544178 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011587024
+                                                                 0.925131202 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978831112 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978831112 f
+  syndrome/leaf0_reg_13__38_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978831112 f
+  data arrival time                                              0.978831112
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__38_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978831112
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000583529
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__40_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784037
+                                                                 0.318582863 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089796 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833222 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014253 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720141 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272844 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601256 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587737 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529365 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400426 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311358 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510780990 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827667 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149127 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043491 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828870 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660225
+                                                                 0.622489095 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043771029
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221170
+                                                                 0.677481294 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436193
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021693
+                                                                 0.723939180 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345185
+                                                                 0.746284366 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338472 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920191 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596466 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946292 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280519 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891510 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482208
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170400
+                                                                 0.913544118 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011581719
+                                                                 0.925125837 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978825748 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978825748 f
+  syndrome/leaf0_reg_13__40_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978825748 f
+  data arrival time                                              0.978825748
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__40_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978825748
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000588894
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__39_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784037
+                                                                 0.318582863 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089796 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833222 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014253 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720141 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272844 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601256 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587737 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529365 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400426 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311358 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510780990 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827667 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149127 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043491 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828870 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660225
+                                                                 0.622489095 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043771029
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221170
+                                                                 0.677481294 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436193
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021693
+                                                                 0.723939180 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345185
+                                                                 0.746284366 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338472 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920191 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596466 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946292 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280519 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891510 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482208
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170400
+                                                                 0.913544118 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011581719
+                                                                 0.925125837 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978825748 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978825748 f
+  syndrome/leaf0_reg_13__39_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978825748 f
+  data arrival time                                              0.978825748
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__39_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978825748
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000588894
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__37_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784037
+                                                                 0.318582863 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089796 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833222 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014253 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720141 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272844 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601256 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587737 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529365 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400426 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311358 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510780990 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827667 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149127 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043491 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828870 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660225
+                                                                 0.622489095 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043771029
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221170
+                                                                 0.677481294 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436193
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021693
+                                                                 0.723939180 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345185
+                                                                 0.746284366 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338472 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920191 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596466 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946292 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280519 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891510 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482208
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170400
+                                                                 0.913544118 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011581719
+                                                                 0.925125837 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978825748 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978825748 f
+  syndrome/leaf0_reg_13__37_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978825748 f
+  data arrival time                                              0.978825748
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__37_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978825748
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000588894
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__38_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784037
+                                                                 0.318582863 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582863 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089796 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833222 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014253 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720141 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272844 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601256 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587737 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529365 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400426 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311358 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510780990 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827667 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149127 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043491 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828870 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660225
+                                                                 0.622489095 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043771029
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221170
+                                                                 0.677481294 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436193
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021693
+                                                                 0.723939180 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345185
+                                                                 0.746284366 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338472 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920191 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596466 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946292 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334226
+                                                                 0.855280519 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029610991
+                                                                 0.884891510 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482208
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170400
+                                                                 0.913544118 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011581719
+                                                                 0.925125837 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978825748 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978825748 f
+  syndrome/leaf0_reg_13__38_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978825748 f
+  data arrival time                                              0.978825748
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__38_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978825748
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000588894
+
+
+  Startpoint: req_data[1729]
+              (input port clocked by core)
+  Endpoint: syndrome/leaf0_reg_13__37_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_1g_top       ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  input external delay                                0.100000001
+                                                                 0.100000001 r
+  req_data[1729] (in)                                 0.000000000
+                                                                 0.100000001 r
+  syndrome/in_data[1729] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/A[1] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.100000001 r
+  syndrome/add_109_G14/U160/X (STQ_ND2_1)             0.017276466
+                                                                 0.117276467 f
+  syndrome/add_109_G14/U33/X (STQ_INV_S_1)            0.012413971
+                                                                 0.129690439 r
+  syndrome/add_109_G14/U31/X (STQ_NR3_G_1)            0.011099517
+                                                                 0.140789956 f
+  syndrome/add_109_G14/U2/X (STQ_OA31_2)              0.031409502
+                                                                 0.172199458 f
+  syndrome/add_109_G14/U40/X (STQ_OAI21_0P5)          0.022708476
+                                                                 0.194907933 r
+  syndrome/add_109_G14/U21/X (STQ_AO21B_1)            0.029462516
+                                                                 0.224370450 r
+  syndrome/add_109_G14/U36/X (STQ_AO21_DG_1)          0.028428376
+                                                                 0.252798826 r
+  syndrome/add_109_G14/U18/X (STQ_EN2_0P5)            0.065784097
+                                                                 0.318582922 f
+  syndrome/add_109_G14/SUM[7] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J8_11)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/B[10] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.318582922 f
+  syndrome/add_1_root_add_133_G14/U42/X (STQ_OR2_1)   0.042506933
+                                                                 0.361089855 f
+  syndrome/add_1_root_add_133_G14/U76/X (STQ_ND2_1)   0.011743426
+                                                                 0.372833282 r
+  syndrome/add_1_root_add_133_G14/U74/X (STQ_OR3B_1)  0.013181031
+                                                                 0.386014313 f
+  syndrome/add_1_root_add_133_G14/U73/X (STQ_ND2_1)   0.010705888
+                                                                 0.396720201 r
+  syndrome/add_1_root_add_133_G14/U77/X (STQ_AN3B_1)  0.024552703
+                                                                 0.421272904 r
+  syndrome/add_1_root_add_133_G14/U6/X (STQ_AN3B_0P5) 0.010328412
+                                                                 0.431601316 f
+  syndrome/add_1_root_add_133_G14/U66/X (STQ_AN3B_1)  0.012986481
+                                                                 0.444587797 r
+  syndrome/add_1_root_add_133_G14/U64/X (STQ_OAI21_1) 0.019941628
+                                                                 0.464529425 f
+  syndrome/add_1_root_add_133_G14/U69/X (STQ_OR4B_1)  0.014871061
+                                                                 0.479400486 r
+  syndrome/add_1_root_add_133_G14/U44/X (STQ_ND2B_V1DG_1)
+                                                      0.019910932
+                                                                 0.499311417 f
+  syndrome/add_1_root_add_133_G14/U68/X (STQ_ND2_1)   0.011469632
+                                                                 0.510781050 r
+  syndrome/add_1_root_add_133_G14/U67/X (STQ_OAI21_1) 0.018046677
+                                                                 0.528827727 f
+  syndrome/add_1_root_add_133_G14/U61/X (STQ_INV_1)   0.013321459
+                                                                 0.542149186 r
+  syndrome/add_1_root_add_133_G14/U78/X (STQ_OA21_1)  0.028894365
+                                                                 0.571043551 r
+  syndrome/add_1_root_add_133_G14/U38/X (STQ_OAI21_0P75)
+                                                      0.021785378
+                                                                 0.592828929 f
+  syndrome/add_1_root_add_133_G14/U80/X (STQ_AO21_1)  0.029660285
+                                                                 0.622489214 f
+  syndrome/add_1_root_add_133_G14/U79/X (STQ_EN2_0P5) 0.043770909
+                                                                 0.666260123 r
+  syndrome/add_1_root_add_133_G14/SUM[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_add_J7_23)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/A[27] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.666260123 r
+  syndrome/sub_0_root_add_133_G14/U33/X (STQ_INV_S_0P5)
+                                                      0.011221290
+                                                                 0.677481413 f
+  syndrome/sub_0_root_add_133_G14/U34/X (STQ_ND2_S_1) 0.018436074
+                                                                 0.695917487 r
+  syndrome/sub_0_root_add_133_G14/U31/X (STQ_ND3_1)   0.028021812
+                                                                 0.723939300 f
+  syndrome/sub_0_root_add_133_G14/U37/X (STQ_OAOI211_1)
+                                                      0.022345126
+                                                                 0.746284425 r
+  syndrome/sub_0_root_add_133_G14/U12/X (STQ_NR4BB_0P75)
+                                                      0.015054107
+                                                                 0.761338532 f
+  syndrome/sub_0_root_add_133_G14/U91/X (STQ_OAI21_1) 0.011581719
+                                                                 0.772920251 r
+  syndrome/sub_0_root_add_133_G14/U26/X (STQ_AO31_1)  0.037676275
+                                                                 0.810596526 r
+  syndrome/sub_0_root_add_133_G14/U195/X (STQ_ND3_1)  0.018349826
+                                                                 0.828946352 f
+  syndrome/sub_0_root_add_133_G14/U59/X (STQ_AN3_1)   0.026334167
+                                                                 0.855280519 f
+  syndrome/sub_0_root_add_133_G14/U194/X (STQ_OA21_1) 0.029611051
+                                                                 0.884891570 f
+  syndrome/sub_0_root_add_133_G14/U189/X (STQ_OAI21_1)
+                                                      0.018482149
+                                                                 0.903373718 r
+  syndrome/sub_0_root_add_133_G14/U32/X (STQ_INV_1)   0.010170460
+                                                                 0.913544178 f
+  syndrome/sub_0_root_add_133_G14/U192/X (STQ_AO2BB2_V3_1)
+                                                      0.011566877
+                                                                 0.925111055 r
+  syndrome/sub_0_root_add_133_G14/U191/X (STQ_EN2_0P5)
+                                                      0.053699911
+                                                                 0.978810966 f
+  syndrome/sub_0_root_add_133_G14/DIFF[37] (sec60_1g_syndrome_ADDER_KIND0_ADDER_BLOCK6_LEAF_PIPE0_REDUCE_PIPE0_DW01_sub_47)
+                                                      0.000000000
+                                                                 0.978810966 f
+  syndrome/leaf0_reg_13__37_/D (STQ_FDPQ_V2_1)        0.000000000
+                                                                 0.978810966 f
+  data arrival time                                              0.978810966
+
+  clock core (rise edge)                              1.000000000
+                                                                 1.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 1.000000000
+  syndrome/leaf0_reg_13__37_/CK (STQ_FDPQ_V2_1)       0.000000000
+                                                                 1.000000000 r
+  library setup time                                  -0.020585360
+                                                                 0.979414642
+  data required time                                             0.979414642
+  --------------------------------------------------------------------------
+  data required time                                             0.979414642
+  data arrival time                                              -0.978810966
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.000603676
+
+
+1
