@@ -1,5 +1,19 @@
 # Current Working Handoff
 
+## 2026-11-11 — SEC60 MC 500MHz 저지연 RTL 완료
+
+사용자 요청으로 새 `short38` RTL과 날짜·시간 STEP2 독립 사본을 구성하고 게시했다.
+max-8 계수 고정, MC DATA 버퍼 재사용, 정상1cycle/2ns·단일 DATA 정정5cycle/10ns·
+정상 II2cycle/4ns다. 1.8ns 최적화→실제2ns STA는45.210kGE, WNS+0.200006ns이며
+기존41.623kGE 대비 면적8.617% 증가다. 11개 RTL 비교·독립 모델·실제 UMC mapped
+graph·stall/reset 검증과 STEP2 사본 재합성 PASS. 배치배선/DRAM 주파수 보장이나
+기존 max-7 실제 W/X 신뢰성 결과의 재평가는 아니다.
+
+[소스/재현](../source_code/pim_sec60_mc_fast_rtl/README.md) ·
+[전체 결과](../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md) ·
+[작업 기록](active/2026-11-11_mc_sec60_fast_rtl.md).
+
+
 ## 2026-11-11 — MC read-buffer SEC60 RTL 완료
 
 **EXP-20261111-02 DONE_FUNCTIONAL_AND_REFERENCE_PPA.** 사용자 요청으로 MC의 기존

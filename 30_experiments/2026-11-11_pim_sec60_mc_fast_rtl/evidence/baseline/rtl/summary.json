@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "seed": 20261111,
+  "vectors_per_mode": 2445,
+  "functional_simulations": 2,
+  "checked_transactions": 4890,
+  "labels": {
+    "healthy": 29,
+    "single_data_extreme": 360,
+    "single_data_random": 120,
+    "single_check_limb": 20,
+    "patch_range_rejection": 120,
+    "multi_alias_corrected": 1,
+    "multi_alias_pass": 1,
+    "multi_alias_check": 1,
+    "multi_data": 400,
+    "small_syndrome_grid": 1089,
+    "unrestricted_domain_extreme": 4,
+    "unrestricted_raw": 300
+  },
+  "expected_status_counts_per_mode": {
+    "PASS": 31,
+    "CORRECTED": 929,
+    "CHECK_CANDIDATE": 85,
+    "DUE": 1400
+  },
+  "single_data_positions": 60,
+  "single_data_all_restored": true,
+  "normal_verdict_cycles": 3,
+  "healthy_turnover_groups_per_mode": 64,
+  "healthy_ii_cycles": 4,
+  "reset_scenarios_per_mode": 6,
+  "single_data_verdict_latency_min_cycles": 9,
+  "single_data_verdict_latency_max_cycles": 17,
+  "single_data_verdict_latency_histogram_cycles": {
+    "9": 16,
+    "11": 32,
+    "13": 64,
+    "15": 128,
+    "17": 240
+  },
+  "status_verdict_latency_no_stalls": {
+    "PASS": {
+      "min": 3,
+      "max": 3
+    },
+    "CHECK_CANDIDATE": {
+      "min": 3,
+      "max": 3
+    },
+    "CORRECTED": {
+      "min": 9,
+      "max": 17
+    },
+    "DUE": {
+      "min": 9,
+      "max": 17
+    }
+  },
+  "mc_candidate_response": "Model provides zero-latency-valid held to ready, plus randomized response delays",
+  "payload_bus_poison_after_accept": true,
+  "multi_error_scope_boundary": [
+    {
+      "label": "multi_alias_check",
+      "status": "CHECK_CANDIDATE",
+      "restored_original": false,
+      "count": 1
+    },
+    {
+      "label": "multi_alias_corrected",
+      "status": "CORRECTED",
+      "restored_original": false,
+      "count": 1
+    },
+    {
+      "label": "multi_alias_pass",
+      "status": "PASS",
+      "restored_original": false,
+      "count": 1
+    },
+    {
+      "label": "multi_data",
+      "status": "DUE",
+      "restored_original": false,
+      "count": 400
+    }
+  ],
+  "scope": "Exact SEC decoder function and protocol; multi-error aliases are classified, not claimed corrected",
+  "compile_command": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_sec60_mc",
+    "-I",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/generated",
+    "-o",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/tb_sec60_mc.vvp",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_syndrome.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_top.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/verification/tb_sec60_mc.sv"
+  ],
+  "runs": [
+    {
+      "stalls": 0,
+      "status": "PASS",
+      "command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/tb_sec60_mc.vvp",
+        "+VECTORS=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/vectors.txt",
+        "+TRACE=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/trace_stalls0.csv",
+        "+STALLS=0"
+      ],
+      "stdout": "MC_SEC60 PASS stalls=0 vectors=2445 resets=8 healthy_turnovers=64 raw_reads=1049 raw_request_stalls=0 early_response_stalls=1049 response_stalls=0",
+      "trace_sha256": "55d55f03536dd63a5b48281226e3ea3bc81cdf19d722bc06ddde07d5910de4e4"
+    },
+    {
+      "stalls": 1,
+      "status": "PASS",
+      "command": [
+        "vvp",
+        "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/tb_sec60_mc.vvp",
+        "+VECTORS=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/vectors.txt",
+        "+TRACE=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/baseline_rtl/trace_stalls1.csv",
+        "+STALLS=1"
+      ],
+      "stdout": "MC_SEC60 PASS stalls=1 vectors=2445 resets=8 healthy_turnovers=64 raw_reads=1049 raw_request_stalls=385 early_response_stalls=508 response_stalls=11909",
+      "trace_sha256": "590ace8e371886de3b03b86a0b26f693a0dfbec4e72b5088728304165ec6c5a4"
+    }
+  ],
+  "source_sha256": {
+    "rtl/sec60_mc_corrector.sv": "334bbdca207319f19cfdab3f3b323eae3a9ded5e8e7f758f17f9ea7efd6bafc9",
+    "rtl/sec60_mc_syndrome.sv": "e0d4a0f0c6513f3ce280a230f145f17fa5622ecb9d59bb1a7f91c76b24aae896",
+    "rtl/sec60_mc_top.sv": "85248bc616ed3b425f077e0afe23cbb11423254b2907413bdc2a8ade765a4f3e",
+    "generated/sec60_coeffs.vh": "1e826a44dfb643993f8ac0f068f44b92563f8b90a1b0c5a009985450d4f28d50",
+    "coefficients.json": "0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa",
+    "verification/reference.py": "a3103d060c744bd331c120f27addd0c3ddb6c31c64d5acb10d13afaaed2a0a32",
+    "verification/tb_sec60_mc.sv": "9afae4c7c7b4f49e0b06dd666b81d0493baa0b2435fa07640a0092a858f219b7",
+    "tools/verify.py": "6d99033693e2b8bf4aec3f1ea45ffc916bc545fb95d31a086f3f4833ef1077a2"
+  },
+  "source_unchanged": true,
+  "vectors_sha256": "ffa31630cf7d3dc055ce50c0e968db279183edc91b8a74878d9196a7ae85bb71",
+  "wall_time_limit": null
+}
