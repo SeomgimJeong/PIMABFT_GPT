@@ -3598,3 +3598,92 @@ Save approval/config/source-resolution bindings,selected_route_stage_coverage.cs
 단일 DATA 정정9..17cycle. 같은 MC-core에서 산술 enable만 제거해7.7966%절감.
 MC 저장소/포트/gather/patch/출력과 post-check 보호·물리 signoff는 포함하지 않는다.
 수동 폴더: `/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER`.
+
+
+---
+
+### EXP-20261112-01 — MC ownership/publication and placement-cost ledger, static only
+
+- **Status:** PROPOSED
+- **Priority:** HIGH
+- **Proposed by:** 2026-11-12 nightly Synthesis/Experiment-Planner.
+- **Decision question:** For one named max-8 SEC60 MC integration route, when is original DATA actually safe to reuse, which ports/links constrain sustained core II, and would patch forwarding or MC-local exact syndrome formation remove a binding resource cost?
+- **Why now:** three completed MC-core variants expose status/patch interfaces and measured core PPA, but gather, actual candidate latency, patch application, source leases and final payload transport remain outside them. A further clock/locator or code change is not justified before binding this system boundary.
+- **Executor:** user's VS Code Codex on Linux after daytime approval. One static saved-source/contract/metadata audit with symbolic cost arithmetic; no production RTL modification or new run.
+- **Related:** [Nov12 synthesis](../10_workspace/nightly/2026-11-12_04_summary_mc_ownership_publication_and_gl_cost.md), [1GHz contract](../source_code/pim_sec60_mc_1ghz_rtl/README.md), [1GHz results](2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md), [500MHz contract](../source_code/pim_sec60_mc_fast_rtl/README.md), [original MC contract](../source_code/pim_sec60_mc_buffer_rtl/README.md), [PuD mapping](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md).
+- **Dependencies:** the exact selected source/parameter hashes and existing saved MC integration description/closed interface metadata, if one exists. Use max-8 logical coefficients SHA2560d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa. Do not recursively search all archives or infer a physical MC implementation from a compliant testbench. No actual W/x arrays, max-7 CHECK cache, raw fault chunks or proprietary library copies are required.
+- **Boundary:** read-only static audit and source-independent analytical receipts. No MC/statistical sampling, producer/replay, forced-fault/SMALL gate, RTL simulation, native/gem5, build/synthesis/STA, server/process polling, performance rerun, instrumentation, automatic retry/resume or scheduler action. Do not invoke verify/synth/gate/full/status launchers.
+- **Cancellation/other work:** PuM mixed EXP-20261110-01 remains CANCELLED_BY_USER with4512completed evaluations/564chunks and63unfinished-chunk evidence preserved. This task neither resumes it nor activates prior validation proposals. Preserve g8 DONE, all three completed SEC60 cores, their results and pending original fetch-sweep status. EXP-20261111-01_root_return_coverage is a distinct PuM return-route audit, not a prerequisite or alias for this task.
+
+#### Fixed functional and representation contract
+
+Primary route: selected1GHz native-flat, ADDER_KIND=0,ADDER_BLOCK=6,LEAF_PIPE=0,REDUCE_PIPE=0,MATCH_PIPE=0,EARLY_READ=1; do not instantiate defaults and assume they are the selected profile. The500MHz short38 and original200MHz cores are reference schedules only, with their documented exact parameter/source hashes.
+
+SEC60 uses logical g60,t1,r2,exact integer T0,no numerical retry. A complete presented group is60signed32 DATA plus4signed32 CHECK limbs=2048bits/256B. Logical DATA2k/2k+1 use max-8 anchors(a,+b)/(a,-b) from the fixed profile. CHECK limb order is C0_lo,C0_hi,C1_lo,C1_hi; reconstruct signed(lo)+256*signed(hi),not concatenation. Preserve active padding/order/tail identity; for4096outputs there are69groups/tail16real DATA. Max-7 R/CHECK values cannot be reused.
+
+Acceptance captures weighted sums,not a DATA payload copy. The MC preserves the accepted original tuple through rsp_valid&&rsp_ready and supplies the later requested raw DATA word from that instance. The request bus may change immediately after acceptance. One core operation and one candidate read are outstanding; raw response has no ID and same-edge candidate request/response consumption is unsupported. Existing reset flush and same-edge old-response/new-request association must be represented,not replaced by a newly assumed tag protocol.
+
+States0PASS,1CHECK_CANDIDATE,2CORRECTED,3DUE: patch is valid only for2. Status1does not repair CHECK. Original raw DATA/status fallback and no partial correction/retry remain. Core response is not itself MC patch publication or final consumer completion.
+
+Selected syndrome arithmetic remains signed41; short corrector uses its documented full-width rejection,35bit absolute value,38bit cross-products and signed34patch/signed32fit. Exact max-8 sum|a|=214,sum|b|=220 gives conservative subset/full |s|<=477*2^31<2^40 for the signed32 term representation. Any changed reassociation/representation must keep a valid exact bound.
+
+**Fault model/location/persistence and trials:** no new fault sampling or physical injection. MC storage/read/identity/control,corrector arithmetic and post-check paths are healthy within these source contracts. The source single-symbol model restores DATA or classifies a CHECK candidate; it does not claim CHECK_CANDIDATE repairs CHECK. Typed errors are already present in the accepted DATA/logical CHECK; original raw DATA remains immutable until the declared handshake,then owned through patch/last use or complete handoff. Two pre-acceptance CHECK-word bit flips below are a t1-overload control,not one physical lane fault or an MC fault rate. Wrong-source/reset examples violate the healthy integration precondition and are not new in-scope error channels. Statistical trials=0,new draws=0,new RNG/fixture seed=none. Existing RTL fixture seeds are binding metadata only; do not rerun them or transfer max-7 functional-MC rates into this profile.
+
+#### A. One group-ready-to-safe-release ledger
+
+Preselect one actual integration route for logical group0,segment0,requestID0,max-8 profile and its actual DATA order/tail convention; if that route does not exist, state NOT_IMPLEMENTED/OPEN. A document-level reference route may be described separately,never called observed integration.
+
+Record events: group-ready/slot allocation,gather/presentation,acceptance a,first valid v,candidate request acceptance/raw response,response handshake h,patch or selected-view publication p,every relevant original/selected-state read,complete handoff if any,safe release r. For each record storage resource,tuple instance/version/ID association,coefficient/order/segment/tail identity,read/write/port/link,width,payload/status,owner and evidence/timing class SOURCE_REPORTED/MEASURED_SAVED/ASSUMED/UNKNOWN. Identify every consumer,including repeated/reordered reads. Do not label functional logical addresses physical.
+
+Separate read-only source preservation through h from later instance ownership through p and last use. The core can accept a new request after h while the old MC publication is pending. A complete downstream handoff may release the original slot,but ownership/storage continues downstream. Account actual retained representation by phase:256B full group,240B DATA,patch/status or another layout;256B is not a universal post-handshake minimum.
+
+Use half-open leases [allocation,r) for each named resource,including pre-acceptance waiting storage where applicable. Derive N_live(t),peak slots,byte-time and admission backpressure only from saved/named timings or explicitly labelled model arrivals. Mean B>=lambda*E[H] is necessary,not a burst guarantee. Missing r,port timing or route yields OPEN,not guessed throughput or new RTL work.
+
+#### B. Compare two integration choices on the same lease and consumer set
+
+1. **In-place patch versus patch-on-read forwarding.** Preserve raw DATA and expose selected(i)=patch_value only when status2and i=patch_index; otherwise raw_DATA[i]. Candidate reads before verdict still use accepted raw state. Every relevant post-verdict consumer must use the selected view. Retain base,actual patch and association until last use; preserve PASS/CHECK/DUE/status history. This is value-equivalent to one in-place assignment for every core outcome,including wrong corrections.
+
+Count at most one avoided correction write/group and its dependency,39overlaybits(index6+value32+valid1) per live patch before status/association/alignment,all read muxes/ports/lookup and patch retention. Candidate/gather/output reads and source lease remain. If MC already forwards/selects the patch,record NO_NEW_CHANGE rather than inventing savings. Under declared full-group models only: shared32bit port is126accesses in-place versus125overlay; independent wide gather and8word/drain with exclusive write beat is9versus8write/drain beats. Neither is total GEMV latency.
+
+2. **Full256B central presentation versus MC-local finished syndromes.** Identify where weighted arithmetic physically resides. A local fold must read all64signed32 terms of the same accepted instance exactly once,including active padding and CHECK coefficients -1/-256,then transmit two exact signed41syndromes. It retains the raw candidate read,source lease,locator/range/patch semantics and all existing aliases. Healthy storage/control alone does not qualify a new arithmetic front end.
+
+Compare82payloadbits(11packed bytes or16B in two64bit fields) plus metadata,candidate and patch traffic against current256B presentation. Price local arithmetic+central locator+links+ports/buffers,not only the reduced central block. Local256Breads remain. If the present fold is already local or gather dominates,report that outcome. If partials are proposed,2*41*16bits=164B and32producers=328B before headers; finished-syndrome savings do not apply automatically.
+
+Do not implement either option,assign published66.688kGE/1cycle timing to a new interface,or present a link-byte ratio as system speedup.
+
+#### C. Preserve exact reference controls and model scopes
+
+Source-independent controls were checked tonight; they are analytical receipts,not new implementation tests:
+- Healthy captured DATA103,error3,candidate103 implies patch100. Candidate105would produce102only by violating source preservation; wrong-slot/reset-survival examples similarly violate the declared association/flush contract.
+- Accepted DATA0=100,others0,CHECK low/high=(96,0,96,0) can arise from100XOR4in each low CHECK limb before acceptance. Syndrome(4,4) has only DATA0/error4 as a single-symbol explanation; immutable candidate100 yields patch96,E2=4%,zero syndrome. This t1-overload must be preserved by forwarding/local-fold equivalence,not hidden as a new RTL defect.
+- Single C0damage gives CHECK_CANDIDATE/raw DATA100,not repaired CHECK. K0+K2=K12 yields another two-DATA alias. All1891H2column pairs are independent; no global SECDED claim.
+- Normal1GHz model accepts a_i=2i ns,handshakes h_i=a_i+2ns and releases original full slots r_i=a_i+12ns. Peak6leases/1536B sustains modeled500Mgroups/s. Two slots give periodic0,2,12,14,…ns or166.667Mgroups/s;one gives83.333M. These are asymptotic model rates,not measured MC bandwidth. Fewer intervals can still have larger peaks/byte-time.
+- Selected normal/DATA-path retirements are2/6cycles only under the stated next-edge raw response/no waits. For normal plus DATA-path fraction alpha (not true-restoration fraction), E[S]=2+4alpha+E[W] cycles. DUE classes require their own schedule.
+- Fixed candidate read tau in ns requires q(T)=max(1,ceil(tau/T)),t_valid=(4+q)T,t_h=(5+q)T under synchronous/setup assumptions. tau2/5/8ns gives500MHzvalid/handshake10/12,14/16,16/18ns and1GHz6/7,9/10,12/13ns. Actual tau is UNKNOWN until bound.
+- Normal II4ns/2ns with256Bpresentation requires64/128GB/s logical aggregate interface demand,not measured SRAM traffic. A hypothetical64bit1GHzlocal port has32gather beats/group and31.25Mgroups/s ceiling.
+
+The optional independent third unit-sum check is SCREENED/DEFERRED,not another work item. It rejects the specific CHECK-pair syndrome(4,4,0),but H3has1800dependent triples of39711,including h0+h6=2h2,so it is not global SECDED. It adds two INT8 CHECK limbs or a changed g58+6map. Do not create a new K/cache/profile,Monte Carlo,RTL or coefficient-search prerequisite in this audit.
+
+#### D. PuD g,L resource bridge, kept separate from SEC60 timing
+
+Retain PuD DEC g4/t2/r4,original all-upper/root checks and full-tuple DATA+CHECK commit/no-retry/raw-DUE semantics. L4/L8/L12 counts are2096128/1047552/699392,logical40Bcapture sums83845120/41902080/27975680B. L12uses its own120/240DAG; do not use a divisible binary-L formula there.
+
+For applicable mean service tau,n lanes,capture bandwidth beta and analytical resource budget T:
+C*tau<=n*T,C*40<=beta*T,plus actual feedback,arrival peaks and lease storage. For divisible balanced L,C=ceil(M/g)*(2N/L-1). A worked sensitivity T2ms,n1,tau2ns,beta20GB/s gives Cmax1e6,L>=8.3800268525on supported balanced schedules; L4/L8fail,L12passes the count bounds. This is a MODEL resource example,not measured DEC service,quality selection,whole-GEMV latency or an experiment time cap. Do not substitute SEC1/5cycle timings or one-word patch semantics for DEC.
+
+#### Metrics, criteria and decision impact
+
+Required: evidence/identity/width/consumer coverage; group-ready/a/v/h/p/r and ownership by stage; candidate ns latency/gather/patch/output ports; peak slots/byte-time or explicit unknowns; actual selected-view policy; local versus central fold placement; access/byte/metadata and full-cost tables; service/DUE class unknowns; comparison's common lease and output contract.
+
+PASS_SCOPED_LEDGER means internally consistent witnesses/derivations with explicit scope. Integration completeness is a separate PASS/PARTIAL/OPEN field; an absent route can finish the static audit usefully without a winner. Contradictory source/identity/width/status/cycle evidence is FAIL with a minimal witness. Missing timing is not a fabricated measured benefit or an instruction to run synthesis.
+
+Favor later forwarding implementation only if an actual avoidable write/barrier is binding and all-reader mux/retention cost is feasible. Favor local finished-syndrome placement only if a real interconnect bottleneck exists and local read/compute plus central interface costs justify it. If a port/lease bottleneck already caps both clocks,or MC already implements the option,record that decision. The third-check reliability trade-off requires separate user review and actual fault-mix/cost justification. No new g/L winner,99%quality certificate,trust expansion or resumed PuM follows.
+
+#### Resources and required future output
+
+One CPU worker/thread,reserve one logical CPU,BLAS/OMP1,no GPU/model load. A few saved source/metadata files and a single static route should take seconds–minutes if available; actual parser/I/O/RSS is recorded rather than assumed. Overall/stage/tool wall caps=null,no fixed RAM/AS cap. Output<=1GiB/free disk>=20GiB guards. No source/build/cache/array duplication or raw-chunk scan; preserve PARTIAL on unavailable evidence/resource/user cancellation,no automatic retry/resume.
+
+Required directory:
+`30_experiments/runs/EXP-20261112-01_mc_ownership_cost/<unique-audit-id>/`
+
+Save approval/source/profile/parameter bindings; accepted_group_ownership_and_consumer_ledger.csv; slot_lifetimes_and_byte_time.json; port_placement_and_candidate_latency.json; inplace_overlay_equivalence_and_cost.csv; central_local_fold_cost_and_widths.csv; service_gl_model_and_unknowns.json; coverage_and_missing_edges.json; decision.md; resource_receipt.json and exact read-only commands/compact arithmetic scripts. All are future artifacts. Later publication follows D35's explicit task scope. Status remains PROPOSED.
