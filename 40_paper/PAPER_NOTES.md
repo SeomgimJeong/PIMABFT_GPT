@@ -10,7 +10,7 @@ Main은 **Architecture → Operation → Code Construction** 순서로 쓴다. O
 
 - 대상은 signed INT8 PIM GEMV다. 연구 구성의 16개 뱅크에 뱅크당 4개의 MAC lane을 배치해, 한 검사 그룹에 64개의 물리 lane을 사용한다.
 - 60개 lane은 DATA, 4개 lane은 CHECK를 계산한다. 두 논리 CHECK 각각을 low/high 두 조각으로 계산하므로 논리 코드워드는 **60 DATA + 2 CHECK**, 물리 MAC 출력은 **60 DATA + 4 CHECK 워드**다. DATA와 CHECK lane 모두 INT8 입력과 ACC32 출력을 사용한다.
-- 도식에는 뱅크의 MAC 결과, 그룹을 보유하는 MC 버퍼, 검출·정정기, 호스트로 이어지는 경로를 표시한다. 검증된 RTL의 경계는 준비된 그룹의 수락부터 상태 및 정정 패치 반환까지다. [연구 매핑 가정](../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md#1-결론) · [검증 RTL 인터페이스](../source_code/pim_sec60_mc_1ghz_rtl/README.md)
+- 도식에는 뱅크의 MAC 결과, 그룹을 보유하는 MC 버퍼, 검출·정정기, 호스트로 이어지는 경로를 표시한다. 검증된 RTL의 경계는 준비된 그룹의 수락부터 상태 및 정정 패치 반환까지다. [연구 매핑 가정](../20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md#1-목표와-정확한-물리-자원-수) · [검증 RTL 인터페이스](../source_code/pim_sec60_mc_1ghz_rtl/README.md)
 
 ### 2. Operation
 
