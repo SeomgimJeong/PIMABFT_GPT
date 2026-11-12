@@ -1,5 +1,9 @@
 # Current Working Handoff
 
+## 2026-11-12 — Roth §V와 PIMtegrity SEC60 비교
+
+Roth §II–V의 오류 단위와 보장, 같은 ACC32 심벌 SEC에서의 계수·CHECK 레인·디코더 차이를 정리했다. 같은 max-8 계수와 제로 코드워드의 두 출력 비트 반전 전수 검사에서 DATA + DATA 오정정은 정수 80,948건, 모듈러 81,624건이었다. 실제 OPT 오류율과 동등 조건의 모듈러 RTL 합성값은 별도 검증이 필요하다. [논문 비교·전수 검사 조건](active/2026-11-12_roth_pimtegrity_comparison.md)
+
 ## 2026-11-11 — SEC60 MC 1GHz RTL 완료
 
 사용자 요청으로 새1GHz RTL과 날짜·시간 STEP2 독립 사본을 만들고 게시했다.
