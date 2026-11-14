@@ -28,6 +28,14 @@ Prime `128<p≤251`에서 active S≠p이고 intended W∈[128−p,p−129]이�
 
 새 검증은 102,289 nonmasked faults와 독립 physical hypothesis oracle 비교, 40,320 universal-range bit 교차 검사, 255개 one-limb syndrome-only modulus 한계 witness를 포함한다. 모두 PASS이며 실제 trace·RTL/PPA는 미측정이다. 재현 코드와 실제 W/S 입력 certifier는 `modular/one_limb_fault_certificate.py`, 독립 검토는 `modular/review/`에 있다. 기존 큰 normalization suite는 재실행하지 않았다.
 
+## 2026-11-15 후속: B8 중간 ACC와 uint32 wrap
+
+[B8 timing 증명·반례·재현](modular/acc_update_timing_certificate.md): 기존 기능 kernel은 **B8 합 → uint32 ACC 갱신/wrap → XOR → 다음 B8** 순서다. 이 순서에 raw UINT8 scale을 적용한 조건부 모델에서, 한 physical lane의 한 update 뒤 최대2bit event를 **p239+기존 physical-range pruning으로 L≤448까지 정정**한다. 네 CHECK lane까지 포함하여 정상 DATA를 반환한다. L456에는 합법적인 합성 W/S 반례가 있으며, 오류 경로의 wrap 뒤 최종 오류량이239 배수가 되어 DATA와 exact CHECK limb2 가설이 함께 남는다. 정상 경로에는 overflow가 없다.
+
+L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 유지**된다. L16의 첫 B8 뒤에는 p251 2bit DUE 반례가 있다. 기존 packing 인증을 통과한 exact2+mod63157(2)의 중간 ACC5bit 충분조건은 universal range로 L≤352이며, 더 긴 실제 trace는 좁은 행별 범위로 추가 인증할 수 있다. 이 한계의 전역 최적성은 주장하지 않는다.
+
+새 offline [ACC certifier](modular/acc_update_certificate.py)는 wrap을 포함한 circular signed-digit 오류량을 정확히 열거하고 실제 W/S와 필요 시 기존60개 packing signs를 받는다. 새 runtime decoder/PIM round/lane/replay는 추가하지 않는다. Offline 검사 비용과 짧은 L의 전송/reset/검사/외부 누산 비용은 남는다. 실제 OPT capture는 raw W/X와 별도 후처리 a/b를 제공하며 **UINT8 block S의 근거가 아니므로 실제 trace 인증은0회**다. Native scaling timing·RTL/PPA·BER는 미측정이다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.

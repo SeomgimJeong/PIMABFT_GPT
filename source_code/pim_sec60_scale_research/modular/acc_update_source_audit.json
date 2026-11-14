@@ -1,0 +1,27 @@
+{
+  "source_commit": "1c0a71b71436c9019150b5ff86613404f388ef32",
+  "source_files": [
+    {
+      "path": "30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/kernel.cpp",
+      "git_blob_sha": "5ad0ae7a68cc99e8e3d3deaef3777b2b04a3373f",
+      "source_commit": "1c0a71b71436c9019150b5ff86613404f388ef32"
+    },
+    {
+      "path": "30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md",
+      "git_blob_sha": "c297ac247aec78840880de862187cec17346ba76",
+      "source_commit": "1c0a71b71436c9019150b5ff86613404f388ef32"
+    },
+    {
+      "path": "30_experiments/real_int8_wx_capture/scripts/capture_wx.py",
+      "git_blob_sha": "553f8da3deb5535790a0eca38d5a361297b9ce75",
+      "source_commit": "1c0a71b71436c9019150b5ff86613404f388ef32"
+    }
+  ],
+  "scope": "Repository-source audit, local path availability, and new synthetic arithmetic evidence only.",
+  "timing_evidence": "kernel.cpp:53-68 uses B8 sum, uint32 update, XOR, then later additions. No UINT8 scale implemented in inspected kernel.",
+  "scale_gap": "capture_wx.py:181-228 records W/X raw reference and postprocess a/b. Independent scales unavailable and not inferred from combined coefficients. No actual UINT8 block-scale trace validated.",
+  "local_capture_mount_present": false,
+  "actual_trace_runs": 0,
+  "private_spec_copied": false,
+  "remote_server_access_attempted": false
+}
