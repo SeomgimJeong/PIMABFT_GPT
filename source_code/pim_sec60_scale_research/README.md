@@ -36,6 +36,14 @@ L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 
 
 새 offline [ACC certifier](modular/acc_update_certificate.py)는 wrap을 포함한 circular signed-digit 오류량을 정확히 열거하고 실제 W/S와 필요 시 기존60개 packing signs를 받는다. 새 runtime decoder/PIM round/lane/replay는 추가하지 않는다. Offline 검사 비용과 짧은 L의 전송/reset/검사/외부 누산 비용은 남는다. 실제 OPT capture는 raw W/X와 별도 후처리 a/b를 제공하며 **UINT8 block S의 근거가 아니므로 실제 trace 인증은0회**다. Native scaling timing·RTL/PPA·BER는 미측정이다.
 
+## 2026-11-15 후속: lane-local 실행 scale-byte의 정확한 인증
+
+[새 증명·반례·재현](modular/scale_byte_certificate.md)은 **한 DATA lane의 한 block 실행 scale만 S→S′로 손상**되고 intended metadata·CHECK precompute는 신뢰하는 별도 조건부 모델이다. Shared scale/control·여러 block 지속 손상은 포함하지 않는다. p63157=137×461은 ΔS=±137에서 blind dot 주기가461이 되며, S119…136에서만 이 차이가 불가능하다. Single scale-bit은 ΔS=±2^k라서 주기가63157이다.
+
+기존 exact2+mod2 packing을 인증한 B8에서 |W|≤62이면 p63157 single scale-bit을, prime65521에서는 |W|≤65이면 arbitrary scale-byte를 모든 INT8 activation에 대해 인증한다. 각각63/66에서 **L8인데도 complete physical range/GCD pruning 후 DATA 후보2개가 남는 DUE 반례**가 있다. 65521은 기존 ACC/output-bit 보장이63157보다 약하므로 전역 우위가 아니다. [Offline certifier](modular/scale_byte_certificate.py)는 실제 W/S의 정확한 reachable-dot bitset을 검사하며 새 runtime/PIM 연산을 추가하지 않는다. 실패는 전체 decoder 정정불가 판정이 아니다.
+
+새 합성 검증184,110 nonmasked faults:184,104 정정/6 의도 DUE/잘못된 DATA0. 독립 구현은840 block 인증 비교와 전체 B8 희소도·크기 경계,3개 full physical DUE 반례를 확인했다. 실제 UINT8 W/S runs0, native scale semantics·BER·PPA는 여전히 미확인이다. 이전 큰 검증은 반복하지 않았다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
