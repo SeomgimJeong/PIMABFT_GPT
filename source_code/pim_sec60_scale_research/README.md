@@ -44,6 +44,12 @@ L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 
 
 새 합성 검증184,110 nonmasked faults:184,104 정정/6 의도 DUE/잘못된 DATA0. 독립 구현은840 block 인증 비교와 전체 B8 희소도·크기 경계,3개 full physical DUE 반례를 확인했다. 실제 UINT8 W/S runs0, native scale semantics·BER·PPA는 여전히 미확인이다. 이전 큰 검증은 반복하지 않았다.
 
+## 2026-11-15 후속: 기존 range/GCD로 scale 인증 강화
+
+[새 offline 인증](modular/scale_pruning_certificate.md)은 blind 오류라도 기존 complete physical range/GCD decoder가 반드시 복원하는 구간을 추가 인증한다. Intended-zero 행은 비영 오류가 정상값0을 벗어나므로 모두 복원한다. 일반 행은 fault block과 나머지 block의 범위/GCD를 함께 보거나, 다른59 DATA와 모든 exact CHECK 후보의 이동량이 정상 범위/GCD와 양립할 수 없음을 증명한다. 모든 INT8 activation의 reachable dot와 **모든 실제 S′**를 검사하며 runtime decoder/PIM 연산은 추가하지 않는다.
+
+합성 fixture×modulus×fault-class **13개 조합**이 기존 no-blind NO_CERTIFICATE에서 CERTIFIED로 개선됐다. 실제 trace coverage 수치가 아니다. 새 **DATA0/CHECK0 DUE 반례**는 가능한 DATA 위치가 하나여도 CHECK 후보를 빼면 안 됨을 보인다. 새 인증도 충분조건이며 NO_CERTIFICATE 자체는 DUE 증명이 아니다. [주 검증](modular/scale_pruning_validation_results.json)40,800 faults와 [독립 검토](modular/review/scale_pruning_independent_audit.md)62,228 faults에서 잘못된 DATA0, 의도된 DUE1/8을 보존했다. Offline 비용은 있으며 genuine W/S runs0, native scale semantics·BER·PPA는 계속 OPEN이다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.

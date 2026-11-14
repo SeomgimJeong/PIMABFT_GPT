@@ -1,0 +1,3208 @@
+{
+  "status": "PASS",
+  "scope": "synthetic arithmetic; all-activation sufficient certificate",
+  "actual_trace_runs": 0,
+  "improvements": [
+    {
+      "fixture": "intended_zero",
+      "modulus": 239,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "intended_zero",
+      "modulus": 239,
+      "fault_class": "scale_bit"
+    },
+    {
+      "fixture": "intended_zero",
+      "modulus": 251,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "intended_zero",
+      "modulus": 251,
+      "fault_class": "scale_bit"
+    },
+    {
+      "fixture": "intended_zero",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "narrow_range",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "row_gcd",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "all_competitors_excluded",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "bit_and_byte",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "bit_and_byte",
+      "modulus": 63157,
+      "fault_class": "scale_bit"
+    },
+    {
+      "fixture": "bit_and_byte",
+      "modulus": 65521,
+      "fault_class": "scale_byte"
+    },
+    {
+      "fixture": "bit_and_byte",
+      "modulus": 65521,
+      "fault_class": "scale_bit"
+    },
+    {
+      "fixture": "nonzero_other_block",
+      "modulus": 63157,
+      "fault_class": "scale_byte"
+    }
+  ],
+  "total": {
+    "masked_or_unchanged": 2416800,
+    "nonmasked_faults": 40800,
+    "CORRECTED": 40799,
+    "blind_nonzero": 67,
+    "scale_bit_cases": 1280,
+    "wrong_DATA": 0,
+    "DUE": 1
+  },
+  "cases": [
+    {
+      "name": "intended_zero",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "intended_zero_row": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "intended_zero_row": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "intended_zero",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "intended_zero_row": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "intended_zero_row": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "intended_zero",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "intended_zero_row": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "intended_zero",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "narrow_range",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -117,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -478,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 478,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -117,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -478,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 478,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "narrow_range",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -125,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -502,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 502,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -125,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -502,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 502,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "narrow_range",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 2,
+              "excluded_by_target_range_gcd": 2
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "narrow_range",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "row_gcd",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 100,
+              "excluded_all_competitors": 99
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 100,
+                  "excluded_all_competitors": 99
+                },
+                "witness": {
+                  "block_activation": [
+                    39,
+                    -45,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -717,
+                  "intended_scale": 2,
+                  "replacement_scale": 0,
+                  "error": 1434,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 97,
+              "excluded_by_target_range_gcd": 55,
+              "excluded_all_competitors": 41
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 97,
+                  "excluded_by_target_range_gcd": 55,
+                  "excluded_all_competitors": 41
+                },
+                "witness": {
+                  "block_activation": [
+                    78,
+                    -90,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1434,
+                  "intended_scale": 2,
+                  "replacement_scale": 3,
+                  "error": -1434,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "row_gcd",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 87,
+              "excluded_all_competitors": 86
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 87,
+                  "excluded_all_competitors": 86
+                },
+                "witness": {
+                  "block_activation": [
+                    3,
+                    -9,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -753,
+                  "intended_scale": 2,
+                  "replacement_scale": 0,
+                  "error": 1506,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 84,
+              "excluded_by_target_range_gcd": 44,
+              "excluded_all_competitors": 39
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 84,
+                  "excluded_by_target_range_gcd": 44,
+                  "excluded_all_competitors": 39
+                },
+                "witness": {
+                  "block_activation": [
+                    6,
+                    -18,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1506,
+                  "intended_scale": 2,
+                  "replacement_scale": 3,
+                  "error": -1506,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "row_gcd",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 106,
+              "excluded_by_target_range_gcd": 106
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 1,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "row_gcd",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "all_competitors_excluded",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 113,
+              "excluded_all_competitors": 111
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 112,
+                  "excluded_all_competitors": 111
+                },
+                "witness": {
+                  "block_activation": [
+                    30,
+                    -128,
+                    -128,
+                    -15,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -30592,
+                  "intended_scale": 3,
+                  "replacement_scale": 0,
+                  "error": 91776,
+                  "possible_competitors": [
+                    "DATA1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -94,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1434,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 183552,
+                  "possible_competitors": [
+                    "DATA0",
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 254,
+              "excluded_by_target_range_gcd": 178,
+              "excluded_all_competitors": 74
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 225,
+                  "excluded_by_target_range_gcd": 150,
+                  "excluded_all_competitors": 74
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    70,
+                    -128,
+                    -98,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -3585,
+                  "intended_scale": 3,
+                  "replacement_scale": 2,
+                  "error": 3585,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 29,
+                  "excluded_by_target_range_gcd": 28
+                },
+                "witness": {
+                  "block_activation": [
+                    -94,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1434,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 183552,
+                  "possible_competitors": [
+                    "DATA0",
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "all_competitors_excluded",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 95,
+              "excluded_all_competitors": 93
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 94,
+                  "excluded_all_competitors": 93
+                },
+                "witness": {
+                  "block_activation": [
+                    6,
+                    -128,
+                    -128,
+                    -3,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -32128,
+                  "intended_scale": 3,
+                  "replacement_scale": 0,
+                  "error": 96384,
+                  "possible_competitors": [
+                    "DATA1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -118,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1506,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 192768,
+                  "possible_competitors": [
+                    "DATA0",
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 236,
+              "excluded_by_target_range_gcd": 166,
+              "excluded_all_competitors": 68
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 207,
+                  "excluded_by_target_range_gcd": 138,
+                  "excluded_all_competitors": 68
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    16,
+                    -128,
+                    -45,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -3765,
+                  "intended_scale": 3,
+                  "replacement_scale": 2,
+                  "error": 3765,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 29,
+                  "excluded_by_target_range_gcd": 28
+                },
+                "witness": {
+                  "block_activation": [
+                    -118,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1506,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 192768,
+                  "possible_competitors": [
+                    "DATA0",
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "all_competitors_excluded",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 247,
+              "excluded_by_target_range_gcd": 246,
+              "excluded_all_competitors": 1
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 1,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "all_competitors_excluded",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "bit_and_byte",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 94,
+              "excluded_all_competitors": 92
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 93,
+                  "excluded_all_competitors": 92
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    -107,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -101
+                  ],
+                  "block_dot": -61184,
+                  "intended_scale": 3,
+                  "replacement_scale": 0,
+                  "error": 183552,
+                  "possible_competitors": [
+                    "DATA1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -60,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1912,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 244736,
+                  "possible_competitors": [
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 397,
+              "excluded_by_target_range_gcd": 280,
+              "excluded_all_competitors": 115
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 340,
+                  "excluded_by_target_range_gcd": 226,
+                  "excluded_all_competitors": 113
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    127,
+                    127,
+                    36,
+                    -128,
+                    -128,
+                    -128,
+                    -59
+                  ],
+                  "block_dot": -2151,
+                  "intended_scale": 3,
+                  "replacement_scale": 2,
+                  "error": 2151,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 57,
+                  "excluded_by_target_range_gcd": 54,
+                  "excluded_all_competitors": 2
+                },
+                "witness": {
+                  "block_activation": [
+                    -60,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -1912,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 244736,
+                  "possible_competitors": [
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "bit_and_byte",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 75,
+              "excluded_all_competitors": 73
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 74,
+                  "excluded_all_competitors": 73
+                },
+                "witness": {
+                  "block_activation": [
+                    100,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -89
+                  ],
+                  "block_dot": -64256,
+                  "intended_scale": 3,
+                  "replacement_scale": 0,
+                  "error": 192768,
+                  "possible_competitors": [
+                    "DATA1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -108,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -2008,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 257024,
+                  "possible_competitors": [
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 2,
+              "no_nonzero_blind_error": 58
+            },
+            "counts": {
+              "blind_pairs_examined": 378,
+              "excluded_by_target_range_gcd": 268,
+              "excluded_all_competitors": 108
+            },
+            "failed_blocks": 2,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 321,
+                  "excluded_by_target_range_gcd": 214,
+                  "excluded_all_competitors": 106
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    127,
+                    127,
+                    96,
+                    -128,
+                    -128,
+                    -128,
+                    -121
+                  ],
+                  "block_dot": -2259,
+                  "intended_scale": 3,
+                  "replacement_scale": 2,
+                  "error": 2259,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              },
+              {
+                "lane": 1,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 57,
+                  "excluded_by_target_range_gcd": 54,
+                  "excluded_all_competitors": 2
+                },
+                "witness": {
+                  "block_activation": [
+                    -108,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -2008,
+                  "intended_scale": 128,
+                  "replacement_scale": 0,
+                  "error": 257024,
+                  "possible_competitors": [
+                    "CHECK1"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "bit_and_byte",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 868,
+              "excluded_all_competitors": 4,
+              "excluded_by_target_range_gcd": 864
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 16,
+              "excluded_by_target_range_gcd": 16
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "bit_and_byte",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 510,
+              "excluded_all_competitors": 2,
+              "excluded_by_target_range_gcd": 508
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 16,
+              "excluded_by_target_range_gcd": 16
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 74760,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "CHECK0_ambiguity",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -64769,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 64769,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -64769,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 64769,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "CHECK0_ambiguity",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -120,
+                    -128,
+                    -128,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -63754,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 63754,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -120,
+                    -128,
+                    -128,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -63754,
+                  "intended_scale": 1,
+                  "replacement_scale": 0,
+                  "error": 63754,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 4,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "CHECK0_ambiguity",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 59
+            },
+            "counts": {
+              "blind_pairs_examined": 124,
+              "excluded_by_target_range_gcd": 123
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 124,
+                  "excluded_by_target_range_gcd": 123
+                },
+                "witness": {
+                  "block_activation": [
+                    127,
+                    44,
+                    -128,
+                    -47,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -461,
+                  "intended_scale": 1,
+                  "replacement_scale": 138,
+                  "error": -63157,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1019,
+        "blind_nonzero": 1,
+        "scale_bit_cases": 32,
+        "DUE": 1,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "CHECK0_ambiguity",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 8,
+            "block_size": 8,
+            "blocks_checked": 60,
+            "block_bases": {
+              "no_nonzero_blind_error": 60
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 75780,
+        "nonmasked_faults": 1020,
+        "CORRECTED": 1020,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 32,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "nonzero_other_block",
+      "modulus": 239,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_byte",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 118
+            },
+            "counts": {
+              "blind_pairs_examined": 256,
+              "excluded_by_target_range_gcd": 255
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -117,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -478,
+                  "intended_scale": 0,
+                  "replacement_scale": 1,
+                  "error": -478,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 239,
+            "fault_class": "scale_bit",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 119
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -117,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -478,
+                  "intended_scale": 0,
+                  "replacement_scale": 1,
+                  "error": -478,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 151560,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 8,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "nonzero_other_block",
+      "modulus": 251,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_byte",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 118
+            },
+            "counts": {
+              "blind_pairs_examined": 256,
+              "excluded_by_target_range_gcd": 255
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -125,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -502,
+                  "intended_scale": 0,
+                  "replacement_scale": 1,
+                  "error": -502,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "NO_CERTIFICATE",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 251,
+            "fault_class": "scale_bit",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "unresolved_relaxation": 1,
+              "no_nonzero_blind_error": 119
+            },
+            "counts": {
+              "blind_pairs_examined": 1
+            },
+            "failed_blocks": 1,
+            "first_failures": [
+              {
+                "lane": 0,
+                "block": 0,
+                "status": "NO_CERTIFICATE",
+                "basis": "unresolved_relaxation",
+                "counts": {
+                  "blind_pairs_examined": 1
+                },
+                "witness": {
+                  "block_activation": [
+                    -125,
+                    -127,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128,
+                    -128
+                  ],
+                  "block_dot": -502,
+                  "intended_scale": 0,
+                  "replacement_scale": 1,
+                  "error": -502,
+                  "possible_competitors": [
+                    "CHECK0"
+                  ],
+                  "is_full_DUE_witness": false
+                }
+              }
+            ],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact3+mod1",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 151560,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 8,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "nonzero_other_block",
+      "modulus": 63157,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "NO_CERTIFICATE",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_byte",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "existing_range_gcd_pruning": 1,
+              "no_nonzero_blind_error": 119
+            },
+            "counts": {
+              "blind_pairs_examined": 2,
+              "excluded_by_target_range_gcd": 2
+            },
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 63157,
+            "fault_class": "scale_bit",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "no_nonzero_blind_error": 120
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 151560,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    },
+    {
+      "name": "nonzero_other_block",
+      "modulus": 65521,
+      "certificates": {
+        "scale_byte": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_byte",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "no_nonzero_blind_error": 120
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        },
+        "scale_bit": {
+          "previous_status": "CERTIFIED",
+          "new": {
+            "status": "CERTIFIED",
+            "criterion": "no blind error OR existing complete physical range/GCD pruning proves unique DATA",
+            "modulus": 65521,
+            "fault_class": "scale_bit",
+            "L": 16,
+            "block_size": 8,
+            "blocks_checked": 120,
+            "block_bases": {
+              "no_nonzero_blind_error": 120
+            },
+            "counts": {},
+            "failed_blocks": 0,
+            "first_failures": [],
+            "physical_lanes": {
+              "DATA": 60,
+              "CHECK": 4
+            },
+            "packing": "exact2+mod2",
+            "scope": "one DATA execution scale for one whole block; intended metadata/precompute trusted",
+            "limitations": "sufficient only; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+            "additional_PIM_MAC_rounds": 0,
+            "additional_runtime_decoder_operations": 0
+          }
+        }
+      },
+      "counts": {
+        "masked_or_unchanged": 151560,
+        "nonmasked_faults": 2040,
+        "CORRECTED": 2040,
+        "blind_nonzero": 0,
+        "scale_bit_cases": 64,
+        "wrong_DATA": 0
+      }
+    }
+  ],
+  "new_CHECK_competitor_DUE": {
+    "L": 8,
+    "W_DATA0": [
+      127,
+      127,
+      127,
+      126,
+      0,
+      0,
+      0,
+      0
+    ],
+    "S_DATA0": 1,
+    "S_prime": 138,
+    "all_other_W_S": 0,
+    "X": [
+      -43,
+      0,
+      0,
+      47,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dot": 461,
+    "error": 63157,
+    "physical_CHECK": [
+      461,
+      0,
+      461,
+      0
+    ],
+    "gold_DATA0": 461,
+    "observed_DATA0": 63618,
+    "only_alternative": "CHECK0",
+    "corrected_CHECK0_under_alternative": 63618,
+    "surviving_DATA_results": 2,
+    "status": "DUE"
+  },
+  "retained_controls": [
+    {
+      "modulus": 63157,
+      "fault_class": "scale_byte",
+      "status": "NO_CERTIFICATE",
+      "preserved_existing_DUE_error": 63157
+    },
+    {
+      "modulus": 63157,
+      "fault_class": "scale_bit",
+      "status": "NO_CERTIFICATE",
+      "preserved_existing_DUE_error": -63157
+    },
+    {
+      "modulus": 65521,
+      "fault_class": "scale_bit",
+      "status": "NO_CERTIFICATE",
+      "preserved_existing_DUE_error": -65521
+    }
+  ],
+  "rest_relaxation_safety_cases": 250000,
+  "invalid_fault_classes": [
+    "invalid",
+    "None"
+  ],
+  "python": "3.12.14",
+  "source_sha256": {
+    "scale_pruning_validation.py": "6b667c49cb817216bb5d9740f23f9f6102610bb923daaac0a7159d4f009ecdea",
+    "scale_pruning_certificate.py": "97e9628d99f2d1262e487678819047e763354051dc96a60369c564ef9b7e073c",
+    "scale_byte_certificate.py": "88c5c4c6b49c60a1941ba3aa6277e86a198b325d7d1264cfa29361c1420ffb80"
+  }
+}
