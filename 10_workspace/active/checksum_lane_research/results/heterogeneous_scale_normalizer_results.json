@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "checkpoint-local scales; one arbitrary physical output fault; DATA repair",
+  "different_nonzero_check_scales": true,
+  "scalar_normalization_cases": 7650,
+  "data_fault_cases": 8625,
+  "check_fault_cases": 576,
+  "widths": {
+    "8": 19,
+    "64": 22,
+    "512": 25
+  },
+  "syndrome_widths": {
+    "8": 28,
+    "64": 31,
+    "512": 34
+  },
+  "safe_integer_no_wrap_L": 514,
+  "balanced_modular_wrap_L_all_scales": 1023,
+  "mixed_scale_aggregate_counterexample": {
+    "scales": [
+      2,
+      3
+    ],
+    "blocks": [
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "same_scaled_output": 6,
+    "different_unscaled_sums": [
+      2,
+      3
+    ]
+  },
+  "limitations": [
+    "Different scales inside one aggregate require splitting or separate encoding.",
+    "Zero CHECK scales erase checksum information and are unsupported.",
+    "Individual faulty CHECK limbs need not be recoverable; DATA remains correct.",
+    "This reference verifies arithmetic, not hardware latency or area."
+  ]
+}

@@ -7,6 +7,7 @@ INT8 MAC lane에 체크섬을 표현하는 방법과 UINT8 scale을 반영한 4~
 
 | 날짜 | 기록 | 상태 |
 |---|---|---|
+| 2026-11-15 | [한 Y 내 block별 scale 변화, 부호 최적화와 4·5-lane 후속 연구](2026-11-15_block_varying_scales_4_5_lanes.md) | 새 조건 반영, exact4 조건·조건부 4-lane 5bit/weight-byte 정정·조건부 exact5 인증 |
 | 2026-11-15 | [Modulo 원리, UINT8 scale, 4~5 CHECK lane, 계수 및 L 최적화](2026-11-15_modulo_uint8_scale_4_5_lanes.md) | 조건부 수학적 보장 및 Python 산술 검증 완료, 구현 후보 |
 
 | 구성 | 물리 CHECK lane | 확인한 조건부 보장 |
@@ -40,3 +41,28 @@ python scripts/five_lane_verification.py
 후속 기록에서는 달라진 가정, 증명·반례, 코드·실행 근거, 남은 구현 조건과 사용자 결정을 갱신한다.
 
 관련 기존 구현은 [SEC60 max-8 계수](../../../source_code/pim_sec60_mc_buffer_rtl/coefficients.json)와 [정수 정정기](../../../source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv)이다.
+
+
+이번 후속의 모델은 Y_i=Σ_b S_i,b·Σ_(j∈b)W_ij x_j다. 한 Y 안에 서로 다른 scale을 허용한다. 새 GitHub [scale 연구 소스](../../../source_code/pim_sec60_scale_research/README.md)의 g/H/T 인수분해·역원·범위 pruning·sign balancing 대안도 통합했다.
+
+- 4 CHECK 조건부 후보는 부호를 최적화한 exact2+mod63157(2)다. 실제 R packing 인증 후 최대 5-bit ACC 오류와 단일 weight byte 오류를 정정한다.
+- 5 CHECK 조건부 후보는 부호를 최적화한 exact3+exact2다. 인증된 구간에서 임의 단일 DATA 출력 오류를 모두 정정한다.
+- 합성 데이터 L8/16에서 certificate를 찾았다. 실제 모델 성공률과 RTL/PPA는 미측정이다. L32/64에서 certificate를 찾지 못한 것은 해당 heuristic의 실패이며 불가능성 증명이 아니다.
+- 공약수/블록 인수 exact4, residual 합≤257 exact5, CHECK limb별 scale 표현, generic modulo 대안과 각 비용·반례는 [후속 기록](2026-11-15_block_varying_scales_4_5_lanes.md)에 있다.
+
+최적화 탐색을 다시 돌리지 않고 저장한 certificate와 실제 physical MAC fault decoder를 재검증한다.
+
+~~~sh
+python scripts/verify_heterogeneous_certificates.py
+~~~
+
+[재검증 결과](results/heterogeneous_scale_revalidation.json) · [소스/결과 hash manifest](results/heterogeneous_scale_manifest.json)
+
+새 탐색 재현은 다음과 같다. 실행 위치는 이 연구 폴더다.
+
+~~~sh
+python scripts/heterogeneous_scale_four_hybrid.py --output results/heterogeneous_scale_four_hybrid_results.json
+python scripts/heterogeneous_scale_balancing.py --block 1 --output results/heterogeneous_scale_balancing_results.json
+python scripts/heterogeneous_scale_balancing.py --block 8 --output results/heterogeneous_scale_balancing_b8_results.json
+python scripts/heterogeneous_scale_balancing.py --block 1 --lengths 32 --restarts 96 --steps 10000 --output results/heterogeneous_scale_balancing_l32_deep_results.json
+~~~

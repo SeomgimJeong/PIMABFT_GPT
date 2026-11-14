@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-15 — 한 Y 내부의 block별 UINT8 scale, 4·5 CHECK lane 후속
+
+최신 사용자 조건은 **Y_i=Σ_b S_i,b·Σ_(j∈b)W_ij x_j**다. 출력마다 상수 scale 하나로 가정하지 않는다. [후속 기록](active/checksum_lane_research/2026-11-15_block_varying_scales_4_5_lanes.md)은 새 [scale 연구 소스](../source_code/pim_sec60_scale_research/README.md)의 factorization/normalization/pruning/sign balancing과 독립 검증을 종합한다.
+
+**PROPOSED / 산술 검증 DONE / 실제 모델·RTL/PPA NOT_STARTED.** 실제 W,S에 대한 부호 최적화와 packing 인증으로 4 CHECK의 exact2+mod63157(2), 5 CHECK의 exact3+exact2를 구현했다. 전자는 63157 배수 이외 오류·임의5bit ACC 오류·단일 weight byte 오류를 정정하고, 후자는 임의 단일 출력 오류 전체를 정정한다. 매-weight/B8 scale 합성 fixture에서 L8/16 인증 성공, L32/64는 heuristic 검색 실패다. 실제 모델의 성공률 또는 불가능성 증명이 아니다.
+
+검사 경계 정규화 exact4, g/H/T 분리 exact4, 22 residual-doubling rows의 최적화, residual 합≤257 exact5, CHECK limb별 scale certificate도 기록했다. Generic exact3+mod239/251의 scale-induced 배수 오류와 CHECK 후보 가설을 함께 검사한다. 추가 PIM pass/replay는 주 경로에 포함하지 않는다. 짧은 L의 전송·reset·외부 누산 비용은 미측정이며, 다음 입력은 실제 W/S block trace다.
+
+[코드·결과 색인](active/checksum_lane_research/README.md) · [게시 전 재검증](active/checksum_lane_research/results/heterogeneous_scale_revalidation.json). 이전 기록과 별도 시간별 연구 설정은 보존했다.
+
 ## 2026-11-15 — UINT8 scale과 4~5 CHECK lane 연구 기록
 
 사용자 요청으로 [checksum lane 연구 폴더](active/checksum_lane_research/README.md)에 modulo 기본 원리, 기존 분할, UINT8 scale, 계수·정정·L 최적화 논의를 모았다.
