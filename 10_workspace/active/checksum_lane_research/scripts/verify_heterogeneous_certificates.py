@@ -67,7 +67,8 @@ def main():
     manifest = {'date': '2026-11-15', 'status': 'PASS', 'command': 'python scripts/verify_heterogeneous_certificates.py',
                 'source_reference_commit': '695e86f8e2c8d0225e3d1f151bd06bba64d4d605',
                 'scope': 'Research only; no RTL, PPA, actual-model trace, or hardware timing claim',
-                'files': [{'path': str(p.relative_to(root)).replace('\\', '/'), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
+                'hash_format': 'SHA-256 of UTF-8 text with LF line endings, matching GitHub stored content',
+                'files': [{'path': str(p.relative_to(root)).replace('\\', '/'), 'sha256': hashlib.sha256(p.read_text(encoding='utf-8').encode('utf-8')).hexdigest()} for p in paths]}
     (results / 'heterogeneous_scale_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(proof, indent=2))
 
