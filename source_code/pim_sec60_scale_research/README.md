@@ -50,6 +50,12 @@ L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 
 
 합성 fixture×modulus×fault-class **13개 조합**이 기존 no-blind NO_CERTIFICATE에서 CERTIFIED로 개선됐다. 실제 trace coverage 수치가 아니다. 새 **DATA0/CHECK0 DUE 반례**는 가능한 DATA 위치가 하나여도 CHECK 후보를 빼면 안 됨을 보인다. 새 인증도 충분조건이며 NO_CERTIFICATE 자체는 DUE 증명이 아니다. [주 검증](modular/scale_pruning_validation_results.json)40,800 faults와 [독립 검토](modular/review/scale_pruning_independent_audit.md)62,228 faults에서 잘못된 DATA0, 의도된 DUE1/8을 보존했다. Offline 비용은 있으며 genuine W/S runs0, native scale semantics·BER·PPA는 계속 OPEN이다.
 
+## 2026-11-15 후속: offline 인증의 activation 상관관계 한계
+
+[작은 합성 trace와 증명](modular/scale_correlation_gap.md): p63157, L8에서 DATA0만 W=`[14,85,0,0,0,0,0,0]`, S=137이면 **모든 INT8 activation과 모든 lane-local scale-byte 치환을 기존 complete physical decoder가 복원**한다. 하지만 기존 offline interval/GCD 인증은 CHECK0 가능성을 남겨 `NO_CERTIFICATE`를 반환한다. Blind 오류의 block dot와 실제 CHECK0 값이 같은 activation에서 나와야 한다는 상관관계를 offline 완화가 잃기 때문이다. 실제 decoder는 이미 받은 CHECK0 값으로 해당 후보를 제거한다.
+
+두 packing sign의 131,072개 유효 activation 조합과 전체 blind event 276개를 확인했다. 33,421,830개 nonmasked byte event는 수학적으로 분류한 수이며 그 전체에 decoder를 실행했다는 뜻이 아니다. 직접 complete decoder 검사는 blind 276개와 추가 control 4,080개, 보존한 DUE 1개다. 독립 구현은 packing/metadata를 재구성하고 별도 64-location 방정식 oracle로 교차 검증했다. [재현 코드](modular/scale_correlation_gap.py), [입력 JSON](modular/scale_correlation_gap_trace.json), [독립 검토](modular/review/scale_correlation_independent_audit.md)에 근거와 정확한 횟수를 구분했다. 이 결과는 fixture별 완전 증명이며 일반 certifier 개선이 아니다. Runtime/PIM 연산 변경, 실제 W/S·BER·PPA 측정은 없다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
