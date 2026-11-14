@@ -1,0 +1,49 @@
+{
+  "recorded_date": "2026-11-15",
+  "timezone": "Asia/Seoul",
+  "repository": "SeomgimJeong/PIMABFT_GPT",
+  "base_commit": "a135ba750bf9bdc433f131e528e516d0c1571251",
+  "environment": {
+    "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "evidence_scope": "Deterministic integer arithmetic and synthetic fault cases. RTL/PPA and real-model fault campaign NOT_STARTED.",
+  "execution_status": "PASS",
+  "scripts": [
+    {
+      "path": "scripts/five_lane_verification.py",
+      "sha256": "8751ac722461f603a5d1e805a1e545e4ecf8236abe6f8794ea82b431c2e7630a",
+      "command": "python scripts/five_lane_verification.py",
+      "result": "results/2026-11-15_five_lane_verification.json"
+    },
+    {
+      "path": "scripts/four_lane_coefficients.py",
+      "sha256": "2185e846706faef14150a939aca0cf136deb5a95b71db1c75e7bfa16c8b9af75",
+      "command": "python scripts/four_lane_coefficients.py",
+      "result": "results/2026-11-15_four_lane_coefficients.json"
+    },
+    {
+      "path": "scripts/scale_factored_sec.py",
+      "sha256": "a9156a8ad048eb6f9e684f4ddd622af13d42fef9bcbdcc36fff227de12cfacac",
+      "command": "python scripts/scale_factored_sec.py",
+      "result": "results/2026-11-15_scale_factored_sec.json"
+    }
+  ],
+  "source_conversations": [
+    {
+      "title": "Modulo 체크섬과 MAC lane 설명",
+      "id": "01a1daef-026a-78e2-9f3a-ab1a9504d65d"
+    },
+    {
+      "title": "체크섬 분할 가능성",
+      "id": "6af86a26-cae4-83ee-8422-fed894b3ff85"
+    }
+  ],
+  "user_confirmed_model": "UINT8 exact integer scale multiplication",
+  "unverified_hardware_conditions": [
+    "scale block length/alignment",
+    "unity scale on CHECK lanes",
+    "independent checkpoint/reset path",
+    "decoder area and latency"
+  ]
+}

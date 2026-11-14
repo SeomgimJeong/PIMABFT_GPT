@@ -1,5 +1,13 @@
 # Current Working Handoff
 
+## 2026-11-15 — UINT8 scale과 4~5 CHECK lane 연구 기록
+
+사용자 요청으로 [checksum lane 연구 폴더](active/checksum_lane_research/README.md)에 modulo 기본 원리, 기존 분할, UINT8 scale, 계수·정정·L 최적화 논의를 모았다.
+[상세 기록](active/checksum_lane_research/2026-11-15_modulo_uint8_scale_4_5_lanes.md)에 조건부 증명·반례·비용·출처를, 같은 폴더의 scripts/results에 재현 코드와 게시 시 재실행 결과를 보존한다.
+**PROPOSED / 수학·Python 산술 검증 완료 / 새 RTL·PPA·실제 모델 campaign NOT_STARTED.** 일정한 정수 scale 구간의 quotient/remainder 정규화 + 기존 max-8 2+2 CHECK는 단일 DATA ACC32의 임의 손상을 정정한다. Decoder 나눗셈 및 scale 경계 checkpoint가 조건이다.
+나눗셈 제약 아래의 비교 후보는 exact3+mod239/251의 4 lanes와 exact3+mod63157 두 조각의 5 lanes다. Scale block 길이·unity scale·실제 checkpoint 인터페이스와 회로 비용은 OPEN이다.
+이번 사용자 지시는 해당 논의의 폴더 기록을 승인하며 후속 관련 기록의 색인을 같은 폴더에서 이어간다.
+
 ## 2026-11-12 — Roth §V와 PIMtegrity SEC60 비교
 
 Roth §II–V의 오류 단위와 보장, 같은 ACC32 심벌 SEC에서의 계수·CHECK 레인·디코더 차이를 정리했다. 같은 max-8 계수와 제로 코드워드의 두 출력 비트 반전 전수 검사에서 DATA + DATA 오정정은 정수 80,948건, 모듈러 81,624건이었다. 실제 OPT 오류율과 동등 조건의 모듈러 RTL 합성값은 별도 검증이 필요하다. [논문 비교·전수 검사 조건](active/2026-11-12_roth_pimtegrity_comparison.md)
