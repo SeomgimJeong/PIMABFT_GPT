@@ -1,0 +1,69 @@
+# PIMtegrity UINT8 scale 연구 인계
+
+## 목표와 사용자 제약
+
+저장소는 https://github.com/SeomgimJeong/PIMABFT_GPT 이다. 사용자는 매시간 연구를 계속하고 진행 결과를 GitHub에 기록하도록 승인했다. 요청 모델은 Astra Ultra지만, 실제 scheduler가 그 모델/effort를 지정하는지는 별도로 확인해야 한다. 확인되지 않은 모델 실행을 약속하거나 기록하지 않는다.
+
+목표는 UINT8 block scale을 포함하면서 **60 DATA + 4 CHECK physical MAC lanes**, L과 계수 최적화로 최대한 강한 single-output correction을 구현하는 것이다. 최신 지시인 **“추가 계산 빼고”**를 우선한다. 주 연구 경로는 기존 MAC에서 계산 가능한 modulo checksum, L, 계수, decoder 후보 제거다. 추가 PIM MAC round, replay, retry, fallback은 주해법에서 제외한다. 아래 scale normalization은 강한 수학적 후보이지만 **decoder 계산을 추가**하므로 비용과 사용자 제약을 확인하기 전 주해법으로 채택하지 않는다. 짧은 L도 출력 전송·reset·검사·외부 누산 비용이 있다.
+
+## 현재 no-replay modulo 경로
+
+Exact scaled sum 3 lanes + mod239 weighted checksum 1 lane에서 s0=e, s1=(i+1)e mod239다. e가 239의 배수가 아니면 위치와 정확한 오류량을 복원한다. 정상 출력 범위를 벗어난 유일한 lane은 알려진 오류 위치로 처리하여 239 배수도 정정할 수 있다. DATA 후보뿐 아니라 checksum-limb fault 후보를 함께 검사하고, 남은 모호성은 DUE로 둔다.
+
+L은 **scalar inner-product term 수**, L/8은 LdMAC 수다. 현재 kernel의 `segments=f.N/L, B=L/8`과 일치한다. L=8은 한 LdMAC이며 기존 허용 sweep에 추가해야 하는 설정이다. Segment는 zero-initialized partial sum이고 정정 후 외부 합산한다. 최신 논문은 K/8 updates 후 한 번 검사하며 blocking 10 ns host check를 가정하므로, 더 잦은 검사는 별도 schedule 변경이다.
+
+Raw UINT8 integer scaling에서 정상 L-term data 범위는 [-4145280L,4177920L]다. 고정된 정상값이 다른 INT32 word로 균일하게 교체되는 모델에서 정정률 하한은
+
+\[
+1-\frac{\lfloor8323200L/239\rfloor}{2^{32}-1}.
+\]
+
+L=8이면 99.9935133%, L=64이면 99.9481066%다. 이는 실측 BER 정정률이 아니다. 특히 scale=239이면 weight/product의 단일 bit fault가 구조적으로 239 배수 오류를 만들 수 있다. 실제 W/X/S와 저장·곱셈·누산·출력 fault 모델로 다시 평가해야 한다. 알려진 x와 scale로 더 좁은 정상 범위를 얻는 비용도 측정한다. 다른 modulo/계수 구성을 계속 탐색하며 전역 최적이라고 주장하지 않는다.
+
+## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
+
+각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
+
+각 받은 physical output을 신뢰할 수 있는 nonzero scale로 정규화한다. 하나의 arbitrary output corruption은 최대 하나의 normalized output만 바꾼다. 기존 exact SEC 후 S_i를 다시 적용하면 원래 data가 복구된다. **Quotient가 그대로이고 remainder만 바뀐 오류도 제거해야 하므로 zero syndrome만 보고 raw word를 반환하면 안 된다.** Checksum fault는 data를 그대로 보존한다. S_i=0 row는 checksum 전처리에서도 기여를 0으로 만들고 최종 0을 반환한다. Checksum scales는 알려진 nonzero 값이어야 한다.
+
+필수 가정은 lossless integer scaling, rounding/saturation/unaccounted overflow 없음, 신뢰할 수 있는 metadata/decoder, 최대 하나의 physical output fault다. Scale 경계에 맞춰 검사해야 한다. Signed W8A8와 raw S<=255에서 zero-initialized L<=512는 보수적으로 ACC32 overflow가 없다. Fractional/rounded scale에는 별도 증명이 필요하다.
+
+### Divider-free 후보
+
+S=2^v u, u odd로 분해하여 inverse를 ROM에 두고
+
+\[
+\hat t=\operatorname{signed}_w[((\hat y\mathbin{\mathrm{ashr}}v)u^{-1})\bmod2^w]
+\]
+
+를 사용한다. w=32-v이면 정상값을 정확히 복원하고 quotient-preserving fault는 low v bits에만 남는다. 이 bits를 지우고 정정된 row만 scale로 복원할 수 있다. 정상값 범위가 증명되면 w=19..25(L=8..512)로 좁힐 수 있지만, high-bit 오류도 사라지므로 모든 row의 복원/비교가 필요하다. 일반 divider는 피하지만 inverse multiply·ROM·shift·복원 연산을 추가한다. PPA 우위는 미검증이다. 이 modulo는 작은 소수 checksum의 오류량 절삭과 다르다.
+
+### 긴 L을 위한 factor/GCD 확장
+
+S_i,b=g_i H_b v_i,b로 정확히 분해한다. Data를 row factor g_i로 정규화하고, R=C(vW)를 encode하며, checksum native block scale로 H_b를 적용한다. H_b가 변하면 aggregate checksum을 하나의 H로 나누면 안 된다. 모든 R 원소가 **[-32896,32639]**에 들어가는지 offline 인증한다. Separable S_i,b=g_i H_b이면 v=1이다. 검증된 18-row residual-growth 예와 계수 배치는 `exact/gcd_normalization_proof.md`에 있다. Row-first GCD는 전역 최적이 아니므로 H 후보·row factors·계수 배치를 함께 탐색한다.
+
+## 완료된 검증과 한계
+
+- Main validation: 49 fixtures, L=8..512, **2,078,758 physical-output fault cases**, 세 decoder로 **6,236,274 evaluations**, PASS.
+- 독립 normalization **47,360 cases**, GCD/계수 배치 **21,221 cases**, PASS.
+- Full-width inverse: 정상 역변환 **34,935**, arbitrary-word identity **1,045,755**, quotient-preserving repair **140,288**, PASS.
+
+이는 유한 arithmetic validation이며 모든 INT32 word 전수검사나 실제 모델 Monte Carlo가 아니다. 일반 정리는 normalization과 exact SEC의 합성 증명에서 나온다. 재현 코드는 `scale/`, `pruning/`, `exact/`, `modular/`, 결과는 `scale/scale_normalized_validation.json`에 있다. RTL/PPA·command timing·실제 scale traces는 미완료다.
+
+## 시간별 연구 우선순위와 GitHub 기록
+
+1. **No-extra-compute 경로:** 4-lane modulo/L/계수와 sound candidate pruning을 개선하고 실제 fault 모델의 미해결 오류를 정량화한다. 정정 불가능한 반례를 보존한다.
+2. **실제 LP semantics:** 최신 허가된 자료에서 UINT8/UINT16의 수치 의미, scale block 경계, scaling 위치, rounding/saturation, checksum scale 설정, capture/reset을 확인한다. 옛 PROPOSED/TBD 초안을 확정 스펙으로 쓰지 않는다.
+3. **Scheduling/PPA:** L별 transfer/reset/check/외부 누산 비용과 overlap을 평가한다. Normalization 후보는 divider/full-width inverse/narrow inverse를 같은 조건으로 측정하고 추가 계산 제약과 비교한다.
+4. **실제 W/X/S:** block-scale traces로 range, scale=239 사례, 인증 가능한 L, factorization/packing 성공률을 측정한다. 기존 OPT W/X만으로 S 분포를 추정하지 않는다.
+
+매 실행 원격 최신 상태를 읽고 한 가지 미해결 문제를 진전시킨다. 가정·수행 내용·재현 명령·결과/반례·다음 과제를 간결하게 기록하고, 검증한 연구 코드와 문서를 commit/push한다. 진행 업로드 승인은 반복 요청하지 않는다. 원본 비공개 spec/PDF는 재배포하지 않는다. 실제 수행하지 않은 실험, 모델 실행, 성능 또는 전역 최적성을 주장하지 않는다.
+
+## 파일 안내
+
+이 문서가 후속 연구의 제약과 우선순위를 정한다. `README_KO.md`와 개별 증명 문서는 앞선 탐색 결과이며, normalization을 우선하는 표현은 추가 decoder 계산을 허용하는 조건에서만 유효하다.
+
+- `README_KO.md`: 앞선 exact-normalization 연구 상세.
+- `scale/`, `exact/`, `modular/`, `pruning/`: 증명, 대안 분석, 재현 검증.
+- `frontier/`: L별 range/pruning 수치.
+- `PROGRESS.md`: 후속 연구 진행 기록. 매 실행 최신 상태를 읽고 이어서 작성한다.
