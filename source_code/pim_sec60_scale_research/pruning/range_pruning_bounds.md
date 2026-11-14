@@ -104,7 +104,7 @@ It counts all remaining ambiguous values as failures, so further valid pruning c
 
 The prime 239 has \(\operatorname{ord}_{239}(2)=119\), and no nonzero signed sum of at most two distinct output-bit powers is a multiple of 239.
 Therefore the exact + mod239 construction also guarantees up to two flipped bits in one physical output.
-Choosing 251 slightly improves uniform-word coverage but loses that two-bit guarantee, since \(2^{25}+1=133683\cdot251\).
+Choosing 251 slightly improves uniform-word coverage but loses that **syndrome-only** two-bit guarantee, since \(2^{25}+1=133683\cdot251\). The subsequent [p251/L8 audit](../modular/p251_l8_range_certificate.md) proves that physical-range pruning restores the guarantee for up to two bits in one **final physical output** at L8, including CHECK faults. This is not an arbitrary-timing intermediate-ACC guarantee; valid L16 and intermediate-ACC counterexamples are preserved there.
 
 ## Checksum-only faults
 
@@ -145,3 +145,4 @@ The same coverage formulas apply with the corresponding interval size.
 
 Changing L can increase checkpoint, output-read, reset, and partial-reduction work even when the number of PIM MAC multiplications does not change.
 These costs must not be described as zero overhead.
+

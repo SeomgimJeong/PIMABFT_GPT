@@ -20,6 +20,14 @@ Raw UINT8 integer scaling에서 정상 L-term data 범위는 [-4145280L,4177920L
 
 L=8이면 99.9935133%, L=64이면 99.9481066%다. 이는 실측 BER 정정률이 아니다. 특히 scale=239이면 weight/product의 단일 bit fault가 구조적으로 239 배수 오류를 만들 수 있다. 실제 W/X/S와 저장·곱셈·누산·출력 fault 모델로 다시 평가해야 한다. 알려진 x와 scale로 더 좁은 정상 범위를 얻는 비용도 측정한다. 다른 modulo/계수 구성을 계속 탐색하며 전역 최적이라고 주장하지 않는다.
 
+## 2026-11-15 후속: p251 + L8의 범위 보완
+
+[증명·비용·반례와 재현](modular/p251_l8_range_certificate.md): 기존 complete physical-CHECK 후보 검사와 범위 pruning을 유지하면 **p251도 L8에서 최종 physical 출력의 임의 2-bit 반전을 정정**한다. Syndrome만 보면 예외인 `2^25+1`이 L8 정상 범위 안에 머물 수 없기 때문이다. CHECK fault까지 포함한다. L16에는 합법적인 B8 2-bit DUE 반례가 있으며, 중간 ACC fault 뒤 추가 덧셈이 있는 모델로 이 보장을 확대하지 않는다.
+
+Prime `128<p≤251`에서 active S≠p이고 intended W∈[128−p,p−129]이면 비영 **단일 DATA weight-byte 치환**도 정정한다. p251은 W[-123,122], p239는 [-111,110]이다. 이는 p 배수 오류를 배제하는 인증이며, 실패가 전체 decoder의 정정 불가능성을 뜻하지 않는다. 임의 CHECK/scale-byte나 shared input 보장도 아니다.
+
+새 검증은 102,289 nonmasked faults와 독립 physical hypothesis oracle 비교, 40,320 universal-range bit 교차 검사, 255개 one-limb syndrome-only modulus 한계 witness를 포함한다. 모두 PASS이며 실제 trace·RTL/PPA는 미측정이다. 재현 코드와 실제 W/S 입력 certifier는 `modular/one_limb_fault_certificate.py`, 독립 검토는 `modular/review/`에 있다. 기존 큰 normalization suite는 재실행하지 않았다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
@@ -67,3 +75,4 @@ S_i,b=g_i H_b v_i,b로 정확히 분해한다. Data를 row factor g_i로 정규�
 - `scale/`, `exact/`, `modular/`, `pruning/`: 증명, 대안 분석, 재현 검증.
 - `frontier/`: L별 range/pruning 수치.
 - `PROGRESS.md`: 후속 연구 진행 기록. 매 실행 최신 상태를 읽고 이어서 작성한다.
+
