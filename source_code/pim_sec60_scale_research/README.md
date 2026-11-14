@@ -56,6 +56,14 @@ L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 
 
 두 packing sign의 131,072개 유효 activation 조합과 전체 blind event 276개를 확인했다. 33,421,830개 nonmasked byte event는 수학적으로 분류한 수이며 그 전체에 decoder를 실행했다는 뜻이 아니다. 직접 complete decoder 검사는 blind 276개와 추가 control 4,080개, 보존한 DUE 1개다. 독립 구현은 packing/metadata를 재구성하고 별도 64-location 방정식 oracle로 교차 검증했다. [재현 코드](modular/scale_correlation_gap.py), [입력 JSON](modular/scale_correlation_gap_trace.json), [독립 검토](modular/review/scale_correlation_independent_audit.md)에 근거와 정확한 횟수를 구분했다. 이 결과는 fixture별 완전 증명이며 일반 certifier 개선이 아니다. Runtime/PIM 연산 변경, 실제 W/S·BER·PPA 측정은 없다.
 
+## 2026-11-15 후속: 작은 support의 joint-reachability 인증
+
+[새 offline certifier와 증명](modular/scale_joint_certificate.md)은 blind block dot와 경쟁 physical row의 실제 activation 상관관계를 유지한다. 비영 fault-weight support에서는 한 activation을 정수 방정식으로 풀고, 나머지 모든 column·block 기여는 GCD 압축 exact reachable set 또는 안전한 interval/GCD 상위집합으로 포함한다. 다른59 DATA와 모든 exact CHECK limb를 검사하며 modular CHECK는 비영 exact syndrome으로 제외한다. Runtime/PIM 연산은 바뀌지 않는다.
+
+앞선 W=`[14,85,0,…]`, S137 strict-gap fixture는 **두 packing sign 모두 CERTIFIED**로 개선됐다. Sign별512 prefix 검사와6개 합법적인 support 해로 충분하다. 작은 비영 remainder를 더한 경우까지 합성6개 구성이 개선됐으며 실제 trace coverage가 아니다. 기본 unresolved support 한도는3개 비영 weight이고, 자원 한도나 남은 projection은 `NO_CERTIFICATE`로 둔다. 이것은 DUE 판정이 아니다.
+
+반대로 다른 DATA의 W127/S1을 faulty W=0인 같은 block column이나 다음 untouched block에 추가하면 실제 CHECK0 DUE가 다시 생긴다. 새 인증은 그 기여를 빠뜨리지 않고 거부한다. [집중 검증](modular/scale_joint_validation_results.json)28,378 faults에서27,046 정정/1,332 의도 DUE/잘못된 DATA0을 확인했다. [독립 검토](modular/review/scale_joint_independent_audit.md)는 별도 exact support/remainder 계산, full64 oracle, 모든 exact CHECK 역할과 자원 제한을 검증했다. Offline 비용은 있으며 실제 W/S runs0, native semantics·BER·PPA는 OPEN이다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
