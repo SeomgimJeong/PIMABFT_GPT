@@ -72,6 +72,14 @@ Blind S1→138, u461에서 received DATA가 정상 범위에 있으려면 나머
 
 다음 block S를129→127로만 바꾸면 실제 DATA0/CHECK0 DUE가 생긴다. 이 대조군도 보존했다. [집중 검증](modular/scale_remainder_gap_results.json)은 전체 blind72,704개와 directed6,630개, 의도 DUE2개를 실행해 **79,334 정정 /2 DUE /잘못된 DATA0**을 확인했다. 큰 analytical 분류 수는 decoder 실행 횟수가 아니다. [독립 검토](modular/review/scale_remainder_independent_audit.md)와 재현 코드를 포함하며 실제 W/S·native semantics·BER·PPA는 계속 OPEN이다.
 
+## 2026-11-15 후속: target/rival 공통 remainder 인증
+
+[새 offline certifier와 증명](modular/scale_covalid_certificate.md)은 blind fault support의 **같은 activation 배정**과 target/rival이 공유하는 **같은 remainder activation**을 함께 유지한다. 공유 좌표는 자원 한도 안에서 완전히 열거하고, target-only/rival-only 좌표는 모든 column·block을 포함하는 exact reachable set 또는 안전한 상위집합으로 검사한다. 다른59 DATA와 모든 exact CHECK를 포함하며 modular CHECK는 비영 exact syndrome으로 제외한다. Runtime decoder/PIM 연산은 바뀌지 않는다.
+
+앞선 S129 strict gap은 **두 packing sign 모두 CERTIFIED**로 개선됐다. Sign별512 support-prefix 검사와512 co-validity 검사면 충분하다. 다른 DATA의 작은 remainder를 같은 block·다음 block·세 번째 block에 넣은 경우까지 기본 한도에서 **합성8개 구성**이 개선됐다. 가까운 S127과 큰 rival remainder의 실제 CHECK0 DUE는 계속 거부한다. 기본 공유 좌표 한도1을 넘거나 검사가 끝나지 않으면 `NO_CERTIFICATE`이며 DUE 판정이 아니다.
+
+[집중 검증](modular/scale_covalid_validation_results.json)은 **31,711 faults =31,700 정정 /11 의도 DUE /잘못된 DATA0**, [독립 검토](modular/review/scale_covalid_independent_audit.md)는8,196 full64 cases에서8,176 정정/20 의도 DUE/잘못된 DATA0을 확인했다. 자원 한도와 실제 불확실성을 구분했고 기존 큰 캠페인은 반복하지 않았다. Offline 비용은 남으며 실제 W/S trace runs0, native scale semantics·BER·PPA는 OPEN이다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
