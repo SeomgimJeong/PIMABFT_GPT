@@ -64,6 +64,14 @@ L8에서는 한 B8 뒤 event가 곧 final word여서 **기존 p251/L8 보장은 
 
 반대로 다른 DATA의 W127/S1을 faulty W=0인 같은 block column이나 다음 untouched block에 추가하면 실제 CHECK0 DUE가 다시 생긴다. 새 인증은 그 기여를 빠뜨리지 않고 거부한다. [집중 검증](modular/scale_joint_validation_results.json)28,378 faults에서27,046 정정/1,332 의도 DUE/잘못된 DATA0을 확인했다. [독립 검토](modular/review/scale_joint_independent_audit.md)는 별도 exact support/remainder 계산, full64 oracle, 모든 exact CHECK 역할과 자원 제한을 검증했다. Offline 비용은 있으며 실제 W/S runs0, native semantics·BER·PPA는 OPEN이다.
 
+## 2026-11-15 후속: target/CHECK remainder의 공통 activation 한계
+
+[두 번째 strict-gap 증명](modular/scale_remainder_gap.md): p63157/L16에서 sole DATA0의 첫 B8을 W=`[127,126,0,…]`, S1로, 다음 B8을 W=`[1,0,…]`, S129로 두면 **모든 INT8 activation과 모든 lane-local scale-byte 치환을 기존 complete physical decoder가 복원**한다. 하지만 최신 joint certifier도 두 packing sign에서 `NO_CERTIFICATE / joint_projection_unresolved`를 반환한다. 자원 제한이나 interval fallback 없이 exact remainder를 사용해도 남는 한계다.
+
+Blind S1→138, u461에서 received DATA가 정상 범위에 있으려면 나머지 activation z≤−118이어야 하지만, 경쟁 CHECK0가 유효하려면 z≥120이어야 한다. 각 projection은 가능해도 같은 z에서는 불가능하다. u−461도 반대 방향으로 분리되며 다른 모든 DATA/CHECK 후보와 byte 치환은 증명으로 배제한다. 이는 기존 offline 인증의 충분조건 한계이고 runtime 연산 변경이나 일반 certifier 개선이 아니다.
+
+다음 block S를129→127로만 바꾸면 실제 DATA0/CHECK0 DUE가 생긴다. 이 대조군도 보존했다. [집중 검증](modular/scale_remainder_gap_results.json)은 전체 blind72,704개와 directed6,630개, 의도 DUE2개를 실행해 **79,334 정정 /2 DUE /잘못된 DATA0**을 확인했다. 큰 analytical 분류 수는 decoder 실행 횟수가 아니다. [독립 검토](modular/review/scale_remainder_independent_audit.md)와 재현 코드를 포함하며 실제 W/S·native semantics·BER·PPA는 계속 OPEN이다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.

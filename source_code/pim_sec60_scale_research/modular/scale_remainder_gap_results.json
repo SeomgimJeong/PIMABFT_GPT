@@ -1,0 +1,397 @@
+{
+  "status": "PASS",
+  "source_main": "3203cdb2487e40731d0a469549b1987fd56cc53d",
+  "scope": "one synthetic L16 trace, two packing signs; exact W8A8/UINT8 arithmetic",
+  "support_classification": {
+    "enumerated_support_assignments": 65536,
+    "blind_support_assignments": 142,
+    "width_excluded_support_assignments": 138,
+    "zero_dot_support_assignments": 3,
+    "critical_support_assignments": 4,
+    "nonmasked_changed_bytes_classified_per_sign": 8539472640,
+    "blind_events_classified_per_sign": 36352,
+    "nonblind_theorem_cases_per_sign": 8539436288,
+    "masked_changed_bytes_per_sign": 16907520
+  },
+  "cases": [
+    {
+      "packing_sign": 1,
+      "joint_certificate": {
+        "status": "NO_CERTIFICATE",
+        "criterion": "existing range/GCD pruning plus bounded joint physical-row reachability",
+        "modulus": 63157,
+        "fault_class": "scale_byte",
+        "L": 16,
+        "block_size": 8,
+        "blocks_checked": 120,
+        "block_bases": {
+          "joint_projection_unresolved": 1,
+          "no_nonzero_blind_error": 119
+        },
+        "counts": {
+          "joint_stage_blind_pairs": 53,
+          "joint_stage_target_exclusions": 52,
+          "slice_prefix_trials": 256,
+          "slices_constructed": 1,
+          "slice_solutions": 2,
+          "remainder_exact_bitsets": 1,
+          "remainder_bitset_span_sum": 256,
+          "joint_row_queries": 1,
+          "conditioned_row_values": 1
+        },
+        "limits": {
+          "max_slice_trials": 1000000,
+          "max_trials_per_slice": 65536,
+          "max_remainder_span": 1000000
+        },
+        "failed_blocks": 1,
+        "first_failures": [
+          {
+            "lane": 0,
+            "block": 0,
+            "status": "NO_CERTIFICATE",
+            "basis": "joint_projection_unresolved",
+            "witness": {
+              "block_dot": -461,
+              "replacement_scale": 138,
+              "error": -63157,
+              "possible_competitors": [
+                "CHECK0"
+              ],
+              "is_full_DUE_witness": false
+            }
+          }
+        ],
+        "physical_lanes": {
+          "DATA": 60,
+          "CHECK": 4
+        },
+        "packing": "exact2+mod2",
+        "scope": "one DATA execution scale for one whole block; intended metadata and CHECK trusted",
+        "limitations": "sufficient only; independent target/competitor projections; bounded offline cost; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+        "additional_PIM_MAC_rounds": 0,
+        "additional_runtime_decoder_operations": 0
+      },
+      "projection_table": [
+        {
+          "block_dot": -461,
+          "replacement_scale": 138,
+          "target_valid_z": [
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "CHECK0_valid_z": [
+            -128,
+            -127,
+            -126,
+            -125,
+            -124,
+            -123,
+            -122,
+            -121,
+            -120,
+            -119
+          ],
+          "common_z": [],
+          "each_projection_is_exact": true
+        },
+        {
+          "block_dot": 461,
+          "replacement_scale": 138,
+          "target_valid_z": [
+            -128,
+            -127,
+            -126,
+            -125,
+            -124,
+            -123,
+            -122,
+            -121,
+            -120,
+            -119,
+            -118
+          ],
+          "CHECK0_valid_z": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "common_z": [],
+          "each_projection_is_exact": true
+        }
+      ],
+      "blind_events": {
+        "nonmasked_events": 36352,
+        "existing_helper_calls": 36352,
+        "independent_64_location_oracle_calls": 36352,
+        "CORRECTED": 36352
+      },
+      "directed_every_byte_controls": {
+        "nonmasked_events": 3315,
+        "existing_helper_calls": 3315,
+        "independent_64_location_oracle_calls": 3315,
+        "CORRECTED": 3315,
+        "masked_or_unchanged_controls": 781
+      }
+    },
+    {
+      "packing_sign": -1,
+      "joint_certificate": {
+        "status": "NO_CERTIFICATE",
+        "criterion": "existing range/GCD pruning plus bounded joint physical-row reachability",
+        "modulus": 63157,
+        "fault_class": "scale_byte",
+        "L": 16,
+        "block_size": 8,
+        "blocks_checked": 120,
+        "block_bases": {
+          "joint_projection_unresolved": 1,
+          "no_nonzero_blind_error": 119
+        },
+        "counts": {
+          "joint_stage_blind_pairs": 53,
+          "joint_stage_target_exclusions": 52,
+          "slice_prefix_trials": 256,
+          "slices_constructed": 1,
+          "slice_solutions": 2,
+          "remainder_exact_bitsets": 1,
+          "remainder_bitset_span_sum": 256,
+          "joint_row_queries": 1,
+          "conditioned_row_values": 1
+        },
+        "limits": {
+          "max_slice_trials": 1000000,
+          "max_trials_per_slice": 65536,
+          "max_remainder_span": 1000000
+        },
+        "failed_blocks": 1,
+        "first_failures": [
+          {
+            "lane": 0,
+            "block": 0,
+            "status": "NO_CERTIFICATE",
+            "basis": "joint_projection_unresolved",
+            "witness": {
+              "block_dot": -461,
+              "replacement_scale": 138,
+              "error": -63157,
+              "possible_competitors": [
+                "CHECK0"
+              ],
+              "is_full_DUE_witness": false
+            }
+          }
+        ],
+        "physical_lanes": {
+          "DATA": 60,
+          "CHECK": 4
+        },
+        "packing": "exact2+mod2",
+        "scope": "one DATA execution scale for one whole block; intended metadata and CHECK trusted",
+        "limitations": "sufficient only; independent target/competitor projections; bounded offline cost; no shared/control/CHECK-scale/persistent-multiblock guarantee",
+        "additional_PIM_MAC_rounds": 0,
+        "additional_runtime_decoder_operations": 0
+      },
+      "projection_table": [
+        {
+          "block_dot": -461,
+          "replacement_scale": 138,
+          "target_valid_z": [
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "CHECK0_valid_z": [
+            -128,
+            -127,
+            -126,
+            -125,
+            -124,
+            -123,
+            -122,
+            -121,
+            -120,
+            -119
+          ],
+          "common_z": [],
+          "each_projection_is_exact": true
+        },
+        {
+          "block_dot": 461,
+          "replacement_scale": 138,
+          "target_valid_z": [
+            -128,
+            -127,
+            -126,
+            -125,
+            -124,
+            -123,
+            -122,
+            -121,
+            -120,
+            -119,
+            -118
+          ],
+          "CHECK0_valid_z": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "common_z": [],
+          "each_projection_is_exact": true
+        }
+      ],
+      "blind_events": {
+        "nonmasked_events": 36352,
+        "existing_helper_calls": 36352,
+        "independent_64_location_oracle_calls": 36352,
+        "CORRECTED": 36352
+      },
+      "directed_every_byte_controls": {
+        "nonmasked_events": 3315,
+        "existing_helper_calls": 3315,
+        "independent_64_location_oracle_calls": 3315,
+        "CORRECTED": 3315,
+        "masked_or_unchanged_controls": 781
+      }
+    }
+  ],
+  "preserved_nearby_DUE_controls": [
+    {
+      "packing_sign": 1,
+      "remainder_scale": 127,
+      "X": [
+        -43,
+        47,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold_DATA0": -15795,
+      "received_DATA0": 47362,
+      "normal_CHECK0": -15795,
+      "alternative_CHECK0": 47362,
+      "surviving_roles": [
+        0,
+        60
+      ],
+      "status": "DUE",
+      "certificate_status": "NO_CERTIFICATE",
+      "counts": {
+        "nonmasked_events": 1,
+        "existing_helper_calls": 1,
+        "independent_64_location_oracle_calls": 1,
+        "DUE": 1
+      }
+    },
+    {
+      "packing_sign": -1,
+      "remainder_scale": 127,
+      "X": [
+        -43,
+        47,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gold_DATA0": -15795,
+      "received_DATA0": 47362,
+      "normal_CHECK0": 15795,
+      "alternative_CHECK0": -47362,
+      "surviving_roles": [
+        0,
+        60
+      ],
+      "status": "DUE",
+      "certificate_status": "NO_CERTIFICATE",
+      "counts": {
+        "nonmasked_events": 1,
+        "existing_helper_calls": 1,
+        "independent_64_location_oracle_calls": 1,
+        "DUE": 1
+      }
+    }
+  ],
+  "resource_controls": {
+    "forced_interval_fallback": "joint_projection_unresolved",
+    "insufficient_support_budget": "joint_resource_limit",
+    "main_gap_uses_default_limits_and_exact_remainder": true,
+    "neither_status_is_a_DUE_proof": true
+  },
+  "executed_event_accounting": {
+    "nonmasked_events": 79336,
+    "existing_helper_calls": 79336,
+    "independent_64_location_oracle_calls": 79336,
+    "CORRECTED": 79334,
+    "masked_or_unchanged_controls": 1562,
+    "DUE": 2
+  },
+  "proof_covers_each_fixture": "all INT8 activations; every changed byte at every lane/block",
+  "classification_is_not_decoder_execution": true,
+  "wrong_DATA": 0,
+  "actual_trace_runs": 0,
+  "additional_runtime_decoder_operations": 0,
+  "additional_PIM_MAC_rounds": 0,
+  "python": "3.12.14",
+  "synthetic_input_sha256": "7899cd305427c497708302d9e8d46514c6a6e295e8d4d5698275eddf4350fd08",
+  "source_sha256": {
+    "scale_remainder_gap.py": "e8028df3e778a1510726cc1c2d006cae0c63903150d45f1065719d7fcd66826f",
+    "scale_byte_certificate.py": "88c5c4c6b49c60a1941ba3aa6277e86a198b325d7d1264cfa29361c1420ffb80",
+    "scale_joint_certificate.py": "e97fe0c347736cff3d5c830fdad518a08087f35e64d12c25ae08fd0753e77844",
+    "scale_pruning_certificate.py": "97e9628d99f2d1262e487678819047e763354051dc96a60369c564ef9b7e073c",
+    "scale_pruning_independent_audit.py": "80eaa05cca48bd898b653d0a9c99cf99d99217633c803ecf6d96b818c45e714d"
+  }
+}
