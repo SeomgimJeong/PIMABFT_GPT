@@ -1,4 +1,7 @@
-# B8 ACC 갱신 오류: wrap을 포함한 p239 L448 보장과 L456 반례
+# 과거 범용 입력 경계: B8 ACC와 wrap 반례
+
+현재 목표는 [전체 입력·scale의 59+5 임의 INT32 정정](../../../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md)이다. 이 문서는 일반 timing 반례를 보존하며 짧은 L/N-bit 구성을 권고하지 않는다.
+
 
 2026-11-15 KST. **조건부 증명·합성 산술 검증 DONE. 실제 UINT8 W/S trace·native scale timing·RTL/PPA·물리 BER 미측정.** 기준 main: `1c0a71b71436c9019150b5ff86613404f388ef32`.
 
@@ -40,7 +43,7 @@ e=\widehat Y-Y\equiv\delta=A'-A\pmod Q.
 
 **충분조건:** 모든 physical lane의 정상 interval 폭이 ρ보다 작으면, 이 timing 모델의 h-bit event 뒤에도 정상 DATA를 반환한다.
 
-1. DATA fault의 e가 p 배수가 아니면 기존 syndrome 위치 구별이 그대로 성립한다. p239/251은 prime이고 계수1…60이 nonzero/distinct다. 기존 exact2+mod63157(2)·mod65521(2)의 부호/위치계수는 각각과 차이가 modulus의 unit이다.
+1. DATA fault의 e가 p 배수가 아니면 기존 syndrome 위치 구별이 그대로 성립한다. p239/251은 prime이고 계수1…60이 nonzero/distinct다.
 2. p 배수 오류라면 `|e|≥ρ`. 정상값과 손상값이 같은 좁은 interval에 동시에 들어갈 수 없으므로 유일한 범위 밖 physical lane이 고장 위치다. 기존 complete 후보 검사가 이를 복구한다.
 3. Exact CHECK limb r의 오류 e는 exact syndrome에 `−256^r e`로 나타난다. Modulus가 odd여서 p 배수 여부가 같다. 해당 physical CHECK interval에 같은 논리를 적용한다. Modular CHECK fault는 exact syndrome0으로 DATA를 그대로 보존한다.
 
@@ -52,10 +55,8 @@ e=\widehat Y-Y\equiv\delta=A'-A\pmod Q.
 |---|---:|---:|---|
 | p239 / 2bit | 3,759,144,960 | **L≤448** | 기존 exact3+mod1; 항상 입력 packing 가능 |
 | p251 / 2bit | 33,554,433 | 일반 폭 인증은 B8 길이를 인증하지 못함 | **L8은 after-B8 event가 곧 final word이므로 기존 별도 정리로 보장** |
-| p63157 / 5bit | 2,950,695,040 | L≤352 | 기존 exact2+mod2의 실제 W/S·부호 packing 인증 필수 |
-| p65521 / 2bit | 4,293,984,256 | L≤512 | 기존 exact2+mod2 packing 인증 필수 |
 
-p239의 상한은 아래 반례로 모든-W/S/B8 길이 기준에서 날카롭다. p63157 L352는 **충분조건**이며 L360에서 DUE가 반드시 생긴다는 결론이 아니다. p65521은 5bit 보장이나 전반적 우위를 주장하지 않는다. 세 후보의 실제 packing 성공률·비용·실제 scale 분포는 비교하지 않았다.
+p239의 경계는 아래 반례로 확인했다. 입력별 packing을 전제로 한 다른 모드의 행과 권고는 삭제했다. 이 제한적 결과를 현재 full-word 목표의 완료로 해석하지 않는다.
 
 원래 `p239의 2-bit signed sum은 p 배수가 아니다`라는 성질은 δ에 맞는다. 그러나
 
@@ -92,26 +93,10 @@ L448의 같은 구성에서는 범위 검사로 복구된다. L456 반례에 W0�
 
 이 반례는 이전의 “L8 내부 scalar addition 사이” 가정이 필요 없다. 첫 **LdMAC 직후**, 두 번째 LdMAC 이전의 event다. 반대로 L8에는 이후 B8 update가 없으므로 이 반례를 적용할 수 없으며 기존 p251/L8 보장은 유지된다.
 
-## 재현과 인증 도구
+## 근거와 현재 상태
 
-```bash
-python source_code/pim_sec60_scale_research/modular/acc_update_certificate.py --output source_code/pim_sec60_scale_research/modular/acc_update_certificate_results.json
-python source_code/pim_sec60_scale_research/modular/acc_update_validation.py > source_code/pim_sec60_scale_research/modular/acc_update_validation_results.json
-python source_code/pim_sec60_scale_research/modular/review/acc_update_independent_audit.py > source_code/pim_sec60_scale_research/modular/review/acc_update_independent_audit.json
-```
-
-`acc_update_certificate.py`의 bit DP는 carry를 bit32에서 버려 residue를 판정한다. h2는 모든2,048개 signed sparse representation을 별도로 열거하고, p63157/h5는 Q 미만의 모든68,004개 양수 배수를 검사한다. DP는 작은 ring의510개 residue/9,840개 ternary representation과 교차 검사했다. 별도86,016개의 작은 word XOR/후속 덧셈 전이는 wrap으로 오류량이 바뀌는20,544개 경우를 포함한다. 독립 리뷰는 residue DP를 가져다 쓰지 않고 정수 목표 `e`와 `e−Q`의 bounded signed-digit 재귀로 확인했다.
-
-새 [B8 validation](acc_update_validation_results.json)은 p251/L16 및 p239/L448/456/512의 DATA·CHECK 모든 위치에1/2bit event를 넣고 이후 덧셈을 진행한다. **236,544건: CORRECTED221,580 / DATA_SAFE14,784 / DUE180 / 잘못 반환한 DATA0**. 모든 p-blind case/DUE626건은 기존 독립 complete-physical oracle와 일치했다. 오류 경로 wrap12,988건, 최종 Hamming이 주입 bit 수보다 커진148,313건을 포함한다. 상세 건수는 결과 JSON에 보존했다. 예전 final-output/normalization 전체 suite는 재실행하지 않았다. 표본 비율을 BER나 실패 확률로 읽지 않는다.
-
-실제 trace를 확보하면 다음처럼 **추가 offline interval 인증**을 수행한다.
-
-```bash
-python source_code/pim_sec60_scale_research/modular/acc_update_certificate.py --trace actual_trace.json --modulus 239 --bits 2 --output acc_certificate.json
-```
-
-Schema는 `weights`60×L signed INT8, `scales`60×(L/block_size) UINT8, `block_size`8의 양수 배수다. L은8의 배수8…512이다. p63157/65521은 기존 방식의60개 ±1 `signs`를 추가해야 하며 exact2 입력 packing을 다시 직접 확인한다. 이 도구는 부호 검색을 하지 않는다. 실패는 **NO_CERTIFICATE**이며 불가능성 또는 replay 요청이 아니다. 특히 p251/L8의 일반 폭 인증 실패는 final-only 정리를 부정하지 않는다. 이번에 실제 trace 실행은0회다.
-
-**비용:** 기존 runtime 후보/범위 검사를 재사용하여 새 decoder operation은0, 추가 PIM MAC round/lane/replay도0이다. 새 offline W/S scan·packing/interval 인증과 결과 metadata 관리 비용은 있다. Dynamic modulus 지원과 짧은 L의 transfer/reset/check/외부 누산 비용은 기존대로 남고 RTL/PPA는 미측정이다.
-
-다음 한 과제는 실제 `W/S`와 UINT8 scaling의 순서·rounding/overflow·CHECK scale1 설정을 확인하는 것이다. 이를 확보하면 기존 weight-byte/final-output certifier, 이번 ACC timing certifier, 기존 mod63157 packing certifier를 **같은 구간**에 적용할 수 있다. 그 전에는 native 보장이나 실제 모델 성공률로 승격하지 않는다.
+이 일반 증명·반례는 정리 이전 commit 65c5cb37cc03f0415fca35d7b1670bcada804659의 계산에 근거한다.
+입력별 trace 인증 및 conditional packing이 섞인 도구·결과 묶음은 사용자 요청으로 제거했다.
+[유지한 generic 참조 구현](../../../10_workspace/active/checksum_lane_research/scripts/heterogeneous_scale_hybrid.py)은 모든 scale값의 입력 표현을 다룬다.
+모든 입력에 대해 긴 L의 정상 wrap까지 해결한 native 구현은 아니다.
+[기존 source timing 조사](acc_update_source_audit.json)는 산술 계약의 미확인 항목을 확인하는 자료로 유지한다.

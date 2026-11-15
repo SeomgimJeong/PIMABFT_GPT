@@ -1,5 +1,14 @@
 # Research Roadmap
 
+## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
+
+**CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.
+한 INT32의 임의 손상 정정이 목표다. 불가피한 modulo 배수 예외는 명시적으로 남길 수 있으나 N-bit 보장으로 목표를 대체하지 않는다.
+입력 크기·특정 scale·공약수/분리 구조·trace별 packing 성공에 의존하는 연구를 삭제하고 재도입하지 않는다.
+L을 잘게 나누는 것을 주해법으로 삼지 않는다. 긴 L의 정상 산술도 모든 입력에서 처리해야 하며 아직 OPEN이다.
+
+[59+5 요구사항](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md). 다음 연구는 전체 입력 범위의 arbitrary-INT32 보장과 긴-L 정상 산술에 집중한다.
+
 ## 2026-11-05 최신 PIM 범위 축소 요청
 
 [EXP-20261105-02](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md): 기존실제OPT decode W/X로H0/H1×g13/29/61×L64…4096×p_eff1e-12…1e-9를평가한다. q≤1/rank/폭·상태gate→조건부F탐색→후보동결→heldout확인을인계했으며현재실행은0회다. native플랫폼은OPEN이고아래g29mixed최적화는이번주그리드밖이다. D35에따라이후게시전사전승인을받는다. PuD우선순위·진행중실험·scheduler는변경하지않는다.

@@ -1,4 +1,7 @@
-# Four-lane range and scale-normalization analysis
+# Historical four-lane universal-range analysis
+
+Current requirement: [all inputs/scales, 59+5](../../../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md). The short-L/four-lane calculations below are retained mathematical context, not the selected design. Input admission filtering and scale-structure assumptions were removed.
+
 
 ## Units and conservative output ranges
 
@@ -26,7 +29,7 @@ Therefore unresolved data errors are a subset of errors whose received word rema
 
 This is a distribution-dependent analytical upper bound, not a measured model result or a universal fault probability. It is uniform over the location of the correct value within its interval. Additional candidate pruning can only improve it.
 
-Run `node research_four_lane_l/frontier/range_bounds.js` to reproduce `range_bounds.json`. For p=239 the lower bounds on correction are 99.9935133383% at L=8, 99.9481065664% at L=64, and 99.5848524150% at L=512.
+Run `node source_code/pim_sec60_scale_research/frontier/range_bounds.js` to reproduce `range_bounds.json`. For p=239 the lower bounds on correction are 99.9935133383% at L=8, 99.9481065664% at L=64, and 99.5848524150% at L=512.
 
 ## Full physical-output candidate pruning
 
@@ -49,21 +52,3 @@ For 60 rows and arbitrary UINT8 scales, three signed INT8 digits with radix 256 
 Distinct a_i can improve received-value-dependent pruning: a false data hypothesis must divide s0 and place the reconstructed value inside its own interval. However, 60 distinct positive magnitudes need sum 1830 and do not fit. At most 20 distinct magnitudes fit the budget: `1+...+20 + 40*1 = 250`, whereas 21 distinct need 270. Hence repeated magnitudes remain unavoidable, and appropriately centered healthy values admit in-range p-multiple cross-lane ambiguities between repeated coefficients. Weighting does not remove the universal blind set or establish a better worst-case guarantee for every lane.
 
 Optimizing mean conditional correction would require the actual per-row intervals, healthy output distribution, and physical-checksum intervals. Without those inputs, claiming an optimal coefficient assignment or an empirical correction rate would be unsupported. Divisibility-friendly prime choices also introduce integer division in the decoder unless implemented by constant-division logic. Power-of-two coefficients permit shifts but provide fewer distinct magnitudes.
-
-## Stronger exact alternative at a scale-block boundary
-
-If each physical lane has one known nonzero scale S_l throughout the checked interval, its correct output is `Y_l=S_l U_l`. Normalize every received physical output as `Uhat_l=floor(Yhat_l/S_l)`. An arbitrary single physical-output corruption affects at most one normalized output, which remains INT32 for integer S_l>=1. Existing exact unscaled 60+4 SEC then recovers the unscaled data U. Return `S_i*U_i_corrected`.
-
-Even when division maps a corrupted Y to the correct U, regenerating the product restores Y. Remainders need not be zero on faulty values. A fault-free value divides exactly. Zero-scale data rows can be assigned a known zero output and excluded from the encoded unscaled contribution. Trusted scale metadata and exact multiplication without information-losing overflow or rounding are essential.
-
-This requires checking before different scales have been accumulated together. It does not require equal scales between rows. The supplied March 17, 2026 proposed LPDDR6-PIM draft supports this mathematical interpretation:
-
-- Page 17, Table 7: Mobile UINT8 scales with INT8 weights list block sizes 8,16,32,... .
-- Page 18, Table 7 note: weight precision and PU architecture determine the minimum block size.
-- Page 20, Table 8: W8A8 example `O[k]=Sc[k]*sum_i A[i]W[i+kB]` with B=8.
-- Page 21: a scale is applied to each partial reduction before accumulation.
-- Page 32: WBS configuration field specifies weight scale block size.
-
-The draft is marked PROPOSED. Table 8 note 1 calls the data types TBD and its rows examples. This is evidence for the proposed datapath and block mapping, not proof that a particular production device implements all listed behavior. Full rounding, saturation, and exception semantics remain to be confirmed.
-
-Source read and visually checked: `sources/tg426_9^20260317^1899.99^Micron^LPDDR6_PIM_Standard_DRAFT.pdf`. Page images are in `tmp/four_lane_frontier/lp6_scale_p17.png` and `lp6_scale_p20.png`.

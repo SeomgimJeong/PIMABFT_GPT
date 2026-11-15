@@ -1,7 +1,6 @@
 # Range-based candidate pruning for four checksum lanes
 
-This is a fallback analysis for cases in which exact scale normalization cannot be used.
-It is superseded by the normalization construction when that construction's conditions hold.
+Historical universal-range analysis. The current [59+5 all-input requirement](../../../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md) supersedes earlier priorities. No input is rejected or modified based on these bounds; unresolved error hypotheses become DUE. Short-L results are not the current full-word design target.
 
 ## Units and fault model
 

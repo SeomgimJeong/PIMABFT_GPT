@@ -1,5 +1,13 @@
 # Claims and Evidence
 
+## 2026-11-15 — 전체 입력 요구와 보장 구분
+
+- **CONFIRMED requirement:** [59 DATA + 5 CHECK의 전체 입력·scale 지원](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md).
+- **SUPPORTED algebraic input packing:** exact sum3 + modular position2는 모든 signed INT8 W와 UINT8 scale의 CHECK operand를 표현한다.
+- **Conditional arithmetic statement, not selected input restriction:** 정확한 정상 정수 관계가 성립하면 p배수가 아닌 임의 오류량을 정정한다. 이를 긴-L native 동작 완료로 승격하지 않는다.
+- **OPEN:** 모든 입력에서의 긴-L 정상 ACC32 처리, 배수 예외 제거, native semantics/RTL/PPA.
+- 사용자가 거부한 입력 제한·scale 구조·certificate 통과 전제의 결과는 현행 설계 근거와 권고에서 제거했다.
+
 ## 2026-11-05 수정 PIM 요청의 근거 경계
 
 [새 요청](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md)은실제W/X·p_eff1e-12…1e-9·L>32를사용한다. g13/29/61의정적H3/역할소유권과확률가중치만검사했으며새실제input fault결과는없다. 작은g자체가hard정정불가라는주장은하지않는다. q≤1과exact폭/상태가조건이며이전g4gate도통과했다. p0새gate및혼합오류실행으로확인해야하고LP6/HBM native성능은OPEN이다.

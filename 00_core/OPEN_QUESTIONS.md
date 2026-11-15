@@ -1,5 +1,13 @@
 # Open Questions
 
+## 2026-11-15 — 모든 입력·scale에서 59+5
+
+[확정 요구사항](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md).
+모든 INT8 W/x·UINT8 scale에서 긴 L의 정상 overflow/wrap을 처리하면서 arbitrary INT32 SEC가 가능한가?
+완전 정정이 불가능하면 정확히 어떤 modulus 배수 예외가 남으며 오정정을 어떻게 막는가?
+작은 입력·특정 scale·공약수·trace별 인증 성공으로 이 질문을 대체하지 않는다.
+추가 PIM pass 없이 가능한 범위와 decoder 비용은 OPEN이다.
+
 ## 2026-11-05 최신 PIM 평가 질문
 
 [EXP-20261105-02](../30_experiments/2026-11-05_pim_h0_h1_peff_request/README.md)의g13/29/61·L64…4096·p_eff1e-12…1e-9범위에서실제OPT decode값의masking·상쇄와hard+soft 충돌을반영하면정확복구/품질/yield·전체비용이어떻게달라지는가? 작은g비교와원인별cell분해는이번주그리드에서제외한다. 새input/injector/tailgate는미실행이며그룹별q≤1조건을먼저확인한다. 아래이전확률/작은g제안은역사적검토로보존한다.

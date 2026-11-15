@@ -2,6 +2,8 @@
 
 Research workspace for the PIEC project.
 
+Current PIM requirement (2026-11-15): [59+5, all INT8 inputs and UINT8 scales](20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md). Input-restricted and special-scale research paths have been removed. Arbitrary INT32 recovery at long L remains an open design goal.
+
 [MAC·cell·PuD 오류 확률의 문헌과 sweep 검토](30_experiments/2026-11-05_pim_error_probability_sweep/README.md) — 확률 단위별 제안과 재현 가능한 노출 계산, 새 fault campaign 미실행.
 
 Latest PIM discussion: [SECDED design and verified scope](10_workspace/active/2026-11-05_pim_secded_study_and_publication.md), [report/code/RTL and full evidence](30_experiments/2026-11-04_pim_secded_study/README.md), [VSC handoff](30_experiments/2026-11-04_pim_secded_study/VSC_TASK.md). Future substantial PIEC discussion threads are covered by the user's November5 standing publication authorization.

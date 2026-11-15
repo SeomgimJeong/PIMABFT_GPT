@@ -1,22 +1,14 @@
 # Current Working Handoff
 
-## 2026-11-15 — 한 Y 내부의 block별 UINT8 scale, 4·5 CHECK lane 후속
+## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
 
-최신 사용자 조건은 **Y_i=Σ_b S_i,b·Σ_(j∈b)W_ij x_j**다. 출력마다 상수 scale 하나로 가정하지 않는다. [후속 기록](active/checksum_lane_research/2026-11-15_block_varying_scales_4_5_lanes.md)은 새 [scale 연구 소스](../source_code/pim_sec60_scale_research/README.md)의 factorization/normalization/pruning/sign balancing과 독립 검증을 종합한다.
+**CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.
+한 INT32의 임의 손상 정정이 목표다. 불가피한 modulo 배수 예외는 명시적으로 남길 수 있으나 N-bit 보장으로 목표를 대체하지 않는다.
+입력 크기·특정 scale·공약수/분리 구조·trace별 packing 성공에 의존하는 연구를 삭제하고 재도입하지 않는다.
+L을 잘게 나누는 것을 주해법으로 삼지 않는다. 긴 L의 정상 산술도 모든 입력에서 처리해야 하며 아직 OPEN이다.
 
-**PROPOSED / 산술 검증 DONE / 실제 모델·RTL/PPA NOT_STARTED.** 실제 W,S에 대한 부호 최적화와 packing 인증으로 4 CHECK의 exact2+mod63157(2), 5 CHECK의 exact3+exact2를 구현했다. 전자는 63157 배수 이외 오류·임의5bit ACC 오류·단일 weight byte 오류를 정정하고, 후자는 임의 단일 출력 오류 전체를 정정한다. 매-weight/B8 scale 합성 fixture에서 L8/16 인증 성공, L32/64는 heuristic 검색 실패다. 실제 모델의 성공률 또는 불가능성 증명이 아니다.
-
-검사 경계 정규화 exact4, g/H/T 분리 exact4, 22 residual-doubling rows의 최적화, residual 합≤257 exact5, CHECK limb별 scale certificate도 기록했다. Generic exact3+mod239/251의 scale-induced 배수 오류와 CHECK 후보 가설을 함께 검사한다. 추가 PIM pass/replay는 주 경로에 포함하지 않는다. 짧은 L의 전송·reset·외부 누산 비용은 미측정이며, 다음 입력은 실제 W/S block trace다.
-
-[코드·결과 색인](active/checksum_lane_research/README.md) · [게시 전 재검증](active/checksum_lane_research/results/heterogeneous_scale_revalidation.json). 이전 기록과 별도 시간별 연구 설정은 보존했다.
-
-## 2026-11-15 — UINT8 scale과 4~5 CHECK lane 연구 기록
-
-사용자 요청으로 [checksum lane 연구 폴더](active/checksum_lane_research/README.md)에 modulo 기본 원리, 기존 분할, UINT8 scale, 계수·정정·L 최적화 논의를 모았다.
-[상세 기록](active/checksum_lane_research/2026-11-15_modulo_uint8_scale_4_5_lanes.md)에 조건부 증명·반례·비용·출처를, 같은 폴더의 scripts/results에 재현 코드와 게시 시 재실행 결과를 보존한다.
-**PROPOSED / 수학·Python 산술 검증 완료 / 새 RTL·PPA·실제 모델 campaign NOT_STARTED.** 일정한 정수 scale 구간의 quotient/remainder 정규화 + 기존 max-8 2+2 CHECK는 단일 DATA ACC32의 임의 손상을 정정한다. Decoder 나눗셈 및 scale 경계 checkpoint가 조건이다.
-나눗셈 제약 아래의 비교 후보는 exact3+mod239/251의 4 lanes와 exact3+mod63157 두 조각의 5 lanes다. Scale block 길이·unity scale·실제 checkpoint 인터페이스와 회로 비용은 OPEN이다.
-이번 사용자 지시는 해당 논의의 폴더 기록을 승인하며 후속 관련 기록의 색인을 같은 폴더에서 이어간다.
+[확정 요구사항](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md) · [현재 연구](active/checksum_lane_research/README.md) · [소스 인계](../source_code/pim_sec60_scale_research/README.md).
+기존 조건부 입력 인증 코드·결과·권고는 사용자 요청으로 제거했다. 아래의 다른 주제와 완료 실험은 해당 범위에서 유지한다.
 
 ## 2026-11-12 — Roth §V와 PIMtegrity SEC60 비교
 

@@ -1,6 +1,14 @@
 # RESEARCH_CONTEXT — PIEC
 
-- **Last updated:** 2026-11-05 (Asia/Seoul; PIM H0/H1 실제 W/X 요청·낮은 p_eff/L 범위·사전 게시 승인)
+## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
+
+**CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.
+한 INT32의 임의 손상 정정이 목표다. 불가피한 modulo 배수 예외는 명시적으로 남길 수 있으나 N-bit 보장으로 목표를 대체하지 않는다.
+입력 크기·특정 scale·공약수/분리 구조·trace별 packing 성공에 의존하는 연구를 삭제하고 재도입하지 않는다.
+L을 잘게 나누는 것을 주해법으로 삼지 않는다. 긴 L의 정상 산술도 모든 입력에서 처리해야 하며 아직 OPEN이다.
+
+[요구사항](20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md)가 이 주제의 과거 권고보다 우선한다. 이는 기존 PuM/다른 완료 실험의 변경이나 scheduler 변경이 아니다.
+- **Last updated:** 2026-11-15 (Asia/Seoul; 모든 입력·scale를 지원하는 59+5 요구, 조건부 입력 연구 제거)
 - **Version:** 0.23
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서

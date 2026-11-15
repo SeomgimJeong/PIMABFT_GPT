@@ -1,12 +1,12 @@
-# L8에서 p251의 최종 출력 2-bit 보장과 DATA weight-byte 인증
+# 과거 범용 입력 경계: p251/L8 최종 출력 정리
+
+현재 목표는 [전체 입력·scale의 59+5 임의 INT32 정정](../../../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md)이다. 아래 짧은 L/N-bit 결과는 과거 일반 정리와 반례이며 채택 권고가 아니다.
+
 
 2026-11-15 KST. **조건부 수학적 증명 / 재현 산술 검증 DONE. 실제 W/S trace·RTL·PPA·물리 오류율 NOT_STARTED.**
 
-기준 main은 `89b3991fa9a20a6c78d5dcab25e0e25658c01eb5`다. 그 전의
-`38d9df66` 연구는 이미 모든 physical CHECK 가설을 검사하는 decoder와
-exact2+mod63157(2) packing 인증을 추가했다. 이번 작업은 이를 중복하지 않고,
-모든 W/S를 3+1 CHECK limbs에 넣는 기존 exact-sum/modulo 경로의 p 선택을 개선한다.
-실제 모델/scale 분포를 추정하지 않는다.
+모든 W/S를 3+1 CHECK limbs에 넣는 기존 generic 경로의 일반 경계만 유지했다.
+입력 제한을 요구하는 DATA-byte 인증과 trace 선택 도구는 사용자 요청으로 삭제했다.
 
 ## 결과
 
@@ -15,17 +15,11 @@ exact2+mod63157(2) packing 인증을 추가했다. 이번 작업은 이를 중�
 syndrome 예외가 L8 정상 범위 안에 머물 수 없기 때문이다. 따라서 “p251은
 2-bit 보장을 잃는다”는 기존 표현은 **syndrome만 사용하는 경우**로 한정해야 한다.
 
-또한 intended DATA weight가 `[-123,122]`이고 active scale에 251이 없으면
-p251은 임의의 **단일 DATA weight-byte 치환**도 정정한다. Scale은 검사 구간 안의
-block마다 달라도 된다. 이는 최종 출력 2-bit 오류와 별개의 단일 fault 보장이며,
-둘이 동시에 발생하는 보장이 아니다.
-
 | 기준선 | p239 | p251 |
 |---|---:|---:|
 | CHECK physical lanes | 3 exact + 1 modular | 3 exact + 1 modular |
 | L8 최종 physical 출력의 임의 2-bit 오류 | 보장 | **범위 검사로 보장** |
 | L16 이상에서 같은 2-bit 보장을 일반화 | p 배수 예외 자체가 없음 | 일반화 불가; 아래 B8 반례 |
-| 단일 DATA weight-byte의 충분조건 | W∈[-111,110], active S≠239 | **W∈[-123,122], active S≠251** |
 | L8 uniform wrong-DATA-word 정정 하한 | 99.9935133383% | 99.9938234454% |
 
 마지막 행은 고정된 정상 DATA를 다른 INT32 word로 균등 교체하는 **별도 분포**의
@@ -99,33 +93,6 @@ CHECK fault는 exact syndrome이 0이어서 DATA를 바꾸지 않는다. 따라�
 이 증명은 모든 W/S와 x에 대한 universal interval만 사용한다. 실제 weight별
 좁은 범위/gcd metadata는 추가 복원을 줄 수 있지만 이 보장에 필요하지 않다.
 
-## 단일 DATA weight-byte의 정확한 사전 인증
-
-소수 `128<p≤251`, active scale `S>0`, 원래 weight W에 대해 치환 W′의 출력
-오류는 `e=(W′−W)xS`다. 모든 비영 signed INT8 x와 모든 signed INT8 W′에 대해
-비영 e가 p 배수가 되지 않을 **필요충분조건**은
-
-\[
-S\ne p,\qquad 128-p\le W\le p-129.
-\]
-
-비영 `|x|≤128<p`이므로 x는 p의 인수가 아니다. UINT8에서 비영 p 배수 scale은
-S=p 하나이고, `|W′−W|≤255<2p`에서 비영 p 배수 차이는 ±p뿐이다. W±p가 둘 다
-INT8 범위를 벗어나는 조건이 위 central interval이다. 예를 들어 p251의 바로
-바깥 W=-124는 W′=127로, W=123은 W′=-128로 바뀔 때 각각 ±251 오류 인자를 만든다.
-
-**필요조건이라는 표현은 “p 배수 오류가 아예 없다는 인증”에 대한 것이다.** 조건에
-실패해도 range/gcd pruning이 특정 오류를 복원할 수 있으며, 전체 decoder의
-정정 불가능성을 뜻하지 않는다. S0은 weight fault가 출력에 영향을 주지 않아 제외한다.
-원래 CHECK는 fault 전에 계산되어 있어야 한다. 임의 CHECK-byte, scale-byte,
-shared-input 오류까지 이 DATA-byte 인증으로 확대하지 않는다.
-
-`one_limb_fault_certificate.py --trace`는 23개 소수의 이 조건을 확인하고, 요청 시
-최종 출력 2-bit 범위 인증도 만족하는 가장 큰 소수를 선택한다. L8이면 p251을
-허용하고, 더 긴 L에서 p251의 universal 2-bit 인증은 거절한다. 임의 weight-bit만
-대상이면 central interval 없이 active S≠p만 요구한다. 실제 trace를 받은 뒤 적용할
-도구이며, 이번 실행에 실제 모델 trace를 넣지는 않았다.
-
 ## 보존한 경계와 반례
 
 모든 final-output 반례는 기존 decoder에 실제 INT8-encodable W/S를 넣어 DUE를
@@ -165,52 +132,9 @@ arbitrary-word alias 주기는 249가 아닌 83이다. 단순히 큰 modulus라�
 p239보다 좋다고 할 수 없다. 최대 eligible prime은 p239이며, p251은 이번 L8
 range 증명으로 보완한다. 전역 최적 설계를 주장하지 않는다.
 
-## 검증과 재현
+## 재현 근거와 현재 상태
 
-Python 3.10+ 표준 라이브러리만 필요하다. 저장소 root에서:
-
-```bash
-python source_code/pim_sec60_scale_research/modular/one_limb_fault_certificate.py --output source_code/pim_sec60_scale_research/modular/one_limb_fault_certificate_results.json
-python source_code/pim_sec60_scale_research/modular/review/one_limb_independent_audit.py > source_code/pim_sec60_scale_research/modular/review/one_limb_independent_audit.json
-```
-
-- Primary: **102,289 nonmasked fault cases**, 모두 기존 decoder와 독립 complete
-  physical-location oracle가 일치했다. 8,192 single-output-bit, 32,128 two-output-bit,
-  60,945 DATA weight-byte, 1,024 INT32 endpoint/의도적 p-multiple cases다.
-  CORRECTED 99,479 / DATA_SAFE 2,570 / DUE 240 / 잘못 반환한 DATA 0. DUE는
-  의도적 p-multiple 검사를 포함하므로 이 비율을 물리 실패 확률로 해석하지 않는다.
-  별도 495개 masked/no-change 경우는 위 분모에서 제외했다.
-- 같은 physical bit 사례 **40,320개**는 실제 W metadata를 없애고 universal I/J만
-  사용해도 복원됐다. p251/B8 한 fixture는 모든 64 위치×496 two-bit masks를 포함한다.
-- 각 p/L/physical kind에서 bit 위치와 원래 bit값 **2,048 패턴**을 모두 검사하고,
-  정확한 signed interval/bit-constraint digit DP로 in-range word의 존재를 판정했다.
-  단순히 원래 INT32 값을 무작위 sample한 검사가 아니다. DP는 작은 signed 구간의
-  252개 brute-force 검사와 교차 검증했다.
-- Weight-byte predicate: **1,501,440** `(p,W,W′)` 비동일-byte pair, **1,495,575**
-  비영 `(p,S,x)` factor cases. Uniform-word 정수식은 11,799개 작은 구간 사례로 확인했다.
-- 별도 연구 리뷰: 20,864 signed-error representations, **255개 modulus witness**,
-  36개 eligible modulus 및 세 exact CHECK radix, 독립 1,501,440 byte pairs,
-  structured/output/중간 ACC 반례를 확인했다. 상세는 `review/`에 있다.
-
-기존 2,078,758-case normalization 검증은 다시 실행하지 않았다. 저장된 JSON의
-source/reference SHA256은 실행한 파일을 가리킨다. 이 결과는 산술 모델의 증거이며
-RTL, synthesis, 실제 model accuracy 또는 native timing 결과가 아니다.
-
-실제 입력 인증 예:
-
-```bash
-python source_code/pim_sec60_scale_research/modular/one_limb_fault_certificate.py --trace actual_trace.json --output certificate.json
-```
-
-JSON은 `weights`(60×L signed INT8), `scales`(60×(L/block_size) UINT8),
-`block_size`(예:8)를 포함한다. L은 8의 배수, 8..512다. 실패는 `NO_CERTIFICATE`이며
-해당 trace의 불가능성이나 추가 MAC 실행을 뜻하지 않는다.
-
-**비용:** PIM MAC round/lane/replay 수는 늘리지 않는다. Offline trace scan과
-modulus 선택, mode metadata가 필요하다. Physical 범위 비교는 이미 기존 decoder에
-있으며 이를 생략할 수 없다. 동적 p를 지원하는 reduction/metadata 비용은 RTL/PPA로
-측정하지 않았다. L8의 전송·reset·검사·외부 누산 비용도 그대로 존재한다.
-
-다음 한 과제는 **실제 W/S block trace와 fault가 관찰되는 ACC 시점을 확보하여**
-이 certifier로 p251/L8·p239·기존 exact2+mod63157 packing 후보의 적용 가능 구간을
-구분하는 것이다. W/X만으로 scale을 만들어 넣지 않는다.
+기존 계산은 정리 이전 commit 65c5cb37cc03f0415fca35d7b1670bcada804659에서 실행·기록된 산술 근거다.
+입력 선별 기능이 섞여 있던 인증기와 관련 결과 묶음은 이번 요청으로 제거했다.
+일반 exact3+modulo 참조 구현은 [현재 유지한 코드](../../../10_workspace/active/checksum_lane_research/scripts/heterogeneous_scale_hybrid.py)에 있다.
+실제 하드웨어/RTL/PPA 및 전체 입력의 긴-L arbitrary-word 정정은 아직 완료되지 않았다.
