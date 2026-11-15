@@ -80,6 +80,14 @@ Blind S1→138, u461에서 received DATA가 정상 범위에 있으려면 나머
 
 [집중 검증](modular/scale_covalid_validation_results.json)은 **31,711 faults =31,700 정정 /11 의도 DUE /잘못된 DATA0**, [독립 검토](modular/review/scale_covalid_independent_audit.md)는8,196 full64 cases에서8,176 정정/20 의도 DUE/잘못된 DATA0을 확인했다. 자원 한도와 실제 불확실성을 구분했고 기존 큰 캠페인은 반복하지 않았다. Offline 비용은 남으며 실제 W/S trace runs0, native scale semantics·BER·PPA는 OPEN이다.
 
+## 2026-11-15 후속: 여러 shared remainder의 exact affine-line 압축
+
+[새 offline certifier와 증명](modular/scale_shared_compression_certificate.md)은 target/rival 공통 기여를 **같은 scalar parameter를 쓰는 affine-line들의 exact union**으로 표현한다. Collinear 좌표는 GCD 압축 reachable bitset으로, 다른 방향은 paired-offset DP로 보존한다. 두 행의 validity mask를 같은 bitset에서 교차하며 private 좌표는 exact set 또는 명시적인 안전 range/GCD 상위집합으로 포함한다. 모든 다른 DATA와 physical CHECK 후보를 유지하며 runtime/PIM 연산은 바뀌지 않는다.
+
+이전 기본 한도에서 거부됐던 S129/L24 두-shared 대조군은 두 packing sign 모두 **CERTIFIED**다. Sign별 기존 큰 한도의131,072 paired-assignment 검사 대신 **512 line 검사 +510 paired-offset DP transition**을 수행한다. 이는 서로 다른 연산 단위의 횟수이며 측정된 실행시간/PPA 향상 주장이 아니다. 같은 방향을 늘린 L24…144의 **합성12구성**, 최대17 shared 좌표도 기본 한도에서 인증한다. 실제 model coverage는 아니다.
+
+[집중 검증](modular/scale_shared_compression_validation_results.json)은 **28,682 full64 events =28,674 정정/8 의도 DUE/잘못된 DATA0**, [독립 검토](modular/review/scale_shared_compression_independent_audit.md)는162 physical events에서144 정정/18 의도 DUE/잘못된 DATA0이다. Exact paired-set·signed mask·private-set holes·모든 CHECK 역할·한도 경계를 검증했다. 공유 압축의 미완료나 기존 fault-support 한도 초과는 계속 `NO_CERTIFICATE`이며 DUE 증명이 아니다. 실제 W/S runs0, native semantics·BER·PPA는 OPEN이고 이전 큰 캠페인은 재실행하지 않았다.
+
 ## 추가 decoder 계산을 허용할 때의 exact 4-lane 후보
 
 각 row의 scale이 검사 구간 내 상수이면 t_i=Σ_j W_ij x_j, y_i=S_i t_i다. Row마다 S_i가 달라도 된다. Unscaled R=CW를 기존 계수로 만들면 절댓값 합 214/220과 기존 two-signed-INT8 packing이 유지되어 네 checksum lanes로 충분하다.
