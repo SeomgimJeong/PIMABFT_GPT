@@ -1,5 +1,15 @@
 # Current Working Handoff
 
+## 2026-11-15 후속 — p281581 공동 표현을 설계 후보로 보존
+
+**USER-APPROVED CANDIDATE / ARITHMETIC PASS / RTL-PPA OPEN.**
+사용자는 wrap을 제외하고 정상 DATA INT32 누산에 overflow가 없다는 분석 가정으로 p를 최대화하도록 했고, 이번 결과를 좋은 방안 하나로 GitHub에 보존하도록 요청했다.
+[59+5 p281581 소스·증명·재현](../source_code/pim_sec60_scale_research/joint_exact_mod_p281581/README.md), [분리형 대비 디코딩 비용](../source_code/pim_sec60_scale_research/joint_exact_mod_p281581/DECODER_COMPARISON.md).
+모든 INT8 W/x·UINT8 scale의 CHECK packing을 지원하고, 한 DATA 출력의 p 비배수 오류를 정정하며 비영 배수는 DUE로 표시한다. CHECK 단일 손상에서 DATA 오정정 방지; CHECK limb 자체의 완전 복구는 별도다.
+L4096, 추가 PIM MAC pass·retry 없음. 60+4 p1069 / 59+4 p1097 비교 포함, 총134464개 출력 치환 검증에서 오정정0.
+전체 설계 공간의 최대 p, 실제 오류 분포, RTL/PPA는 미확정이다. 최종 채택으로 승격하지 않는다.
+아래 native 정상 overflow 해결 과제는 장치 적용 시 별도 OPEN으로 남으며, 이 후보의 산술 검토에 wrap이나 입력 선별을 다시 요구하지 않는다.
+
 ## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
 
 **CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.

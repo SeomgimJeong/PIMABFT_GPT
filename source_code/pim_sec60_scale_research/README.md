@@ -11,6 +11,14 @@
 최대 N-bit 보장이나 작은 L, 입력별 통과 인증으로 목표를 대체하지 않는다.
 조건부 packing, magnitude bound, 특정 scale 제외, 공약수/정규화/상관관계 인증은 후속 연구 경로가 아니다.
 
+## 보존할 설계 후보 — joint exact+mod p281581
+
+사용자가 정상 DATA overflow를 분석에서 제외하고 후보 하나로 보존하도록 승인했다.
+[59+5 공동 표현 p281581](joint_exact_mod_p281581/README.md)은 모든 INT8 W/x·UINT8 scale에 대한 CHECK packing과 단일 DATA의 p 비배수 오류 정정을 보장하고, 배수는 기본 DUE로 처리한다.
+4 CHECK 비교는 60+4 p1069, 59+4 p1097이다. L4096 산술 검증 PASS; 입력 선별, 추가 PIM MAC pass, retry 없음.
+[디코딩 비용](joint_exact_mod_p281581/DECODER_COMPARISON.md)은 분리형과의 구조 비교이며 RTL/PPA는 미측정이다.
+**후보 보존이며 최종 설계 채택이나 native overflow 해결을 뜻하지 않는다.**
+
 ## 유지한 범용 입력 근거
 
 - [Modulo 기준선과 한계](modular/README.md): exact3+mod2의 전체 입력 CHECK packing과 배수 예외.
