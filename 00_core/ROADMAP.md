@@ -1,5 +1,13 @@
 # Research Roadmap
 
+## 2026-12-06 — 새 PuM ABFT 연구
+
+PIMtegrity와 병행하는 PuM 연구의 [평가 출발점](../10_workspace/active/2026-12-06_pum_abft_research_kickoff.md)이다. 이전 PuM 캠페인은 이 연구의 설계·검증 참고 자료다.
+
+1. 4K INT8 PuM GEMV의 DATA/CHECK 배치와 저장·MAJ 오류 주입 단위를 정하고, 무오류 및 강제 오류에서 출력과 syndrome을 확인한다.
+2. $L=4096$에서 최종 그룹 검사 1회, 재시도 0회로 PIMtegrity 기준의 CE/DUE/SDC를 측정한다. 저장×연산 오류율 sweep과 S/C/SS/SC/CC의 조건부 비율을 보고한다.
+3. 오류가 같은 그룹의 여러 심벌에 전파되는 빈도와 CHECK 저장·연산·이동·검사 비용을 보고 PuM의 $g$, $L$과 정정 강도 후보를 정한다.
+
 ## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
 
 **CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.

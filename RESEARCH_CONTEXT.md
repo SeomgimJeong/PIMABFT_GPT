@@ -1,5 +1,14 @@
 # RESEARCH_CONTEXT — PIEC
 
+## 2026-12-06 — PuM ABFT 연구 시작
+
+**사용자 결정.** 2026-12-06 (KST)을 기점으로 PIMtegrity 논문과 병행해 PuM ABFT를 새 연구로 시작한다. 기존 PuM 설계와 결과는 참고 근거로 활용한다. 보호 그룹당 DATA 출력 수 $g$와 검사 구간당 내적 항 수 $L$을 이어받고 PuM의 최종 구성을 새로 설계한다.
+
+**평가 출발점.** [PIMtegrity 실험 저장소](https://github.com/SeomgimJeong/ISCA-27-PIMtegrity)의 Fig. 6 확률 sweep과 Table 3 오류 패턴, 최종 DATA 및 DUE 기반 판정을 활용한다. 첫 비교는 4K INT8 GEMV에서 $L=4096$, 전체 내적 후 그룹마다 검사·정정 1회, 재시도 0회로 잡는다. 최종 $g$·$L$과 PuM 코드·배치는 검증할 항목이다. 새 PuM 결과는 측정 전이다.
+
+- [12월 6일 연구 방향과 평가 절차](10_workspace/active/2026-12-06_pum_abft_research_kickoff.md)
+- 현재 LPDDR6-PIM 규격 참고본은 `tg426_9^20261007^1899.99^Advantest^LPDDR6_PIM_Standard_1.1.pdf`다. 아래 3월 초안 인용은 당시 연구 기록에 해당한다.
+
 ## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
 
 **CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.
@@ -8,8 +17,8 @@
 L을 잘게 나누는 것을 주해법으로 삼지 않는다. 긴 L의 정상 산술도 모든 입력에서 처리해야 하며 아직 OPEN이다.
 
 [요구사항](20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md)가 이 주제의 과거 권고보다 우선한다. 이는 기존 PuM/다른 완료 실험의 변경이나 scheduler 변경이 아니다.
-- **Last updated:** 2026-11-15 (Asia/Seoul; 모든 입력·scale를 지원하는 59+5 요구, 조건부 입력 연구 제거)
-- **Version:** 0.23
+- **Last updated:** 2026-12-06 (Asia/Seoul; PuM ABFT 연구 시작 및 PIMtegrity 평가 기준 기록)
+- **Version:** 0.24
 - **Project:** PIEC — 약자의 풀네임은 아직 확인되지 않음
 - **Purpose:** 다음 대화가 연구의 현재 상태를 이어받도록 하는 기준 문서
 - **Workflow:** GitHub 연구 작업은 `AGENT_WORKFLOW.md`를 따른다. ChatGPT 프로젝트에 업로드한 사본은 사용자가 수동 교체하며, GitHub 갱신과 자동 동기화되는 것으로 간주하지 않는다.
@@ -733,3 +742,8 @@ PDF 쪽수는 **파일의 물리적 PDF 페이지 번호(1부터)**다. 문헌�
 - D36의 낮은 p_eff 네 점·L>32·실제 decode W/X·부적격 그룹 제외 요구를 EXP-20261105-02에 구체화했다.
 - g13/29/61과 q≤1 조건, p0 별도 gate, exact K/limb/상태와 conditional-F 가중·tail/CI·전체비용을 인계했다. 이전 synthetic gate를 새 실제-input 결과로 확대하지 않았다.
 - 새 faultMC/GPU/native/server/scheduler 실행0회. 기존 결과와 PuD 작업을 보존했다.
+
+### 2026-12-06 — v0.24 PuM ABFT 연구 시작
+
+- PIMtegrity와 병행하는 새 PuM 연구의 시작일과 기존 PuM 자료의 역할을 기록했다.
+- 그룹 크기 $g$와 검사 간격 $L$을 유지하고, Fig. 6·Table 3에 맞춘 첫 비교점과 새 PuM 설계 항목을 기록했다.

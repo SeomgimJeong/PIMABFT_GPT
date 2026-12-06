@@ -1,5 +1,9 @@
 # Agent Workflow
 
+## Active PuM ABFT research — 2026-12-06
+
+Read [CURRENT](10_workspace/CURRENT.md) and the [December 6 research plan](10_workspace/active/2026-12-06_pum_abft_research_kickoff.md) for the PuM ABFT study alongside PIMtegrity. The earlier PuD plans document prior experiments and provide evidence for evaluating fresh group sizes and checkpoint placements.
+
 ## 2026-11-15 최신 사용자 요구 — 59+5 전체 입력·scale 지원
 
 **CONFIRMED:** 모든 signed INT8 입력과 UINT8 scale 값/허용된 block 조합에서 동작해야 한다.
@@ -57,13 +61,13 @@ Default schedule (Asia/Seoul):
 
 The four passes form a self-review loop rather than four repetitions of the same task. These times describe the intended schedule; verify activation in the actual scheduler. GitHub Actions is not the scheduler for this repository.
 
-### Current nightly focus — user instruction, 2026-10-29
+### Previous PuD research focus — user instruction, 2026-10-29
 
-The authoritative immediate question is: **At exact T=0, with a separate corrector for PuD, how should group size g and checkpoint interval L be selected for W[M,N]?** Read [the focused handoff](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) and CURRENT first. PuD-executed syndrome/decoding/correction is a later or occasional fallback idea, not a required baseline axis. Existing INT/no-PIEC-retry and SEC–QEC comparisons remain; T>0 is deferred.
+The question for that phase was: **At exact T=0, with a separate corrector for PuD, how should group size g and checkpoint interval L be selected for W[M,N]?** Read [the focused handoff](10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) and CURRENT first. PuD-executed syndrome/decoding/correction is a later or occasional fallback idea, not a required baseline axis. Existing INT/no-PIEC-retry and SEC–QEC comparisons remain; T>0 is deferred.
 
 For this focus, Explore derives the M,N,t,g,L comparison; Stress tests assumptions that can change that choice; Alternatives first varies g,L, placement and external-corrector sharing within the same design; Synthesis returns the selection table/rule and at most one decision-relevant next task. Broader code/cone/CRT/bit-frontier proposals are secondary and must not block this deliverable. Do not manufacture a new alternative or queue item each night. A parametric cost/coverage table with explicit OPEN fields is useful progress; complete native/RTL or every speculative stress test is not a universal prerequisite.
 
-This focus overrides conflicting general pass wording below. It records user-authorized repository instructions, not new experiment approval or scheduler changes.
+This focus governed the 2026-10-29 PuD study.
 
 ### Output-quality discussion addendum — authorized recording, 2026-10-29
 

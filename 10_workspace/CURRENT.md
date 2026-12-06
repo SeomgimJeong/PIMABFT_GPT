@@ -1,5 +1,11 @@
 # Current Working Handoff
 
+## 2026-12-06 — PuM ABFT 연구 기점
+
+2026-12-06부터 PIMtegrity와 병행해 PuM ABFT를 새 연구로 진행한다. [연구 방향과 평가 절차](active/2026-12-06_pum_abft_research_kickoff.md)를 먼저 읽는다. $g$는 그룹당 DATA 출력 수, $L$은 검사 구간의 내적 항 수다. MAT16, DEC 및 짧은 $L$의 이전 구성과 결과는 참고 자료다.
+
+첫 비교점은 4K INT8 GEMV, $L=4096$, 그룹별 최종 검사·정정 1회, 재시도 0회다. PIMtegrity의 Fig. 6 저장×연산 오류 sweep과 Table 3 S/C/SS/SC/CC를 PuM 저장·MAJ 오류 모델에 맞춰 적용한다. 전체 GEMV의 CE/DUE/SDC와 수락 DATA BER을 집계한다. 최종 $g$·$L$과 CHECK 설계는 열려 있고 새 비교점은 측정 전이다.
+
 ## 2026-11-15 후속 — p281581 공동 표현을 설계 후보로 보존
 
 **USER-APPROVED CANDIDATE / ARITHMETIC PASS / RTL-PPA OPEN.**
