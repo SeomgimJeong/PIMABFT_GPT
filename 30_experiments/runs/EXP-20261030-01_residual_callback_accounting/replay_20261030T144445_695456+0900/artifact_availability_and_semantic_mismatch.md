@@ -1,5 +1,0 @@
-# Artifact availability and semantic boundary
-
-All 66 original fixed-F jobs, input/template and binary exist and match saved/published hashes. Only limited witness trials were retained; full residual vectors for the requested subset were not. Exact sites are recoverable from the frozen Python RNG seed, trial ID, f, N and original sampler. The original kernel and decoder are reused without modifications or recompilation.
-
-This is signed INT8 M4/N16/g4/t3/r6/L4, uniform source19/product27/ACC29. Four fresh-reset numeric segments execute even after DUE; accepted segments are host-summed and any DUE withholds publication. It is not the UINT8 M256/N64 cumulative live-prefix selection-table model. There are no native asynchronous callback, ACK, queue, PuD repair/writeback or stale-prefix interfaces here. Those costs/closure properties remain OPEN; the measured host merge is not a native committed writeback. The frozen decoder uses exact integers and full syndrome/support rechecks but has no repaired-word signed29 range guard. Candidate range is recorded without silently changing historical acceptance.
