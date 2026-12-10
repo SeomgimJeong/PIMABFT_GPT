@@ -2,9 +2,9 @@
 
 ## 목표와 기준
 
-[PIMABFT_GPT](https://github.com/SeomgimJeong/PIMABFT_GPT)의 [기준 커밋 `310d1fd`](https://github.com/SeomgimJeong/PIMABFT_GPT/commit/310d1fd20ddb9644b3ac8d22c511605e1d66bb73)과 `source_code/pim_sec60_mc_buffer_rtl/`을 기준으로 작업해라. **목표 클럭은 500 MHz(2.0 ns)다. 정상 판정과 DATA 정정 지연을 우선 줄이고, 면적 증가는 허용한다.** 합성 면적은 비교안별로 함께 보고한다.
+[PIMABFT_GPT](https://github.com/SeomgimJeong/PIMABFT_GPT)의 [기준 커밋 `310d1fd`](https://github.com/SeomgimJeong/PIMABFT_GPT/commit/310d1fd20ddb9644b3ac8d22c511605e1d66bb73)과 `source_code/PIM/pim_sec60_mc_buffer_rtl/`을 기준으로 작업해라. **목표 클럭은 500 MHz(2.0 ns)다. 정상 판정과 DATA 정정 지연을 우선 줄이고, 면적 증가는 허용한다.** 합성 면적은 비교안별로 함께 보고한다.
 
-주 비교는 이미 준비된 **256B**를 한 번에 받는 기존 MC 인터페이스를 사용한다. 구성은 signed INT32 DATA 60개와 CHECK limb 4개다. `req_valid && req_ready` 수락 에지를 C0으로 잡고, `rsp_valid`가 처음 올라오는 사이클을 잰다. 응답 인계 완료까지의 사이클, 연속 정상 그룹 수락 간격(II), MC 후보 워드 응답 대기가 있는 경우의 지연도 기록한다. MC는 수락한 원본 그룹을 응답 인계까지 보유한다. [MC 인터페이스 계약](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/pim_sec60_mc_buffer_rtl/README.md)
+주 비교는 이미 준비된 **256B**를 한 번에 받는 기존 MC 인터페이스를 사용한다. 구성은 signed INT32 DATA 60개와 CHECK limb 4개다. `req_valid && req_ready` 수락 에지를 C0으로 잡고, `rsp_valid`가 처음 올라오는 사이클을 잰다. 응답 인계 완료까지의 사이클, 연속 정상 그룹 수락 간격(II), MC 후보 워드 응답 대기가 있는 경우의 지연도 기록한다. MC는 수락한 원본 그룹을 응답 인계까지 보유한다. [MC 인터페이스 계약](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/PIM/pim_sec60_mc_buffer_rtl/README.md)
 
 | 기준 구현에서 확인한 값 | 결과 |
 |---|---:|
@@ -14,13 +14,13 @@
 | DATA 정정 | 9–17사이클, MC 후보 워드 추가 대기 없음 |
 | 디코더 코어 면적 | 41.29 kGE |
 
-같은 합성 결과를 2.0 ns에 대입하면 setup slack은 약 −1.015 ns다. 기준 RTL부터 2.0 ns로 재합성하고, 같은 조건에서 수정안을 비교해라. [기준 결과](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/pim_sec60_mc_buffer_rtl/RESULTS.md)
+같은 합성 결과를 2.0 ns에 대입하면 setup slack은 약 −1.015 ns다. 기준 RTL부터 2.0 ns로 재합성하고, 같은 조건에서 수정안을 비교해라. [기준 결과](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md)
 
 ## 이전 검토에서 선택한 내용
 
-> 체크섬 생성 계수를 max-8로 맞춰야 해. 11월 10일 mixed-fault 실험은 max-7이고, 이번 RTL과 30쌍 중 6쌍이 달라. 예를 들어 논리 DATA 36번은 실험에서 $(3,5)$, RTL에서 $(7,1)$이야. 기존 max-7 CHECK를 그대로 넣으면 오류가 없는 그룹도 잘못 판정할 수 있어. 이번 RTL의 PPA와 신뢰성 수치를 같은 구성으로 보고하려면 max-8로 CHECK를 다시 생성해 평가해야 해. [실험 계수](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/config.json#L165) · [RTL 계수](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/pim_sec60_mc_buffer_rtl/coefficients.json)
+> 체크섬 생성 계수를 max-8로 맞춰야 해. 11월 10일 mixed-fault 실험은 max-7이고, 이번 RTL과 30쌍 중 6쌍이 달라. 예를 들어 논리 DATA 36번은 실험에서 $(3,5)$, RTL에서 $(7,1)$이야. 기존 max-7 CHECK를 그대로 넣으면 오류가 없는 그룹도 잘못 판정할 수 있어. 이번 RTL의 PPA와 신뢰성 수치를 같은 구성으로 보고하려면 max-8로 CHECK를 다시 생성해 평가해야 해. [실험 계수](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/config.json#L165) · [RTL 계수](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/PIM/pim_sec60_mc_buffer_rtl/coefficients.json)
 
-> 정정 지연을 줄이려면 기울기 탐색부터 바꾸는 게 맞아. 지금은 교차곱 엔진 하나를 공유해서 기울기 하나에 2사이클, 최대 5회 비교가 걸려. STA 최장 경로도 이 정정기 내부에 있어. 현재 RTL을 면적 기준으로 두고, 같은 MC 인터페이스에서 공유 배수 + 30개 병렬 비교를 합성해 보면 정정 지연을 얼마나 줄이는지 직접 비교할 수 있어. 앞서 제안한 6–7사이클은 설계 목표였고, 이번 RTL에서 확인된 값은 9–17사이클이야. [정정기 RTL](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv#L227) · [STA 보고서](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/30_experiments/2026-11-11_pim_sec60_mc_buffer_rtl/evidence/dc_final_timing.rpt)
+> 정정 지연을 줄이려면 기울기 탐색부터 바꾸는 게 맞아. 지금은 교차곱 엔진 하나를 공유해서 기울기 하나에 2사이클, 최대 5회 비교가 걸려. STA 최장 경로도 이 정정기 내부에 있어. 현재 RTL을 면적 기준으로 두고, 같은 MC 인터페이스에서 공유 배수 + 30개 병렬 비교를 합성해 보면 정정 지연을 얼마나 줄이는지 직접 비교할 수 있어. 앞서 제안한 6–7사이클은 설계 목표였고, 이번 RTL에서 확인된 값은 9–17사이클이야. [정정기 RTL](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/source_code/PIM/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv#L227) · [STA 보고서](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/310d1fd/30_experiments/2026-11-11_pim_sec60_mc_buffer_rtl/evidence/dc_final_timing.rpt)
 
 RTL과 테스트는 `coefficients.json`의 max-8 배열을 사용한다. 계수쌍마다 논리 DATA `2*k`가 $(a,+b)$, `2*k+1`이 $(a,-b)$다. CHECK는 `C0_lo, C0_hi, C1_lo, C1_hi` 순서이며, 부호 확장한 각 체크섬을 `lo + (hi << 8)`로 복원한다. RTL 테스트 CHECK는 max-8 계수로 독립 생성해라. 실제 INT8 가중치의 신뢰성 평가를 맞출 때는 $R=KW$와 CHECK fixture를 다시 만들고 캐시 키에 계수 배열의 해시를 포함한다.
 
@@ -67,7 +67,7 @@ RTL과 테스트는 `coefficients.json`의 max-8 배열을 사용한다. 계수�
 저장소 루트에서 기존 실행기로 기준값을 재현한다. 수정안에도 같은 라이브러리, PVT, IO 지연·부하, 클럭 불확실성, 리포트 기준을 적용한다.
 
 ```bash
-cd source_code/pim_sec60_mc_buffer_rtl
+cd source_code/PIM/pim_sec60_mc_buffer_rtl
 ./run.sh verify
 ./run.sh synth --period 2.0
 ```

@@ -21,7 +21,7 @@ The PuD rows use the specified all-node graphs and 40 B logical capture per chec
 
 ## Existing contract and the additional equation
 
-**Source.** The max-8 proposal has 60 DATA outputs, two logical CHECK values and four signed32 physical CHECK fields. Each old logical CHECK is lo+256hi. The DATA columns are the 30 ordered anchors expanded as (a,+b), (a,−b). Both entries are nonzero and all pairs of logical columns of the systematic check matrix are independent. The MC core publishes a DATA patch and status metadata from a leased raw tuple. [Max-8 contract](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC-core contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md)
+**Source.** The max-8 proposal has 60 DATA outputs, two logical CHECK values and four signed32 physical CHECK fields. Each old logical CHECK is lo+256hi. The DATA columns are the 30 ordered anchors expanded as (a,+b), (a,−b). Both entries are nonzero and all pairs of logical columns of the systematic check matrix are independent. The MC core publishes a DATA patch and status metadata from a leased raw tuple. [Max-8 contract](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC-core contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md)
 
 **Proposal.** Append an integer row c to the old two rows. Compute its independent reference as z₃=(cW)x using the same segment and operands as the original DATA and CHECK computations. With observed DATA d and observed checks z, use the three-component syndrome
 
@@ -91,7 +91,7 @@ For each input column j, the new weight R₃ⱼ lies in [−128A−127B,127A+128
 
 Both rows fit signed8 as code coefficients. The R₃ extrema are attainable on full-range W. The three-component row requires signed19 for the precomputed weights. Every integer in each stated R₃ interval passed the respective balanced-digit round trip. Each healthy limb accumulates a magnitude at most 16384L, so L≤4096 fits signed32. The clean logical bounds use 128L max|R₃|, which require 35 and 38 signed bits, respectively.
 
-Raw syndrome width accounts for any signed32 received limb and DATA word. With d₃ components, a safe magnitude bound is 2³¹(A+B+Σₖ₌₀ᵈ³⁻¹256ᵏ), yielding 1,097,364,144,128 and 143,748,260,429,824, respectively. These bounds precede any fit test. Keep the old two syndrome widths and prove the widths of candidate products, cross-products, signed comparisons and any repaired CHECK reconstruction separately. The 1 GHz implementation of the old two-equation core supplies the interface baseline. Area, frequency, status latency and arbitration for the added equation are open. [Old 1 GHz MC core](../../source_code/pim_sec60_mc_1ghz_rtl/README.md)
+Raw syndrome width accounts for any signed32 received limb and DATA word. With d₃ components, a safe magnitude bound is 2³¹(A+B+Σₖ₌₀ᵈ³⁻¹256ᵏ), yielding 1,097,364,144,128 and 143,748,260,429,824, respectively. These bounds precede any fit test. Keep the old two syndrome widths and prove the widths of candidate products, cross-products, signed comparisons and any repaired CHECK reconstruction separately. The 1 GHz implementation of the old two-equation core supplies the interface baseline. Area, frequency, status latency and arbitration for the added equation are open. [Old 1 GHz MC core](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md)
 
 ## MAC ownership, service and capture
 
@@ -135,7 +135,7 @@ The mandatory main baseline blobs matched the previous reading. The listed addit
 | 20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md | 355d2a8de542ea874d272df95a24ea5b0f2decfe |
 | 10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md | 093b6a99fff737c072e134eef501744e17022f3c |
 | 30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md | bb666325c4cc8be72e131d34211d7238f00f1220 |
-| source_code/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
+| source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
 | 30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md | 05fef89c091298175ac866c7dd7698799291578c |
 | 10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md | b10e1b8f72d1ed32b950be7f3c62569179362c31 |
 | 10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md | eec82d958a24e8657cc14808471ab1b536754822 |

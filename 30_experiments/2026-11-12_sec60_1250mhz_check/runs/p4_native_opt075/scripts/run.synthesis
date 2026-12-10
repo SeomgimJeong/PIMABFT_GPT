@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ENTRY_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE_DC="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
+export SEC60G_SOURCE_ROOT="$(cd -- "$SOURCE_DC/.." && pwd)"
+export SEC60G_CONFIG_TCL="$ENTRY_DIR/config.tcl"
+exec python3 -B "$SOURCE_DC/launch.py" --entry "$ENTRY_DIR" "$@"

@@ -5,8 +5,8 @@
 최적화 후 실제2ns로 STA·DDC를 저장하며, **45.210kGE, setup WNS +0.200006ns,
 TNS0**이다. RTL·산술·합성과 실제 UMC mapped 전체 검증을 완료했다.
 
-코드와 계약은 [README](../../source_code/pim_sec60_mc_fast_rtl/README.md),
-설계 판단은 [DESIGN_REVIEW](../../source_code/pim_sec60_mc_fast_rtl/DESIGN_REVIEW.md),
+코드와 계약은 [README](../../source_code/PIM/pim_sec60_mc_fast_rtl/README.md),
+설계 판단은 [DESIGN_REVIEW](../../source_code/PIM/pim_sec60_mc_fast_rtl/DESIGN_REVIEW.md),
 실제 수치는 [comparison.csv](comparison.csv)·[comparison.json](comparison.json)에서 확인한다.
 
 ## 주 결과 — 500MHz
@@ -109,7 +109,7 @@ alias나 영 신드롬은 SEC의 한계로 남는다. CHECK_CANDIDATE는 CHECK �
 ## 재현과 파일
 
 ```bash
-cd source_code/pim_sec60_mc_fast_rtl
+cd source_code/PIM/pim_sec60_mc_fast_rtl
 ./run.sh coefficients
 ./run.sh verify
 ./run.sh synth --period 2 --optimize-period 1.8
@@ -118,7 +118,7 @@ cd source_code/pim_sec60_mc_fast_rtl
 ```
 
 전체 비교는 `./run.sh sweep --output /새/출력 --workers 3 --cores 4`로 합성한다.
-소스는 [source_code/pim_sec60_mc_fast_rtl](../../source_code/pim_sec60_mc_fast_rtl),
+소스는 [source_code/PIM/pim_sec60_mc_fast_rtl](../../source_code/PIM/pim_sec60_mc_fast_rtl),
 원본 실행은 이 폴더의 로컬 `runs/`, 공개 증거는 `evidence/`다.
 DDC·netlist·벡터·실행 바이너리·proprietary library/model은 Git에 넣지 않는다.
 설치 때 소스를 한 번 복사하고, 매 실행에는 소스를 복제하지 않는다.

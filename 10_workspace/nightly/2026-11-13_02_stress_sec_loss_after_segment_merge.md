@@ -28,7 +28,7 @@ The most important surviving risk is **choosing a decoder/g,L from wrong-patch c
 
 ## 2. Matched contract and sources
 
-**SOURCE-BACKED:** [CURRENT](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/10_workspace/CURRENT.md) links the [Roth/PIMtegrity comparison](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md), which reports a deterministic zero-codeword two-bit census. The [max-8 VSC](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) gives the30anchors and logical ordering. The [1GHz core README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/source_code/pim_sec60_mc_1ghz_rtl/README.md) pins max-8 identity and status/fit semantics.
+**SOURCE-BACKED:** [CURRENT](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/10_workspace/CURRENT.md) links the [Roth/PIMtegrity comparison](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md), which reports a deterministic zero-codeword two-bit census. The [max-8 VSC](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) gives the30anchors and logical ordering. The [1GHz core README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/3aa93f13ed56121ae3f3ea3ebbb66dc6f2661184/source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) pins max-8 identity and status/fit semantics.
 
 This pass uses Explore's mathematical adaptation, not a newly built modular circuit:
 
@@ -313,7 +313,7 @@ Only CURRENT-direct additional bodies were used. No indirect coefficient JSON/RT
 |10_workspace/nightly/2026-11-13_01_explore_integer_modular_sec_quality.md|ecfe48feba90181a536a1871f427faca3167e99e|
 |10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md|093b6a99fff737c072e134eef501744e17022f3c|
 |30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md|bb666325c4cc8be72e131d34211d7238f00f1220|
-|source_code/pim_sec60_mc_1ghz_rtl/README.md|b76f78f90971f147cf85c2fc1c5e0b927a9333c0|
+|source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md|b76f78f90971f147cf85c2fc1c5e0b927a9333c0|
 |30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md|05fef89c091298175ac866c7dd7698799291578c|
 |30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/README.md|c297ac247aec78840880de862187cec17346ba76|
 |30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md|b31dfa8aa60b68780d844238c91e789adb21aa08|

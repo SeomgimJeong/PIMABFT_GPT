@@ -8,8 +8,8 @@ mapped graph 각 4,890건, 폭 구간 증명, 두 합성 비교, DDC 재로딩·
 별도 단순 RTL을 작성하고, 기존 SEC60 수동 UMC flow를 새 이름으로 복사해 연결하고,
 검증 후 GitHub에 게시한다.
 
-유지 소스와 재현 방법: [pim_sec60_mc_buffer_rtl](../../source_code/pim_sec60_mc_buffer_rtl/README.md).
-실제 결과와 범위: [RESULTS](../../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md).
+유지 소스와 재현 방법: [pim_sec60_mc_buffer_rtl](../../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md).
+실제 결과와 범위: [RESULTS](../../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md).
 
 ```bash
 ./run.sh verify

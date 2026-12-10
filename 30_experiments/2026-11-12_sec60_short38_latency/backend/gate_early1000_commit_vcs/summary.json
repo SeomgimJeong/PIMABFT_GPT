@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-12T08:16:25.508432+00:00",
+  "rtl_dir": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3",
+  "seed": 20261111,
+  "wall_time_limit": null,
+  "simulator": "Synopsys VCS V-2023.12-SP2 Full64",
+  "simulation_clock_period_ns": 10,
+  "timing_verified_in_simulation": false,
+  "measurement": "Actual rsp_valid && rsp_ready handshake edge, accepted C0 to MC commit; input-stage-inclusive intervals add1",
+  "rsp_ready_always_one": true,
+  "raw_req_ready_always_one": true,
+  "mc_response_contract": "Earliest candidate response handshake is exactly one edge after candidate request; never same-edge speculative data",
+  "scope": "Independent Fraction-oracle fixture values and actual commit-cycle measurement; full randomized protocol checked separately",
+  "source_sha256": {
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/manifest.json": "bf24f63282f013752717f3762252ae52f9e83ad17a7ee941cd3f03b456d0a453",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/sec60_fast_top.netlist.v": "74eb54906b2eb6e766001da1339127cd224d553d62473a9b7c7d3d26248663df",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/tools/measure_commit_vcs.py": "6df86005f98507da82d3fc4e970aa6cabc0551105c7a33ce7b259d532ca05095",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/commits/early2_normal_signed3/commit_trace.csv": "e8d0314f26ba14d826475f3153d2053326f2647a1c1af671ae1a900963535b63",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/commits/early2_normal_signed3/summary.json": "21c2af9642a4ae81be11b6efd959eb617a7936726e62bb5c5564ebc7b9a196ff",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv": "c8a89863fa034896cf67db70423ba5c686c6afe346552105f38d77feec54026a",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/coefficients.json": "0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/tools/variants.py": "30998ad0e389650c832a58767ed1761a3c48d9726ab3a0daead72cd4ef6b37d2",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/tools/verify.py": "a30938c3b3e1fd5d9e7cce20e2b5d21461bb5a47c167a6117d8ded8dbfc470a5",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/verification/reference.py": "a3103d060c744bd331c120f27addd0c3ddb6c31c64d5acb10d13afaaed2a0a32",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3/sec60_coeffs.vh": "f68fc3e4e609064823f6c3c686debdbb7d1d5d46de5ace0e5e1c9f6dd8f209ca",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3/sec60_fast_syndrome.sv": "1f14c59106dead4b88d18f8f693bb0ceb4ea55ba104b9e8ac94ae6094f23572d",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3/sec60_fast_top.sv": "a8b78b92630d0116492e66f547e92f44fb4d0d9e3aaebd7fc65e7c9ecb917645",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3/sec60_parallel_corrector.sv": "670f32d0116f35f4613ed9480b9e4d57a80d75f286d5d66d7e90acbc286ec400",
+    "/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/2.01a/verilog/3.0/um28nchllogl35hsl140f.v": "73476c82c992fe135e4879ff9537f1c76ee04e8d11fff549506fc3568bfea9bf"
+  },
+  "compile_command": [
+    "/usr/synopsys/vcs/V-2023.12-SP2/bin/vcs",
+    "-full64",
+    "-sverilog",
+    "-timescale=1ns/1ps",
+    "-j2",
+    "-top",
+    "tb_commit_latency",
+    "+incdir+/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_latency_rtl/candidates/early2_normal_signed3",
+    "+define+VIRL_functiononly",
+    "+define+SNPS_SEQ_DELAY=0",
+    "+define+SNPS_COMBO_DELAY=0",
+    "+define+SNPS_CKGT_DELAY=0",
+    "+define+SNPS_CKGTLT_DELAY=0",
+    "+define+SNPS_LAT_DELAY=0",
+    "-o",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/backend/gate_early1000_commit_vcs/commit_simv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/sec60_fast_top.netlist.v",
+    "/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/2.01a/verilog/3.0/um28nchllogl35hsl140f.v",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv"
+  ],
+  "mapped_graph": true,
+  "proprietary_model_copied": false,
+  "vectors_sha256": "fd2a78fbcbd0ae13108f57d38e093b05628a8a0a5d5d90515df96d8978b1b411",
+  "fixture_labels": {
+    "healthy": 29,
+    "single_data_extreme": 360,
+    "single_data_random": 120,
+    "single_check_limb": 20,
+    "patch_range_rejection": 120,
+    "multi_alias_corrected": 1,
+    "multi_alias_pass": 1,
+    "multi_alias_check": 1,
+    "multi_data": 400,
+    "small_syndrome_grid": 1089,
+    "unrestricted_domain_extreme": 4,
+    "unrestricted_raw": 300,
+    "error_width_boundary": 480,
+    "syndrome_width_boundary": 12
+  },
+  "vcs_path": "/usr/synopsys/vcs/V-2023.12-SP2/bin/vcs",
+  "compile_jobs": 2,
+  "simulation_workers": 1,
+  "license_queue": false,
+  "dc_run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin",
+  "dc_manifest_sha256": "bf24f63282f013752717f3762252ae52f9e83ad17a7ee941cd3f03b456d0a453",
+  "netlist_sha256": "74eb54906b2eb6e766001da1339127cd224d553d62473a9b7c7d3d26248663df",
+  "cell_model_sha256": "73476c82c992fe135e4879ff9537f1c76ee04e8d11fff549506fc3568bfea9bf",
+  "rtl_reference": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/commits/early2_normal_signed3",
+  "rtl_reference_summary_sha256": "21c2af9642a4ae81be11b6efd959eb617a7936726e62bb5c5564ebc7b9a196ff",
+  "actual_compile_inputs": [
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/sec60_fast_top.netlist.v",
+    "/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/2.01a/verilog/3.0/um28nchllogl35hsl140f.v",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv"
+  ],
+  "rtl_compiled_with_netlist": false,
+  "rtl_reference_equivalence": {
+    "status": "PASS",
+    "same_oracle_vectors": true,
+    "stable_fields_identical": [
+      "case",
+      "id",
+      "status",
+      "commit_latency_cycles",
+      "input_stage_inclusive_cycles",
+      "raw_reads",
+      "raw_responses"
+    ],
+    "actual_mc_read_latency_identical": true,
+    "absolute_clock_origin_offset_cycles": 1,
+    "oracle_fields_checked": [
+      "rsp_id",
+      "rsp_status",
+      "rsp_s0",
+      "rsp_s1",
+      "patch_valid",
+      "patch_index",
+      "patch_value",
+      "raw_req_id",
+      "raw_req_index"
+    ],
+    "note": "Both engines check all listed output values against identical independent Fraction-oracle vectors in the unchanged testbench"
+  },
+  "source_unchanged": true,
+  "checked_transactions": 2937,
+  "run_command": [
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/backend/gate_early1000_commit_vcs/commit_simv",
+    "-no_save",
+    "+VECTORS=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/backend/gate_early1000_commit_vcs/vectors.txt",
+    "+TRACE=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/backend/gate_early1000_commit_vcs/commit_trace.csv"
+  ],
+  "stdout": "Chronologic VCS simulator copyright 1991-2023\nContains Synopsys proprietary information.\nCompiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Nov 12 17:16 2026\nSEC60_COMMIT PASS vectors=2937 mc_min_response_cycles=1 always_ready=1\n$finish called from file \"/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv\", line 134.\n$finish at simulation time            144596000\n           V C S   S i m u l a t i o n   R e p o r t \nTime: 144596000 ps\nCPU Time:     15.800 seconds;       Data structure size:   3.8Mb\nThu Nov 12 17:16:48 2026",
+  "trace_sha256": "e587d9860864cb6b566d591548f14a766147b32e8dfcf59ec951b098532bd443",
+  "normal_commit_latency_histogram_cycles": {
+    "1": 116
+  },
+  "normal_commit_cycles": 1,
+  "single_data_commit_latency_histogram_cycles": {
+    "3": 480
+  },
+  "single_data_commit_cycles": 3,
+  "single_data_positions": 60,
+  "single_data_all_restored": true,
+  "status_commit_latency_histogram_cycles": {
+    "PASS": {
+      "1": 31
+    },
+    "CHECK_CANDIDATE": {
+      "1": 85
+    },
+    "CORRECTED": {
+      "3": 1169
+    },
+    "DUE": {
+      "3": 1652
+    }
+  },
+  "input_stage_inclusive_normal_cycles": 2,
+  "input_stage_inclusive_single_data_cycles": 4,
+  "mc_request_to_response_histogram_cycles": {
+    "1": 1289
+  },
+  "single_data_mc_trace_example": {
+    "case": 29,
+    "id": 3296,
+    "status": 2,
+    "accepted_cycle": 95,
+    "raw_req_cycle": 97,
+    "raw_rsp_cycle": 98,
+    "commit_cycle": 98,
+    "commit_latency_cycles": 3,
+    "input_stage_inclusive_cycles": 4,
+    "raw_reads": 1,
+    "raw_responses": 1
+  },
+  "payload_bus_poison_after_accept": true,
+  "finished_utc": "2026-11-12T08:16:48.889510+00:00"
+}

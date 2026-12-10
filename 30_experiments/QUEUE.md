@@ -1,8 +1,12 @@
 # Experiment Queue
 
+## EXP-20261110-04 — max-8 SEC RTL v2 추가 면적 최적화
+
+**DONE_FUNCTIONAL_AND_REFERENCE_PPA / 2 ns TIMING_OPEN.** 새폴더34후보·612회/50524그룹RTL·두매핑그래프각611그룹PASS. 제안3개LOCAL4면적3.40%·추가bankfold/후보pipe19.81%감소(판정+1,II8). 전체cycle최소POOL16+shift의동일POOL16대비추가절감0.3463%;34개모두2ns미충족. [실행·재현·전체결과](2026-11-10_pim_sec60_max8_rtl_v2/EXECUTION.md). 이전완료자료보존·Git게시없음.
+
 ## EXP-20261110-03 — PIM 60+4 max-8 on-die SEC RTL과 fetch sweep
 
-**USER_REQUESTED / NOT_STARTED.** [VS Code Codex 구현 지시](2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). 실제 RTL·독립 정수 대조·합성을 수행해 LOCAL4/LOCAL2 및 공유 경로의 전체 면적, 정상·오류 지연, 지속 II를 비교한다. 산술·매핑·판정·성공 기준과 결과 경로는 지시문을 따른다.
+**DONE_FUNCTIONAL_AND_REFERENCE_PPA / 2 ns TIMING_OPEN.** [실행·재현](2026-11-10_pim_sec60_max8_rtl/EXECUTION.md) · [결과](runs/EXP-20261110-03_pim_sec60_max8_rtl/optimized_20261110T130741_369954Z/RESULTS.md). RTL280회/20,920그룹·매핑 회로495그룹 PASS, 전체18개 참조셀 합성/STA 완료. 순차 POOL16/2 slots는 정상 판정+2사이클·II8에서 기준 대비 면적26.96% 절감이지만 모든 후보가 공통2ns 미충족이다. [원래 지시](2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). 실제 RTL·독립 정수 대조·합성을 수행해 LOCAL4/LOCAL2 및 공유 경로의 전체 면적, 정상·오류 지연, 지속 II를 비교한다. 산술·매핑·판정·성공 기준과 결과 경로는 지시문을 따른다.
 
 ## EXP-20261110-02 — PIM 60+2 SEC의 네 오류원 동시 sweep
 
@@ -3587,8 +3591,8 @@ Save approval/config/source-resolution bindings,selected_route_stage_coverage.cs
 
 **Status: DONE_FUNCTIONAL_AND_REFERENCE_PPA.** 사용자 직접 승인: MC에 한 그룹이
 준비된 경우의 별도 단순 RTL, 기존 SEC60 flow의 새 사본, 검증 후 GitHub 게시.
-[소스/계약](../source_code/pim_sec60_mc_buffer_rtl/README.md),
-[결과](../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),
+[소스/계약](../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md),
+[결과](../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md),
 [재현/compact evidence](2026-11-11_pim_sec60_mc_buffer_rtl/README.md).
 
 검증: 독립 RTL 및 실제 UMC mapped graph 각4890 fixture, 정상128그룹/reset12상황,
@@ -3610,7 +3614,7 @@ MC 저장소/포트/gather/patch/출력과 post-check 보호·물리 signoff는 
 - **Decision question:** For one named max-8 SEC60 MC integration route, when is original DATA actually safe to reuse, which ports/links constrain sustained core II, and would patch forwarding or MC-local exact syndrome formation remove a binding resource cost?
 - **Why now:** three completed MC-core variants expose status/patch interfaces and measured core PPA, but gather, actual candidate latency, patch application, source leases and final payload transport remain outside them. A further clock/locator or code change is not justified before binding this system boundary.
 - **Executor:** user's VS Code Codex on Linux after daytime approval. One static saved-source/contract/metadata audit with symbolic cost arithmetic; no production RTL modification or new run.
-- **Related:** [Nov12 synthesis](../10_workspace/nightly/2026-11-12_04_summary_mc_ownership_publication_and_gl_cost.md), [1GHz contract](../source_code/pim_sec60_mc_1ghz_rtl/README.md), [1GHz results](2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md), [500MHz contract](../source_code/pim_sec60_mc_fast_rtl/README.md), [original MC contract](../source_code/pim_sec60_mc_buffer_rtl/README.md), [PuD mapping](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md).
+- **Related:** [Nov12 synthesis](../10_workspace/nightly/2026-11-12_04_summary_mc_ownership_publication_and_gl_cost.md), [1GHz contract](../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md), [1GHz results](2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md), [500MHz contract](../source_code/PIM/pim_sec60_mc_fast_rtl/README.md), [original MC contract](../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md), [PuD mapping](2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md).
 - **Dependencies:** the exact selected source/parameter hashes and existing saved MC integration description/closed interface metadata, if one exists. Use max-8 logical coefficients SHA2560d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa. Do not recursively search all archives or infer a physical MC implementation from a compliant testbench. No actual W/x arrays, max-7 CHECK cache, raw fault chunks or proprietary library copies are required.
 - **Boundary:** read-only static audit and source-independent analytical receipts. No MC/statistical sampling, producer/replay, forced-fault/SMALL gate, RTL simulation, native/gem5, build/synthesis/STA, server/process polling, performance rerun, instrumentation, automatic retry/resume or scheduler action. Do not invoke verify/synth/gate/full/status launchers.
 - **Cancellation/other work:** PuM mixed EXP-20261110-01 remains CANCELLED_BY_USER with4512completed evaluations/564chunks and63unfinished-chunk evidence preserved. This task neither resumes it nor activates prior validation proposals. Preserve g8 DONE, all three completed SEC60 cores, their results and pending original fetch-sweep status. EXP-20261111-01_root_return_coverage is a distinct PuM return-route audit, not a prerequisite or alias for this task.
@@ -3699,7 +3703,7 @@ Save approval/source/profile/parameter bindings; accepted_group_ownership_and_co
 - **Decision question:** Does one max-8 SEC60 route have a source tap and ownership contract that would let word parity recover the active DATA from two terminal bit flips? If the route can carry just one parity bit or cannot publish two patches atomically, is packet parity with explicit holds viable within the same delivery budget?
 - **Why now:** Two terminal flips can produce either a wrong axis return or a zero-syndrome CORRECTED mispatch. Actual pre-fault encode and verified-data publication are the dependencies shared by both parity candidates. An axis hold alone can miss the wrong patch.
 - **Executor:** User's VS Code Codex on Linux after daytime approval. One static route audit and deterministic integer model gate using standard-library arbitrary-precision arithmetic. Estimate seconds to a few minutes for the fixed fixtures after source binding, plus time to inspect the existing route. One worker/thread, reserve one logical CPU, no model load/GPU, no fixed RAM/AS or time/stage/tool cap, free disk ≥20 GiB and output ≤1 GiB.
-- **Dependencies:** [Max-8 layout, anchors and tentative L64 target](2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md), [MC core contract and selected parameters](../source_code/pim_sec60_mc_1ghz_rtl/README.md), [measured core boundary](2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md), any saved implementation/route evidence for the same max-8 consumer. Pin source/profile and record where the route is only modeled. [Synthesis](../10_workspace/nightly/2026-11-14_04_summary_sec60_terminal_boundary.md) · [Explore](../10_workspace/nightly/2026-11-14_01_explore_sec60_check_candidate_data.md) · [Stress](../10_workspace/nightly/2026-11-14_02_stress_sec60_axis_hold_bypass.md) · [Alternatives](../10_workspace/nightly/2026-11-14_03_alternatives_sec60_terminal_erasures_and_cross_wave_checks.md).
+- **Dependencies:** [Max-8 layout, anchors and tentative L64 target](2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md), [MC core contract and selected parameters](../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md), [measured core boundary](2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md), any saved implementation/route evidence for the same max-8 consumer. Pin source/profile and record where the route is only modeled. [Synthesis](../10_workspace/nightly/2026-11-14_04_summary_sec60_terminal_boundary.md) · [Explore](../10_workspace/nightly/2026-11-14_01_explore_sec60_check_candidate_data.md) · [Stress](../10_workspace/nightly/2026-11-14_02_stress_sec60_axis_hold_bypass.md) · [Alternatives](../10_workspace/nightly/2026-11-14_03_alternatives_sec60_terminal_erasures_and_cross_wave_checks.md).
 - **Scope:** Existing saved records may establish a route or prove that the fields for a matched return audit exist. A bounded header/schema check is enough for this question. Record OPEN if there is no matching max-8 coverage. Preserve the max-7 data, 1 GHz core, prior PROPOSED ownership ledger and cancelled PuM campaign. The on-die RTL/fetch sweep is a separate pending request. This gate requires no new production RTL, build, synthesis, native/gem5 timing, model sampling, raw-campaign replay, automatic retry/resume or scheduler change. Saving results to GitHub later follows D35's separate publication scope.
 
 #### Fixed configuration and boundary audit

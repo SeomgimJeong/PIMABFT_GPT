@@ -1,0 +1,128 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 16, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Thu Nov 12 17:21:08 2026
+Hostname:           ubuntu
+CPU Model:          AMD EPYC 9124 16-Core Processor
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 1024 KB : Freq = 3.70 GHz
+OS:                 Linux 5.15.0-173-generic
+RAM:                125 GB (Free  11 GB)
+Swap:               175 GB (Free 175 GB)
+Work Filesystem:    / mounted to /dev/nvme0n1p4
+Tmp Filesystem:     / mounted to /dev/nvme0n1p4
+Work Disk:          1814 GB (Free 278 GB)
+Tmp Disk:           1814 GB (Free 278 GB)
+
+CPU Load: 478%, Ram Free: 11 GB, Swap Free: 175 GB, Work Disk Free: 278 GB, Tmp Disk Free: 278 GB
+proc save_text {path value} {set h [open $path w]; puts $h $value; close $h}
+proc jquote {s} {return "\"[string map [list "\\" "\\\\" "\"" "\\\"" "\n" "\\n"] $s]\""}
+proc run_query {} {
+    global env target_library link_library
+    set target_library [list $env(SEC60_AUDIT_LIBRARY)]
+    set link_library [concat [list *] $target_library]
+    set_svf -off
+    read_ddc $env(SEC60_AUDIT_DDC)
+    current_design sec60_fast_top
+    if {![link]} {error "Saved DDC did not link"}
+    redirect -variable units {report_units}
+    save_text units.rpt $units
+    if {![regexp {Time_unit\s*:\s*([0-9.eE+-]+)} $units -> time_unit_s]} {error "No time unit"}
+    set ns_scale [expr {1e-9/$time_unit_s}]
+    report_clock -attributes > clocks.rpt
+    report_design > design.rpt
+    set clocks [get_clocks *]
+    if {[sizeof_collection $clocks] != 1} {error "Expected exactly the saved core clock"}
+    set period_ns [expr {[get_attribute [index_collection $clocks 0] period]/$ns_scale}]
+    if {abs($period_ns-1.0)>1e-9} {error "Saved clock differs from 1ns"}
+    set leaf_pins [filter_collection [all_registers -output_pins] {full_name =~ *leaf*}]
+    if {[sizeof_collection $leaf_pins] == 0} {error "No leaf register output pins"}
+    save_text leaf_output_pins.txt [join [get_object_name $leaf_pins] "\n"]
+    save_text context.json "{\"analysis_period_ns\":$period_ns,\"time_unit_seconds\":$time_unit_s,\"leaf_output_pin_count\":[sizeof_collection $leaf_pins],\"clock_unchanged\":true,\"optimization_performed\":false}"
+    foreach {group pattern} {
+        valid {rsp_valid}
+        status {rsp_status*}
+        s0 {rsp_s0*}
+        s1 {rsp_s1*}
+        data {rsp_s0* rsp_s1*}
+    } {
+        set ports [get_ports $pattern]
+        if {[sizeof_collection $ports] == 0} {error "No target ports for $group"}
+        report_timing -from $leaf_pins -to $ports -delay_type max -max_paths 20 -nworst 1 -significant_digits 9 > "$group.timing.rpt"
+        set paths [get_timing_paths -from $leaf_pins -to $ports -delay_type max -max_paths 1000 -nworst 1]
+        if {[sizeof_collection $paths] == 0} {error "No direct combinational paths for $group"}
+        set max_arrival -1e30
+        foreach_in_collection path $paths {
+            set arrival [expr {[get_attribute $path arrival]/$ns_scale}]
+            if {$arrival > $max_arrival} {set max_arrival $arrival; set selected $path}
+        }
+        set slack [expr {[get_attribute $selected slack]/$ns_scale}]
+        set required [expr {$max_arrival+$slack}]
+        if {abs(($period_ns-$required)-0.1)>1e-6} {error "100ps output delay was not retained for $group"}
+        set start [get_object_name [get_attribute $selected startpoint]]
+        set end [get_object_name [get_attribute $selected endpoint]]
+        set line "{\"group\":[jquote $group],\"target_port_count\":[sizeof_collection $ports],\"queried_path_count\":[sizeof_collection $paths],\"maximum_arrival_ns\":$max_arrival,\"setup_slack_ns\":$slack,\"required_time_ns\":$required,\"retained_output_delay_ns\":[expr {$period_ns-$required}],\"startpoint\":[jquote $start],\"endpoint\":[jquote $end]}"
+        save_text "$group.metrics.json" $line
+    }
+    write_sdc observed_constraints.sdc
+    save_text STATUS.txt QUERY_COMPLETED
+}
+if {[catch {run_query} message options]} {
+    puts stderr "SEC60_READONLY_QUERY_FAILED: $message"
+    if {[dict exists $options -errorinfo]} {puts stderr [dict get $options -errorinfo]}
+    save_text STATUS.txt FAILED
+    exit 1
+}
+Loading db file '/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/standard.sldb'
+  Loading link library 'um28nchllogl35hsl140f_ssgwc0p9v125c'
+  Loading link library 'gtech'
+Reading ddc file '/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/sec60_fast_top.ddc'.
+Loaded 187 designs.
+Current design is 'sec60_fast_top'.
+Current design is 'sec60_fast_top'.
+
+  Linking design 'sec60_fast_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (187 designs)             /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/runs/early2_normal_signed3_1000_margin/sec60_fast_top.ddc, etc
+  um28nchllogl35hsl140f_ssgwc0p9v125c (library) /media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db
+
+exit 0
+
+Memory usage for this session 966 Mbytes.
+Memory usage for this session including child processes 966 Mbytes.
+CPU usage for this session 43 seconds ( 0.01 hours ).
+Elapsed time for this session 44 seconds ( 0.01 hours ).
+
+Thank you...

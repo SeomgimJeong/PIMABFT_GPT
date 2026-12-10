@@ -28,9 +28,9 @@ Ron M. Roth, *Fault-Tolerant Dot-Product Engines*, IEEE Transactions on Informat
 | 동일한 작은 계수와 저장 방식 | PIMtegrity의 작은 signed 검사 가중치를 그대로 저장하고 디코딩을 $\bmod p$로 하면 60 DATA + 4 물리 CHECK로 구성 가능 | 60 DATA + 4 물리 CHECK. 네 물리 출력을 두 논리 CHECK로 재조립 |
 | 정정기 연산 | 고정 $p$에 대한 축약, 모듈러 위치 비교, 오차의 signed 대표값 복원. 작은 계수와 고정 $p$로 범용 나눗셈기 없이 구성 가능 | 현 max-8 RTL에서 41비트 신드롬, 공유 shift/add, 30개 38비트 크기 비교와 부호로 60개 방향 판별. 2의 거듭제곱 계수 축으로 정확한 시프트·정수 여부 확인 |
 
-Roth §V는 선형 코드를 선택할 수 있다. 예시인 $(1,i)$, $i=1,\ldots,60$의 최대 계수는 60이며, signed INT8 $W$의 전체 범위에서 두 검사 가중치는 각각 $[-7680,7620]$, $[-234240,232410]$이다. 작은 정수 대표값을 그대로 저장해도 2+3 조각이 필요하다. PIMtegrity의 **현재 max-8 RTL 계수**로 다시 계산한 범위는 각각 $[-27392,27178]$, $[-28050,28050]$으로 둘 다 signed 16비트에 들어간다. max-8 계수를 그대로 사용한 Roth 비교 구성에서도 2+2 조각을 쓸 수 있다. DATA와 논리 CHECK를 포함한 검사 행렬의 1,891개 열 쌍은 선택한 소수에서 모두 독립임을 확인했다. 따라서 CHECK 레인 수 차이는 비교에 사용한 계수와 저장 방식에 따라 달라진다. [max-8 계수](../../source_code/pim_sec60_mc_1ghz_rtl/coefficients.json) · [정수 정정기 RTL](../../source_code/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_corrector.sv)
+Roth §V는 선형 코드를 선택할 수 있다. 예시인 $(1,i)$, $i=1,\ldots,60$의 최대 계수는 60이며, signed INT8 $W$의 전체 범위에서 두 검사 가중치는 각각 $[-7680,7620]$, $[-234240,232410]$이다. 작은 정수 대표값을 그대로 저장해도 2+3 조각이 필요하다. PIMtegrity의 **현재 max-8 RTL 계수**로 다시 계산한 범위는 각각 $[-27392,27178]$, $[-28050,28050]$으로 둘 다 signed 16비트에 들어간다. max-8 계수를 그대로 사용한 Roth 비교 구성에서도 2+2 조각을 쓸 수 있다. DATA와 논리 CHECK를 포함한 검사 행렬의 1,891개 열 쌍은 선택한 소수에서 모두 독립임을 확인했다. 따라서 CHECK 레인 수 차이는 비교에 사용한 계수와 저장 방식에 따라 달라진다. [max-8 계수](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/coefficients.json) · [정수 정정기 RTL](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/rtl/sec60_1g_corrector.sv)
 
-PIMtegrity 정수 RTL의 기존 결과는 UMC 28nm SSGWC, 0.9 V, 125 °C에서 **66.688 kGE**, 1 GHz STA, 정상 판정 1사이클, DATA 정정 5사이클, 정상 II 2사이클이다. 배치배선 전 디코더 결과이며 실제 MC SRAM 접근 시간은 별도다. 모듈러 비교 RTL의 동등 조건 합성 수치는 아직 없다. 면적·지연의 정량적 차이는 같은 인터페이스와 제약에서 합성해야 한다. [RTL 합성·검증 결과](../../source_code/pim_sec60_mc_1ghz_rtl/RESULTS.md)
+PIMtegrity 정수 RTL의 기존 결과는 UMC 28nm SSGWC, 0.9 V, 125 °C에서 **66.688 kGE**, 1 GHz STA, 정상 판정 1사이클, DATA 정정 5사이클, 정상 II 2사이클이다. 배치배선 전 디코더 결과이며 실제 MC SRAM 접근 시간은 별도다. 모듈러 비교 RTL의 동등 조건 합성 수치는 아직 없다. 면적·지연의 정량적 차이는 같은 인터페이스와 제약에서 합성해야 한다. [RTL 합성·검증 결과](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/RESULTS.md)
 
 ## 3. 동일한 계수에서의 오정정 전수 검사
 
@@ -49,7 +49,7 @@ DATA + DATA에서 오정정률은 **4.4661% → 4.5034%**, 차이는 **0.0373%p*
 
 ### 재현 조건
 
-- [고정 max-8 계수 파일](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/74ce53b759f867b560dcafe9ae0928f97dc2f646/source_code/pim_sec60_mc_1ghz_rtl/coefficients.json)의 각 anchor $(a,b)$를 $(a,+b),(a,-b)$로 확장한다. 물리 CHECK의 네 열은 $(-1,0),(-256,0),(0,-1),(0,-256)$이다.
+- [고정 max-8 계수 파일](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/74ce53b759f867b560dcafe9ae0928f97dc2f646/source_code/PIM/pim_sec60_mc_1ghz_rtl/coefficients.json)의 각 anchor $(a,b)$를 $(a,+b),(a,-b)$로 확장한다. 물리 CHECK의 네 열은 $(-1,0),(-256,0),(0,-1),(0,-256)$이다.
 - 각 열 쌍과 bit 0–31의 조합에서 $s=h_i e_i+h_j e_j$를 계산한다. $e=2^b$는 bit 0–30, $e=-2^{31}$은 bit 31에 사용한다. 동일 논리 CHECK의 두 limb를 동시에 고른 두 물리 열 쌍은 제외한다.
 - 각 DATA 열 $h_k=(a,b)$에 대해 정수 디코더는 $b s_0=a s_1$ 및 $\delta=s_0/a$의 정수 여부를 확인한다. 모듈러 디코더는 $b s_0\equiv a s_1\pmod p$를 검사하고 $\delta$를 $a^{-1}s_0\bmod p$의 중심 대표값으로 복원한다. 두 방식 모두 $-\delta$가 signed INT32 범위일 때만 DATA 패치를 센다. 두 개의 독립적인 열거로 위 집계가 일치했다.
 

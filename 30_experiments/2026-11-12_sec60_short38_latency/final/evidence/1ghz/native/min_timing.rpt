@@ -1,0 +1,152 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 3
+Design : sec60_fast_top
+Version: V-2023.12-SP5
+Date   : Thu Nov 12 17:11:37 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SSGWC0P9V125C   Library: um28nchllogl35hsl140f_ssgwc0p9v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: syndrome/leaf_valid_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: syndrome/sum_valid_reg
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/leaf_valid_reg/CK (STQ_FDPRBQ_V2_1)        0.000000000 #
+                                                                 0.000000000 r
+  syndrome/leaf_valid_reg/Q (STQ_FDPRBQ_V2_1)         0.052953023
+                                                                 0.052953023 r
+  syndrome/sum_valid_reg/D (STQ_FDPRBQ_V2_1)          0.000000000
+                                                                 0.052953023 r
+  data arrival time                                              0.052953023
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/sum_valid_reg/CK (STQ_FDPRBQ_V2_1)         0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.010454279
+                                                                 -0.010454279
+  data required time                                             -0.010454279
+  --------------------------------------------------------------------------
+  data required time                                             -0.010454279
+  data arrival time                                              -0.052953023
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.063407302
+
+
+  Startpoint: syndrome/out_s1_reg_10_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: syndrome1_q_reg_10_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/out_s1_reg_10_/CK (STQ_FDPQ_1)             0.000000000 #
+                                                                 0.000000000 r
+  syndrome/out_s1_reg_10_/Q (STQ_FDPQ_1)              0.026748233
+                                                                 0.026748233 r
+  syndrome/out_s1[10] (sec60_fast_syndrome)           0.000000000
+                                                                 0.026748233 r
+  U492/X (STQ_AOI22_0P5)                              0.018031318
+                                                                 0.044779550 f
+  U623/X (STQ_AO21B_1)                                0.011093277
+                                                                 0.055872828 r
+  syndrome1_q_reg_10_/D (STQ_FDPRBQ_V2_1)             0.000000000
+                                                                 0.055872828 r
+  data arrival time                                              0.055872828
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome1_q_reg_10_/CK (STQ_FDPRBQ_V2_1)            0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.008721316
+                                                                 -0.008721316
+  data required time                                             -0.008721316
+  --------------------------------------------------------------------------
+  data required time                                             -0.008721316
+  data arrival time                                              -0.055872828
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.064594142
+
+
+  Startpoint: syndrome/out_s1_reg_8_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: syndrome1_q_reg_8_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/out_s1_reg_8_/CK (STQ_FDPQ_1)              0.000000000 #
+                                                                 0.000000000 r
+  syndrome/out_s1_reg_8_/Q (STQ_FDPQ_1)               0.026888657
+                                                                 0.026888657 r
+  syndrome/out_s1[8] (sec60_fast_syndrome)            0.000000000
+                                                                 0.026888657 r
+  U490/X (STQ_AOI22_0P5)                              0.018068731
+                                                                 0.044957388 f
+  U621/X (STQ_AO21B_1)                                0.011099357
+                                                                 0.056056745 r
+  syndrome1_q_reg_8_/D (STQ_FDPRBQ_V2_1)              0.000000000
+                                                                 0.056056745 r
+  data arrival time                                              0.056056745
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome1_q_reg_8_/CK (STQ_FDPRBQ_V2_1)             0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.008753331
+                                                                 -0.008753331
+  data required time                                             -0.008753331
+  --------------------------------------------------------------------------
+  data required time                                             -0.008753331
+  data arrival time                                              -0.056056745
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.064810075
+
+
+1

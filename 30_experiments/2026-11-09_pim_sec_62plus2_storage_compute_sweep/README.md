@@ -42,6 +42,6 @@ L grid, H0/H1 대조, 오류 단위 및 무재시도 기준은 기존 실험에�
 2. W 단독, x 단독, ACC 단독, storage+compute 중첩, CHECK limb 단독, H1+다른 심볼 오류 및 SEC 오정정 control을 각각 확인한다. 저장 bit 주입기의 반복 접근·broadcast 지속성과 고장 없는 data 경로의 parity도 확인한다.
 3. g62 및 각 L, p_op, H0/H1 유형에 대해 전체 GEMV 정확률, 반환률, DUE, SDC, 오정정, 최종 상대 L2 및 1/2/3% 이내 비율을 보고한다. 반환 결과와 DUE 포함 진단용 벡터의 평균을 분리한다. M0와 보호 결과, CHECK limb·MAC update·검사·정정·이동/재구성 비용, 실제 분모와 표본오차를 함께 저장한다. 기존 SECDED 결과는 오류 모델과 노출이 다른 참조 자료로 연결한다.
 
-[기존 PIM 신뢰성 소스](../../source_code/pim_reliability/README.md) · [기존 H0/H1 실험 설정 및 실제 입력](../2026-11-05_pim_h0_h1_peff_request/README.md) · [기존 SECDED 검증](../2026-11-04_pim_secded_study/README.md) · [기존 재시도 결과](../2026-11-09_pim_retry_l2_mc/RESULTS_KO.md)
+[기존 PIM 신뢰성 소스](../../source_code/PIM/pim_reliability/README.md) · [기존 H0/H1 실험 설정 및 실제 입력](../2026-11-05_pim_h0_h1_peff_request/README.md) · [기존 SECDED 검증](../2026-11-04_pim_secded_study/README.md) · [기존 재시도 결과](../2026-11-09_pim_retry_l2_mc/RESULTS_KO.md)
 
 이번 게시물은 새 실험 요청이다. 구현과 서버 실행 상태는 NOT_STARTED다.

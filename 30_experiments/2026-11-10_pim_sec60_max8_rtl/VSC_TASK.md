@@ -59,6 +59,6 @@ POOL 계열은 Bank 15 CHECK를 같은 경로로 읽는 기본값이다. 별도 
 
 ## 5. 결과물
 
-- 실제 구현 소스는 `source_code/pim_sec60_max8_rtl/`에 둔다. SystemVerilog, 계수·배치 생성 및 감사 스크립트, 독립 정수 기준, testbench, 시뮬레이션/합성 실행법을 포함한다.
+- 실제 구현 소스는 `source_code/PIM/pim_sec60_max8_rtl/`에 둔다. SystemVerilog, 계수·배치 생성 및 감사 스크립트, 독립 정수 기준, testbench, 시뮬레이션/합성 실행법을 포함한다.
 - 재현 로그와 요약은 `30_experiments/runs/EXP-20261110-03_pim_sec60_max8_rtl/`에 둔다. `RESULTS.md`와 후보별 `ppa_latency.csv`, 실행 명령·툴 버전·라이브러리/제약·seed·기준 commit을 남긴다. 완료·부분·차단 상태를 실제 작업에 맞춰 기록한다.
 - 기존 혼합 오류 캠페인과 입력 데이터, 이전 구현 기록을 보존한다. 범위는 이 RTL 구현 및 기능·합성·fetch 지연 비교다. 본 지시 게시 시점에는 RTL과 합성 결과가 없다.

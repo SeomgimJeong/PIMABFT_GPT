@@ -5,7 +5,7 @@
 ## 후속 사용자 지정 분석 범위와 보존 후보
 
 사용자는 이후 wrap을 제외하고 정상 DATA INT32 누산에는 overflow가 없다고 가정하여 exact+mod의 p를 최대화하도록 지시했다.
-이 가정에서 [p281581 공동 표현](../source_code/pim_sec60_scale_research/joint_exact_mod_p281581/README.md)을 비교 후보 하나로 보존하도록 승인했다. 최종 설계 채택은 아니다.
+이 가정에서 [p281581 공동 표현](../source_code/PIM/pim_sec60_scale_research/joint_exact_mod_p281581/README.md)을 비교 후보 하나로 보존하도록 승인했다. 최종 설계 채택은 아니다.
 이 후보는 모든 입력에 대해 CHECK를 표현하며 입력 통과 인증을 사용하지 않는다.
 실제 장치에서 모든 입력·긴 L의 정상 산술을 처리하는 문제는 아래와 같이 OPEN이나, 이 분석에 native overflow 해결을 선행 조건으로 추가하지 않는다.
 

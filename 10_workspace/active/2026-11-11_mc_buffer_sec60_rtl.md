@@ -4,8 +4,8 @@
 별도 사본, 검증 후 GitHub 게시를 요청했다. 이번 작업에 대한 게시 승인이며
 이후 작업의 상시 게시나 새 야간 실험 실행 승인을 뜻하지 않는다.
 
-[구조·인터페이스·재현](../../source_code/pim_sec60_mc_buffer_rtl/README.md),
-[결과와 범위](../../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),
+[구조·인터페이스·재현](../../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md),
+[결과와 범위](../../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md),
 [EXP-20261111-02 compact evidence](../../30_experiments/2026-11-11_pim_sec60_mc_buffer_rtl/README.md).
 
 구현은 DATA60/CHECK4 full-group 입력, 3개 산술 register level, 한 outstanding,

@@ -1,0 +1,109 @@
+setting,kernel,component,op,bits,count_per_output,maj_each,ap_each,coalesced_each,maj_per_output,outputs,maj_per_kernel,desc
+add8,eltwise,addition,addition,8,1,24,16,8,24,1,24,addition 8-bit x 1 element(s)
+add8,eltwise,TOTAL,,,,,,,24,1,24,addition 8-bit x 1 element(s)
+add16,eltwise,addition,addition,16,1,48,32,16,48,1,48,addition 16-bit x 1 element(s)
+add16,eltwise,TOTAL,,,,,,,48,1,48,addition 16-bit x 1 element(s)
+add32,eltwise,addition,addition,32,1,96,64,32,96,1,96,addition 32-bit x 1 element(s)
+add32,eltwise,TOTAL,,,,,,,96,1,96,addition 32-bit x 1 element(s)
+sub8,eltwise,subtraction,subtraction,8,1,24,8,16,24,1,24,subtraction 8-bit x 1 element(s)
+sub8,eltwise,TOTAL,,,,,,,24,1,24,subtraction 8-bit x 1 element(s)
+mul8,eltwise,multiplication,multiplication,8,1,232,168,64,232,1,232,multiplication 8-bit x 1 element(s)
+mul8,eltwise,TOTAL,,,,,,,232,1,232,multiplication 8-bit x 1 element(s)
+mul16,eltwise,multiplication,multiplication,16,1,976,720,256,976,1,976,multiplication 16-bit x 1 element(s)
+mul16,eltwise,TOTAL,,,,,,,976,1,976,multiplication 16-bit x 1 element(s)
+mul32,eltwise,multiplication,multiplication,32,1,4000,2976,1024,4000,1,4000,multiplication 32-bit x 1 element(s)
+mul32,eltwise,TOTAL,,,,,,,4000,1,4000,multiplication 32-bit x 1 element(s)
+div8,eltwise,division,division,8,1,208,72,136,208,1,208,division 8-bit x 1 element(s)
+div8,eltwise,TOTAL,,,,,,,208,1,208,division 8-bit x 1 element(s)
+relu8,eltwise,relu,relu,8,1,7,0,7,7,1,7,relu 8-bit x 1 element(s)
+relu8,eltwise,TOTAL,,,,,,,7,1,7,relu 8-bit x 1 element(s)
+row_add8,eltwise,addition,addition,8,1,24,16,8,24,65536,1572864,addition 8-bit x 65536 element(s)
+row_add8,eltwise,TOTAL,,,,,,,24,65536,1572864,addition 8-bit x 65536 element(s)
+row_mul8,eltwise,multiplication,multiplication,8,1,232,168,64,232,65536,15204352,multiplication 8-bit x 65536 element(s)
+row_mul8,eltwise,TOTAL,,,,,,,232,65536,15204352,multiplication 8-bit x 65536 element(s)
+dot64,dot,mul,multiplication,8,64,232,168,64,14848,1,14848,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L1,addition,17,32,51,34,17,1632,1,1632,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L2,addition,18,16,54,36,18,864,1,864,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L3,addition,19,8,57,38,19,456,1,456,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L4,addition,20,4,60,40,20,240,1,240,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L5,addition,21,2,63,42,21,126,1,126,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,add_L6,addition,22,1,66,44,22,66,1,66,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot64,dot,TOTAL,,,,,,,18232,1,18232,"64-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,mul,multiplication,8,4096,232,168,64,950272,1,950272,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L1,addition,17,2048,51,34,17,104448,1,104448,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L2,addition,18,1024,54,36,18,55296,1,55296,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L3,addition,19,512,57,38,19,29184,1,29184,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L4,addition,20,256,60,40,20,15360,1,15360,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L5,addition,21,128,63,42,21,8064,1,8064,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L6,addition,22,64,66,44,22,4224,1,4224,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L7,addition,23,32,69,46,23,2208,1,2208,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L8,addition,24,16,72,48,24,1152,1,1152,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L9,addition,25,8,75,50,25,600,1,600,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L10,addition,26,4,78,52,26,312,1,312,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L11,addition,27,2,81,54,27,162,1,162,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,add_L12,addition,28,1,84,56,28,84,1,84,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+dot4k,dot,TOTAL,,,,,,,1171366,1,1171366,"4096-term dot, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,mul,multiplication,8,256,232,168,64,59392,256,15204352,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L1,addition,17,128,51,34,17,6528,256,1671168,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L2,addition,18,64,54,36,18,3456,256,884736,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L3,addition,19,32,57,38,19,1824,256,466944,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L4,addition,20,16,60,40,20,960,256,245760,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L5,addition,21,8,63,42,21,504,256,129024,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L6,addition,22,4,66,44,22,264,256,67584,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L7,addition,23,2,69,46,23,138,256,35328,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,add_L8,addition,24,1,72,48,24,72,256,18432,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv256,gemv,TOTAL,,,,,,,73138,256,18723328,"256x256 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,mul,multiplication,8,1024,232,168,64,237568,1024,243269632,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L1,addition,17,512,51,34,17,26112,1024,26738688,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L2,addition,18,256,54,36,18,13824,1024,14155776,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L3,addition,19,128,57,38,19,7296,1024,7471104,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L4,addition,20,64,60,40,20,3840,1024,3932160,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L5,addition,21,32,63,42,21,2016,1024,2064384,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L6,addition,22,16,66,44,22,1056,1024,1081344,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L7,addition,23,8,69,46,23,552,1024,565248,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L8,addition,24,4,72,48,24,288,1024,294912,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L9,addition,25,2,75,50,25,150,1024,153600,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,add_L10,addition,26,1,78,52,26,78,1024,79872,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv1k,gemv,TOTAL,,,,,,,292780,1024,299806720,"1024x1024 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,mul,multiplication,8,4096,232,168,64,950272,4096,3892314112,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L1,addition,17,2048,51,34,17,104448,4096,427819008,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L2,addition,18,1024,54,36,18,55296,4096,226492416,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L3,addition,19,512,57,38,19,29184,4096,119537664,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L4,addition,20,256,60,40,20,15360,4096,62914560,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L5,addition,21,128,63,42,21,8064,4096,33030144,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L6,addition,22,64,66,44,22,4224,4096,17301504,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L7,addition,23,32,69,46,23,2208,4096,9043968,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L8,addition,24,16,72,48,24,1152,4096,4718592,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L9,addition,25,8,75,50,25,600,4096,2457600,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L10,addition,26,4,78,52,26,312,4096,1277952,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L11,addition,27,2,81,54,27,162,4096,663552,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,add_L12,addition,28,1,84,56,28,84,4096,344064,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k,gemv,TOTAL,,,,,,,1171366,4096,4797915136,"4096x4096 GEMV, MUL8 + tree exact-width ADD, UINT8 data"
+gemv4k_acc32,gemv,mul,multiplication,8,4096,232,168,64,950272,4096,3892314112,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L1,addition,32,2048,96,64,32,196608,4096,805306368,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L2,addition,32,1024,96,64,32,98304,4096,402653184,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L3,addition,32,512,96,64,32,49152,4096,201326592,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L4,addition,32,256,96,64,32,24576,4096,100663296,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L5,addition,32,128,96,64,32,12288,4096,50331648,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L6,addition,32,64,96,64,32,6144,4096,25165824,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L7,addition,32,32,96,64,32,3072,4096,12582912,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L8,addition,32,16,96,64,32,1536,4096,6291456,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L9,addition,32,8,96,64,32,768,4096,3145728,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L10,addition,32,4,96,64,32,384,4096,1572864,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L11,addition,32,2,96,64,32,192,4096,786432,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,add_L12,addition,32,1,96,64,32,96,4096,393216,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_acc32,gemv,TOTAL,,,,,,,1343392,4096,5502533632,"4096x4096 GEMV, MUL8 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,mul,multiplication,32,4096,4000,2976,1024,16384000,4096,67108864000,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L1,addition,32,2048,96,64,32,196608,4096,805306368,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L2,addition,32,1024,96,64,32,98304,4096,402653184,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L3,addition,32,512,96,64,32,49152,4096,201326592,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L4,addition,32,256,96,64,32,24576,4096,100663296,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L5,addition,32,128,96,64,32,12288,4096,50331648,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L6,addition,32,64,96,64,32,6144,4096,25165824,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L7,addition,32,32,96,64,32,3072,4096,12582912,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L8,addition,32,16,96,64,32,1536,4096,6291456,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L9,addition,32,8,96,64,32,768,4096,3145728,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L10,addition,32,4,96,64,32,384,4096,1572864,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L11,addition,32,2,96,64,32,192,4096,786432,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,add_L12,addition,32,1,96,64,32,96,4096,393216,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"
+gemv4k_p32,gemv,TOTAL,,,,,,,16777120,4096,68719083520,"4096x4096 GEMV, MUL32 + tree 32-bit ADD, UINT8 data"

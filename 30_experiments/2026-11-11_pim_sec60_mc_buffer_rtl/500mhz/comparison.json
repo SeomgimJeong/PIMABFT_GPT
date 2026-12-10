@@ -1,0 +1,128 @@
+{
+  "status": "DONE_SYNTHESIS_STA",
+  "completed_utc": "2026-11-11T09:11:53.579679+00:00",
+  "command": "./run.synthesis --period 2",
+  "working_directory": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN",
+  "baseline_run": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T052135Z_full_ucqvDm",
+  "target_run": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9",
+  "baseline_200mhz": {
+    "status": "SYNTHESIS_COMPLETED",
+    "top": "sec60_mc_top",
+    "total_cell_area_library_units": 20809.487823,
+    "nand2_reference": "um28nchllogl35hsl140f_ssgwc0p9v125c/STQ_ND2_1",
+    "nand2_area_library_units": 0.504,
+    "nand2_equivalents": 41288.66631547619,
+    "kGE": 41.28866631547619,
+    "leaf_cells": 11038,
+    "sequential_cells": 2093,
+    "clock_period_ns": 5.0,
+    "worst_reported_setup_slack_ns": 1.985234,
+    "setup_timing_met": true,
+    "critical_path_arrival_ns": 2.995095,
+    "same_mapping_inferred_required_period_ns": 3.014766,
+    "constraint_violation_entries": 2,
+    "scope": "MC buffer excluded; UMC28 pre-layout DC synthesis, ideal clock, no extracted routing",
+    "source_sha256": {
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_syndrome.sv": "e0d4a0f0c6513f3ce280a230f145f17fa5622ecb9d59bb1a7f91c76b24aae896",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv": "334bbdca207319f19cfdab3f3b323eae3a9ded5e8e7f758f17f9ea7efd6bafc9",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_top.sv": "85248bc616ed3b425f077e0afe23cbb11423254b2907413bdc2a8ade765a4f3e",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/generated/sec60_coeffs.vh": "1e826a44dfb643993f8ac0f068f44b92563f8b90a1b0c5a009985450d4f28d50"
+    },
+    "library_sha256": "c3dc824e14284837250f3d5ca9392db67ff59e34bd27451b9203550724375c2d"
+  },
+  "target_500mhz": {
+    "status": "SYNTHESIS_COMPLETED",
+    "top": "sec60_mc_top",
+    "total_cell_area_library_units": 20977.991825,
+    "nand2_reference": "um28nchllogl35hsl140f_ssgwc0p9v125c/STQ_ND2_1",
+    "nand2_area_library_units": 0.504,
+    "nand2_equivalents": 41622.99965277778,
+    "kGE": 41.62299965277778,
+    "leaf_cells": 11158,
+    "sequential_cells": 2093,
+    "clock_period_ns": 2.0,
+    "worst_reported_setup_slack_ns": 0.00054,
+    "setup_timing_met": true,
+    "critical_path_arrival_ns": 1.976287,
+    "same_mapping_inferred_required_period_ns": 1.99946,
+    "constraint_violation_entries": 2,
+    "scope": "MC buffer excluded; UMC28 pre-layout DC synthesis, ideal clock, no extracted routing",
+    "source_sha256": {
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_syndrome.sv": "e0d4a0f0c6513f3ce280a230f145f17fa5622ecb9d59bb1a7f91c76b24aae896",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_corrector.sv": "334bbdca207319f19cfdab3f3b323eae3a9ded5e8e7f758f17f9ea7efd6bafc9",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/rtl/sec60_mc_top.sv": "85248bc616ed3b425f077e0afe23cbb11423254b2907413bdc2a8ade765a4f3e",
+      "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_buffer_rtl/generated/sec60_coeffs.vh": "1e826a44dfb643993f8ac0f068f44b92563f8b90a1b0c5a009985450d4f28d50"
+    },
+    "library_sha256": "c3dc824e14284837250f3d5ca9392db67ff59e34bd27451b9203550724375c2d"
+  },
+  "area_increase_percent": 0.8097460323543304,
+  "rtl_and_library_identical": true,
+  "ddc_reopen": "PASS",
+  "nominal_setup_pass": true,
+  "setup_margin_ps": 0.54,
+  "critical_path": {
+    "startpoint": "req_data[608]",
+    "endpoint": "syndrome/leaf1_reg_4__40_",
+    "scope": "input to first weighted-leaf register, including 0.1ns external input delay"
+  },
+  "latency_at_2ns": {
+    "normal_verdict_ns": 6,
+    "healthy_ii_ns": 8,
+    "single_data_correction_ns": [
+      18,
+      34
+    ],
+    "basis": "Existing exact same RTL cycle counts, fast candidate-read response model; no new functional or gate simulation of the 2ns mapping"
+  },
+  "scope": "Same bufferless MC checker/corrector core; no MC buffer/ports/output, ideal clock, ZeroWLM, uncertainty0, pre-layout",
+  "remaining_constraints": [
+    "max_area0 optimization target",
+    "N13 ideal/dont-touch min capacitance violation"
+  ],
+  "default_config_remains_ns": 5.0,
+  "github_publication_performed": false,
+  "reports": [
+    {
+      "name": "sec60_mc_top.area.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.area.rpt",
+      "raw_sha256": "379d087ba9025b1e2cb2eb6bd99a7b5b6933f7e5e047433f8ccc795bd660792f",
+      "normalized_sha256": "3228b1267e93badbf24cf6e42b1edc6d5b5d6faff27329824574ef7cdd78a350",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    },
+    {
+      "name": "sec60_mc_top.timing.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.timing.rpt",
+      "raw_sha256": "315cd795ba0d1a59239132fa22be99337b498944584abb34ee78143a5c1a7964",
+      "normalized_sha256": "2ba3ab5a239601d338829f5bbac4689889834800724ffa7f4f1838b9570e20c7",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    },
+    {
+      "name": "sec60_mc_top.qor.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.qor.rpt",
+      "raw_sha256": "7c8f39e8238c92604820b0db5da0af939ca231162c01daa97a4d38740288df32",
+      "normalized_sha256": "4f8d38a1a7f5af37955658144c61a7aef114571cb5b7af79e5b06f70c69b4a7b",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    },
+    {
+      "name": "sec60_mc_top.all_viol.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.all_viol.rpt",
+      "raw_sha256": "78f899f744cfd59ac4d4060ba243b7182af6c078bcd9c017a226d84bb5fa407b",
+      "normalized_sha256": "32ddc00ac719bc2894b93f516aeb82c6eea365c4bc892378d6980d7944d293e0",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    },
+    {
+      "name": "sec60_mc_top.check_timing.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.check_timing.rpt",
+      "raw_sha256": "cd79d858e1af568f86adaabd5fb97495e45721c732f9d7f67872e68c57df1325",
+      "normalized_sha256": "cd79d858e1af568f86adaabd5fb97495e45721c732f9d7f67872e68c57df1325",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    },
+    {
+      "name": "sec60_mc_top.units.rpt",
+      "raw": "/home/wjdtjarla4/PIM_ABFT/Decoder_design/STEP2/SEC60_MC_BUFFER/SYN/OUTPUT/20261111T090442Z_full_a8Lug9/sec60_mc_top.units.rpt",
+      "raw_sha256": "3b213245c7311aae87d053720b4db533742f620aafefd6614613152771ca1892",
+      "normalized_sha256": "803af906fcef05b1131c2c47550037cb98383dbc3c52bb6f38323b481e70286a",
+      "normalization": "Trailing whitespace only; raw unchanged"
+    }
+  ]
+}

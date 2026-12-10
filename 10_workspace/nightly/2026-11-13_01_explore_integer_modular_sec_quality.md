@@ -55,7 +55,7 @@ $$
 
 In this pass, exact trial division verified p prime. All 1,891 pairs of the 62 logical columns were independently checked from the VSC anchors; their nonzero determinant magnitudes range from 1 to 80, below p. Thus their independence also holds over GF(p).
 
-The [1 GHz source contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md) pins the max-8 coefficient SHA256 to **0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa**, specifies the four status values, and does not repair CHECK merely by returning CHECK_CANDIDATE. Its source-reported 66.688 kGE / 1 GHz / normal1, DATA5, II2-cycle result is a standard-cell pre-layout core result. A matched modular RTL/PPA result is not available in the linked comparison. This mathematical decoder M is therefore an **analysed adaptation**, not a newly implemented circuit.
+The [1 GHz source contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) pins the max-8 coefficient SHA256 to **0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa**, specifies the four status values, and does not repair CHECK merely by returning CHECK_CANDIDATE. Its source-reported 66.688 kGE / 1 GHz / normal1, DATA5, II2-cycle result is a standard-cell pre-layout core result. A matched modular RTL/PPA result is not available in the linked comparison. This mathematical decoder M is therefore an **analysed adaptation**, not a newly implemented circuit.
 
 ## 3. What Roth does and does not establish
 
@@ -328,7 +328,7 @@ Mandatory context, all three core files and CURRENT were fetched from main befor
 | AGENT_WORKFLOW.md | 4ab9617e873f756300c620b5672fbf883b571210 |
 | 10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md | 093b6a99fff737c072e134eef501744e17022f3c |
 | 30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md | bb666325c4cc8be72e131d34211d7238f00f1220 |
-| source_code/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
+| source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
 | 30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md | bc5bfdd987b91b5685e20e9168c2ae3ecc88bc69 |
 | 10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md | b10e1b8f72d1ed32b950be7f3c62569179362c31 |
 | 10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md | eec82d958a24e8657cc14808471ab1b536754822 |

@@ -5,8 +5,8 @@
 0.9ns 최적화→실제1ns STA·DDC에서 **66,688.333 NAND2 환산, WNS+0.100ns,
 TNS0, setup 위반0**이다. 최종 RTL과 실제 UMC mapped graph의 전체 기능 검증도 PASS다.
 
-[소스/실행](../../source_code/pim_sec60_mc_1ghz_rtl/README.md) ·
-[설계 검토](../../source_code/pim_sec60_mc_1ghz_rtl/DESIGN_REVIEW.md) ·
+[소스/실행](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) ·
+[설계 검토](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/DESIGN_REVIEW.md) ·
 [비교 CSV](comparison.csv) · [JSON/출처](comparison.json) · [검증 요약](evidence/final_validation_summary.json).
 
 ## 결과와 선택
@@ -99,7 +99,7 @@ SDF 시뮬레이션을 수행하지 않았다. 표준셀 corner 결과를 DRAM �
 신뢰된 decoder/MC 대응을 가정하며 다중 오류 alias는 SEC의 한계로 남는다.
 
 ```bash
-cd source_code/pim_sec60_mc_1ghz_rtl
+cd source_code/PIM/pim_sec60_mc_1ghz_rtl
 ./run.sh verify-vcs
 ./run.sh synth              # 기본1ns분석/0.9ns최적화/native-flat
 ./run.sh gate-vcs --dc-run dc/LATEST_COMPLETED --rtl-run /verify-vcs/출력 --output /새/출력

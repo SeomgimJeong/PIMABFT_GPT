@@ -1,0 +1,94 @@
+{
+  "status": "SYNTHESIS_AND_SETUP_STA_COMPLETED",
+  "requested_frequency_ghz": 1.25,
+  "git_head": "f1c197981d35b33363cf5299ebd9979e0805641c",
+  "scope": "Same RTL, no new pipeline or payload buffer; UMC28 SS 0.9V 125C pre-layout DC setup analysis; ideal clock, ZeroWLM, uncertainty=0, input/output delay=0.1ns, transition=0.02ns, output load=2fF. No physical frequency guarantee.",
+  "library_sha256": "c3dc824e14284837250f3d5ca9392db67ff59e34bd27451b9203550724375c2d",
+  "max_concurrent_synthesis_cores": 8,
+  "wall_time_limit": null,
+  "cases": [
+    {
+      "case": "p4_existing_mapping_080_sta",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.9,
+      "nand2_equivalents": 66688.33269642857,
+      "setup_wns_ns": -0.0999997,
+      "setup_met": false,
+      "result_path": "runs/p4_existing_mapping_080_sta",
+      "rtl_unchanged": true
+    },
+    {
+      "case": "short38_existing_mapping_080_sta",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.9,
+      "nand2_equivalents": 66280.66605158731,
+      "setup_wns_ns": -0.0999163,
+      "setup_met": false,
+      "result_path": "runs/short38_existing_mapping_080_sta",
+      "rtl_unchanged": true
+    },
+    {
+      "case": "p4_native_080",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.8,
+      "nand2_equivalents": 69394.66601587302,
+      "setup_wns_ns": 6.68168e-05,
+      "setup_met": true,
+      "result_path": "runs/p4_native_080",
+      "rtl_unchanged": true
+    },
+    {
+      "case": "short38_080",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.8,
+      "nand2_equivalents": 68903.99937103175,
+      "setup_wns_ns": 2.7597e-05,
+      "setup_met": true,
+      "result_path": "runs/short38_080",
+      "rtl_unchanged": true
+    },
+    {
+      "case": "p4_native_opt075",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.75,
+      "nand2_equivalents": 72947.99933134922,
+      "setup_wns_ns": 0.0500025,
+      "setup_met": true,
+      "result_path": "runs/p4_native_opt075",
+      "rtl_unchanged": true,
+      "area_increase_vs_1ghz_margin_percent": 9.386449445985146
+    },
+    {
+      "case": "short38_opt075",
+      "analysis_period_ns": 0.8,
+      "source_optimization_period_ns": 0.75,
+      "nand2_equivalents": 72536.99934523809,
+      "setup_wns_ns": 0.0500079,
+      "setup_met": true,
+      "result_path": "runs/short38_opt075",
+      "rtl_unchanged": true,
+      "area_increase_vs_1ghz_margin_percent": 9.439152721822941
+    }
+  ],
+  "cycle_convention": "Accepted input edge C0 to first rsp_valid; excludes prior data gathering; correctable DATA assumes candidate response in one cycle and no output stall.",
+  "latency_at_1p25ghz": {
+    "healthy_verdict_cycles": 1,
+    "healthy_verdict_ns": 0.8,
+    "correctable_data_cycles": 5,
+    "correctable_data_ns": 4.0,
+    "healthy_initiation_interval_cycles": 2,
+    "healthy_initiation_interval_ns": 1.6
+  },
+  "additional_mapped_function_check": {
+    "path": "runs/p4_opt075_mapped_vcs",
+    "status": "NOT_EXECUTED_VCS_RUNTIME_LICENSE_UNAVAILABLE",
+    "scope": "Zero-delay vendor-cell function/protocol equivalence; timing is from separate STA.",
+    "attempt_status": "FAILED_AT_VENDOR_MODEL_SMOKE_LICENSE_CHECK",
+    "rtl_or_netlist_mismatch_observed": false,
+    "main_mapped_simulation_started": false,
+    "reason": "VCS-BASE-RUNTIME/VCSRuntime_Net simultaneous-user license limit reached before vendor reset smoke could execute; no automatic license wait or retry was launched.",
+    "failed_attempt_summary": "runs/p4_opt075_mapped_vcs/summary.json"
+  },
+  "github_publication": "NOT_REQUESTED_NOT_PERFORMED",
+  "final_source_and_original_ddc_hash_recheck": "PASS"
+}

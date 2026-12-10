@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-11-12T07:13:36.590291+00:00",
+  "rtl_dir": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl",
+  "seed": 20261111,
+  "wall_time_limit": null,
+  "simulator": "Icarus Verilog11.0",
+  "simulation_clock_period_ns": 10,
+  "timing_verified_in_simulation": false,
+  "measurement": "Actual rsp_valid && rsp_ready handshake edge, accepted C0 to MC commit; input-stage-inclusive intervals add1",
+  "rsp_ready_always_one": true,
+  "raw_req_ready_always_one": true,
+  "mc_response_contract": "Earliest candidate response handshake is exactly one edge after candidate request; never same-edge speculative data",
+  "scope": "Independent Fraction-oracle fixture values and actual commit-cycle measurement; full randomized protocol checked separately",
+  "source_sha256": {
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/tools/measure_commit.py": "9f22ddcd8254eb8d73b794bb3e29d7b6b109b04d301daf5a1509aeaf6bd2cff5",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv": "c8a89863fa034896cf67db70423ba5c686c6afe346552105f38d77feec54026a",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/coefficients.json": "0d7768264f7b307c6bba9ae538cba3df8929edbc1448538f409ba6864b8fc1aa",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/tools/variants.py": "30998ad0e389650c832a58767ed1761a3c48d9726ab3a0daead72cd4ef6b37d2",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/tools/verify.py": "a30938c3b3e1fd5d9e7cce20e2b5d21461bb5a47c167a6117d8ded8dbfc470a5",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/verification/reference.py": "a3103d060c744bd331c120f27addd0c3ddb6c31c64d5acb10d13afaaed2a0a32",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_coeffs.vh": "f68fc3e4e609064823f6c3c686debdbb7d1d5d46de5ace0e5e1c9f6dd8f209ca",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_fast_syndrome.sv": "f047664e78f5d6fffb0186b783772788e7984458839ca612841a25143f30c9c4",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_fast_top.sv": "281b7e82577e33ec65b19be51e237405372f88fd8038e4b99ed6c23703e2ea9c",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_parallel_corrector.sv": "4338f1bac8a6583897d40904bde8b1202792b9386cd288918df37318f3024602"
+  },
+  "compile_command": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_commit_latency",
+    "-I",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl",
+    "-o",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/baseline_commit/commit.vvp",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_fast_syndrome.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_fast_top.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_short38_rtl/sec60_parallel_corrector.sv",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/tb_commit_latency.sv"
+  ],
+  "mapped_graph": false,
+  "proprietary_model_copied": false,
+  "vectors_sha256": "fd2a78fbcbd0ae13108f57d38e093b05628a8a0a5d5d90515df96d8978b1b411",
+  "fixture_labels": {
+    "healthy": 29,
+    "single_data_extreme": 360,
+    "single_data_random": 120,
+    "single_check_limb": 20,
+    "patch_range_rejection": 120,
+    "multi_alias_corrected": 1,
+    "multi_alias_pass": 1,
+    "multi_alias_check": 1,
+    "multi_data": 400,
+    "small_syndrome_grid": 1089,
+    "unrestricted_domain_extreme": 4,
+    "unrestricted_raw": 300,
+    "error_width_boundary": 480,
+    "syndrome_width_boundary": 12
+  },
+  "source_unchanged": true,
+  "checked_transactions": 2937,
+  "run_command": [
+    "vvp",
+    "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/baseline_commit/commit.vvp",
+    "+VECTORS=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/baseline_commit/vectors.txt",
+    "+TRACE=/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_short38_latency/verification/baseline_commit/commit_trace.csv"
+  ],
+  "stdout": "SEC60_COMMIT PASS vectors=2937 mc_min_response_cycles=1 always_ready=1",
+  "trace_sha256": "6f55d91f1140444cb902611061fe72a0464247070ea042aaaf1a5b0c203a8109",
+  "normal_commit_latency_histogram_cycles": {
+    "2": 116
+  },
+  "normal_commit_cycles": 2,
+  "single_data_commit_latency_histogram_cycles": {
+    "6": 480
+  },
+  "single_data_commit_cycles": 6,
+  "single_data_positions": 60,
+  "single_data_all_restored": true,
+  "status_commit_latency_histogram_cycles": {
+    "PASS": {
+      "2": 31
+    },
+    "CHECK_CANDIDATE": {
+      "2": 85
+    },
+    "CORRECTED": {
+      "6": 1169
+    },
+    "DUE": {
+      "3": 353,
+      "5": 1179,
+      "6": 120
+    }
+  },
+  "input_stage_inclusive_normal_cycles": 3,
+  "input_stage_inclusive_single_data_cycles": 7,
+  "mc_request_to_response_histogram_cycles": {
+    "1": 1289
+  },
+  "single_data_mc_trace_example": {
+    "case": 29,
+    "id": 3296,
+    "status": 2,
+    "accepted_cycle": 123,
+    "raw_req_cycle": 127,
+    "raw_rsp_cycle": 128,
+    "commit_cycle": 129,
+    "commit_latency_cycles": 6,
+    "input_stage_inclusive_cycles": 7,
+    "raw_reads": 1,
+    "raw_responses": 1
+  },
+  "payload_bus_poison_after_accept": true,
+  "finished_utc": "2026-11-12T07:13:44.248614+00:00"
+}

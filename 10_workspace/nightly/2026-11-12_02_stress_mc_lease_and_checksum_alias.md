@@ -23,7 +23,7 @@ The last item is an expected arithmetic boundary already acknowledged by the sou
 
 ## 2. Evidence and boundaries checked
 
-**SOURCE-BACKED:** the CURRENT-direct [1GHz README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/pim_sec60_mc_1ghz_rtl/README.md), [500MHz README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/pim_sec60_mc_fast_rtl/README.md) and [original MC-buffer README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/pim_sec60_mc_buffer_rtl/README.md) specify:
+**SOURCE-BACKED:** the CURRENT-direct [1GHz README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md), [500MHz README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/PIM/pim_sec60_mc_fast_rtl/README.md) and [original MC-buffer README](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/PIM/pim_sec60_mc_buffer_rtl/README.md) specify:
 
 - Acceptance-time weighted sums are captured; an internal DATA payload copy is omitted.
 - DATA60 plus four signed32 CHECK limbs are presented simultaneously:2048bits/256B.
@@ -37,7 +37,7 @@ Published results were read, not regenerated:
 
 | Core/result | First valid normal / DATA-correctable | Earliest next-edge handshake normal / DATA | Normal II | Core area |
 |---|---|---|---|---:|
-|[Original MC-buffer](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),200MHz|15 /45–85ns|20 /50–90ns|20ns|41.289kGE|
+|[Original MC-buffer](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md),200MHz|15 /45–85ns|20 /50–90ns|20ns|41.289kGE|
 |[Selected short38](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md),500MHz|2 /10ns|4 /12ns|4ns|45.210kGE|
 |[Selected native-flat](https://github.com/SeomgimJeong/PIMABFT_GPT/blob/059103d5a18a858d01670c2d1df9827e43babe8e/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md),1GHz|1 /5ns|2 /6ns|2ns|66.688kGE|
 
@@ -269,12 +269,12 @@ Additional bodies were CURRENT-direct README/result/contract files only. No nest
 |10_workspace/CURRENT.md|3b40601f3a5d9a1ef5f2afa8a49cf7b2017805f4|
 |AGENT_WORKFLOW.md|4ab9617e873f756300c620b5672fbf883b571210|
 |10_workspace/nightly/2026-11-12_01_explore_mc_buffer_patch_identity.md|727813e950117792bdd4b5ab10f25099d14848d1|
-|source_code/pim_sec60_mc_1ghz_rtl/README.md|b76f78f90971f147cf85c2fc1c5e0b927a9333c0|
+|source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md|b76f78f90971f147cf85c2fc1c5e0b927a9333c0|
 |30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md|bc5bfdd987b91b5685e20e9168c2ae3ecc88bc69|
-|source_code/pim_sec60_mc_fast_rtl/README.md|79dc02cc879a1b170e68046d5b6ac0e4a9630fcd|
+|source_code/PIM/pim_sec60_mc_fast_rtl/README.md|79dc02cc879a1b170e68046d5b6ac0e4a9630fcd|
 |30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md|ff393c27c5d1aa4594787f43b98333fce565df86|
-|source_code/pim_sec60_mc_buffer_rtl/README.md|e423f322aa000b2a857a2ff37faaf6fbb65e3736|
-|source_code/pim_sec60_mc_buffer_rtl/RESULTS.md|19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545|
+|source_code/PIM/pim_sec60_mc_buffer_rtl/README.md|e423f322aa000b2a857a2ff37faaf6fbb65e3736|
+|source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md|19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545|
 |30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md|bb666325c4cc8be72e131d34211d7238f00f1220|
 |30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md|b31dfa8aa60b68780d844238c91e789adb21aa08|
 |10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md|b10e1b8f72d1ed32b950be7f3c62569179362c31|

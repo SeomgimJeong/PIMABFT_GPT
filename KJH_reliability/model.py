@@ -1,6 +1,6 @@
 """59 DATA + 5 CHECK-limb physical-lane PIM reliability functional model.
 
-Adapted from source_code/pim_reliability/baseline/{common.py,src/kernel.cpp}.
+Adapted from source_code/PIM/pim_reliability/baseline/{common.py,src/kernel.cpp}.
 The architecture, B=8 ACC32 updates, two's-complement wrap, base-128 lowering,
 independent L-term checkpoints, and sparse bit-flip sites follow that reference.
 This is NOT a native DRAM timing or physical BER simulator.

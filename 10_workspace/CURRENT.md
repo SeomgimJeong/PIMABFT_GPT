@@ -10,7 +10,7 @@
 
 **USER-APPROVED CANDIDATE / ARITHMETIC PASS / RTL-PPA OPEN.**
 사용자는 wrap을 제외하고 정상 DATA INT32 누산에 overflow가 없다는 분석 가정으로 p를 최대화하도록 했고, 이번 결과를 좋은 방안 하나로 GitHub에 보존하도록 요청했다.
-[59+5 p281581 소스·증명·재현](../source_code/pim_sec60_scale_research/joint_exact_mod_p281581/README.md), [분리형 대비 디코딩 비용](../source_code/pim_sec60_scale_research/joint_exact_mod_p281581/DECODER_COMPARISON.md).
+[59+5 p281581 소스·증명·재현](../source_code/PIM/pim_sec60_scale_research/joint_exact_mod_p281581/README.md), [분리형 대비 디코딩 비용](../source_code/PIM/pim_sec60_scale_research/joint_exact_mod_p281581/DECODER_COMPARISON.md).
 모든 INT8 W/x·UINT8 scale의 CHECK packing을 지원하고, 한 DATA 출력의 p 비배수 오류를 정정하며 비영 배수는 DUE로 표시한다. CHECK 단일 손상에서 DATA 오정정 방지; CHECK limb 자체의 완전 복구는 별도다.
 L4096, 추가 PIM MAC pass·retry 없음. 60+4 p1069 / 59+4 p1097 비교 포함, 총134464개 출력 치환 검증에서 오정정0.
 전체 설계 공간의 최대 p, 실제 오류 분포, RTL/PPA는 미확정이다. 최종 채택으로 승격하지 않는다.
@@ -23,7 +23,7 @@ L4096, 추가 PIM MAC pass·retry 없음. 60+4 p1069 / 59+4 p1097 비교 포함,
 입력 크기·특정 scale·공약수/분리 구조·trace별 packing 성공에 의존하는 연구를 삭제하고 재도입하지 않는다.
 L을 잘게 나누는 것을 주해법으로 삼지 않는다. 긴 L의 정상 산술도 모든 입력에서 처리해야 하며 아직 OPEN이다.
 
-[확정 요구사항](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md) · [현재 연구](active/checksum_lane_research/README.md) · [소스 인계](../source_code/pim_sec60_scale_research/README.md).
+[확정 요구사항](../20_design/PIM_59PLUS5_ALL_INPUTS_REQUIREMENT.md) · [현재 연구](active/checksum_lane_research/README.md) · [소스 인계](../source_code/PIM/pim_sec60_scale_research/README.md).
 기존 조건부 입력 인증 코드·결과·권고는 사용자 요청으로 제거했다. 아래의 다른 주제와 완료 실험은 해당 범위에서 유지한다.
 
 ## 2026-11-12 — Roth §V와 PIMtegrity SEC60 비교
@@ -39,7 +39,7 @@ UMC28 SSGWC0.9V125C,0.9ns 최적화→실제1ns STA에서66.688kGE·WNS+0.100ns�
 재검증·재합성·mapped 검증 PASS. 기존 RTL의1GHz 재합성 대조군도 통과했음을
 공개하고, 초기 비교 소스는 c7f30fd에 고정했다. 추가 파이프라인은 선택안에 불필요했다.
 
-[소스/실행](../source_code/pim_sec60_mc_1ghz_rtl/README.md) ·
+[소스/실행](../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) ·
 [전체 결과](../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md) ·
 [작업 기록](active/2026-11-11_mc_sec60_1ghz_rtl.md).
 
@@ -53,7 +53,7 @@ max-8 계수 고정, MC DATA 버퍼 재사용, 정상1cycle/2ns·단일 DATA 정
 graph·stall/reset 검증과 STEP2 사본 재합성 PASS. 배치배선/DRAM 주파수 보장이나
 기존 max-7 실제 W/X 신뢰성 결과의 재평가는 아니다.
 
-[소스/재현](../source_code/pim_sec60_mc_fast_rtl/README.md) ·
+[소스/재현](../source_code/PIM/pim_sec60_mc_fast_rtl/README.md) ·
 [전체 결과](../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md) ·
 [작업 기록](active/2026-11-11_mc_sec60_fast_rtl.md).
 
@@ -62,8 +62,8 @@ graph·stall/reset 검증과 STEP2 사본 재합성 PASS. 배치배선/DRAM 주�
 
 **EXP-20261111-02 DONE_FUNCTIONAL_AND_REFERENCE_PPA.** 사용자 요청으로 MC의 기존
 완성 그룹 버퍼를 참조하는 별도 단순 RTL과 UMC 수동 flow를 만들었다.
-[구조/계약/재현](../source_code/pim_sec60_mc_buffer_rtl/README.md),
-[결과](../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),
+[구조/계약/재현](../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md),
+[결과](../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md),
 [작업 기록](active/2026-11-11_mc_buffer_sec60_rtl.md).
 
 MC-core 단일 outstanding, full2048bit 입력, 공유 정정기와 외부 후보 read,
@@ -75,9 +75,13 @@ setup slack+1.985234ns, 정상 판정3cycle/15ns·II4/20ns·빠른 후보 응답
 MC buffer/포트/gather/patch/출력 비용과 이후 이동 보호 및 물리 signoff는 별도다.
 이번 새 설계와 compact 결과에 한해 사용자가 GitHub 게시를 명시 승인했다.
 
+## 2026-11-10 사용자 후속 — max-8 SEC RTL v2 추가 면적 최적화
+
+**DONE_FUNCTIONAL_AND_REFERENCE_PPA / 2 ns TIMING_OPEN.** 이전작업완료후[새v2소스](../source_code/PIM/pim_sec60_max8_rtl_v2/README.md)에서34구성합성,612회/50524그룹RTL,두실제매핑회로각611그룹검증을완료했다. [실행·재현·범위](../30_experiments/2026-11-10_pim_sec60_max8_rtl_v2/EXECUTION.md). LOCAL4대비제안3개3.40%·추가bankrowfold+후보pipe19.81%감소(정상판정+1,II8). 전체cycle최소는POOL16+shift84954.016이지만동일POOL16기준대비추가절감은0.3463%다. 34개모두2ns미충족/최종timingwinner없음. 이전소스27파일SHA유지·현재동결유지·Git게시없음·PuM중단유지.
+
 ## 2026-11-10 사용자 요청 — PIM 60+4 max-8 on-die SEC RTL과 fetch sweep
 
-**USER_REQUESTED / NOT_STARTED.** [VS Code Codex 구현 지시](../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). max-8 권장형 K를 기본으로 고정한다. LOCAL4 기준과 뱅크마다 2워드씩 두 beat에서 읽는 LOCAL2를 우선 비교하고, 공유 경로 16/8/4워드 per beat를 추가 비교한다. DUE는 정정 전 DATA와 상태를 반환하는 잠정 정책을 구현한다. 기존 혼합 오류 실험 결과는 당시 설정을 따른다.
+**DONE_FUNCTIONAL_AND_REFERENCE_PPA / 2 ns TIMING_OPEN.** [실행·재현·범위](../30_experiments/2026-11-10_pim_sec60_max8_rtl/EXECUTION.md) · [최종 비교표](../30_experiments/runs/EXP-20261110-03_pim_sec60_max8_rtl/optimized_20261110T130741_369954Z/RESULTS.md). 201,300 뱅크 결과·11,454 정정기 입력·전체 RTL 280회/20,920그룹·참조 매핑 회로 495그룹 기능 검증 PASS. 전체 top 18개를 같은 Nangate45/2 ns에서 비교했으며 모두 타이밍 미충족이다. 사이클·면적 조건에서는 순차 POOL16/2 slots가 LOCAL4보다 면적 약 26.96% 감소, 정상 판정 +2사이클, 지속 II=8이다. 실제 DRAM PDK/포트·배치배선과 최종 clock closure는 OPEN이며 git 게시는 수행하지 않았다. [원래 구현 지시](../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md). max-8 권장형 K를 기본으로 고정한다. LOCAL4 기준과 뱅크마다 2워드씩 두 beat에서 읽는 LOCAL2를 우선 비교하고, 공유 경로 16/8/4워드 per beat를 추가 비교한다. DUE는 정정 전 DATA와 상태를 반환하는 잠정 정책을 구현한다. 기존 혼합 오류 실험 결과는 당시 설정을 따른다.
 
 ## 2026-11-10 논의 — PIM 60+4 소형 정수계수 exact SEC (모듈러 없음)
 
@@ -110,7 +114,7 @@ g8는 확인 시9568/60000회·실패0이며 기존 source27개, gem5 source59�
 
 ## 2026-11-09 완료 PIM 두 실험 결과 게시
 
-사용자 “결과 push” 요청으로 [전체 CSV·Korean 요약·검증·재현](../../30_experiments/publication/2026-11-09_pim_highp_and_sec62_DONE/README.md)을 게시한다. **g61/L4096 high-p 재시도는17:26:40 KST DONE,31분24초,294000 최초 draw/9261 chunk/54행**, **62+2 SEC 저장·연산은22:27:31 DONE,4분56초,8000 독립 root/500 chunk/전체1008행·범주 포함5040행**이다. 둘 다 원래 전체 raw 수치 감사 PASS와 completion/report SHA를 확인했고, 게시 시 전체 coverage·L2 분모·저장 범주 가중 집계를 재검증했다. 큰 raw/W/x는 원격에 보존한다. H0/H1 조건부 결과, 정정 OFF DUE N/A, 전체 DUE 진단 mean과 반환조건부 mean, cluster SE/tail과 CI의 차이를 명시한다. 높은 p에서 재시도 후에도 높은 DUE와 SDC가 남으므로 정상 신뢰성이나 최적 g/L로 단정하지 않는다.
+사용자 “결과 push” 요청으로 [전체 CSV·Korean 요약·검증·재현](../30_experiments/publication/2026-11-09_pim_highp_and_sec62_DONE/README.md)을 게시한다. **g61/L4096 high-p 재시도는17:26:40 KST DONE,31분24초,294000 최초 draw/9261 chunk/54행**, **62+2 SEC 저장·연산은22:27:31 DONE,4분56초,8000 독립 root/500 chunk/전체1008행·범주 포함5040행**이다. 둘 다 원래 전체 raw 수치 감사 PASS와 completion/report SHA를 확인했고, 게시 시 전체 coverage·L2 분모·저장 범주 가중 집계를 재검증했다. 큰 raw/W/x는 원격에 보존한다. H0/H1 조건부 결과, 정정 OFF DUE N/A, 전체 DUE 진단 mean과 반환조건부 mean, cluster SE/tail과 CI의 차이를 명시한다. 높은 p에서 재시도 후에도 높은 DUE와 SDC가 남으므로 정상 신뢰성이나 최적 g/L로 단정하지 않는다.
 
 진행 중인 **로컬 PuM g8 및 gem5 두 프로세스는 보존**했으며, 관련 동결 source27/59개가 일치했다. 이번 게시 범위는 완료된 PIM 두 실험의 코드·결과·검증 자료다. PuM/gem5 실행 source·중간 출력은 포함하지 않고 새 simulation·자동 재시작·scheduler 변경도 없다. 아래 PIM RUNNING/NOT_STARTED는 당시 기록이다.
 

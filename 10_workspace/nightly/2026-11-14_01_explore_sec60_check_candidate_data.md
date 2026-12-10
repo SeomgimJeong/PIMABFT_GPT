@@ -6,7 +6,7 @@
 
 SEC60 CHECK_CANDIDATE identifies a syndrome with exactly one nonzero component. Raw DATA is exact under the premise of at most one erroneous logical symbol. Two DATA bit flips can produce the same complete received packet as a single CHECK bit flip from a different valid input. A decoder using the packet alone therefore cannot always retain the correct DATA from the single CHECK case and distinguish the wrong DATA from the two DATA case.
 
-The current Roth comparison counts wrong DATA patches and treats CHECK_CANDIDATE separately. The current on-die SEC60 contract returns raw DATA on this branch, while the MC core returns a status and patch metadata. The question for g,L selection is the DATA quality and yield of this no-patch branch under the actual consumer policy. [Roth comparison](../active/2026-11-12_roth_pimtegrity_comparison.md) · [On-die SEC60 contract](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC-core contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md)
+The current Roth comparison counts wrong DATA patches and treats CHECK_CANDIDATE separately. The current on-die SEC60 contract returns raw DATA on this branch, while the MC core returns a status and patch metadata. The question for g,L selection is the DATA quality and yield of this no-patch branch under the actual consumer policy. [Roth comparison](../active/2026-11-12_roth_pimtegrity_comparison.md) · [On-die SEC60 contract](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC-core contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md)
 
 | M,N and family | g,L | Checks/GEMV | Logical capture payload | Decision |
 |---|---|---:|---:|---|
@@ -112,7 +112,7 @@ For multiple errors or earlier computation faults, the final DATA residual at ea
 
 ## Consumer policy and the next measurement
 
-**Inference.** The axis branch is evidence that the tuple is inconsistent. Its ability to identify a CHECK-only cause follows from the single-symbol premise. For the existing patch-only interface, exactness and relative L2 should be scored against the DATA that the consumer actually receives. This includes the real-index mask and healthy final patch/transport contract. Axis status should remain available to that consumer through merge or rejection. This interpretation needs no change to the arithmetic of the axis path. [MC status and ownership contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md)
+**Inference.** The axis branch is evidence that the tuple is inconsistent. Its ability to identify a CHECK-only cause follows from the single-symbol premise. For the existing patch-only interface, exactness and relative L2 should be scored against the DATA that the consumer actually receives. This includes the real-index mask and healthy final patch/transport contract. Axis status should remain available to that consumer through merge or rejection. This interpretation needs no change to the arithmetic of the axis path. [MC status and ownership contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md)
 
 A policy that releases every axis packet returns both worlds of the witness. A policy that withholds every axis packet loses the correct result in the one-CHECK world along with the bad result in the two-DATA world. At a single packet with the rest of the policy held fixed, withholding axis reduces return mass by P(A), wrong return mass by P(A∩W), and exact return mass by P(A∩correct DATA). A GEMV that withholds on any axis needs joint event accounting with existing DUE decisions. A quality-based policy comparison uses final-threshold truth in addition to exact truth. The current no-retry baseline and existing experiment-specific return contracts govern this analysis.
 
@@ -134,7 +134,7 @@ The baseline files and CURRENT were fetched from main first. Their blob identiti
 | AGENT_WORKFLOW.md | 4ab9617e873f756300c620b5672fbf883b571210 |
 | 10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md | 093b6a99fff737c072e134eef501744e17022f3c |
 | 30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md | bb666325c4cc8be72e131d34211d7238f00f1220 |
-| source_code/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
+| source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
 | 30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md | 05fef89c091298175ac866c7dd7698799291578c |
 | 10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md | b10e1b8f72d1ed32b950be7f3c62569179362c31 |
 | 10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md | eec82d958a24e8657cc14808471ab1b536754822 |

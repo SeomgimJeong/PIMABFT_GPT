@@ -36,7 +36,7 @@ The CURRENT-linked contracts and results report:
 
 | Implementation / fixed source profile | First valid normal / DATA path | Earliest response handshake normal / DATA path | Normal acceptance II | Reported core area |
 |---|---|---|---|---:|
-|[Original MC buffer](../../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md),200MHz|15 /45–85ns|20 /50–90ns|20ns|41.289kGE|
+|[Original MC buffer](../../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md),200MHz|15 /45–85ns|20 /50–90ns|20ns|41.289kGE|
 |[Selected short38](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md),500MHz|2 /10ns|4 /12ns|4ns|45.210kGE|
 |[Selected native-flat](../../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md),1GHz|1 /5ns|2 /6ns|2ns|66.688kGE|
 
@@ -237,12 +237,12 @@ This heartbeat authorizes this summary and one appended PROPOSED queue item dire
 | [10_workspace/nightly/2026-11-12_01_explore_mc_buffer_patch_identity.md](../../10_workspace/nightly/2026-11-12_01_explore_mc_buffer_patch_identity.md) | 727813e950117792bdd4b5ab10f25099d14848d1 |
 | [10_workspace/nightly/2026-11-12_02_stress_mc_lease_and_checksum_alias.md](../../10_workspace/nightly/2026-11-12_02_stress_mc_lease_and_checksum_alias.md) | 31aee33b3d751b8ab2cfca44b19dcaf7701ac886 |
 | [10_workspace/nightly/2026-11-12_03_alternatives_patch_forwarding_and_local_syndromes.md](../../10_workspace/nightly/2026-11-12_03_alternatives_patch_forwarding_and_local_syndromes.md) | 814f0bbbbea3c2eacc8959f135ba80d2536bdf7c |
-| [source_code/pim_sec60_mc_1ghz_rtl/README.md](../../source_code/pim_sec60_mc_1ghz_rtl/README.md) | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
+| [source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
 | [30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md](../../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md) | bc5bfdd987b91b5685e20e9168c2ae3ecc88bc69 |
-| [source_code/pim_sec60_mc_fast_rtl/README.md](../../source_code/pim_sec60_mc_fast_rtl/README.md) | 79dc02cc879a1b170e68046d5b6ac0e4a9630fcd |
+| [source_code/PIM/pim_sec60_mc_fast_rtl/README.md](../../source_code/PIM/pim_sec60_mc_fast_rtl/README.md) | 79dc02cc879a1b170e68046d5b6ac0e4a9630fcd |
 | [30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md) | ff393c27c5d1aa4594787f43b98333fce565df86 |
-| [source_code/pim_sec60_mc_buffer_rtl/README.md](../../source_code/pim_sec60_mc_buffer_rtl/README.md) | e423f322aa000b2a857a2ff37faaf6fbb65e3736 |
-| [source_code/pim_sec60_mc_buffer_rtl/RESULTS.md](../../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md) | 19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545 |
+| [source_code/PIM/pim_sec60_mc_buffer_rtl/README.md](../../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md) | e423f322aa000b2a857a2ff37faaf6fbb65e3736 |
+| [source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md](../../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md) | 19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545 |
 | [30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) | bb666325c4cc8be72e131d34211d7238f00f1220 |
 | [10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md](../../10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md) | b10e1b8f72d1ed32b950be7f3c62569179362c31 |
 | [10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md](../../10_workspace/active/2026-11-04_pud_gemv_baseline_confirmed.md) | eec82d958a24e8657cc14808471ab1b536754822 |

@@ -1,6 +1,6 @@
 # 최종 short38 RTL 분리본
 
-RTL은 [source_code/pim_sec60_short38_rtl](../../source_code/pim_sec60_short38_rtl/)에 있다. 이 폴더에는 합성할 SystemVerilog 3개와 계수 헤더 1개만 포함한다. 최상위 모듈 이름은 `sec60_fast_top`이다. 세 `.sv` 파일을 모두 읽고, 이 폴더를 include 검색 경로에 추가하면 된다.
+RTL은 [source_code/PIM/pim_sec60_short38_rtl](../../source_code/PIM/pim_sec60_short38_rtl/)에 있다. 이 폴더에는 합성할 SystemVerilog 3개와 계수 헤더 1개만 포함한다. 최상위 모듈 이름은 `sec60_fast_top`이다. 세 `.sv` 파일을 모두 읽고, 이 폴더를 include 검색 경로에 추가하면 된다.
 
 - `sec60_fast_top.sv`: MC 요청·응답 및 정정 결과 전달.
 - `sec60_fast_syndrome.sv`: 15개 가중합 leaf와 CHECK leaf, 16:2 CSA 트리, 최종 신드롬 합산. CSA 하위 모듈도 이 파일에 포함한다.
@@ -22,7 +22,7 @@ MC는 원본 DATA60을 응답 handshake까지 보존하고 patch를 적용한다
 저장소 루트에서 실행한다. Icarus Verilog와 Python 3가 필요하다. 새 checkout에서는 먼저 아래 명령으로 원본 short38의 기준 결과를 생성한다. 이미 해당 경로에 검증 결과가 있으면 첫 명령은 생략한다. 기존 결과를 덮어쓰지 않으며 전체 wall-time 제한은 없다.
 
 ```bash
-python3 -B source_code/pim_sec60_mc_fast_rtl/tools/verify.py \
+python3 -B source_code/PIM/pim_sec60_mc_fast_rtl/tools/verify.py \
   --variant short38 \
   --output 30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/default_short38_rtl
 

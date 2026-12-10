@@ -8,7 +8,7 @@
 
 ## 1. Decision result first
 
-**Source-backed:** the new SEC60 MC cores capture acceptance-time weighted sums, keep no DATA payload copy, later read one candidate word from MC, and return a status/patch. The MC must keep the original group unchanged until the result handshake. The candidate-response channel has no ID, and reset requires the MC to discard old responses. Patch application and final payload handoff are outside the measured core boundary. See the CURRENT-direct [1 GHz source contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md) and [MC-buffer contract](../../source_code/pim_sec60_mc_buffer_rtl/README.md).
+**Source-backed:** the new SEC60 MC cores capture acceptance-time weighted sums, keep no DATA payload copy, later read one candidate word from MC, and return a status/patch. The MC must keep the original group unchanged until the result handshake. The candidate-response channel has no ID, and reset requires the MC to discard old responses. Patch application and final payload handoff are outside the measured core boundary. See the CURRENT-direct [1 GHz source contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) and [MC-buffer contract](../../source_code/PIM/pim_sec60_mc_buffer_rtl/README.md).
 
 **Inference:** the needed resource is an ownership interval for a particular tuple instance, not just a decoder queue entry. The published read-only interval ends at the actual response handshake; ownership of the original DATA or a complete handoff of it must then last until patch application and the last dependent read finish. One outstanding core operation does not imply only one occupied system buffer. A compliant implementation can always apply backpressure rather than recycle a live buffer.
 
@@ -38,7 +38,7 @@ CURRENT now links three November 11 MC implementations:
 | Selected 500 MHz short38 | 2 / 4 ns | 10 / 12 ns, next-edge candidate model | 4 ns | 45.210 kGE |
 | Selected 1 GHz native-flat | 1 / 2 ns | 5 / 6 ns, next-edge candidate model | 2 ns | 66.688 kGE |
 
-Sources: [MC-buffer results](../../source_code/pim_sec60_mc_buffer_rtl/RESULTS.md), [500 MHz results](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md), [1 GHz results](../../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md). Earliest handshake times follow from acceptance at C0, first valid at the stated edge, and next-edge consumption with no added stalls. DUE paths have their own variable early/late decisions.
+Sources: [MC-buffer results](../../source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md), [500 MHz results](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md), [1 GHz results](../../30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md). Earliest handshake times follow from acceptance at C0, first valid at the stated edge, and next-edge consumption with no added stalls. DUE paths have their own variable early/late decisions.
 
 These are source-reported RTL cycle results and UMC28 pre-layout standard-cell results, including mapped functional regressions. They exclude actual MC gather/ports, SRAM response latency, patch application and payload transport. Setup STA is not DRAM-chip timing, SDF validation, or physical signoff. The 1 GHz report also discloses a passing re-synthesis of the older RTL; the clock improvement is not attributed solely to new logic.
 
@@ -277,14 +277,14 @@ The mandatory context/core/CURRENT files were fetched from main first. Context v
 | 00_core/ROADMAP.md | ebafc15a783896e7e53ccabc4f463072931ded9c |
 | 10_workspace/CURRENT.md | 3b40601f3a5d9a1ef5f2afa8a49cf7b2017805f4 |
 | AGENT_WORKFLOW.md | 4ab9617e873f756300c620b5672fbf883b571210 |
-| source_code/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
+| source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md | b76f78f90971f147cf85c2fc1c5e0b927a9333c0 |
 | 30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md | bc5bfdd987b91b5685e20e9168c2ae3ecc88bc69 |
 | 10_workspace/active/2026-11-11_mc_sec60_1ghz_rtl.md | 42843fe5d3087e4cbb6e95ab2d0082e435efcdf9 |
-| source_code/pim_sec60_mc_fast_rtl/README.md | 79dc02cc879a1b170e68046d5b6ac0e4a9630fcd |
+| source_code/PIM/pim_sec60_mc_fast_rtl/README.md | 79dc02cc879a1b170e68046d5b6ac0e4a9630fcd |
 | 30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md | ff393c27c5d1aa4594787f43b98333fce565df86 |
 | 10_workspace/active/2026-11-11_mc_sec60_fast_rtl.md | 88f71313f191a4f14ac578ca2614e37ccf3a5ea7 |
-| source_code/pim_sec60_mc_buffer_rtl/README.md | e423f322aa000b2a857a2ff37faaf6fbb65e3736 |
-| source_code/pim_sec60_mc_buffer_rtl/RESULTS.md | 19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545 |
+| source_code/PIM/pim_sec60_mc_buffer_rtl/README.md | e423f322aa000b2a857a2ff37faaf6fbb65e3736 |
+| source_code/PIM/pim_sec60_mc_buffer_rtl/RESULTS.md | 19e3cd758ad6f73c20a74bbc2b3dcad60d5a1545 |
 | 10_workspace/active/2026-11-11_mc_buffer_sec60_rtl.md | d60b55cec6764ce02a48570f7d4931b2750a5c3b |
 | 20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md | 355d2a8de542ea874d272df95a24ea5b0f2decfe |
 | 10_workspace/active/2026-10-29_pud_external_corrector_group_checkpoint_focus.md | b10e1b8f72d1ed32b950be7f3c62569179362c31 |

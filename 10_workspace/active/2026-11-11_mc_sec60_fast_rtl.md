@@ -16,8 +16,8 @@ MC 원본 보존과 패치 반환이라는 동일 경계에서 DATA 복사 버�
   input poison/backpressure/MC 지연/mixed turnover/reset 검증 PASS.
 - 새 STEP2 독립 사본에서 기본 verify와 native 합성을 재실행해 동일 결과를 확인했다.
 
-[소스/실행](../../source_code/pim_sec60_mc_fast_rtl/README.md) ·
-[설계 검토](../../source_code/pim_sec60_mc_fast_rtl/DESIGN_REVIEW.md) ·
+[소스/실행](../../source_code/PIM/pim_sec60_mc_fast_rtl/README.md) ·
+[설계 검토](../../source_code/PIM/pim_sec60_mc_fast_rtl/DESIGN_REVIEW.md) ·
 [전체 결과](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/RESULTS.md) ·
 [비교 CSV](../../30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/comparison.csv).
 

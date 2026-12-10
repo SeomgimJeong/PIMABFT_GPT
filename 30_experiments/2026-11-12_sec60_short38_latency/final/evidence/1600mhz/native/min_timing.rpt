@@ -1,0 +1,154 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 3
+Design : sec60_fast_top
+Version: V-2023.12-SP5
+Date   : Thu Nov 12 16:49:45 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: SSGWC0P9V125C   Library: um28nchllogl35hsl140f_ssgwc0p9v125c
+Wire Load Model Mode: enclosed
+
+  Startpoint: syndrome/leaf_valid_reg
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: syndrome/sum_valid_reg
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_fast_syndrome
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/leaf_valid_reg/CK (STQ_FDPRBQ_V2_1)        0.000000000 #
+                                                                 0.000000000 r
+  syndrome/leaf_valid_reg/Q (STQ_FDPRBQ_V2_1)         0.043940410
+                                                                 0.043940410 r
+  syndrome/sum_valid_reg/D (STQ_FDPRBQ_V2_1)          0.000000000
+                                                                 0.043940410 r
+  data arrival time                                              0.043940410
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  syndrome/sum_valid_reg/CK (STQ_FDPRBQ_V2_1)         0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.008448534
+                                                                 -0.008448534
+  data required time                                             -0.008448534
+  --------------------------------------------------------------------------
+  data required time                                             -0.008448534
+  data arrival time                                              -0.043940410
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.052388944
+
+
+  Startpoint: corrector/x1_q_reg_22_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/x1_q_reg_22_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_parallel_corrector
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/x1_q_reg_22_/CK (STQ_FDPQ_1)              0.000000000 #
+                                                                 0.000000000 r
+  corrector/x1_q_reg_22_/Q (STQ_FDPQ_1)               0.038786054
+                                                                 0.038786054 f
+  corrector/U53/X (STQ_INV_S_2P5)                     0.014262162
+                                                                 0.053048216 r
+  corrector/U2769/X (STQ_OAI22_0P5)                   0.016399838
+                                                                 0.069448054 f
+  corrector/x1_q_reg_22_/D (STQ_FDPQ_1)               0.000000000
+                                                                 0.069448054 f
+  data arrival time                                              0.069448054
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/x1_q_reg_22_/CK (STQ_FDPQ_1)              0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.002599396
+                                                                 -0.002599396
+  data required time                                             -0.002599396
+  --------------------------------------------------------------------------
+  data required time                                             -0.002599396
+  data arrival time                                              -0.069448054
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.072047450
+
+
+  Startpoint: corrector/x1_q_reg_24_
+              (rising edge-triggered flip-flop clocked by core)
+  Endpoint: corrector/x1_q_reg_24_
+            (rising edge-triggered flip-flop clocked by core)
+  Path Group: core
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sec60_fast_top     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+  sec60_parallel_corrector
+                     ZeroWLM               um28nchllogl35hsl140f_ssgwc0p9v125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/x1_q_reg_24_/CK (STQ_FDPQ_1)              0.000000000 #
+                                                                 0.000000000 r
+  corrector/x1_q_reg_24_/Q (STQ_FDPQ_1)               0.041077964
+                                                                 0.041077964 f
+  corrector/U178/X (STQ_INV_S_3P75)                   0.012679137
+                                                                 0.053757101 r
+  corrector/U2784/X (STQ_OAI22_0P5)                   0.015979558
+                                                                 0.069736660 f
+  corrector/x1_q_reg_24_/D (STQ_FDPQ_1)               0.000000000
+                                                                 0.069736660 f
+  data arrival time                                              0.069736660
+
+  clock core (rise edge)                              0.000000000
+                                                                 0.000000000
+  clock network delay (ideal)                         0.000000000
+                                                                 0.000000000
+  corrector/x1_q_reg_24_/CK (STQ_FDPQ_1)              0.000000000
+                                                                 0.000000000 r
+  library hold time                                   -0.002538129
+                                                                 -0.002538129
+  data required time                                             -0.002538129
+  --------------------------------------------------------------------------
+  data required time                                             -0.002538129
+  data arrival time                                              -0.069736660
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.072274789
+
+
+1

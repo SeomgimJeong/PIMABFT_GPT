@@ -1,6 +1,6 @@
 # KJH PIM 신뢰성 평가 — 59+5 SEC
 
-기존 [PIM functional reliability 모델](../source_code/pim_reliability/README.md)의 수학적 동작과 오류 주입 위치를 유지하면서, 독립적인 **59 DATA + 5 CHECK 물리 MAC lane** 실험으로 분리한 코드다. 원본 소스는 변경하지 않는다.
+기존 [PIM functional reliability 모델](../source_code/PIM/pim_reliability/README.md)의 수학적 동작과 오류 주입 위치를 유지하면서, 독립적인 **59 DATA + 5 CHECK 물리 MAC lane** 실험으로 분리한 코드다. 원본 소스는 변경하지 않는다.
 
 현재 상태: **로컬 모델/합성 데이터 검증 완료. 실제 OPT-6.7B 전체 Monte Carlo는 미실행.** 아래의 `experiment` 명령은 명시적으로 요청한 경우에만 실행한다.
 

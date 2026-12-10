@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ENTRY_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE_DC="$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")"
+export SEC60FAST_VIEW_RUN="$(realpath -- "${1:-$ENTRY_DIR/LATEST_COMPLETED}")"
+test -f "$SEC60FAST_VIEW_RUN/sec60_fast_top.ddc"
+cd -- "$SEC60FAST_VIEW_RUN"
+exec design_vision -f "$SOURCE_DC/open_design.tcl"

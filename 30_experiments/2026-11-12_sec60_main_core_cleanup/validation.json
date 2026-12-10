@@ -1,0 +1,114 @@
+{
+  "status": "DONE",
+  "completed_utc": "2026-11-12T09:25:41.979973+00:00",
+  "scope": "Main correction core cleanup; old designs preserved. Deleted telemetry ports are not fabricated by verification.",
+  "removed": [
+    "request/response IDs",
+    "syndrome telemetry outputs and copies",
+    "duplicate patch-valid and child status registers",
+    "unreachable child PASS/CHECK branches",
+    "mathematically redundant divisibility check for fixed primitive anchors",
+    "simulation-only assertions and invalid patch-field zeroing muxes"
+  ],
+  "retained": [
+    "coefficient mapping",
+    "full41 input-domain guard before narrowing",
+    "error magnitude <=2^32-1",
+    "signed32 corrected-value fit",
+    "essential PASS/CHECK/CORRECTED/DUE outcomes",
+    "ready/valid reset and backpressure",
+    "MC candidate read and patch correction"
+  ],
+  "proof_sha256": {
+    "divisibility_proof.json": "0491f7e43b26dd81ce2c4286919d47cfdcb79a6868cd6ab137a6191a68605c3a",
+    "retained_behavior_equivalence.json": "7b25ca8d2c50c53c2a9d773d6e7a656ab8f614d5f9311e84a8db51deed42f306"
+  },
+  "targets": [
+    {
+      "target": "1ghz",
+      "rtl": "source_code/pim_sec60_short38_core_rtl/rtl_1ghz",
+      "source_sha256": {
+        "sec60_coeffs.vh": "f68fc3e4e609064823f6c3c686debdbb7d1d5d46de5ace0e5e1c9f6dd8f209ca",
+        "sec60_fast_syndrome.sv": "4a7383659281fb3220215c48f5f47e2736d6df5dad55e05c47242c53f344a30a",
+        "sec60_fast_top.sv": "ce781de3f671f7e13b9521ca1426a23dfa8cc9b56641ba7e1a8fb6de49a5bad6",
+        "sec60_parallel_corrector.sv": "88659d347a78783f78dde375f5c4a26006d9be6c49dccc7c1e1100f89a925bee"
+      },
+      "receipts": {
+        "verify": {
+          "path": "runs/verify_1ghz/summary.json",
+          "sha256": "37ad1bff47b28da1c2d442a5a90c851a4b77f5494c0cf9b85ad2f9d89840de8f",
+          "checked_transactions": 5874
+        },
+        "commit": {
+          "path": "runs/commit_1ghz/summary.json",
+          "sha256": "2fdc34c3a495eaa8787ea160ae4e67d76ab7794f785e9a842388cded02f1be5d",
+          "checked_transactions": 2937
+        },
+        "gate": {
+          "path": "runs/gate_1ghz/summary.json",
+          "sha256": "be51fd17835a033be1c1c44b2e74fc209c6198287810491aef867fdb064061bd",
+          "checked_transactions": 5874
+        },
+        "gate_commit": {
+          "path": "runs/gate_commit_1ghz/summary.json",
+          "sha256": "53ab33b527dcb43bd4cfb475e42dfb82b7b3a160d0a03d6a2d3a1815b6f87710",
+          "checked_transactions": 2937
+        }
+      },
+      "gate_attestation": {
+        "path": "gate_1ghz_attestation.json",
+        "sha256": "ccfeb820c52349aba0780f5d459a1ace659415d76f8631491fbb445ab63904b2"
+      },
+      "period_ns": 1.0,
+      "setup_wns_ns": 0.0500382,
+      "nand2_equivalents": 72574.99934126984,
+      "normal_mc_commit_cycles": 1,
+      "corrected_mc_commit_cycles": 3,
+      "healthy_ii_cycles": 1
+    },
+    {
+      "target": "1600mhz",
+      "rtl": "source_code/pim_sec60_short38_core_rtl/rtl_1600mhz",
+      "source_sha256": {
+        "sec60_coeffs.vh": "f68fc3e4e609064823f6c3c686debdbb7d1d5d46de5ace0e5e1c9f6dd8f209ca",
+        "sec60_fast_syndrome.sv": "f047664e78f5d6fffb0186b783772788e7984458839ca612841a25143f30c9c4",
+        "sec60_fast_top.sv": "1428f6275e465c36bab830e2e72afdce0eedb746058d659f1a49d2f62a16b691",
+        "sec60_parallel_corrector.sv": "ed470892c80bc877762a057ab5a6a8c4c1eeb1dec96b818b156aa5aca86653c8"
+      },
+      "receipts": {
+        "verify": {
+          "path": "runs/verify_1600mhz/summary.json",
+          "sha256": "97ca26afebe6bb7cb0021b72950acbc2ad86fe7f0b05bbd95fc5c5aa780559ed",
+          "checked_transactions": 5874
+        },
+        "commit": {
+          "path": "runs/commit_1600mhz/summary.json",
+          "sha256": "a7328482c17145976bfc8c279efa6799ab4225f5df278a79ee99f9aa8514a2da",
+          "checked_transactions": 2937
+        },
+        "gate": {
+          "path": "runs/gate_1600mhz/summary.json",
+          "sha256": "3704242a11246e076b20aa6625beddb3cbe05c7a910e4191da4801b8b879807e",
+          "checked_transactions": 5874
+        },
+        "gate_commit": {
+          "path": "runs/gate_commit_1600mhz/summary.json",
+          "sha256": "a6da606868b114a2e0f0ad93b0e9b486a609b6e67265753aed21ab1d0edfdf52",
+          "checked_transactions": 2937
+        }
+      },
+      "gate_attestation": {
+        "path": "gate_1600mhz_attestation.json",
+        "sha256": "b8f8641b60adf133f86a279900f002ea5068bde44cbf0582f16d0bfccf0a6c9d"
+      },
+      "period_ns": 0.625,
+      "setup_wns_ns": 0.00587296,
+      "nand2_equivalents": 113925.66550198413,
+      "normal_mc_commit_cycles": 2,
+      "corrected_mc_commit_cycles": 4,
+      "healthy_ii_cycles": 2
+    }
+  ],
+  "timing_scope": "Pre-layout UMC28 SS0.9V125C setup STA; ideal clock/ZeroWLM, IO100ps, transition20ps, load2fF. Functional simulations are zero-delay; no SDF or post-layout signoff.",
+  "publication": "Local work only; no commit or push in this task."
+}

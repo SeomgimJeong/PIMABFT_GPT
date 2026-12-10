@@ -1,0 +1,28 @@
+{"run": "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/runs/run_20261107T182332_611656+0900", "resources": {"assigned_cpus": [0, 1, 2, 3, 4, 5, 6, 7], "physical_core_keys": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 16], [0, 17], [0, 18], [0, 19]], "reserved_logical_cpu": 63, "original_affinity": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63], "existing_gem5_observed_cpus": [60], "existing_affinities_modified": false, "workers": 8, "threads_per_worker": 1, "wall_seconds_cap": null, "RAM_cap_bytes": null, "AS_cap_bytes": null, "minimum_free_disk_bytes": 21474836480}}
+{"phase": "host_controls", "job": "smoke_L1_M0_DATA_ONLY", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L2_M0_DATA_ONLY", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L1_M1_MATCHED_CHECK_COMPUTE_BYPASS", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L2_M1_MATCHED_CHECK_COMPUTE_BYPASS", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L2_CHECK_ONLY_HEALTHY", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L1_P0_FULL_SINGLE", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L1_CHECK_ONLY_HEALTHY", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L1_P0_FULL", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L2_P0_FULL", "status": "PASS"}
+{"phase": "host_controls", "job": "smoke_L2_P0_FULL_SINGLE", "status": "PASS"}
+{"phase": "host_controls", "job": "tail_L2_P0_FULL_SINGLE", "status": "PASS"}
+{"phase": "host_controls", "job": "tail_L1_P0_FULL_SINGLE", "status": "PASS"}
+Traceback (most recent call last):
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/runner.py", line 327, in execute
+    self.phase('native_controls', gates)
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/runner.py", line 303, in phase
+    for future in as_completed(futures):
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 245, in as_completed
+    waiter.event.wait(wait_timeout)
+  File "/usr/lib/python3.10/threading.py", line 607, in wait
+    signaled = self._cond.wait(timeout)
+  File "/usr/lib/python3.10/threading.py", line 320, in wait
+    waiter.acquire()
+  File "/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-07_gem5_mat16_L1_L2_parallel/runner.py", line 176, in interrupt
+    raise InterruptedError('signal {}'.format(sig))
+InterruptedError: signal 15
+

@@ -17,8 +17,8 @@ import subprocess
 
 
 REPO = Path(__file__).resolve().parents[2]
-SOURCE = REPO / 'source_code/pim_sec60_mc_fast_rtl'
-EXPORT = REPO / 'source_code/pim_sec60_short38_rtl'
+SOURCE = REPO / 'source_code/PIM/pim_sec60_mc_fast_rtl'
+EXPORT = REPO / 'source_code/PIM/pim_sec60_short38_rtl'
 REFERENCE = REPO / '30_experiments/2026-11-11_pim_sec60_mc_fast_rtl/runs/default_short38_rtl'
 
 

@@ -1,0 +1,103 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 16, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Thu Nov 12 13:00:47 2026
+Hostname:           ubuntu
+CPU Model:          AMD EPYC 9124 16-Core Processor
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 1024 KB : Freq = 1.50 GHz
+OS:                 Linux 5.15.0-173-generic
+RAM:                125 GB (Free  12 GB)
+Swap:               175 GB (Free 175 GB)
+Work Filesystem:    / mounted to /dev/nvme0n1p4
+Tmp Filesystem:     / mounted to /dev/nvme0n1p4
+Work Disk:          1814 GB (Free 279 GB)
+Tmp Disk:           1814 GB (Free 279 GB)
+
+CPU Load: 241%, Ram Free: 12 GB, Swap Free: 175 GB, Work Disk Free: 279 GB, Tmp Disk Free: 279 GB
+proc save_text {path text} {set h [open $path w]; puts $h $text; close $h}
+proc run_flow {} {
+    global env target_library link_library
+    set target_library [list $env(SEC60FAST_LIBRARY)]
+    set link_library [concat [list *] $target_library]
+    set_svf -off
+    read_ddc $env(SEC60FAST_DDC)
+    current_design sec60_fast_top
+    if {![link]} {error "DDC link failed"}
+    redirect -variable units {report_units}
+    if {![regexp {Time_unit\s*:\s*([0-9.eE+-]+)} $units -> time_unit_s]} {error "No time unit"}
+    set scale [expr {1e-9/$time_unit_s}]
+    create_clock -name core -period [expr {$env(SEC60FAST_RECHECK_PERIOD_NS)*$scale}] [get_ports clk]
+    report_clock -attributes > clocks.rpt
+    report_timing -delay_type max -nworst 10 -max_paths 10 -significant_digits 9 > timing.rpt
+    report_timing -from [get_ports req_data*] -max_paths 3 -significant_digits 9 > input_stage.timing.rpt
+    report_timing -to [get_ports {rsp_valid rsp_status*}] -max_paths 5 -significant_digits 9 > normal_response.timing.rpt
+    report_timing -to [get_ports {raw_req_valid raw_req_index*}] -max_paths 5 -significant_digits 9 > raw_address.timing.rpt
+    report_area -hierarchy > area.rpt
+    report_qor > qor.rpt
+    check_timing > check_timing.rpt
+    report_constraint -all_violators -verbose -significant_digits 10 > all_viol.rpt
+    write_sdc analysis.sdc
+    set p [index_collection [get_timing_paths -delay_type max -max_paths 1] 0]
+    save_text metrics.json "{\"clock_period_ns\":[expr {[get_attribute [get_clocks core] period]/$scale}],\"worst_reported_setup_slack_ns\":[expr {[get_attribute $p slack]/$scale}],\"critical_path_arrival_ns\":[expr {[get_attribute $p arrival]/$scale}]}"
+    save_text STATUS.txt STA_COMPLETED
+}
+if {[catch {run_flow} message options]} {
+    puts stderr "SEC60FAST_RECHECK_FAILED: $message"
+    if {[dict exists $options -errorinfo]} {puts stderr [dict get $options -errorinfo]}
+    save_text STATUS.txt FAILED
+    exit 1
+}
+Loading db file '/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/standard.sldb'
+  Loading link library 'um28nchllogl35hsl140f_ssgwc0p9v125c'
+  Loading link library 'gtech'
+Reading ddc file '/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/legacy_1ns_margin_control/sec60_fast_top.ddc'.
+Loaded 164 designs.
+Current design is 'sec60_fast_top'.
+Current design is 'sec60_fast_top'.
+
+  Linking design 'sec60_fast_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (164 designs)             /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/runs/legacy_1ns_margin_control/sec60_fast_top.ddc, etc
+  um28nchllogl35hsl140f_ssgwc0p9v125c (library) /media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db
+
+exit 0
+
+Memory usage for this session 565 Mbytes.
+Memory usage for this session including child processes 565 Mbytes.
+CPU usage for this session 6 seconds ( 0.00 hours ).
+Elapsed time for this session 7 seconds ( 0.00 hours ).
+
+Thank you...

@@ -4,7 +4,7 @@
 
 ## Group and interval selection
 
-For the confirmed PuD baseline, compare the signed INT8 4096×4096 GEMV at exact T=0 with DEC (g=4,t=2,r=4), healthy separate corrector, full DATA+CHECK feedback before parent ADD, and whole raw tuple on DUE. All upper nodes and the root are checked, with no retry. For PIM, the max-8 SEC60 rows use (g=60,t=1,r=2), 69 groups per independent reset segment (68 full and one 16-real-output tail). The held-tuple MC core returns status and patch metadata. The on-die proposal returns raw DATA on DUE and leaves consumer disposition open. The completed mixed run used max-7 and excluded DUE attempts from its return metrics. [PuD baseline](../active/2026-11-04_pud_gemv_baseline_confirmed.md) · [PuD graph](../../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md) · [On-die SEC60](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC contract](../../source_code/pim_sec60_mc_1ghz_rtl/README.md) · [Mixed execution](../../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md)
+For the confirmed PuD baseline, compare the signed INT8 4096×4096 GEMV at exact T=0 with DEC (g=4,t=2,r=4), healthy separate corrector, full DATA+CHECK feedback before parent ADD, and whole raw tuple on DUE. All upper nodes and the root are checked, with no retry. For PIM, the max-8 SEC60 rows use (g=60,t=1,r=2), 69 groups per independent reset segment (68 full and one 16-real-output tail). The held-tuple MC core returns status and patch metadata. The on-die proposal returns raw DATA on DUE and leaves consumer disposition open. The completed mixed run used max-7 and excluded DUE attempts from its return metrics. [PuD baseline](../active/2026-11-04_pud_gemv_baseline_confirmed.md) · [PuD graph](../../30_experiments/2026-11-03_gem5_cimd_mat16_gemv/VSC_TASK.md) · [On-die SEC60](../../30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md) · [MC contract](../../source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md) · [Mixed execution](../../30_experiments/2026-11-10_pim_sec60_mixed_fault_sweep/EXECUTION.md)
 
 | 4096×4096 path | g, L | Checks | Logical capture bytes | Selection evidence |
 |---|---:|---:|---:|---|
@@ -60,7 +60,7 @@ If the proof and gate are independently validated, a paper figure can show the D
 | `10_workspace/nightly/2026-11-14_02_stress_sec60_axis_hold_bypass.md` | `101cb793d09215e78da87e1922e44ae23b5c6da1` |
 | `10_workspace/nightly/2026-11-14_03_alternatives_sec60_terminal_erasures_and_cross_wave_checks.md` | `afe95dbb17ad39191543f4c04eed3731ae033481` |
 | `10_workspace/active/2026-11-12_roth_pimtegrity_comparison.md` | `093b6a99fff737c072e134eef501744e17022f3c` |
-| `source_code/pim_sec60_mc_1ghz_rtl/README.md` | `b76f78f90971f147cf85c2fc1c5e0b927a9333c0` |
+| `source_code/PIM/pim_sec60_mc_1ghz_rtl/README.md` | `b76f78f90971f147cf85c2fc1c5e0b927a9333c0` |
 | `30_experiments/2026-11-11_pim_sec60_mc_1ghz_rtl/RESULTS.md` | `bc5bfdd987b91b5685e20e9168c2ae3ecc88bc69` |
 | `30_experiments/2026-11-10_pim_sec60_max8_rtl/VSC_TASK.md` | `bb666325c4cc8be72e131d34211d7238f00f1220` |
 | `20_design/PIM_SEC_60PLUS4_SMALL_INTEGER_NO_MODULO.md` | `355d2a8de542ea874d272df95a24ea5b0f2decfe` |

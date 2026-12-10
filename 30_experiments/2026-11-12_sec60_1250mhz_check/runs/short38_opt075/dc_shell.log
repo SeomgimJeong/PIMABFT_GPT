@@ -1,0 +1,1050 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 16, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Thu Nov 12 13:03:17 2026
+Hostname:           ubuntu
+CPU Model:          AMD EPYC 9124 16-Core Processor
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 1024 KB : Freq = 1.50 GHz
+OS:                 Linux 5.15.0-173-generic
+RAM:                125 GB (Free  13 GB)
+Swap:               175 GB (Free 175 GB)
+Work Filesystem:    / mounted to /dev/nvme0n1p4
+Tmp Filesystem:     / mounted to /dev/nvme0n1p4
+Work Disk:          1814 GB (Free 279 GB)
+Tmp Disk:           1814 GB (Free 279 GB)
+
+CPU Load: 160%, Ram Free: 13 GB, Swap Free: 175 GB, Work Disk Free: 279 GB, Tmp Disk Free: 279 GB
+# library -> parameterized RTL -> matched constraints -> compile -> STA -> DDC.
+proc save_text {path text} {
+    set h [open $path w]
+    puts $h $text
+    close $h
+}
+proc run_flow {} {
+    global env search_path target_library link_library
+    source $env(SEC60FAST_CONFIG_TCL)
+    if {![file readable $cell_library]} {error "Cannot read cell library: $cell_library"}
+    set_host_options -max_cores $cores
+    set_svf -off
+    set target_library [list $cell_library]
+    set link_library [concat [list *] $target_library]
+    set search_path [concat [list $env(SEC60FAST_RTL_DIR) $env(SEC60FAST_GENERATED_DIR)] $search_path]
+    file mkdir WORK
+    define_design_lib WORK -path ./WORK
+    set files [glob -nocomplain [file join $env(SEC60FAST_RTL_DIR) *.sv]]
+    if {[llength $files] == 0} {error "No RTL files"}
+    if {![analyze -format sverilog $files]} {error "RTL analysis failed"}
+    if {![elaborate $design_name -parameters $env(SEC60FAST_PARAMETERS)]} {error "RTL elaboration failed"}
+    set elaborated_name [get_object_name [current_design]]
+    if {$elaborated_name ne $design_name} {rename_design $elaborated_name $design_name}
+    current_design $design_name
+    if {![link]} {error "Design link failed"}
+    uniquify
+
+    set nand_cells [get_lib_cells "*/$nand2_reference_cell"]
+    if {[sizeof_collection $nand_cells] != 1} {error "Expected one NAND2 reference cell"}
+    save_text NAND2_AREA.txt [get_attribute $nand_cells area]
+    save_text NAND2_CELL.txt [get_object_name $nand_cells]
+    redirect -variable units_text {report_units}
+    save_text "$design_name.units.rpt" $units_text
+    if {![regexp {Time_unit\s*:\s*([0-9.eE+-]+)} $units_text -> time_unit_s]} {
+        error "Cannot determine library time unit"
+    }
+    if {![regexp {Capacitive_load_unit\s*:\s*([0-9.eE+-]+)} $units_text -> cap_unit_f]} {
+        error "Cannot determine library capacitance unit"
+    }
+    set ns_scale [expr {1.0e-9 / $time_unit_s}]
+    set optimization_period_ns $clock_period_ns
+    if {[info exists env(SEC60FAST_OPTIMIZE_PERIOD_NS)]} {
+        set optimization_period_ns $env(SEC60FAST_OPTIMIZE_PERIOD_NS)
+    }
+    create_clock -name core -period [expr {$optimization_period_ns * $ns_scale}] [get_ports clk]
+    set_clock_uncertainty -setup [expr {$setup_uncertainty_ns * $ns_scale}] [get_clocks core]
+    set_drive 0 [get_ports clk]
+    set_ideal_network [get_ports rst_n]
+    set_false_path -from [get_ports rst_n]
+    set data_inputs [remove_from_collection [all_inputs] [get_ports {clk rst_n}]]
+    set_input_delay [expr {$input_delay_ns * $ns_scale}] $data_inputs -clock core
+    set_input_transition [expr {$input_transition_ns * $ns_scale}] $data_inputs
+    set_output_delay [expr {$output_delay_ns * $ns_scale}] [all_outputs] -clock core
+    set_load [expr {$output_load_ff * 1.0e-15 / $cap_unit_f}] [all_outputs]
+    set_max_area 0
+
+    save_text resolved_config.txt "design_name=$design_name\nvariant=$env(SEC60FAST_VARIANT)\nparameters=$env(SEC60FAST_PARAMETERS)\narchitecture=mc_buffer_no_payload_copy_single_outstanding\nclock_period_ns=$clock_period_ns\noptimization_period_ns=$optimization_period_ns\nsetup_uncertainty_ns=$setup_uncertainty_ns\ninput_delay_ns=$input_delay_ns\noutput_delay_ns=$output_delay_ns\ninput_transition_ns=$input_transition_ns\noutput_load_ff=$output_load_ff\ncell_library=$cell_library\ncores=$cores\nmode=$env(SEC60FAST_MODE)"
+    report_design > "$design_name.design.rpt"
+    check_design > "$design_name.check_design.rpt"
+    write_sdc "$design_name.sdc"
+    if {$env(SEC60FAST_MODE) eq "check"} {
+        save_text STATUS.txt CHECK_PASSED
+        return
+    }
+    if {![compile -map_effort high]} {error "Compile failed"}
+    # Preserve the optimized graph and evaluate it at the requested interface
+    # frequency. No second compile or numerical slack extrapolation is used.
+    if {$optimization_period_ns != $clock_period_ns} {
+        create_clock -name core -period [expr {$clock_period_ns * $ns_scale}] [get_ports clk]
+    }
+    change_names -rules verilog -hierarchy
+    check_design > "$design_name.check_design.rpt"
+    check_timing > "$design_name.check_timing.rpt"
+    report_constraint -all_violators -verbose -significant_digits 10 > "$design_name.all_viol.rpt"
+    report_area -hierarchy > "$design_name.area.rpt"
+    report_timing -delay_type max -nworst 10 -max_paths 10 -significant_digits 9 > "$design_name.timing.rpt"
+    report_timing -from [get_ports req_data*] -delay_type max -max_paths 3 -significant_digits 9 > "$design_name.input_stage.timing.rpt"
+    report_timing -to [get_ports {rsp_valid rsp_status*}] -delay_type max -max_paths 5 -significant_digits 9 > "$design_name.normal_response.timing.rpt"
+    report_timing -to [get_ports {raw_req_valid raw_req_index*}] -delay_type max -max_paths 5 -significant_digits 9 > "$design_name.raw_address.timing.rpt"
+    report_qor > "$design_name.qor.rpt"
+    report_reference > "$design_name.reference.rpt"
+    report_resources > "$design_name.resources.rpt"
+    set paths [get_timing_paths -delay_type max -nworst 1 -max_paths 1]
+    if {[sizeof_collection $paths] == 1} {
+        set path [index_collection $paths 0]
+        save_text critical_path.json "{\"slack_ns\":[expr {[get_attribute $path slack] / $ns_scale}],\"arrival_ns\":[expr {[get_attribute $path arrival] / $ns_scale}]}"
+    }
+    if {![write -hierarchy -format verilog -output "$design_name.netlist.v"]} {error "Netlist write failed"}
+    if {![write -hierarchy -format ddc -output "$design_name.ddc"]} {error "DDC write failed"}
+    write_sdc "$design_name.sdc"
+    save_text STATUS.txt SYNTHESIS_COMPLETED
+}
+if {[catch {run_flow} message options]} {
+    puts stderr "SEC60FAST_FLOW_FAILED: $message"
+    if {[dict exists $options -errorinfo]} {puts stderr [dict get $options -errorinfo]}
+    save_text STATUS.txt FAILED
+    exit 1
+}
+Running PRESTO HDLC
+Compiling source file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv
+Opening include file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/generated/sec60_coeffs.vh
+Compiling source file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv
+Opening include file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/generated/sec60_coeffs.vh
+Compiling source file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_serial_corrector.sv
+Opening include file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/generated/sec60_coeffs.vh
+Compiling source file /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_top.sv
+Presto compilation completed successfully.
+Loading db file '/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/syn/V-2023.12-SP5/libraries/syn/standard.sldb'
+  Loading link library 'um28nchllogl35hsl140f_ssgwc0p9v125c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_top.sv:160: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 136 in file
+	'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_top.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           144            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 line 136 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_top.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  held_status_q_reg  | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     state_q_reg     | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   active_id_q_reg   | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   syndrome0_q_reg   | Flip-flop |  41   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   syndrome1_q_reg   | Flip-flop |  41   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1)
+Elaborated 1 design.
+Current design is now 'sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1'.
+Information: Building the design 'sec60_fast_syndrome' instantiated from design 'sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1' with
+	the parameters "REGISTER_ZERO=0,LEAF_CSA=0,SHORT_SUM=1". (HDL-193)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:146: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:147: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:148: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:149: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:155: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:156: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:157: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:158: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:187: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:188: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:189: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:190: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:214: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:215: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:225: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:226: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv:125: signed to unsigned part selection occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 line 180 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      leaf0_reg      | Flip-flop |  615  |  Y  | N  | N  | N  | N  | N  | N  |
+|      leaf1_reg      | Flip-flop |  615  |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 line 191 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      leaf0_reg      | Flip-flop |  41   |  Y  | N  | N  | N  | N  | N  | N  |
+|      leaf1_reg      | Flip-flop |  41   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 line 227 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     out_s0_reg      | Flip-flop |  41   |  Y  | N  | N  | N  | N  | N  | N  |
+|     out_s1_reg      | Flip-flop |  41   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 line 257 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_fast_syndrome.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  quarter_valid_reg  | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   leaf_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1)
+Information: Building the design 'sec60_parallel_corrector' instantiated from design 'sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1' with
+	the parameters "NARROW=1,EARLY_READ=1,MATCH_PIPE=0". (HDL-193)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:71: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:135: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:149: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:170: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:194: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:249: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:229: Statement unreachable (Branch condition impossible to meet).  (VER-61)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:240: Statement unreachable (Branch condition impossible to meet).  (VER-61)
+Warning:  /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv:222: Statement unreachable (Branch condition impossible to meet).  (VER-61)
+
+Statistics for case statements in always block at line 187 in file
+	'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           200            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0 line 175 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|      x1_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      x3_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      x5_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      x7_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      y1_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      y3_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      y5_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+|      y7_q_reg       | Flip-flop |  38   |  Y  | N  | N  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0 line 187 in file
+		'/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/source_code/pim_sec60_mc_fast_rtl/rtl/sec60_parallel_corrector.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   patch_value_reg   | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     state_q_reg     | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     abs0_q_reg      | Flip-flop |  35   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     abs1_q_reg      | Flip-flop |  35   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   negative_q_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+| lane_negative_q_reg | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     error_q_reg     | Flip-flop |  34   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   rsp_status_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   patch_valid_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|   patch_index_reg   | Flip-flop |   6   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0)
+Information: Building the design 'sec60_csa_reduce16'. (HDL-193)
+Presto compilation completed successfully. (sec60_csa_reduce16)
+Current design is 'sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1'.
+Information: Renaming design /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_1250mhz_check/runs/short38_opt075/sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1.db:sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1 to /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_1250mhz_check/runs/short38_opt075/sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1.db:sec60_fast_top. (UIMG-45)
+Current design is 'sec60_fast_top'.
+Current design is 'sec60_fast_top'.
+
+  Linking design 'sec60_fast_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (4 designs)               /home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_1250mhz_check/runs/short38_opt075/sec60_fast_top_CORRECTOR1_NARROW1_EARLY_READ1_MATCH_PIPE0_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1.db, etc
+  um28nchllogl35hsl140f_ssgwc0p9v125c (library) /media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db
+
+Information: Uniquified 2 instances of design 'sec60_csa_reduce16'. (OPT-1056)
+CPU Load: 2%, Ram Free: 12 GB, Swap Free: 175 GB, Work Disk Free: 279 GB, Tmp Disk Free: 279 GB
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | V-2023.12-DWBB_202312.5 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler                                                                   |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 12722                                  |
+| Number of User Hierarchies                              | 4                                      |
+| Sequential Cell Count                                   | 1952                                   |
+| Macro Count                                             | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 74                                     |
+| Number of Dont Touch Nets                               | 7                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+
+Information: There are 22 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0'
+Information: The register 'x1_q_reg[37]' is a constant and will be removed. (OPT-1206)
+Information: The register 'x1_q_reg[36]' is a constant and will be removed. (OPT-1206)
+Information: The register 'x1_q_reg[35]' is a constant and will be removed. (OPT-1206)
+Information: The register 'x3_q_reg[37]' is a constant and will be removed. (OPT-1206)
+Information: The register 'y1_q_reg[37]' is a constant and will be removed. (OPT-1206)
+Information: The register 'y1_q_reg[36]' is a constant and will be removed. (OPT-1206)
+Information: The register 'y1_q_reg[35]' is a constant and will be removed. (OPT-1206)
+Information: The register 'y3_q_reg[37]' is a constant and will be removed. (OPT-1206)
+  Processing 'sec60_csa_reduce16_0'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1'
+  Processing 'sec60_fast_top'
+Information: The register 'held_status_q_reg[1]' is a constant and will be removed. (OPT-1206)
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_0'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_0'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_1'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_1'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_2'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_3'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_2'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_inc_0'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_inc_1'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_3'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_0'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_1'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_2'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_3'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_4'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_5'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_6'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_7'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_8'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_9'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_10'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_11'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_12'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_13'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_14'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_15'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_16'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_17'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_18'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_19'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_20'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_21'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_22'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_23'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_24'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_25'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_26'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_27'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_28'
+  Processing 'sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_cmp6_29'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_0'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_1'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_0'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_1'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_2'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_3'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_2'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_3'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_4'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_5'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_4'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_6'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_7'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_8'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_5'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_6'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_9'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_10'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_11'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_7'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_8'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_12'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_13'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_9'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_14'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_10'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_15'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_11'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_12'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_16'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_17'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_13'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_14'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_18'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_19'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_15'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_20'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_16'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_21'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_17'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_18'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_22'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_23'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_19'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_24'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_20'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_25'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_21'
+  Building model 'DW01_NAND2'
+  Processing 'DW01_NAND2'
+  Building model 'DW01_add_width33' (rpl)
+  Processing 'DW01_add_width33'
+  Building model 'DW01_add_width33' (cla)
+  Processing 'DW01_add_width33'
+  Building model 'DW01_add_width34' (rpl)
+  Processing 'DW01_add_width34'
+  Building model 'DW01_add_width34' (cla)
+  Processing 'DW01_add_width34'
+  Building model 'DW01_add_width41' (rpl)
+  Processing 'DW01_add_width41'
+  Building model 'DW01_add_width41' (cla)
+  Processing 'DW01_add_width41'
+  Building model 'DW01_sub_width41' (rpl)
+  Processing 'DW01_sub_width41'
+  Building model 'DW01_sub_width41' (cla)
+  Processing 'DW01_sub_width41'
+  Building model 'DW01_add_width37' (rpl)
+  Processing 'DW01_add_width37'
+  Building model 'DW01_add_width37' (cla)
+  Processing 'DW01_add_width37'
+  Building model 'DW01_sub_width38' (rpl)
+  Processing 'DW01_sub_width38'
+  Building model 'DW01_sub_width38' (cla)
+  Processing 'DW01_sub_width38'
+  Building model 'DW01_sub_width37' (rpl)
+  Processing 'DW01_sub_width37'
+  Building model 'DW01_sub_width37' (cla)
+  Processing 'DW01_sub_width37'
+  Building model 'DW01_add_width38' (rpl)
+  Processing 'DW01_add_width38'
+  Building model 'DW01_add_width38' (cla)
+  Processing 'DW01_add_width38'
+  Building model 'DW01_add_width36' (rpl)
+  Processing 'DW01_add_width36'
+  Building model 'DW01_add_width36' (cla)
+  Processing 'DW01_add_width36'
+  Building model 'DW01_add_width35' (rpl)
+  Processing 'DW01_add_width35'
+  Building model 'DW01_add_width35' (cla)
+  Processing 'DW01_add_width35'
+  Building model 'DW01_sub_width35' (rpl)
+  Processing 'DW01_sub_width35'
+  Building model 'DW01_sub_width35' (cla)
+  Processing 'DW01_sub_width35'
+  Building model 'DW01_sub_width34' (rpl)
+  Processing 'DW01_sub_width34'
+  Building model 'DW01_sub_width34' (cla)
+  Processing 'DW01_sub_width34'
+  Building model 'DW01_sub_width36' (rpl)
+  Processing 'DW01_sub_width36'
+  Building model 'DW01_sub_width36' (cla)
+  Processing 'DW01_sub_width36'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_26'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_27'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_28'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_22'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_29'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_23'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_30'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_31'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_32'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_24'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_33'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_34'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_35'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_36'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_37'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_25'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_38'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_39'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_26'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_40'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_41'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_42'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_43'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_44'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_45'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_46'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_47'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_48'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_49'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_50'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_51'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_52'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_53'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_54'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_55'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_56'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_57'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_58'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_59'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_60'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_27'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_61'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_62'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_28'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_63'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_64'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_29'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_65'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_30'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_31'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_66'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_67'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_68'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_69'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_70'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_71'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_72'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_73'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_32'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_74'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_75'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_33'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_76'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_77'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_78'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_34'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_79'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_80'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_35'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_81'
+  Processing 'sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_36'
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+Information: The register 'syndrome/leaf1_reg[11][0]' is a constant and will be removed. (OPT-1206)
+Information: The register 'syndrome/leaf0_reg[10][0]' is a constant and will be removed. (OPT-1206)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:47   95814.8      0.00       0.0       0.4                          
+    0:00:47   95814.4      0.00       0.0       0.4                          
+    0:00:47   95814.4      0.00       0.0       0.4                          
+    0:00:47   95809.1      0.00       0.0       0.4                          
+    0:00:48   95809.1      0.00       0.0       0.4                          
+    0:01:03   37385.5      0.22      53.6       0.4                          
+    0:01:10   37350.4      0.21      55.5       0.4                          
+    0:01:14   37356.1      0.20      51.3       0.4                          
+    0:01:16   37359.8      0.19      49.3       0.4                          
+    0:01:17   37353.1      0.18      48.1       0.4                          
+    0:01:18   37361.5      0.18      48.7       0.4                          
+    0:01:19   37364.5      0.18      47.9       0.4                          
+    0:01:20   37366.4      0.18      48.2       0.4                          
+    0:01:20   37362.4      0.17      47.7       0.4                          
+    0:01:21   37363.7      0.17      48.0       0.4                          
+    0:01:21   37364.7      0.16      47.7       0.4                          
+    0:01:21   37382.7      0.16      47.2       0.4                          
+    0:01:22   37412.3      0.15      46.9       0.4                          
+    0:01:22   37431.7      0.15      46.2       0.4                          
+    0:01:22   37438.8      0.15      46.0       0.4                          
+    0:01:22   37451.7      0.15      45.3       0.4                          
+    0:01:23   37469.7      0.14      45.1       0.4                          
+    0:01:23   37472.7      0.14      45.0       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:23   37493.6      0.14      44.5       0.4                          
+    0:01:24   37522.8      0.13      42.2       0.4 syndrome/leaf1_reg[13][37]/D
+    0:01:24   37562.4      0.12      40.4       0.4 syndrome/leaf1_reg[4][37]/D
+    0:01:24   37597.7      0.11      38.7       0.4 syndrome/leaf1_reg[14][35]/D
+    0:01:24   37617.0      0.11      37.6       0.4 syndrome/leaf1_reg[13][37]/D
+    0:01:25   37656.7      0.10      36.9       0.4 syndrome/leaf0_reg[9][36]/D
+    0:01:25   37949.4      0.10      32.6       0.4 syndrome/leaf0_reg[2][33]/D
+    0:01:26   38183.0      0.08      26.4       0.4 syndrome/leaf1_reg[10][27]/D
+    0:01:27   38387.3      0.07      22.2       0.4 syndrome/leaf1_reg[13][37]/D
+    0:01:28   38562.6      0.06      18.7       0.4 syndrome/leaf1_reg[5][34]/D
+    0:01:29   38789.0      0.06      16.2       0.4 syndrome/leaf0_reg[9][37]/D
+    0:01:30   38931.5      0.05      14.2       0.4 syndrome/leaf1_reg[5][35]/D
+    0:01:30   39084.5      0.04      11.6       0.4 syndrome/leaf1_reg[12][36]/D
+    0:01:31   39272.0      0.04      10.1       0.4                          
+    0:01:31   39279.9      0.04      10.0       0.4                          
+    0:01:32   39292.8      0.04       9.6       0.4                          
+    0:01:32   39305.1      0.04       9.4       0.4                          
+    0:01:32   39311.3      0.03       9.3       0.4                          
+    0:01:32   39321.4      0.03       9.0       0.4                          
+    0:01:32   39342.1      0.03       8.9       0.4                          
+    0:01:32   39352.0      0.03       8.7       0.4                          
+    0:01:32   39366.8      0.03       8.5       0.4                          
+    0:01:32   39375.8      0.03       8.2       0.4                          
+    0:01:33   39387.1      0.03       8.0       0.4                          
+    0:01:33   39398.5      0.03       7.7       0.4                          
+    0:01:33   39416.5      0.03       7.5       0.4                          
+    0:01:33   39432.6      0.03       7.3       0.4                          
+    0:01:33   39455.5      0.03       7.1       0.4                          
+    0:01:33   39471.8      0.03       6.9       0.4                          
+    0:01:33   39497.5      0.03       6.6       0.4                          
+    0:01:34   39517.3      0.03       6.4       0.4                          
+    0:01:34   39555.9      0.03       6.1       0.4                          
+    0:01:34   39571.4      0.02       6.0       0.4                          
+    0:01:34   39591.6      0.02       5.9       0.4                          
+    0:01:34   39609.4      0.02       5.7       0.4                          
+    0:01:34   39619.1      0.02       5.6       0.4                          
+    0:01:35   39638.9      0.02       5.4       0.4                          
+    0:01:35   39658.9      0.02       5.2       0.4                          
+    0:01:35   39674.2      0.02       5.1       0.4                          
+    0:01:35   39679.6      0.02       5.1       0.4                          
+    0:01:35   39694.5      0.02       5.0       0.4                          
+    0:01:35   39708.6      0.02       4.7       0.4                          
+    0:01:36   39734.7      0.02       4.6       0.4                          
+    0:01:36   39745.6      0.02       4.5       0.4                          
+    0:01:36   39755.4      0.02       4.3       0.4                          
+    0:01:36   39769.1      0.02       4.2       0.4                          
+    0:01:36   39794.0      0.02       4.0       0.4                          
+    0:01:36   39813.6      0.02       3.8       0.4                          
+    0:01:37   39836.0      0.02       3.5       0.4                          
+    0:01:37   39839.5      0.02       3.4       0.4                          
+    0:01:37   39875.0      0.02       3.3       0.4                          
+    0:01:37   39883.5      0.01       3.2       0.4                          
+    0:01:37   39894.6      0.01       3.0       0.4                          
+    0:01:37   39915.6      0.01       2.8       0.4                          
+    0:01:37   39922.2      0.01       2.7       0.4                          
+    0:01:37   39927.6      0.01       2.6       0.4                          
+    0:01:38   39934.6      0.01       2.5       0.4                          
+    0:01:38   39951.2      0.01       2.4       0.4                          
+    0:01:38   39960.8      0.01       2.2       0.4                          
+    0:01:38   39979.6      0.01       2.1       0.4                          
+    0:01:38   39988.7      0.01       2.0       0.4                          
+    0:01:38   40000.6      0.01       1.9       0.4                          
+    0:01:38   40007.7      0.01       1.8       0.4                          
+    0:01:39   40021.6      0.01       1.6       0.4                          
+    0:01:39   40032.2      0.01       1.6       0.4                          
+    0:01:39   40044.3      0.01       1.4       0.4                          
+    0:01:39   40058.3      0.01       1.3       0.4                          
+    0:01:39   40074.0      0.01       1.1       0.4                          
+    0:01:39   40089.8      0.01       1.0       0.4                          
+    0:01:39   40098.6      0.01       0.9       0.4                          
+    0:01:40   40108.5      0.01       0.9       0.4                          
+    0:01:40   40113.0      0.01       0.8       0.4                          
+    0:01:40   40122.3      0.00       0.7       0.4                          
+    0:01:40   40130.5      0.00       0.6       0.4                          
+    0:01:40   40136.0      0.00       0.6       0.4                          
+    0:01:40   40137.2      0.00       0.5       0.4                          
+    0:01:40   40146.1      0.00       0.4       0.4                          
+    0:01:40   40153.0      0.00       0.3       0.4                          
+    0:01:41   40160.7      0.00       0.2       0.4                          
+    0:01:41   40167.5      0.00       0.2       0.4                          
+    0:01:41   40172.5      0.00       0.1       0.4                          
+    0:01:41   40175.2      0.00       0.0       0.4                          
+    0:01:41   40176.5      0.00       0.0       0.4                          
+    0:01:41   40178.4      0.00       0.0       0.4                          
+    0:01:41   40178.5      0.00       0.0       0.4                          
+    0:01:41   40178.9      0.00       0.0       0.4                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:01:41   40178.9      0.00       0.0       0.4                          
+    0:01:41   40178.9      0.00       0.0       0.4                          
+    0:01:41   40178.9      0.00       0.0       0.4                          
+    0:01:41   40178.9      0.00       0.0       0.4                          
+    0:01:42   40178.9      0.00       0.0       0.4                          
+
+
+  Beginning Design Rule Fixing  (min_capacitance)
+  ----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:01:42   40178.9      0.00       0.0       0.4                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:01:42   40178.9      0.00       0.0       0.4                          
+    0:01:42   40178.9      0.00       0.0       0.4                          
+    0:01:43   39698.6      0.01       0.3       0.4                          
+    0:01:43   39628.0      0.01       0.3       0.4                          
+    0:01:44   39610.7      0.01       0.3       0.4                          
+    0:01:44   39605.3      0.01       0.3       0.4                          
+    0:01:44   39605.0      0.01       0.3       0.4                          
+    0:01:44   39605.0      0.01       0.3       0.4                          
+    0:01:44   39617.4      0.00       0.0       0.4                          
+    0:01:44   39616.6      0.00       0.0       0.4                          
+    0:01:44   39616.6      0.00       0.0       0.4                          
+    0:01:45   38663.0      0.05       6.0       0.4                          
+    0:01:46   38467.8      0.04       5.7       0.4                          
+    0:01:46   38444.8      0.04       5.8       0.4                          
+    0:01:46   38441.4      0.04       5.8       0.4                          
+    0:01:46   38441.4      0.04       5.8       0.4                          
+    0:01:46   38441.4      0.04       5.8       0.4                          
+    0:01:46   38441.4      0.04       5.8       0.4                          
+    0:01:46   38441.4      0.04       5.8       0.4                          
+    0:01:46   38476.2      0.02       4.7       0.4 syndrome/leaf1_reg[4][37]/D
+    0:01:46   38501.7      0.02       4.1       0.4                          
+    0:01:47   38515.0      0.02       3.7       0.4                          
+    0:01:47   38555.3      0.02       3.3       0.4                          
+    0:01:47   38573.5      0.02       3.0       0.4                          
+    0:01:47   38609.4      0.01       2.7       0.4                          
+    0:01:47   38656.6      0.01       2.4       0.4                          
+    0:01:48   38678.0      0.01       2.2       0.4                          
+    0:01:48   38690.1      0.01       2.2       0.4                          
+    0:01:48   38713.1      0.01       1.8       0.4                          
+    0:01:48   38736.4      0.01       1.5       0.4                          
+    0:01:48   38749.2      0.01       1.4       0.4                          
+    0:01:48   38768.0      0.01       1.2       0.4                          
+    0:01:49   38785.2      0.01       1.0       0.4                          
+    0:01:49   38795.6      0.01       0.9       0.4                          
+    0:01:49   38801.3      0.01       0.8       0.4                          
+    0:01:49   38823.5      0.00       0.7       0.4                          
+    0:01:49   38839.6      0.00       0.6       0.4                          
+    0:01:49   38848.0      0.00       0.6       0.4                          
+    0:01:50   38859.4      0.00       0.4       0.4                          
+    0:01:50   38872.7      0.00       0.4       0.4                          
+    0:01:50   38888.3      0.00       0.2       0.4                          
+    0:01:50   38902.4      0.00       0.1       0.4                          
+    0:01:50   38908.1      0.00       0.1       0.4                          
+    0:01:51   38908.6      0.00       0.0       0.4                          
+    0:01:51   38912.0      0.00       0.0       0.4                          
+    0:01:51   38910.0      0.00       0.0       0.4                          
+    0:01:51   38876.7      0.00       0.0       0.4                          
+    0:01:51   38875.9      0.00       0.0       0.4                          
+    0:01:51   38874.5      0.00       0.0       0.4                          
+    0:01:51   38872.7      0.00       0.0       0.4                          
+    0:01:51   38868.1      0.00       0.0       0.4                          
+    0:01:51   38864.8      0.00       0.0       0.4                          
+    0:01:51   38859.4      0.00       0.0       0.4                          
+    0:01:51   38858.2      0.00       0.0       0.4                          
+    0:01:51   38858.1      0.00       0.0       0.4                          
+    0:01:51   38856.7      0.00       0.0       0.4                          
+    0:01:52   38854.5      0.00       0.0       0.4                          
+    0:01:52   38850.3      0.00       0.0       0.4                          
+    0:01:52   38845.1      0.00       0.0       0.4                          
+    0:01:52   38826.3      0.00       0.0       0.4                          
+    0:01:52   38825.0      0.00       0.0       0.4                          
+    0:01:52   38817.6      0.00       0.0       0.4                          
+    0:01:52   38813.4      0.00       0.0       0.4                          
+    0:01:52   38811.0      0.00       0.0       0.4                          
+    0:01:52   38810.0      0.00       0.0       0.4                          
+    0:01:53   38809.5      0.00       0.0       0.4                          
+    0:01:54   38256.1      0.05       4.9       0.4                          
+    0:01:54   38175.5      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38169.8      0.05       4.8       0.4                          
+    0:01:54   38225.7      0.02       3.2       0.4 syndrome/leaf0_reg[14][34]/D
+    0:01:55   38262.2      0.02       2.6       0.4 g_parallel.corrector/rsp_status_reg[0]/D
+    0:01:55   38283.7      0.01       2.4       0.4 syndrome/leaf1_reg[10][27]/D
+    0:01:55   38297.6      0.01       2.2       0.4                          
+    0:01:55   38330.7      0.01       1.7       0.4                          
+    0:01:55   38343.1      0.01       1.6       0.4                          
+    0:01:56   38358.1      0.01       1.5       0.4                          
+    0:01:56   38371.4      0.01       1.4       0.4                          
+    0:01:56   38386.5      0.01       1.2       0.4                          
+    0:01:56   38403.3      0.01       1.1       0.4                          
+    0:01:56   38432.2      0.01       0.8       0.4                          
+    0:01:56   38440.9      0.00       0.7       0.4                          
+    0:01:57   38455.4      0.00       0.6       0.4                          
+    0:01:57   38467.8      0.00       0.5       0.4                          
+    0:01:57   38486.4      0.00       0.4       0.4                          
+    0:01:57   38497.4      0.00       0.3       0.4                          
+    0:01:57   38498.5      0.00       0.2       0.4                          
+    0:01:57   38509.8      0.00       0.1       0.4                          
+    0:01:57   38519.0      0.00       0.1       0.4                          
+    0:01:58   38521.6      0.00       0.1       0.4                          
+    0:01:58   38525.9      0.00       0.0       0.4                          
+    0:01:58   38531.1      0.00       0.0       0.4                          
+    0:01:58   38531.8      0.00       0.0       0.4                          
+    0:01:58   38533.0      0.00       0.0       0.4                          
+    0:01:58   38532.3      0.00       0.0       0.4                          
+    0:01:58   38532.3      0.00       0.0       0.4                          
+    0:02:08   38329.0      0.00       0.1       0.4                          
+    0:02:17   38148.3      0.00       0.1       0.4                          
+    0:02:25   37966.0      0.00       0.1       0.4                          
+    0:02:33   37797.5      0.01       0.1       0.4                          
+    0:02:40   37641.1      0.01       0.1       0.4                          
+    0:02:47   37514.7      0.00       0.1       0.4                          
+    0:02:52   37398.1      0.00       0.0       0.4                          
+    0:02:57   37292.0      0.00       0.1       0.4                          
+    0:03:01   37211.2      0.00       0.1       0.4                          
+    0:03:05   37144.5      0.00       0.0       0.4                          
+    0:03:08   37091.5      0.00       0.0       0.4                          
+    0:03:10   37051.6      0.00       0.0       0.4                          
+    0:03:12   37014.8      0.00       0.0       0.4                          
+    0:03:14   36990.7      0.00       0.0       0.4                          
+    0:03:15   36973.1      0.00       0.0       0.4                          
+    0:03:16   36959.7      0.00       0.0       0.4                          
+    0:03:17   36950.1      0.00       0.0       0.4                          
+    0:03:17   36942.5      0.00       0.0       0.4                          
+    0:03:18   36935.1      0.00       0.0       0.4                          
+    0:03:18   36931.3      0.00       0.0       0.4                          
+    0:03:19   36928.2      0.00       0.0       0.4                          
+    0:03:19   36926.2      0.00       0.0       0.4                          
+    0:03:19   36925.1      0.00       0.0       0.4                          
+    0:03:19   36924.6      0.00       0.0       0.4                          
+    0:03:19   36923.9      0.00       0.0       0.4                          
+    0:03:19   36923.7      0.00       0.0       0.4                          
+    0:03:20   36923.7      0.00       0.0       0.4                          
+    0:03:20   36923.7      0.00       0.0       0.4                          
+    0:03:20   36591.7      0.03       2.9       0.4                          
+    0:03:20   36501.5      0.04       3.4       0.4                          
+    0:03:20   36493.6      0.04       3.4       0.4                          
+    0:03:20   36493.6      0.04       3.4       0.4                          
+    0:03:20   36493.6      0.04       3.4       0.4                          
+    0:03:20   36493.6      0.04       3.4       0.4                          
+    0:03:21   36493.6      0.04       3.4       0.4                          
+    0:03:21   36493.6      0.04       3.4       0.4                          
+    0:03:21   36530.6      0.01       2.0       0.4 syndrome/leaf0_reg[13][37]/D
+    0:03:21   36579.1      0.01       1.5       0.4                          
+    0:03:21   36632.4      0.01       0.9       0.4                          
+    0:03:22   36655.2      0.00       0.5       0.4                          
+    0:03:22   36684.1      0.00       0.2       0.4                          
+    0:03:22   36695.4      0.00       0.1       0.4                          
+    0:03:22   36698.8      0.00       0.0       0.4                          
+    0:03:23   36703.5      0.00       0.0       0.4                          
+    0:03:23   36703.6      0.00       0.0       0.4                          
+    0:03:23   36558.6      0.00       0.0       0.4                          
+Loading db file '/media/0/LogicLibraries/UMC/28nm/35hs/hsl/lvt/latest/liberty/logic_synth/um28nchllogl35hsl140f_ssgwc0p9v125c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'sec60_fast_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'g_parallel.corrector/clk': 1941 load(s), 1 driver(s)
+CPU Load: 4%, Ram Free: 12 GB, Swap Free: 175 GB, Work Disk Free: 279 GB, Tmp Disk Free: 279 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+Warning: In the design sec60_fast_top, net 'rsp_id[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_top, net 'rsp_id[0]' is connecting multiple ports. (UCN-1)
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+Warning: In the design sec60_csa_reduce16_1, net 'row_v[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_csa_reduce16_0, net 'row_v[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_J6_5, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_42, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_105, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_105, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_105, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_25, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_25, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_25, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J8_25, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J8_25, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_35, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_35, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J6_37, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_1, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J11_1, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_127, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_131, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J10_5, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_J11_1, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_sub_J9_1, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_5, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_J11_1, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_J10_1, net 'B[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_J10_1, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_J9_1, net 'B[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_parallel_corrector_NARROW1_EARLY_READ1_MATCH_PIPE0_DW01_add_J9_1, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_J13_0, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_J13_0, net 'DIFF[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_1, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_J14_1, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_3, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_3, net 'B[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_0, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_0, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_0, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_135, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_135, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_0, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_2, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_1, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_1, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_136, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_6, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_6, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_4, net 'B[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_4, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_4, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_3, net 'B[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_3, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_7, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_4, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_50, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_6, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_6, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_6, net 'B[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_sub_J13_4, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_138, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_138, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_11, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_6, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_6, net 'B[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_140, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_140, net 'B[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_9, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_12, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_10, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_10, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_142, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_142, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_8, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_8, net 'B[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_12, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_12, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_12, net 'B[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_9, net 'B[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J13_9, net 'B[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_144, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_144, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_144, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J12_15, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J14_14, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J22_0, net 'A[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J22_0, net 'A[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J22_0, net 'B[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_152, net 'SUM[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J24_0, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J24_0, net 'A[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J25_0, net 'A[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design sec60_fast_syndrome_REGISTER_ZERO0_LEAF_CSA0_SHORT_SUM1_DW01_add_J25_0, net 'A[0]' is connecting multiple ports. (UCN-1)
+Writing verilog file '/home/wjdtjarla4/PIM_ABFT/PIMABFT_GPT/30_experiments/2026-11-12_sec60_1250mhz_check/runs/short38_opt075/sec60_fast_top.netlist.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Writing ddc file 'sec60_fast_top.ddc'.
+exit 0
+
+Memory usage for this session 566 Mbytes.
+Memory usage for this session including child processes 1264 Mbytes.
+CPU usage for this session 319 seconds ( 0.09 hours ).
+Elapsed time for this session 216 seconds ( 0.06 hours ).
+
+Thank you...
