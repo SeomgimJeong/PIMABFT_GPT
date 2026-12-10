@@ -140,6 +140,11 @@ SETTINGS = [
 
 `result/<YYYY-MM-DD>.csv`에 저장한다. 같은 날짜 파일이 이미 있으면 `<YYYY-MM-DD>_<HHMMSS>.csv`로 저장해 기존 결과를 덮어쓰지 않는다. 같은 stem으로 `_maj.csv`(세팅별 MAJ 내역)와 `.json`(설정, seed, git HEAD, 실행 시간, 상태)도 함께 쓴다.
 
+`result/`는 git에 올라가지 않는 로컬 작업 폴더다. 공유할 결과는 [AGENT_WORKFLOW.md](../../../AGENT_WORKFLOW.md)의 규칙에 따라 실행마다 직접 올린다. 방법은 다음과 같다.
+- `30_experiments/<YYYY-MM-DD>_<짧은이름>/results/`로 결과 파일을 옮긴다.
+- 같은 실험 폴더의 README에 실행 조건과 요약을 적는다.
+- 예시: [2026-12-09 기본 sweep](../../../30_experiments/2026-12-09_maj_error_mc/README.md)
+
 | 열 | 의미 |
 |---|---|
 | `setting`, `kernel`, `model`, `p_maj`, `status` | 포인트 식별. `status`는 DONE 또는 PARTIAL(중단된 경우) |
@@ -175,7 +180,7 @@ chunk마다 독립된 난수열을 쓴다. 난수열은 `SeedSequence(seed, crc3
 ## 참고 관찰
 
 - 4K×4K GEMV는 MAJ가 $4.8\times10^9$개다. $p=10^{-6}$에서도 커널당 기대 오류가 약 4,800개이므로 sweep 전 구간에서 corruption이 사실상 100%다.
-- 출력 하나 기준으로 보면 $p=10^{-6}$에서 count는 0.69, 1/20 규모 functional은 약 0.65였다.
+- 출력 하나 기준으로 보면 $p=10^{-6}$에서 count는 0.690, functional은 0.656이다([2026-12-09 기본 sweep](../../../30_experiments/2026-12-09_maj_error_mc/README.md)).
 - GEMV 단위 전이 구간을 보려면 $p\sim10^{-10}$ 근방(기대 오류 0.48)까지 내려야 한다. `run_mc.py`의 주석 처리된 sweep 예시를 쓰면 된다.
 
 ## 확장
