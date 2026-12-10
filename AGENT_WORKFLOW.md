@@ -1,5 +1,15 @@
 # Agent Workflow
 
+## 실험 요청·실행·결과 배치 — 사용자 지시, 2026-12-10
+
+이 규칙은 아래의 이전 실행 위치 안내(`30_experiments/runs/<EXP-ID>_<short-name>/`에 코드·결과 기록)보다 우선한다.
+
+1. **요청 접수.** 외부 AI는 실험 구성 요청을 `10_workspace/active/`에 문서로 올린다. 요청 문서가 있다고 해서 실행이 승인된 것은 아니다. 실험은 사용자가 요청한 것만, 사용자가 정한 범위로 실행한다.
+2. **실험 폴더.** 실행할 실험마다 `30_experiments/<YYYY-MM-DD>_<short-name>/`을 새로 만든다. 여기에 README(근거가 된 요청 문서 링크, 구성, 정확한 명령, 환경, commit, seed와 trial 수, 상태)와 이 실험에만 쓰는 코드·설정·trial 스크립트를 둔다.
+3. **요약 결과.** 요약 결과는 같은 실험 폴더의 `results/`에 둔다. CSV, JSON, 요약 문서, 그림처럼 git에 올릴 수 있는 크기만 넣는다. `runs/` 폴더에는 넣지 않는다.
+4. **원시 출력.** 대용량 원시 출력은 `30_experiments/runs/<YYYY-MM-DD>_<short-name>/`에 둔다. 이 경로는 `.gitignore` 대상이라 서버에만 남는다. 요약 결과에서 이 경로를 참조할 수 있지만, 공유 저장소에서 재현과 판단에 필요한 내용은 `results/`만으로 충분해야 한다.
+5. **표준 코드.** `source_code/PUM/`에는 사용자와 합의한 표준 실험 코드만 둔다. 일회성 trial, 탐색용 변형, 실험별 스크립트는 해당 실험 폴더에 둔다. 표준 코드를 바꾸거나 새로 추가하려면 먼저 사용자와 합의한다. 실험 폴더는 사용한 표준 코드의 경로와 commit을 기록한다.
+
 ## Active PuM ABFT research — 2026-12-06
 
 Read [CURRENT](10_workspace/CURRENT.md) and the [December 6 research plan](10_workspace/active/2026-12-06_pum_abft_research_kickoff.md) for the PuM ABFT study alongside PIMtegrity. The earlier PuD plans document prior experiments and provide evidence for evaluating fresh group sizes and checkpoint placements.
@@ -147,7 +157,7 @@ User + daytime GPT:
 VS Code Codex / Linux server:
 - pulls the repository,
 - executes the approved experiment,
-- writes code/config/results under `30_experiments/runs/<EXP-ID>_<short-name>/`,
+- writes experiment code/config and README under `30_experiments/<YYYY-MM-DD>_<short-name>/`, summary results under its `results/`, and large raw outputs under the local-only `30_experiments/runs/<YYYY-MM-DD>_<short-name>/` (see the 2026-12-10 rule at the top),
 - updates the queue status to `RUNNING`, `DONE`, or `BLOCKED`,
 - records exact commands, environment, commit/version, seed/trial count, and output locations.
 

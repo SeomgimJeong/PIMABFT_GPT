@@ -37,7 +37,7 @@ This repository is organized around a day/night research loop with a weekly prof
 2. **Professor meeting:** useful meeting/feedback material goes to `10_workspace/meetings/`. It is one input stream, not the canonical project state.
 3. **Nightly research:** the scheduled researcher reads the canonical state plus `10_workspace/CURRENT.md` and only linked/relevant files. The intended schedule is **01:00 Explore / 03:00 Stress / 05:00 Alternatives / 07:00 Synthesis (Asia/Seoul)**. A documented schedule does not establish that all four automations are active or that a sequential review completed.
 4. **Experiment queue:** if a high-value experiment is too heavy, long, server-specific, or token-expensive for the nightly run, the 07:00 synthesis pass writes a PROPOSED item to `30_experiments/QUEUE.md` instead of pretending to execute it.
-5. **Linux execution:** during daytime, the user can ask VS Code Codex on the Linux server to execute approved queue items against this repository and write reproducible results under `30_experiments/runs/`.
+5. **Linux execution:** during daytime, the user can ask VS Code Codex on the Linux server to execute approved queue items against this repository. Each experiment gets `30_experiments/<YYYY-MM-DD>_<short-name>/` with its summary results in `results/`; large raw outputs stay in the local-only `30_experiments/runs/` (see [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)).
 6. **Next-day review:** GPT and the user review nightly outputs and completed server experiments, accept/reject proposals, promote validated material, and update `CURRENT.md`.
 7. **Archival:** superseded exploratory material can move to `90_archive/`. Negative experimental results remain with the experiment because they are evidence.
 
@@ -48,7 +48,7 @@ This repository is organized around a day/night research loop with a weekly prof
 4. Relevant meeting/active/design/reference files linked from `CURRENT.md`.
 5. `30_experiments/QUEUE.md` when planning or reviewing server work.
 6. Same-night prior reports when continuing a nightly sequence.
-7. `20_design/`, `30_experiments/runs/`, `40_paper/`, and `50_references/` only as needed.
+7. `20_design/`, `30_experiments/<experiment>/results/`, `40_paper/`, and `50_references/` only as needed.
 
 The repository intentionally starts flat. Add subdirectories only when real file volume makes them useful.
 Save research material to `main` when the task explicitly includes publication or the user approves that upload. Record conclusions, evidence, unresolved points and next steps while preserving CONFIRMED/PROPOSED/OPEN distinctions. Verify each saved report on `main`. See [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) for the publication rules.
