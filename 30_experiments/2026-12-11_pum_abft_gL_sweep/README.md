@@ -38,6 +38,7 @@
 | `selftest.py` | 게이트 G0–G3 |
 | `sweep.py` | 계획, 병렬 실행, 멈춤 규칙, resume, G4·G5·GEMV 검증 |
 | `report.py` | `validation.csv`, `diagnostics.csv`, `summary.md`, 그림 생성 |
+| `plot_ber.py` | $P_{\mathrm{out}}$ 대 MAJ BER 그림(`results/fig_pout_vs_ber.png`) |
 | `run.sh` | G0–G3 → sweep → report 순서로 실행 |
 
 ## 실행
@@ -138,4 +139,5 @@ $P_{\mathrm{out}}$은 출력 원소 하나가 틀릴 확률이다. 플래그 여
 | [`results/e2_classes.csv`](results/e2_classes.csv) | E2 class별 조건부 결과 |
 | [`results/validation.csv`](results/validation.csv) | G0–G5, ANALYTIC, GEMV 검증 |
 | [`results/diagnostics.csv`](results/diagnostics.csv) | 사건당 틀린 출력 분포, 복호 상태, 오류값 분포 |
+| [`results/fig_pout_vs_ber.png`](results/fig_pout_vs_ber.png) | $P_{\mathrm{out}}$ 대 MAJ BER($p_{\mathrm{MAJ}}$). 행 = $L$(1/8, 1, 8, 64), 열 = SEC/DEC/TEC/QEC, 선 = $g$. `code/plot_ber.py`로 만든다(`--L`로 행 변경). SATURATED_SKIPPED 점은 그리지 않았다. |
 | [`results/fig_pout_vs_overhead.png`](results/fig_pout_vs_overhead.png), [`results/fig_pout_vs_reads.png`](results/fig_pout_vs_reads.png) | $P_{\mathrm{out}}$ 대 비용(MAJ 오버헤드, 출력당 읽기)과 Pareto front |
