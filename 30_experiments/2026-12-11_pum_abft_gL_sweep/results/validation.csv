@@ -1,0 +1,215 @@
+gate,item,expected,observed,passed,note
+G0,superregular SEC_g4,"14 minors, 0 zero","14 minors, 0 zero",PASS,
+G0,superregular SEC_g8,"44 minors, 0 zero","44 minors, 0 zero",PASS,
+G0,superregular SEC_g16,"152 minors, 0 zero","152 minors, 0 zero",PASS,
+G0,superregular SEC_g32,"560 minors, 0 zero","560 minors, 0 zero",PASS,
+G0,superregular DEC_g4,"69 minors, 0 zero","69 minors, 0 zero",PASS,
+G0,superregular DEC_g8,"494 minors, 0 zero","494 minors, 0 zero",PASS,
+G0,superregular DEC_g12,"1819 minors, 0 zero","1819 minors, 0 zero",PASS,
+G0,superregular DEC_g16,"4844 minors, 0 zero","4844 minors, 0 zero",PASS,
+G0,superregular DEC_g32,"58904 minors, 0 zero","58904 minors, 0 zero",PASS,
+G0,superregular TEC_g4,"209 minors, 0 zero","209 minors, 0 zero",PASS,
+G0,superregular TEC_g8,"3002 minors, 0 zero","3002 minors, 0 zero",PASS,
+G0,superregular TEC_g12,"18563 minors, 0 zero","18563 minors, 0 zero",PASS,
+G0,superregular TEC_g16,"74612 minors, 0 zero","74612 minors, 0 zero",PASS,
+G0,superregular QEC_g4,"494 minors, 0 zero","494 minors, 0 zero",PASS,
+G0,superregular QEC_g8,"12869 minors, 0 zero","12869 minors, 0 zero",PASS,
+G0,superregular REF_DEC_g8_compact_prior,"494 minors, 0 zero","494 minors, 0 zero",PASS,
+G0,superregular REF_DEC_g8_positive_moment,"494 minors, 0 zero","494 minors, 0 zero",PASS,
+G0,superregular REF_TEC_g8_compact_prior,"3002 minors, 0 zero","3002 minors, 0 zero",PASS,
+G0,"multiplication_ab exhaustive nA<=8, nB<=10",0 wrong,0 wrong / 1043460 products,PASS,
+G0,"multiplication_ab random nA<=8, 11<=nB<=21",0 wrong,0 wrong / 360448 products,PASS,
+G0,"MAJ = nB+4nB(nA-1), prims = 4nB+1+(nA-1)(11nB+2)","all (nA<=8, nB<=21)",0 mismatches,PASS,
+G0,"multiplication_ab(n,n) == multiplication(n) primitive list, 4n^2-3n, 11n^2-5n-1",n=1..16 identical,0 differ,PASS,
+G0,"segments: concat == full, chained exec == full, DST = B(A mod 2^(j+1))","nB in {8,10..16,19}, s in {1,2,4,8}",0 failures [],PASS,
+G0,"run_prog == bitsim.execute (faulty, same RNG stream)",identical,True,PASS,
+G1,"p=0: all checks syndrome 0, exact values, exact outputs, checks/group = §3","234 (code,L) clean","234 clean, 0 bad; 79740544 checks read back",PASS,
+G3,"E1 per-lane MAJ totals (DATA 1,171,366; CHECK 131069b+122814 or sym)",all equal,"234 equal, 0 differ",PASS,
+G3,per-lane MAJ of every check interval class = §3 table,2088 classes,"2088 equal, 0 differ",PASS,
+G2,SEC_g4: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,SEC_g4: 2 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 3949, 'sdc': 147, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,SEC_g4: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,SEC_g8: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,SEC_g8: 2 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 3888, 'sdc': 208, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,SEC_g8: range-check path,"63 DUE_RANGE, raw kept, flagged","63 DUE_RANGE, kept=True, flagged=63",PASS,
+G2,SEC_g16: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,SEC_g16: 2 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 3866, 'sdc': 230, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,SEC_g16: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,SEC_g32: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,SEC_g32: 2 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 3818, 'sdc': 278, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,SEC_g32: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,DEC_g4: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g4: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g4: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4095, 'sdc': 1, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,DEC_g4: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,DEC_g8: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g8: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g8: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4095, 'sdc': 1, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,DEC_g8: range-check path,"63 DUE_RANGE, raw kept, flagged","63 DUE_RANGE, kept=True, flagged=63",PASS,
+G2,DEC_g16: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g16: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g16: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4095, 'sdc': 1, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,DEC_g16: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,DEC_g32: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g32: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g32: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,DEC_g32: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,TEC_g4: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g4: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g4: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g4: 4 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,TEC_g4: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,TEC_g8: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g8: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g8: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g8: 4 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,TEC_g8: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,TEC_g12: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12: 4 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,TEC_g12: range-check path,"63 DUE_RANGE, raw kept, flagged","63 DUE_RANGE, kept=True, flagged=63",PASS,
+G2,TEC_g16: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g16: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g16: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g16: 4 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,TEC_g16: range-check path,"63 DUE_RANGE, raw kept, flagged","63 DUE_RANGE, kept=True, flagged=63",PASS,
+G2,QEC_g4: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g4: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g4: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g4: 4 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g4: 5 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,QEC_g4: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,QEC_g8: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g8: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g8: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g8: 4 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,QEC_g8: 5 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,QEC_g8: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,DEC_g8_symmul: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g8_symmul: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,DEC_g8_symmul: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4094, 'sdc': 2, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,DEC_g8_symmul: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,TEC_g12_symmul: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12_symmul: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12_symmul: 3 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,TEC_g12_symmul: 4 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,TEC_g12_symmul: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,REF_DEC_g8_compact_prior: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,REF_DEC_g8_compact_prior: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,REF_DEC_g8_compact_prior: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4095, 'sdc': 1, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,REF_DEC_g8_compact_prior: range-check path,"64 DUE_RANGE, raw kept, flagged","64 DUE_RANGE, kept=True, flagged=64",PASS,
+G2,REF_DEC_g8_positive_moment: 1 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,REF_DEC_g8_positive_moment: 2 forced symbol errors,4096 exact,"{'exact': 4096, 'due': 0, 'sdc': 0, 'lucky': 0}",PASS,
+G2,REF_DEC_g8_positive_moment: 3 (= t+1) forced symbol errors,recorded,"{'exact': 0, 'due': 4096, 'sdc': 0, 'lucky': 0}",PASS,outcome rates (no pass criterion)
+G2,REF_DEC_g8_positive_moment: range-check path,"63 DUE_RANGE, raw kept, flagged","63 DUE_RANGE, kept=True, flagged=63",PASS,
+ANALYTIC,"count model port (Python) vs rel3.cs CSVs (lambda, P_out, P_kernel)",relative diff <= 6e-4 for values >= 1e-8 (CSV has 4 significant digits); 1e-2 below,"1750 rows, worst relative diff 4.92e-04; 112 values < 1e-8 compared at 1e-2 (or both < 1e-10)",PASS,C# double cancellation below ~1e-8
+G4,"unprotected gemv4k DATA only, x-outer (new), p=1e-06","2026-12-09 functional 0.655606 [0.655145, 0.656066]","0.655675 [0.655221, 0.656130] (2750102/4194304)",PASS,pass = 95% intervals overlap
+G4,"unprotected gemv4k DATA only, x-outer (new), p=2e-06","2026-12-09 functional 0.876219 [0.8759, 0.876538]","0.876204 [0.875889, 0.876519] (3675068/4194304)",PASS,pass = 95% intervals overlap
+G4,"unprotected gemv4k DATA only, W-outer (standard order), p=1e-06","2026-12-09 functional 0.655606 [0.655145, 0.656066]","0.656209 [0.655755, 0.656664] (2752341/4194304)",PASS,pass = 95% intervals overlap; operand-order record
+G4,"unprotected gemv4k DATA only, W-outer (standard order), p=2e-06","2026-12-09 functional 0.876219 [0.8759, 0.876538]","0.876443 [0.876128, 0.876757] (3676068/4194304)",PASS,pass = 95% intervals overlap; operand-order record
+G5,E1/E2 cross-check summary,non-overlapping points <= 10%,7/96 non-overlapping (7.3%),PASS,"if FAIL, E2-only results are held (request §6.3)"
+G5,DEC_g16 L=1 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00123 [0.000996, 0.00151] (206 wrong / 167936); E2 0.00121 [0.00118, 0.00122]; ratio E2/E1 0.983",PASS,lambda=0.0108744
+G5,DEC_g16 L=1/2 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00356 [0.00284, 0.00445] (204 wrong / 57344); E2 0.00262 [0.00253, 0.00264]; ratio E2/E1 0.737",MISS,lambda=0.0230988
+G5,DEC_g16 L=1/4 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.000715 [0.000577, 0.000886] (202 wrong / 282624); E2 0.000769 [0.000752, 0.000772]; ratio E2/E1 1.076",PASS,lambda=0.0068122
+G5,DEC_g16 L=1/8 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00255 [0.00204, 0.00318] (209 wrong / 81920); E2 0.00235 [0.00227, 0.00236]; ratio E2/E1 0.921",PASS,lambda=0.019905
+G5,DEC_g16 L=16 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00394 [0.0032, 0.00486] (210 wrong / 53248); E2 0.00392 [0.00389, 0.00396]; ratio E2/E1 0.994",PASS,lambda=0.0361211
+G5,DEC_g16 L=4 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00163 [0.00132, 0.00201] (207 wrong / 126976); E2 0.00182 [0.00181, 0.00184]; ratio E2/E1 1.119",PASS,lambda=0.0167909
+G5,DEC_g16 L=8 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.000926 [0.000745, 0.00115] (201 wrong / 217088); E2 0.000972 [0.000964, 0.000981]; ratio E2/E1 1.050",PASS,lambda=0.00902228
+G5,DEC_g32 L=1/2 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00119 [0.000942, 0.00149] (204 wrong / 172032); E2 0.00106 [0.00103, 0.00106]; ratio E2/E1 0.891",PASS,lambda=0.0164415
+G5,DEC_g32 L=1/4 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00282 [0.00223, 0.00357] (208 wrong / 73728); E2 0.00257 [0.00251, 0.00258]; ratio E2/E1 0.912",PASS,lambda=0.0386002
+G5,DEC_g32 L=1/8 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.000944 [0.000747, 0.00119] (201 wrong / 212992); E2 0.000958 [0.000938, 0.00096]; ratio E2/E1 1.015",PASS,lambda=0.0143965
+G5,DEC_g32 L=2 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00123 [0.000985, 0.00153] (201 wrong / 163840); E2 0.00131 [0.0013, 0.00132]; ratio E2/E1 1.067",PASS,lambda=0.0208388
+G5,DEC_g32 L=4 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.000584 [0.000468, 0.000729] (201 wrong / 344064); E2 0.000741 [0.000735, 0.000747]; ratio E2/E1 1.269",MISS,lambda=0.0120269
+G5,DEC_g4 L=1 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.0129 [0.0108, 0.0155] (212 wrong / 16384); E2 0.0104 [0.0102, 0.0105]; ratio E2/E1 0.805",MISS,lambda=0.0372534
+G5,DEC_g4 L=1/2 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00286 [0.00238, 0.00345] (211 wrong / 73728); E2 0.00279 [0.00269, 0.00281]; ratio E2/E1 0.973",PASS,lambda=0.0100205
+G5,DEC_g4 L=1/4 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.0145 [0.0122, 0.0171] (237 wrong / 16384); E2 0.0131 [0.0128, 0.0132]; ratio E2/E1 0.905",PASS,lambda=0.0453507
+G5,DEC_g4 L=1/8 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.00459 [0.0038, 0.00556] (207 wrong / 45056); E2 0.00479 [0.00463, 0.0048]; ratio E2/E1 1.042",PASS,lambda=0.0165379
+G5,DEC_g4 L=16 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00451 [0.00374, 0.00543] (203 wrong / 45056); E2 0.00424 [0.00419, 0.00429]; ratio E2/E1 0.941",PASS,lambda=0.0157743
+G5,DEC_g4 L=2 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00799 [0.0067, 0.00952] (229 wrong / 28672); E2 0.00681 [0.00673, 0.00688]; ratio E2/E1 0.852",PASS,lambda=0.0245728
+G5,DEC_g4 L=32 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00249 [0.00207, 0.003] (204 wrong / 81920); E2 0.00218 [0.00215, 0.0022]; ratio E2/E1 0.874",PASS,lambda=0.00803717
+G5,DEC_g4 L=4 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00364 [0.00303, 0.00438] (209 wrong / 57344); E2 0.00385 [0.00381, 0.00389]; ratio E2/E1 1.056",PASS,lambda=0.014122
+G5,DEC_g4 L=64 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00771 [0.00648, 0.00917] (221 wrong / 28672); E2 0.00836 [0.00827, 0.00845]; ratio E2/E1 1.084",PASS,lambda=0.0307136
+G5,DEC_g8 L=1 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.0031 [0.00255, 0.00377] (216 wrong / 69632); E2 0.00322 [0.00314, 0.00325]; ratio E2/E1 1.037",PASS,lambda=0.0174602
+G5,DEC_g8 L=1/2 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00854 [0.00698, 0.0105] (210 wrong / 24576); E2 0.00697 [0.00672, 0.00702]; ratio E2/E1 0.816",PASS,lambda=0.0370629
+G5,DEC_g8 L=1/4 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.0019 [0.00156, 0.00232] (210 wrong / 110592); E2 0.00205 [0.00201, 0.00206]; ratio E2/E1 1.081",PASS,lambda=0.0109256
+G5,DEC_g8 L=16 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00133 [0.00109, 0.00162] (201 wrong / 151552); E2 0.00135 [0.00133, 0.00136]; ratio E2/E1 1.014",PASS,lambda=0.00746928
+G5,DEC_g8 L=2 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00217 [0.00178, 0.00264] (213 wrong / 98304); E2 0.0021 [0.00208, 0.00212]; ratio E2/E1 0.971",PASS,lambda=0.0115501
+G5,DEC_g8 L=32 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00462 [0.00378, 0.00563] (208 wrong / 45056); E2 0.00529 [0.00524, 0.00534]; ratio E2/E1 1.147",PASS,lambda=0.0291776
+G5,DEC_g8 L=8 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.000285 [0.000233, 0.000348] (202 wrong / 708608); E2 0.000327 [0.000324, 0.00033]; ratio E2/E1 1.147",PASS,lambda=0.0018381
+G5,DEC_g8 L=8 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00239 [0.00196, 0.00293] (206 wrong / 86016); E2 0.0026 [0.00258, 0.00262]; ratio E2/E1 1.086",PASS,lambda=0.0143986
+G5,QEC_g4 L=1/2 p=0.0001,E1 and E2 95% intervals overlap,"E1 0.00144 [0.00118, 0.00175] (200 wrong / 139264); E2 0.0015 [0.00148, 0.00152]; ratio E2/E1 1.048",PASS,lambda=0.0054305
+G5,QEC_g4 L=256 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.0111 [0.00934, 0.0133] (228 wrong / 20480); E2 0.0115 [0.0114, 0.0117]; ratio E2/E1 1.037",PASS,lambda=0.0438726
+G5,QEC_g4 L=32 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.0113 [0.00949, 0.0135] (232 wrong / 20480); E2 0.0112 [0.0111, 0.0114]; ratio E2/E1 0.993",PASS,lambda=0.0435791
+G5,QEC_g4 L=4 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.003 [0.00249, 0.00361] (209 wrong / 69632); E2 0.0029 [0.00287, 0.00294]; ratio E2/E1 0.967",PASS,lambda=0.0114411
+G5,QEC_g4 L=64 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00196 [0.00163, 0.00236] (201 wrong / 102400); E2 0.00202 [0.00199, 0.00205]; ratio E2/E1 1.029",PASS,lambda=0.00797886
+G5,QEC_g4 L=8 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00165 [0.00136, 0.00198] (209 wrong / 126976); E2 0.0016 [0.00158, 0.00162]; ratio E2/E1 0.971",PASS,lambda=0.0063763
+G5,QEC_g8 L=1 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.00283 [0.00228, 0.00352] (209 wrong / 73728); E2 0.00287 [0.00284, 0.00291]; ratio E2/E1 1.014",PASS,lambda=0.0146159
+G5,QEC_g8 L=1/2 p=0.0001,E1 and E2 95% intervals overlap,"E1 0.00715 [0.00563, 0.00908] (205 wrong / 28672); E2 0.00686 [0.00674, 0.00692]; ratio E2/E1 0.959",PASS,lambda=0.0322521
+G5,QEC_g8 L=128 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00413 [0.00335, 0.0051] (220 wrong / 53248); E2 0.00394 [0.00389, 0.00398]; ratio E2/E1 0.953",PASS,lambda=0.0211859
+G5,QEC_g8 L=16 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00307 [0.00246, 0.00382] (201 wrong / 65536); E2 0.00343 [0.00339, 0.00347]; ratio E2/E1 1.119",PASS,lambda=0.018951
+G5,QEC_g8 L=64 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00743 [0.00602, 0.00916] (213 wrong / 28672); E2 0.00774 [0.00765, 0.00783]; ratio E2/E1 1.042",PASS,lambda=0.0420689
+G5,QEC_g8 L=8 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00668 [0.0054, 0.00828] (219 wrong / 32768); E2 0.00661 [0.00654, 0.00669]; ratio E2/E1 0.989",PASS,lambda=0.0359104
+G5,SEC_g16 L=1 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00413 [0.0034, 0.00501] (203 wrong / 49152); E2 0.00396 [0.00387, 0.00399]; ratio E2/E1 0.960",PASS,lambda=0.0403405
+G5,SEC_g16 L=1/2 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00234 [0.00191, 0.00286] (201 wrong / 86016); E2 0.0021 [0.00205, 0.00211]; ratio E2/E1 0.899",PASS,lambda=0.0213781
+G5,SEC_g16 L=1/4 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.0012 [0.000985, 0.00146] (206 wrong / 172032); E2 0.00117 [0.00114, 0.00117]; ratio E2/E1 0.974",PASS,lambda=0.0118768
+G5,SEC_g16 L=1/4 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00421 [0.00349, 0.00508] (207 wrong / 49152); E2 0.00468 [0.00459, 0.00469]; ratio E2/E1 1.111",PASS,lambda=0.0474717
+G5,SEC_g16 L=1/8 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.000632 [0.00052, 0.000769] (202 wrong / 319488); E2 0.000694 [0.000677, 0.000695]; ratio E2/E1 1.097",PASS,lambda=0.00712107
+G5,SEC_g16 L=1/8 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00313 [0.00258, 0.00379] (205 wrong / 65536); E2 0.00279 [0.00272, 0.0028]; ratio E2/E1 0.892",PASS,lambda=0.028471
+G5,SEC_g32 L=1/4 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00237 [0.00194, 0.0029] (204 wrong / 86016); E2 0.00224 [0.0022, 0.00225]; ratio E2/E1 0.947",PASS,lambda=0.0422275
+G5,SEC_g32 L=1/8 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00136 [0.00111, 0.00166] (200 wrong / 147456); E2 0.00134 [0.00131, 0.00134]; ratio E2/E1 0.989",PASS,lambda=0.0253746
+G5,SEC_g4 L=1 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00357 [0.00302, 0.00422] (205 wrong / 57344); E2 0.00493 [0.00481, 0.00497]; ratio E2/E1 1.378",MISS,lambda=0.0174281
+G5,SEC_g4 L=1/2 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00218 [0.00185, 0.00257] (214 wrong / 98304); E2 0.00261 [0.00255, 0.00262]; ratio E2/E1 1.198",PASS,lambda=0.00921147
+G5,SEC_g4 L=1/4 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00144 [0.00122, 0.00171] (201 wrong / 139264); E2 0.00143 [0.0014, 0.00144]; ratio E2/E1 0.993",PASS,lambda=0.00509739
+G5,SEC_g4 L=1/4 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00936 [0.00795, 0.011] (230 wrong / 24576); E2 0.00897 [0.00878, 0.009]; ratio E2/E1 0.958",PASS,lambda=0.0318353
+G5,SEC_g4 L=1/8 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00459 [0.00387, 0.00545] (207 wrong / 45056); E2 0.00537 [0.00523, 0.00538]; ratio E2/E1 1.168",PASS,lambda=0.0189846
+G5,SEC_g4 L=2 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00251 [0.00212, 0.00298] (206 wrong / 81920); E2 0.00284 [0.00278, 0.00287]; ratio E2/E1 1.130",PASS,lambda=0.010236
+G5,SEC_g4 L=2 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.0122 [0.0104, 0.0142] (249 wrong / 20480); E2 0.0114 [0.0112, 0.0115]; ratio E2/E1 0.939",PASS,lambda=0.0408585
+G5,SEC_g4 L=4 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00586 [0.00496, 0.00693] (216 wrong / 36864); E2 0.00624 [0.00616, 0.00629]; ratio E2/E1 1.064",PASS,lambda=0.0223178
+G5,SEC_g4 L=8 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.0119 [0.0102, 0.0139] (244 wrong / 20480); E2 0.0131 [0.0129, 0.0132]; ratio E2/E1 1.096",PASS,lambda=0.0465719
+G5,SEC_g8 L=1 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00219 [0.00181, 0.00263] (206 wrong / 94208); E2 0.00213 [0.00208, 0.00215]; ratio E2/E1 0.976",PASS,lambda=0.0125294
+G5,SEC_g8 L=1/2 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00116 [0.000962, 0.0014] (200 wrong / 172032); E2 0.00114 [0.00111, 0.00114]; ratio E2/E1 0.979",PASS,lambda=0.00662765
+G5,SEC_g8 L=1/2 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00451 [0.00372, 0.00545] (203 wrong / 45056); E2 0.00455 [0.00445, 0.00458]; ratio E2/E1 1.010",PASS,lambda=0.0264899
+G5,SEC_g8 L=1/4 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00307 [0.00257, 0.00368] (214 wrong / 69632); E2 0.00253 [0.00248, 0.00254]; ratio E2/E1 0.823",MISS,lambda=0.014687
+G5,SEC_g8 L=1/8 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00149 [0.00124, 0.0018] (202 wrong / 135168); E2 0.00151 [0.00147, 0.00151]; ratio E2/E1 1.007",PASS,lambda=0.00877861
+G5,SEC_g8 L=2 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00455 [0.00378, 0.00547] (205 wrong / 45056); E2 0.00503 [0.00493, 0.00507]; ratio E2/E1 1.106",PASS,lambda=0.0294196
+G5,TEC_g12 L=1 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00228 [0.00181, 0.00286] (201 wrong / 88320); E2 0.00193 [0.00191, 0.00195]; ratio E2/E1 0.849",PASS,lambda=0.0128086
+G5,TEC_g12 L=1/4 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.00149 [0.00118, 0.00189] (206 wrong / 138240); E2 0.00169 [0.00163, 0.00169]; ratio E2/E1 1.131",PASS,lambda=0.0103419
+G5,TEC_g12 L=1/8 p=0.0001,E1 and E2 95% intervals overlap,"E1 0.00674 [0.0053, 0.00856] (207 wrong / 30720); E2 0.00662 [0.00644, 0.00664]; ratio E2/E1 0.982",PASS,lambda=0.0360933
+G5,TEC_g12 L=16 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00169 [0.00135, 0.00211] (201 wrong / 119040); E2 0.0014 [0.00139, 0.00142]; ratio E2/E1 0.831",PASS,lambda=0.00988897
+G5,TEC_g12 L=2 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00155 [0.00124, 0.00194] (208 wrong / 134400); E2 0.00135 [0.00134, 0.00136]; ratio E2/E1 0.872",PASS,lambda=0.0092518
+G5,TEC_g12 L=32 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.000755 [0.0006, 0.00095] (200 wrong / 264960); E2 0.000715 [0.000708, 0.000722]; ratio E2/E1 0.947",PASS,lambda=0.00506527
+G5,TEC_g12 L=4 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.000789 [0.000633, 0.000984] (203 wrong / 257280); E2 0.000803 [0.000795, 0.000811]; ratio E2/E1 1.017",PASS,lambda=0.00554444
+G5,TEC_g12 L=64 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00488 [0.00392, 0.00607] (206 wrong / 42240); E2 0.00519 [0.00514, 0.00524]; ratio E2/E1 1.064",PASS,lambda=0.0354881
+G5,TEC_g12 L=8 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00584 [0.00468, 0.00729] (202 wrong / 34560); E2 0.00644 [0.00638, 0.00651]; ratio E2/E1 1.102",PASS,lambda=0.044475
+G5,TEC_g16 L=1 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00471 [0.0037, 0.00598] (212 wrong / 45056); E2 0.00364 [0.0036, 0.00368]; ratio E2/E1 0.774",MISS,lambda=0.0290128
+G5,TEC_g16 L=1/4 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.00258 [0.00202, 0.00331] (201 wrong / 77824); E2 0.00328 [0.00317, 0.0033]; ratio E2/E1 1.269",PASS,lambda=0.0236047
+G5,TEC_g16 L=1/8 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.000779 [0.0006, 0.00101] (201 wrong / 258048); E2 0.000743 [0.000722, 0.000745]; ratio E2/E1 0.953",PASS,lambda=0.00537184
+G5,TEC_g16 L=16 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00258 [0.00203, 0.00328] (201 wrong / 77824); E2 0.0026 [0.00258, 0.00263]; ratio E2/E1 1.008",PASS,lambda=0.0221087
+G5,TEC_g16 L=2 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00262 [0.00208, 0.0033] (204 wrong / 77824); E2 0.00251 [0.00249, 0.00254]; ratio E2/E1 0.959",PASS,lambda=0.0209508
+G5,TEC_g16 L=32 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00149 [0.00117, 0.00189] (201 wrong / 135168); E2 0.00131 [0.0013, 0.00133]; ratio E2/E1 0.883",PASS,lambda=0.0113232
+G5,TEC_g16 L=4 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00137 [0.00109, 0.00172] (202 wrong / 147456); E2 0.00149 [0.00147, 0.0015]; ratio E2/E1 1.087",PASS,lambda=0.0125532
+G5,TEC_g4 L=1 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.00879 [0.00729, 0.0106] (216 wrong / 24576); E2 0.00886 [0.00873, 0.00896]; ratio E2/E1 1.008",PASS,lambda=0.0314452
+G5,TEC_g4 L=1/4 p=0.0001,E1 and E2 95% intervals overlap,"E1 0.00279 [0.00229, 0.00341] (206 wrong / 73728); E2 0.00316 [0.00305, 0.00318]; ratio E2/E1 1.132",PASS,lambda=0.0106365
+G5,TEC_g4 L=128 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00551 [0.00457, 0.00663] (203 wrong / 36864); E2 0.00496 [0.0049, 0.00501]; ratio E2/E1 0.900",PASS,lambda=0.0183346
+G5,TEC_g4 L=16 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00743 [0.00614, 0.00899] (213 wrong / 28672); E2 0.00641 [0.00634, 0.00649]; ratio E2/E1 0.863",PASS,lambda=0.0239411
+G5,TEC_g4 L=2 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00222 [0.00183, 0.00268] (200 wrong / 90112); E2 0.00255 [0.00251, 0.00258]; ratio E2/E1 1.147",PASS,lambda=0.00950399
+G5,TEC_g4 L=32 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00107 [0.000887, 0.00128] (201 wrong / 188416); E2 0.00139 [0.00138, 0.00141]; ratio E2/E1 1.305",MISS,lambda=0.00521059
+G5,TEC_g4 L=4 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00146 [0.00121, 0.00177] (204 wrong / 139264); E2 0.00151 [0.00149, 0.00153]; ratio E2/E1 1.031",PASS,lambda=0.00570183
+G5,TEC_g4 L=64 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.0096 [0.00805, 0.0114] (236 wrong / 24576); E2 0.00976 [0.00965, 0.00988]; ratio E2/E1 1.017",PASS,lambda=0.0364385
+G5,TEC_g4 L=8 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.0117 [0.00983, 0.0139] (239 wrong / 20480); E2 0.0124 [0.0123, 0.0126]; ratio E2/E1 1.065",PASS,lambda=0.0457088
+G5,TEC_g8 L=1/2 p=5e-05,E1 and E2 95% intervals overlap,"E1 0.005 [0.00401, 0.00624] (205 wrong / 40960); E2 0.00474 [0.0046, 0.00477]; ratio E2/E1 0.946",PASS,lambda=0.0233527
+G5,TEC_g8 L=1/8 p=0.0001,E1 and E2 95% intervals overlap,"E1 0.00269 [0.00217, 0.00333] (220 wrong / 81920); E2 0.00277 [0.0027, 0.00278]; ratio E2/E1 1.032",PASS,lambda=0.0125372
+G5,TEC_g8 L=2 p=2e-05,E1 and E2 95% intervals overlap,"E1 0.00871 [0.00707, 0.0107] (214 wrong / 24576); E2 0.00924 [0.00914, 0.00934]; ratio E2/E1 1.062",PASS,lambda=0.0489196
+G5,TEC_g8 L=32 p=2e-06,E1 and E2 95% intervals overlap,"E1 0.00425 [0.00346, 0.00523] (209 wrong / 49152); E2 0.00479 [0.00474, 0.00484]; ratio E2/E1 1.126",PASS,lambda=0.0258548
+G5,TEC_g8 L=4 p=1e-05,E1 and E2 95% intervals overlap,"E1 0.00455 [0.0037, 0.00559] (205 wrong / 45056); E2 0.00545 [0.00539, 0.00551]; ratio E2/E1 1.198",PASS,lambda=0.0292211
+G5,TEC_g8 L=64 p=1e-06,E1 and E2 95% intervals overlap,"E1 0.00225 [0.00182, 0.00278] (203 wrong / 90112); E2 0.00244 [0.00241, 0.00246]; ratio E2/E1 1.082",PASS,lambda=0.013086
+G5,TEC_g8 L=8 p=5e-06,E1 and E2 95% intervals overlap,"E1 0.00335 [0.00269, 0.00418] (206 wrong / 61440); E2 0.00296 [0.00293, 0.003]; ratio E2/E1 0.884",PASS,lambda=0.0159886
+GEMV,S2|DEC_g8|8|1e-06 whole-GEMV CE,group-independence conversion 0.5053 (E1),"0.478 [0.4472, 0.509] (478/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|DEC_g8|8|1e-06 whole-GEMV DUE,group-independence conversion 0.4917 (E1),"0.522 [0.491, 0.5528] (522/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|DEC_g8|8|1e-06 whole-GEMV SDC,group-independence conversion 0.002933 (E1),"0 [0, 0.003827] (0/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|DEC_g8|8|1e-06 whole-GEMV any wrong (P_kernel),group-independence conversion 0.4768 (E1),"0.503 [0.4721, 0.5339] (503/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|TEC_g16|8|2e-06 whole-GEMV CE,group-independence conversion 0.5752 (E2),"0.564 [0.5331, 0.5944] (564/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|TEC_g16|8|2e-06 whole-GEMV DUE,group-independence conversion 0.4248 (E2),"0.436 [0.4056, 0.4669] (436/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|TEC_g16|8|2e-06 whole-GEMV SDC,group-independence conversion 0 (E2),"0 [0, 0.003827] (0/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation
+GEMV,S2|TEC_g16|8|2e-06 whole-GEMV any wrong (P_kernel),group-independence conversion 0.4214 (E2),"0.435 [0.4046, 0.4659] (435/1000 GEMVs)",PASS,shared x across groups; check of §7.2 approximation

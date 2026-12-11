@@ -14,7 +14,7 @@
 - 계수 폭 탐색 결과는 DEC g8 12비트, TEC g12 14비트, QEC g8 14비트다.
 - 해석 모델상 이 범위에서 $L=4096$은 모두 실패한다. $L$과 $t$가 $P_{\mathrm{out}}$을 정한다.
 
-실험 요청은 [EXP-20261211-01](active/2026-12-11_pum_abft_gL_sweep_mc_request.md)이다. 14개 행렬 × $L$ 16개(1/8–4096) × $p$ 7개를 직접 MC와 조건부 MC로 측정하고, CHECK 곱셈 방식과 계수 폭 ablation을 포함한다. 행렬과 예측 CSV는 [폴더](active/2026-12-11_pum_checksum_config/)에 있다. 아직 실행 전이며, 수치는 모두 해석 모델 예측이다.
+실험 요청은 [EXP-20261211-01](active/2026-12-11_pum_abft_gL_sweep_mc_request.md)이다. 14개 행렬 × $L$ 16개(1/8–4096) × $p$ 7개를 직접 MC와 조건부 MC로 측정하고, CHECK 곱셈 방식과 계수 폭 ablation을 포함한다. 행렬과 예측 CSV는 [폴더](active/2026-12-11_pum_checksum_config/)에 있다. 2026-12-11 서버에서 실행을 마쳤다(DONE). 결과 요약은 요청 문서 [§12](active/2026-12-11_pum_abft_gL_sweep_mc_request.md#12-실행-결과-2026-12-11)에, 코드와 전체 결과는 [실험 폴더](../30_experiments/2026-12-11_pum_abft_gL_sweep/README.md)에 있다. MC는 count model 예측의 0.7–0.9배이고, $L$을 줄이는 효과가 가장 크다.
 
 ## 2026-12-06 — PuM ABFT 연구 기점
 
