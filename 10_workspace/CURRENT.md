@@ -1,5 +1,21 @@
 # Current Working Handoff
 
+## 2026-12-11 — PuM ABFT 코드 강도·체크섬 계수·$g\times L$ sweep 요청
+
+**USER_REQUESTED_VSC_HANDOFF / NOT_STARTED.** 사용자 지시는 세 가지다.
+
+- MABM 32비트 원소 크기는 당분간 고려하지 않는다.
+- 판정 기준은 PuDGhost 범위 $p_{\mathrm{MAJ}}=10^{-6}\text{–}10^{-4}$에서 MC로 구한 출력 오류 확률 $P_{\mathrm{out}}$이다.
+- $g$와 $L$을 sweep한다.
+
+[구성 연구 노트](active/2026-12-11_pum_checksum_config_int8_4k.md)의 내용은 다음과 같다.
+
+- DEC=CHECK 4개, TEC=6개, QEC=8개다($r\ge2t$, superregular $K$).
+- 계수 폭 탐색 결과는 DEC g8 12비트, TEC g12 14비트, QEC g8 14비트다.
+- 해석 모델상 이 범위에서 $L=4096$은 모두 실패한다. $L$과 $t$가 $P_{\mathrm{out}}$을 정한다.
+
+실험 요청은 [EXP-20261211-01](active/2026-12-11_pum_abft_gL_sweep_mc_request.md)이다. 14개 행렬 × $L$ 16개(1/8–4096) × $p$ 7개를 직접 MC와 조건부 MC로 측정하고, CHECK 곱셈 방식과 계수 폭 ablation을 포함한다. 행렬과 예측 CSV는 [폴더](active/2026-12-11_pum_checksum_config/)에 있다. 아직 실행 전이며, 수치는 모두 해석 모델 예측이다.
+
 ## 2026-12-06 — PuM ABFT 연구 기점
 
 2026-12-06부터 PIMtegrity와 병행해 PuM ABFT를 새 연구로 진행한다. [연구 방향과 평가 절차](active/2026-12-06_pum_abft_research_kickoff.md)를 먼저 읽는다. $g$는 그룹당 DATA 출력 수, $L$은 검사 구간의 내적 항 수다. MAT16, DEC 및 짧은 $L$의 이전 구성과 결과는 참고 자료다.
