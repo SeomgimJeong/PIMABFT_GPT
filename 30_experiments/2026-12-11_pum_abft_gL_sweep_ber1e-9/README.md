@@ -32,7 +32,7 @@
 
 **코드**
 - [`code/`](code/)는 EXP-20261211-01의 코드를 복사해 고친 것이다.
-- **바꾼 파일**: `analytic.py`(P_LIST), `sweep.py`(S0 단계, `--seed-cache`, `--verify-reuse`, 개발용 `--p`), `report.py`(무보호 표, 6개 $p$ 패널, REUSE gate), `plot_ber.py`(x축 $10^{-9}$부터, 무보호 MC 선), `run.sh`.
+- **바꾼 파일**: `analytic.py`(P_LIST), `sweep.py`(S0 단계, `--seed-cache`, `--verify-reuse`, 개발용 `--p`), `report.py`(무보호 표, 6개 $p$ 패널, REUSE gate), `plot_ber.py`(x축 $10^{-9}$부터, 무보호 MC 선, $L$마다 그림 한 장), `run.sh`.
 - **바꾸지 않은 파일**: 엔진(`engine.py`), 디코더, µProgram, `selftest.py`는 그대로다.
 - **표준 코드**: `source_code/PUM/maj_error_mc`(마지막 변경 `878efc9`)는 import만 했다.
 
@@ -94,7 +94,7 @@ $P_{\mathrm{out}}$은 출력 원소 하나가 틀릴 확률이다.
 
 MC/count model은 0.84–0.97이다. 마스킹으로 5–15% 줄어든다.
 
-**2. 낮은 BER에서 $P_{\mathrm{out}}\propto p^{t+1}$.** $10^{-9}$와 $10^{-7}$ 사이의 기울기(log-log)는 g8 행렬에서 SEC 2.00, DEC 3.00, TEC 4.00, QEC 5.00이다($L$=1/8, 1, 64 모두). $p$를 10배 낮추면 SEC는 100배, QEC는 10만 배 좋아진다. [`fig_pout_vs_ber.png`](results/fig_pout_vs_ber.png)가 이것을 보여 준다.
+**2. 낮은 BER에서 $P_{\mathrm{out}}\propto p^{t+1}$.** $10^{-9}$와 $10^{-7}$ 사이의 기울기(log-log)는 g8 행렬에서 SEC 2.00, DEC 3.00, TEC 4.00, QEC 5.00이다($L$=1/8, 1, 64 모두). $p$를 10배 낮추면 SEC는 100배, QEC는 10만 배 좋아진다. [`fig_pout_vs_ber_by_L/`](results/fig_pout_vs_ber_by_L/)의 그림들이 이것을 보여 준다(예: [$L$=1](results/fig_pout_vs_ber_by_L/fig_pout_vs_ber_L1.png)).
 
 **3. 목표별 최소 MAJ 오버헤드 구성.** S2·S3에서 95% 상한이 목표 이하인 구성 중 오버헤드가 가장 작은 것이다. 괄호는 (오버헤드, $P_{\mathrm{out}}$)이다.
 
@@ -152,5 +152,5 @@ $L$=4096은 출력이 완성된 뒤 한 번만 체크한다는 뜻이다. $p=10^
 | [`results/e2_classes.csv`](results/e2_classes.csv) | E2 class별 조건부 결과 |
 | [`results/validation.csv`](results/validation.csv) | G0–G5, ANALYTIC, REUSE, G4, GEMV |
 | [`results/diagnostics.csv`](results/diagnostics.csv) | 사건당 틀린 출력 분포, 복호 상태, 오류값 분포 |
-| [`results/fig_pout_vs_ber.png`](results/fig_pout_vs_ber.png) | $P_{\mathrm{out}}$ 대 MAJ BER. 행 = $L$(1/8, 1, 8, 64), 열 = SEC/DEC/TEC/QEC, 선 = $g$, 회색 = 무보호 MC. `code/plot_ber.py`로 만들고, `--L`로 행을 바꿀 수 있다. |
+| [`results/fig_pout_vs_ber_by_L/`](results/fig_pout_vs_ber_by_L/) | $P_{\mathrm{out}}$ 대 MAJ BER, $L$마다 한 장(16장, `fig_pout_vs_ber_L<L>.png`, 1/8은 `L1-8`). 2×2 패널 = SEC/DEC/TEC/QEC, 선 = $g$, 회색 파선 = 무보호 MC, 점선 = $10^{-6}$. y축은 모든 그림에서 $[10^{-12}, 1]$로 같다. $10^{-12}$ 아래 점은 축 밖이며, 패널마다 그 개수를 적었다. `code/plot_ber.py`로 만들고, `--L`, `--ymin`으로 바꿀 수 있다. |
 | [`results/fig_pout_vs_overhead.png`](results/fig_pout_vs_overhead.png), [`results/fig_pout_vs_reads.png`](results/fig_pout_vs_reads.png) | $p$ = $10^{-9}$, $10^{-8}$, $10^{-7}$, $10^{-6}$, $10^{-5}$, $10^{-4}$에서 $P_{\mathrm{out}}$ 대 비용과 Pareto front |
