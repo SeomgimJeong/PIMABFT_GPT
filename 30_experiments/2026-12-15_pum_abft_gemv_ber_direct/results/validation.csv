@@ -1,0 +1,57 @@
+test,point,value,reference,verdict,note
+T1_tables,5280 points,"mismatch 0, dP 2.9e-15, dPgemv 2.3e-15","0, <1e-9",PASS,
+T2_decoder,DEC_g4,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 1/2000 of > t
+T2_decoder,DEC_g8,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,DEC_g12,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,DEC_g16,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,DEC_g32,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,TEC_g4,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,TEC_g8,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,TEC_g12,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,TEC_g16,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,TEC_g32,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,QEC_g4,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,QEC_g8,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,QEC_g12,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,QEC_g16,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T2_decoder,QEC_g32,"diff 0, <=t not exact 0","0, 0",PASS,miscorrected 0/2000 of > t
+T3_p0,"DEC_g8, UNPROTECTED","[100000, 100000]",100000,PASS,
+T4_unprot,p=1e-11,0.04700,0.04685,PASS,z=+1.41
+T4_unprot,p=5e-10,0.90909,0.90919,PASS,z=-0.66
+T4_unprot,p=1e-10,0.38156,0.38109,PASS,z=+1.95
+T5_naive,DEC_g4 L=4096 p=2e-8,CE/DUE/SDC 0.3655/0.6340/0.0006,0.3613/0.6384/0.0002,PASS,"n=12800, chi2 p=0.160, skip violations 0"
+T5_faults,DEC_g4 L=4096 p=2e-8,224.10/GEMV,224.13,PASS,z=-0.24
+T5_naive,DEC_g8 L=4096 p=1e-8,CE/DUE/SDC 0.7835/0.2161/0.0004,0.7879/0.2115/0.0006,PASS,"n=12800, chi2 p=0.122, skip violations 0"
+T5_faults,DEC_g8 L=4096 p=1e-8,82.62/GEMV,82.71,PASS,z=-1.12
+T5_naive,DEC_g12 L=1/2 p=5e-6,CE/DUE/SDC 0.6086/0.3908/0.0006,0.6016/0.3984/0.0000,PASS,"n=384, chi2 p=0.854, skip violations 0"
+T5_faults,DEC_g12 L=1/2 p=5e-6,36475.98/GEMV,36484.28,PASS,z=-0.85
+T5_naive,DEC_g16 L=8 p=5e-7,CE/DUE/SDC 0.7455/0.2542/0.0003,0.7484/0.2514/0.0002,PASS,"n=4352, chi2 p=0.865, skip violations 0"
+T5_faults,DEC_g16 L=8 p=5e-7,3400.85/GEMV,3401.34,PASS,z=-0.55
+T5_naive,DEC_g32 L=4096 p=5e-9,CE/DUE/SDC 0.8149/0.1850/0.0002,0.8158/0.1841/0.0001,PASS,"n=12800, chi2 p=0.698, skip violations 0"
+T5_faults,DEC_g32 L=4096 p=5e-9,29.65/GEMV,29.67,PASS,z=-0.56
+T5_naive,DEC_g32 L=64 p=1e-7,CE/DUE/SDC 0.6417/0.3580/0.0003,0.6398/0.3599/0.0003,PASS,"n=12800, chi2 p=0.900, skip violations 0"
+T5_faults,DEC_g32 L=64 p=1e-7,593.15/GEMV,593.45,PASS,z=-1.39
+T5_naive,TEC_g4 L=4096 p=2e-8,CE/DUE/SDC 0.8957/0.1043/0.0000,0.8882/0.1118/0.0000,PASS,"n=12800, chi2 p=0.021, skip violations 0"
+T5_faults,TEC_g4 L=4096 p=2e-8,288.38/GEMV,288.21,PASS,z=+1.10
+T5_naive,TEC_g8 L=64 p=5e-7,CE/DUE/SDC 0.6270/0.3730/0.0000,0.6275/0.3725/0.0000,PASS,"n=2816, chi2 p=0.992, skip violations 0"
+T5_faults,TEC_g8 L=64 p=5e-7,5206.00/GEMV,5204.79,PASS,z=+0.89
+T5_naive,TEC_g12 L=4096 p=2e-8,CE/DUE/SDC 0.6229/0.3771/0.0000,0.6252/0.3748/0.0000,PASS,"n=12800, chi2 p=0.839, skip violations 0"
+T5_faults,TEC_g12 L=4096 p=2e-8,176.18/GEMV,176.31,PASS,z=-1.04
+T5_naive,TEC_g16 L=512 p=1e-7,CE/DUE/SDC 0.3354/0.6646/0.0000,0.3377/0.6623/0.0000,PASS,"n=12800, chi2 p=0.860, skip violations 0"
+T5_faults,TEC_g16 L=512 p=1e-7,800.47/GEMV,800.64,PASS,z=-0.66
+T5_naive,TEC_g32 L=1024 p=2e-8,CE/DUE/SDC 0.9374/0.0626/0.0000,0.9383/0.0617/0.0000,PASS,"n=12800, chi2 p=0.687, skip violations 0"
+T5_faults,TEC_g32 L=1024 p=2e-8,132.19/GEMV,132.07,PASS,z=+1.20
+T5_naive,TEC_g32 L=1 p=5e-6,CE/DUE/SDC 0.8806/0.1194/0.0000,0.8698/0.1302/0.0000,PASS,"n=384, chi2 p=0.809, skip violations 0"
+T5_faults,TEC_g32 L=1 p=5e-6,33006.48/GEMV,33017.37,PASS,z=-1.17
+T5_naive,QEC_g4 L=4096 p=5e-8,CE/DUE/SDC 0.3422/0.6578/0.0000,0.3366/0.6634/0.0000,PASS,"n=12800, chi2 p=0.183, skip violations 0"
+T5_faults,QEC_g4 L=4096 p=5e-8,934.54/GEMV,934.43,PASS,z=+0.39
+T5_naive,QEC_g8 L=512 p=2e-7,CE/DUE/SDC 0.3688/0.6312/0.0000,0.3766/0.6234/0.0000,PASS,"n=5760, chi2 p=0.224, skip violations 0"
+T5_faults,QEC_g8 L=512 p=2e-7,2563.20/GEMV,2563.40,PASS,z=-0.30
+T5_naive,QEC_g12 L=4096 p=2e-8,CE/DUE/SDC 0.9151/0.0849/0.0000,0.9112/0.0888/0.0000,PASS,"n=12800, chi2 p=0.116, skip violations 0"
+T5_faults,QEC_g12 L=4096 p=2e-8,210.40/GEMV,210.26,PASS,z=+1.06
+T5_naive,QEC_g16 L=1024 p=1e-7,CE/DUE/SDC 0.2280/0.7720/0.0000,0.2317/0.7683/0.0000,PASS,"n=12800, chi2 p=0.320, skip violations 0"
+T5_faults,QEC_g16 L=1024 p=1e-7,907.87/GEMV,907.59,PASS,z=+1.08
+T5_naive,QEC_g32 L=4096 p=1e-8,CE/DUE/SDC 0.9690/0.0310/0.0000,0.9684/0.0316/0.0000,PASS,"n=12800, chi2 p=0.656, skip violations 0"
+T5_faults,QEC_g32 L=4096 p=1e-8,73.37/GEMV,73.40,PASS,z=-0.35
+T5_naive,QEC_g32 L=128 p=2e-7,CE/DUE/SDC 0.8935/0.1065/0.0000,0.8936/0.1064/0.0000,PASS,"n=10112, chi2 p=0.976, skip violations 0"
+T5_faults,QEC_g32 L=128 p=2e-7,1467.37/GEMV,1467.91,PASS,z=-1.42
