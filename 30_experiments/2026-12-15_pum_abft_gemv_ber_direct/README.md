@@ -99,6 +99,7 @@ SDC=1 ./run.sh             # 디코더를 돌려 DUE와 SDC도 나눠 센다(이
 |---|---|
 | [`results/fig_gemv_fail_vs_ber_by_L/`](results/fig_gemv_fail_vs_ber_by_L/) | $L$별 그림 16장. 선과 마커는 모두 직접 MC 값이다. 95% 구간은 그리지 않았고 `points.csv`에 있다. y축은 $10^{-6}$(= $10^7$번 중 실패 10번)부터라서, 그려진 점은 모두 실패 10번 이상에 근거한다. 실패 0–9번인 점은 축 아래라 보이지 않는다. 실패 확률이 1에 가까운 구간에서는 모든 $g$의 마커가 겹쳐 보인다. 공식 값은 그림에 넣지 않고 `points.csv`의 `p_fail_formula`와 위 "공식과의 차이"에서 비교한다 |
 | [`results/points.csv`](results/points.csv) | 점별 CE/DUE/SDC 횟수, 실패 확률, 95% 구간, 공식 값 |
+| [`results/overhead_tables.md`](results/overhead_tables.md) | 구성별 저장 오버헤드, MAJ 횟수, 검사 횟수 표(`code/cost_tables.py`가 계산) |
 | `code/vlmc.cpp` | 본 시뮬레이터 |
 | `code/find_matrix.cpp` | 계수 행렬 탐색과 소행렬식 전수 확인 |
 | `code/naive.py`, `selftest.py`, `check_cancel.py` | 검증 |
