@@ -1,7 +1,7 @@
 """P(GEMV fails) vs MAJ BER, one figure per check interval L, from results/points.csv.
 
 3 panels = DEC/TEC/QEC, one colour + marker per group size g.  Markers =
-direct MC (N = 1e7 GEMVs), lines connect them, bars = Clopper-Pearson 95%.
+direct MC (N = 1e7 GEMVs), lines connect them.  The 95% intervals are in points.csv.
 The y axis starts at 1e-6 = 10 failures in 1e7, so every point drawn rests on
 >= 10 failures; points below it (0-9 failures) are not shown.  The closed form of
 the same model is compared in report.py / summary.md, not drawn.  Near P = 1 the
@@ -38,10 +38,9 @@ def panel(ax, D, L, fam, gs):
             if len(seg) > 1:
                 ax.plot(*zip(*seg), color=col, lw=1.8, zorder=3 + z, clip_on=False)
             seg = []
-        # markers and 95% bars (near P = 1 the markers of all g overlap)
+        # near P = 1 the markers of all g overlap
         for p, r in zip(ps, d):
             if r["p_fail"] >= YLO:
-                ax.vlines(p, max(r["p_fail_lo95"], YLO), r["p_fail_hi95"], color=col, lw=1.2, zorder=3 + z)
                 ax.plot([p], [r["p_fail"]], mk, color=col, ms=6.5, mec="white", mew=0.8, zorder=10 + z, clip_on=False)
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -71,7 +70,7 @@ def main():
         h = [Line2D([], [], color=c, marker=m, ms=6.5, mec="white", lw=1.8, label=f"g = {g}") for g, (c, m) in G_STYLE.items()]
         h += [Line2D([], [], color="#8a8a8a", ls="--", lw=1.6, label="unprotected")]
         fig.suptitle(f"L = {L}:  GEMV failure probability vs MAJ BER", fontsize=13, color=INK, y=0.98)
-        fig.text(0.5, 0.905, "4K × 4K INT8 GEMV, group ABFT. Direct MC, 10⁷ GEMVs per point (bars: 95%). "
+        fig.text(0.5, 0.905, "4K × 4K INT8 GEMV, group ABFT. Direct MC, 10⁷ GEMVs per point. "
                  "Below 10⁻⁶ (< 10 failures): not shown.",
                  ha="center", fontsize=9, color=MUTED)
         fig.legend(handles=h, loc="upper center", ncol=len(h), frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.9), columnspacing=1.4)
